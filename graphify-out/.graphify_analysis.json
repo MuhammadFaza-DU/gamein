@@ -1,0 +1,112 @@
+{
+  "communities": {
+    "0": [
+      "research_clean_wikidata",
+      "research_clean_wikidata_classify",
+      "research_clean_wikidata_fix",
+      "research_clean_wikidata_rationale_1",
+      "research_clean_wikidata_rationale_133",
+      "research_clean_wikidata_rationale_74",
+      "research_clean_wikidata_resolve_via_sparql",
+      "research_clean_wikidata_slugify"
+    ],
+    "1": [
+      "research_fetch_wikidata",
+      "research_fetch_wikidata_qid",
+      "research_fetch_wikidata_rationale_1",
+      "research_fetch_wikidata_rows",
+      "research_fetch_wikidata_sparql"
+    ],
+    "2": [
+      "research_enrich_steam_appid",
+      "research_enrich_steam_appid_rationale_1",
+      "research_enrich_steam_appid_sparql"
+    ],
+    "3": [
+      "research_probe_sources",
+      "research_probe_sources_rationale_1",
+      "research_probe_sources_say"
+    ],
+    "4": [
+      "research_probe_wikipedia",
+      "research_probe_wikipedia_rationale_1",
+      "research_probe_wikipedia_say"
+    ],
+    "5": [
+      "research_fix_dataset",
+      "research_fix_dataset_rationale_1"
+    ],
+    "6": [
+      "graphify_wrapper"
+    ]
+  },
+  "cohesion": {
+    "0": 0.25,
+    "1": 0.4,
+    "2": 0.6666666666666666,
+    "3": 0.6666666666666666,
+    "4": 0.6666666666666666,
+    "5": 1.0,
+    "6": 1.0
+  },
+  "gods": [
+    {
+      "id": "research_clean_wikidata_fix",
+      "label": "fix()",
+      "degree": 2
+    },
+    {
+      "id": "research_clean_wikidata_resolve_via_sparql",
+      "label": "resolve_via_sparql()",
+      "degree": 2
+    },
+    {
+      "id": "research_clean_wikidata_rationale_1",
+      "label": "Clean the raw Wikidata catalog. Defects found in the raw pull and how they are…",
+      "degree": 1
+    },
+    {
+      "id": "research_clean_wikidata_rationale_133",
+      "label": "Replace a QID with its label; leave normal strings untouched.",
+      "degree": 1
+    },
+    {
+      "id": "research_clean_wikidata_rationale_74",
+      "label": "Map QID -> label using one SPARQL query (avoids Wikimedia API rate limits).",
+      "degree": 1
+    },
+    {
+      "id": "research_fetch_wikidata_rationale_1",
+      "label": "Fetch a catalog of real video games from Wikidata (license: CC0). Strategy:…",
+      "degree": 1
+    },
+    {
+      "id": "research_enrich_steam_appid_rationale_1",
+      "label": "Enrich data/games.json with Steam App IDs (Wikidata property P1733). Why: cover…",
+      "degree": 1
+    },
+    {
+      "id": "research_probe_sources_rationale_1",
+      "label": "Measure real coverage of candidate description sources. The dataset's own…",
+      "degree": 1
+    },
+    {
+      "id": "research_probe_wikipedia_rationale_1",
+      "label": "Feasibility probe: can we replace the useless Wikidata description stubs with…",
+      "degree": 1
+    },
+    {
+      "id": "research_fix_dataset_rationale_1",
+      "label": "Fix two defects found by the builder check, applied to data/games.json. Defect…",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "questions": [
+    {
+      "type": "no_signal",
+      "question": null,
+      "why": "Not enough signal to generate questions. This usually means the corpus has no AMBIGUOUS edges, no bridge nodes, no INFERRED relationships, and all communities are tightly cohesive. Add more files or run with --mode deep to extract richer edges."
+    }
+  ]
+}

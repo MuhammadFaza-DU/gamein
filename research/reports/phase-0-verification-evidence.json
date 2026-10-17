@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "phase0.verification.v1",
+  "generatedAt": "2026-10-17T13:36:25.477326+00:00",
+  "sourcePath": "D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\games.json",
+  "sourceHashBefore": "cc823b012031f3d2114f31c2d7c8797af65234b2f033037d721e057032b48331",
+  "sourceHashAfter": "cc823b012031f3d2114f31c2d7c8797af65234b2f033037d721e057032b48331",
+  "catalogUnchanged": true,
+  "commands": [
+    {
+      "command": "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe research/validate_dataset.py --input \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\games.json\" --report \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\.cache\\phase0-verification\\run-9e6fc7a91add423b95dba8a323e1ae62\\catalog-validation.md\"",
+      "returncode": 0,
+      "stdout": "# Dataset Validation Report\n\n- Status: **PASS**\n- Input: `D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\games.json`\n- Records: **1496**\n- Unique IDs: **1496** (duplicates: 0)\n- Unique slugs: **1496** (duplicates: 0)\n\n## Field coverage\n\n| Field | Present | Missing | Empty | Invalid |\n|---|---:|---:|---:|---:|\n| `id` | 1496 | 0 | 0 | 0 |\n| `name` | 1496 | 0 | 0 | 0 |\n| `slug` | 1496 | 0 | 0 | 0 |\n| `year` | 1496 | 0 | 0 | 0 |\n| `description` | 1496 | 0 | 0 | 0 |\n| `firstRelease` | 1496 | 0 | 0 | 0 |\n| `genres` | 1496 | 0 | 40 | 0 |\n| `themes` | 1496 | 0 | 1042 | 0 |\n| `developers` | 1461 | 35 | 0 | 0 |\n| `publishers` | 1441 | 55 | 0 | 0 |\n| `platforms` | 1495 | 1 | 0 | 0 |\n| `series` | 1198 | 298 | 0 | 0 |\n| `steamAppId` | 760 | 736 | 0 | 0 |\n| `sources` | 0 | 1496 | 0 | 0 |\n\n## Errors\n\nNone.\n",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe research/validate_dataset.py --input \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\fixtures\\catalog-21.json\" --require-sources --report \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\.cache\\phase0-verification\\run-9e6fc7a91add423b95dba8a323e1ae62\\fixture-validation.md\"",
+      "returncode": 0,
+      "stdout": "# Dataset Validation Report\n\n- Status: **PASS**\n- Input: `D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\fixtures\\catalog-21.json`\n- Records: **21**\n- Unique IDs: **21** (duplicates: 0)\n- Unique slugs: **21** (duplicates: 0)\n\n## Field coverage\n\n| Field | Present | Missing | Empty | Invalid |\n|---|---:|---:|---:|---:|\n| `id` | 21 | 0 | 0 | 0 |\n| `name` | 21 | 0 | 0 | 0 |\n| `slug` | 21 | 0 | 0 | 0 |\n| `year` | 21 | 0 | 0 | 0 |\n| `description` | 21 | 0 | 0 | 0 |\n| `firstRelease` | 21 | 0 | 0 | 0 |\n| `genres` | 21 | 0 | 6 | 0 |\n| `themes` | 21 | 0 | 15 | 0 |\n| `developers` | 21 | 0 | 10 | 0 |\n| `publishers` | 21 | 0 | 10 | 0 |\n| `platforms` | 21 | 0 | 1 | 0 |\n| `series` | 21 | 0 | 15 | 0 |\n| `steamAppId` | 9 | 12 | 0 | 0 |\n| `sources` | 21 | 0 | 0 | 0 |\n\n## Errors\n\nNone.\n",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe research/build_asset_manifest.py --input \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\fixtures\\catalog-21.json\" --output \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\.cache\\phase0-verification\\run-9e6fc7a91add423b95dba8a323e1ae62\\assets.json\"",
+      "returncode": 0,
+      "stdout": "planned 21 procedural assets -> D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\.cache\\phase0-verification\\run-9e6fc7a91add423b95dba8a323e1ae62\\assets.json\n",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\LENOVO\\AppData\\Local\\Programs\\Python\\Python312\\python.exe research/report_phase0.py --catalog \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\games.json\" --fixture \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\fixtures\\catalog-21.json\" --catalog-manifest \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\manifests\\catalog-21.json\" --asset-manifest \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\data\\manifests\\assets-catalog-21.json\" --validator-report \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\.cache\\phase0-verification\\run-9e6fc7a91add423b95dba8a323e1ae62\\catalog-validation.md\" --output \"D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\.cache\\phase0-verification\\run-9e6fc7a91add423b95dba8a323e1ae62\\phase-0-data-report.md\"",
+      "returncode": 0,
+      "stdout": "wrote Phase 0 report -> D:\\Progamming\\Project dan SourceCode\\WEBB\\gamein\\.cache\\phase0-verification\\run-9e6fc7a91add423b95dba8a323e1ae62\\phase-0-data-report.md\n",
+      "stderr": ""
+    }
+  ],
+  "allCommandsPassed": true
+}

@@ -1,55 +1,76 @@
-"""Fix two defects found by the builder check, applied to data/games.json.
+"""Fix slug collisions and genre/theme overlaps in an explicit JSON path."""
 
-Defect 1 — slug collisions (5 slugs shared by 10 games).
-  Cause: the suffix was only added when the raw *name string* repeated, so
-  case/punctuation variants ("SimCity" vs "Simcity") never got one, and
-  same-name + same-year pairs collided anyway.
-  Fix: guarantee uniqueness by appending the Wikidata QID to any residual clash.
+from __future__ import annotations
 
-Defect 2 — the same word appearing in both `genres` and `themes` (88 games,
-  e.g. Horror x76, Sports x12).
-  Cause: "horror"/"sports"/"racing" were listed in both mapping tables.
-  Fix: a value may live in `themes` only if it is not already a `genre`.
-
-Idempotent: safe to run repeatedly.  Run from the project root:
-    python research/fix_dataset.py
-"""
+import argparse
 import json
-import os
+from pathlib import Path
 from collections import Counter
+from typing import Any, Mapping, Sequence
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data", "games.json")
 
-with open(DATA, encoding="utf-8") as fh:
-    games = json.load(fh)
+ROOT = Path(__file__).resolve().parents[1]
 
-# ---- Defect 2: themes must not repeat a genre ----------------------------
-overlap_before = sum(1 for g in games if set(g.get("genres", [])) & set(g.get("themes", [])))
-for g in games:
-    genres = set(g.get("genres", []))
-    g["themes"] = [t for t in g.get("themes", []) if t not in genres]
 
-# ---- Defect 1: slugs must be unique -------------------------------------
-seen: Counter = Counter()
-for g in games:
-    seen[g["slug"]] += 1
+def fix_games(games: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    fixed = [dict(game) for game in games]
+    for game in fixed:
+        genres = set(game.get("genres", []))
+        game["themes"] = [theme for theme in game.get("themes", []) if theme not in genres]
 
-renamed = []
-for g in games:
-    if seen[g["slug"]] > 1:
-        g["slug"] = f"{g['slug']}-{g['id'].lower()}"
-        renamed.append((g["id"], g["name"], g["slug"]))
+    seen = Counter(game["slug"] for game in fixed)
+    for game in fixed:
+        if seen[game["slug"]] > 1:
+            game["slug"] = f"{game['slug']}-{game['id'].lower()}"
 
-slugs = Counter(g["slug"] for g in games)
-assert len(slugs) == len(games), "slug uniqueness still violated"
+    slugs = Counter(game["slug"] for game in fixed)
+    if len(slugs) != len(fixed):
+        raise ValueError("slug uniqueness still violated")
+    return fixed
 
-with open(DATA, "w", encoding="utf-8") as fh:
-    json.dump(games, fh, ensure_ascii=False, indent=1)
 
-print(f"games                : {len(games)}")
-print(f"themes/genres overlap: {overlap_before} -> "
-      f"{sum(1 for g in games if set(g.get('genres', [])) & set(g.get('themes', [])))}")
-print(f"unique slugs         : {len(slugs)}/{len(games)}")
-for qid, name, slug in renamed:
-    print(f"  renamed {qid:10} {name[:34]:36} -> {slug}")
+def _load(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, list):
+        raise ValueError("catalog JSON must contain a list")
+    return payload
+
+
+def fix_dataset(input_path: Path, output_path: Path) -> list[dict[str, Any]]:
+    fixed = fix_games(_load(Path(input_path)))
+    output = Path(output_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(fixed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return fixed
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", nargs="?", type=Path, default=ROOT / "data" / "games.json")
+    parser.add_argument("output_positional", nargs="?", type=Path)
+    parser.add_argument("--output", type=Path, help="explicit output JSON path")
+    parser.add_argument(
+        "--in-place",
+        action="store_true",
+        help="explicitly allow replacing the input file after a successful stage",
+    )
+    args = parser.parse_args(argv)
+    input_path = args.input if args.input.is_absolute() else ROOT / args.input
+    explicit_output = args.output or args.output_positional
+    if args.output is not None and args.output_positional is not None:
+        parser.error("provide the output path once")
+    if args.in_place and explicit_output is not None:
+        parser.error("choose either --output or --in-place, not both")
+    if not args.in_place and explicit_output is None:
+        parser.error("an explicit output path is required; use --output or explicit --in-place")
+    output = input_path if args.in_place else explicit_output
+    output_path = output if output.is_absolute() else ROOT / output
+    games = fix_dataset(input_path, output_path)
+    print(f"games                : {len(games)}")
+    print(f"unique slugs         : {len({game['slug'] for game in games})}/{len(games)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

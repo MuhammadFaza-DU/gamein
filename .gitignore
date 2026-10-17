@@ -11,8 +11,11 @@ dist/
 
 # caches
 .cache/
+__pycache__/
 .parcel-cache/
 *.tsbuildinfo
+graphify-out/cache/
+graphify-out/cost.json
 
 # env & secrets
 .env

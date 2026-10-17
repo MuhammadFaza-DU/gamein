@@ -1,49 +1,37 @@
-"""Clean the raw Wikidata catalog.
+"""Clean raw Wikidata catalog records into canonical catalog fields."""
 
-Defects found in the raw pull and how they are fixed here:
-  1. The SPARQL label service fell back to raw QIDs for many field values,
-     because those items have no English label (they carry a `mul` label, e.g.
-     Q48263 = "Xbox 360"). Fixed by re-pulling the fetch with a
-     "en,id,mul" fallback, then mopping up any leftover QID via one SPARQL query.
-  2. Genres were mixed with narrative themes (e.g. "post-apocalyptic video game")
-     -> split into canonical `genres` (gameplay) and `themes` (setting).
-  3. Titles are not unique (three games are called "Sonic the Hedgehog")
-     -> add a slug disambiguated by release year.
-"""
+from __future__ import annotations
+
+import argparse
 import json
+from pathlib import Path
 import re
 import time
 import urllib.parse
 import urllib.request
-from collections import Counter
+from typing import Any, Callable, Mapping, Sequence
 
+
+ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://query.wikidata.org/sparql"
 UA = "gamein-research/1.0 (local dev; wikidata catalog build)"
 QID_RE = re.compile(r"^Q\d+$")
-
 FIELDS = ["name", "genres", "developers", "publishers", "platforms", "series"]
 
 GENRE_MAP = [
-    (("first-person shooter", "third-person shooter", "shooter", "shoot 'em up",
-      "light gun shooter", "twin-stick shooter", "rail shooter", "bullet hell"), "Shooter"),
-    (("action role-playing", "role-playing", "jrpg", "mmorpg", "tactical role-playing",
-      "action rpg", "roguelike"), "RPG"),
+    (("first-person shooter", "third-person shooter", "shooter", "shoot 'em up", "light gun shooter", "twin-stick shooter", "rail shooter", "bullet hell"), "Shooter"),
+    (("action role-playing", "role-playing", "jrpg", "mmorpg", "tactical role-playing", "action rpg", "roguelike"), "RPG"),
     (("action-adventure",), "Action-Adventure"),
     (("metroidvania",), "Metroidvania"),
     (("platformer", "platform game"), "Platformer"),
-    (("real-time strategy", "turn-based strategy", "strategy", "4x",
-      "tower defense", "artillery"), "Strategy"),
+    (("real-time strategy", "turn-based strategy", "strategy", "4x", "tower defense", "artillery"), "Strategy"),
     (("racing", "vehicular combat", "kart racing"), "Racing"),
-    (("association football", "sports", "basketball", "baseball", "golf",
-      "tennis", "cricket", "boxing", "skateboarding", "snowboarding",
-      "american football", "ice hockey"), "Sports"),
+    (("association football", "sports", "basketball", "baseball", "golf", "tennis", "cricket", "boxing", "skateboarding", "snowboarding", "american football", "ice hockey"), "Sports"),
     (("puzzle", "maze", "logic"), "Puzzle"),
     (("fighting", "beat 'em up"), "Fighting"),
     (("survival horror", "horror"), "Horror"),
     (("music", "rhythm"), "Rhythm"),
-    (("sandbox", "construction and management", "city-building",
-      "business simulation", "god game", "simulation", "flight simulator",
-      "life simulation", "vehicle simulation", "management"), "Simulation"),
+    (("sandbox", "construction and management", "city-building", "business simulation", "god game", "simulation", "flight simulator", "life simulation", "vehicle simulation", "management"), "Simulation"),
     (("stealth",), "Stealth"),
     (("massively multiplayer", "moba"), "MMO"),
     (("visual novel",), "Visual Novel"),
@@ -54,8 +42,7 @@ GENRE_MAP = [
 ]
 
 THEME_MAP = [
-    (("science fiction", "cyberpunk", "space", "post-apocalyptic", "dystopian",
-      "apocalyptic", "alien"), "Sci-Fi"),
+    (("science fiction", "cyberpunk", "space", "post-apocalyptic", "dystopian", "apocalyptic", "alien"), "Sci-Fi"),
     (("fantasy", "sword and sorcery", "mythology"), "Fantasy"),
     (("historical", "world war", "cold war", "medieval", "western"), "Historical"),
     (("horror", "zombie", "vampire", "lovecraftian"), "Horror"),
@@ -66,15 +53,15 @@ THEME_MAP = [
     (("comedy", "humour", "humor"), "Comedy"),
     (("mystery", "detective", "crime", "noir"), "Mystery"),
 ]
-
 PREFERRED_LANGS = ("en", "id", "mul")
+CANONICAL_GENRES = {canonical for _, canonical in GENRE_MAP}
+CANONICAL_THEMES = {canonical for _, canonical in THEME_MAP}
 
 
-def resolve_via_sparql(qids):
-    """Map QID -> label using one SPARQL query (avoids Wikimedia API rate limits)."""
+def resolve_via_sparql(qids: set[str]) -> dict[str, str]:
     if not qids:
         return {}
-    values = " ".join(f"wd:{q}" for q in sorted(qids))
+    values = " ".join(f"wd:{value}" for value in sorted(qids))
     query = (
         "SELECT ?x ?l ?lang WHERE { "
         f"VALUES ?x {{ {values} }} "
@@ -83,16 +70,17 @@ def resolve_via_sparql(qids):
     data = urllib.parse.urlencode({"query": query}).encode("utf-8")
     for attempt in range(3):
         try:
-            req = urllib.request.Request(
-                ENDPOINT, data=data,
+            request = urllib.request.Request(
+                ENDPOINT,
+                data=data,
                 headers={
                     "Accept": "application/sparql-results+json",
                     "User-Agent": UA,
                     "Content-Type": "application/x-www-form-urlencoded",
                 },
             )
-            with urllib.request.urlopen(req, timeout=180) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
+            with urllib.request.urlopen(request, timeout=180) as response:
+                payload = json.loads(response.read().decode("utf-8"))
             break
         except Exception as exc:  # noqa: BLE001
             print(f"    resolve attempt {attempt + 1} failed: {exc}", flush=True)
@@ -100,116 +88,137 @@ def resolve_via_sparql(qids):
     else:
         return {}
 
-    best = {}
-    rank = {lang: i for i, lang in enumerate(PREFERRED_LANGS)}
-    for b in payload["results"]["bindings"]:
-        x, label, lang = b["x"]["value"], b["l"]["value"], b.get("lang", {}).get("value", "")
-        if lang not in rank:
+    best: dict[str, tuple[int, str]] = {}
+    rank = {language: index for index, language in enumerate(PREFERRED_LANGS)}
+    for binding in payload["results"]["bindings"]:
+        x = binding["x"]["value"]
+        label = binding["l"]["value"]
+        language = binding.get("lang", {}).get("value", "")
+        if language not in rank:
             continue
-        qid = x.rsplit("/", 1)[-1]
-        if qid not in best or rank[lang] < best[qid][0]:
-            best[qid] = (rank[lang], label)
-    return {q: v[1] for q, v in best.items()}
+        identifier = x.rsplit("/", 1)[-1]
+        if identifier not in best or rank[language] < best[identifier][0]:
+            best[identifier] = (rank[language], label)
+    return {identifier: value[1] for identifier, value in best.items()}
 
 
-with open("wd_games_1500.json", encoding="utf-8") as fh:
-    games = json.load(fh)
-
-# ---- 1. mop up any remaining raw QID values ------------------------------
-unresolved = set()
-for g in games:
-    for field in FIELDS:
-        v = g.get(field)
-        if isinstance(v, str) and QID_RE.match(v):
-            unresolved.add(v)
-        elif isinstance(v, list):
-            unresolved.update(x for x in v if QID_RE.match(x))
-print(f"[1] leftover raw QID values: {len(unresolved)}")
-labels = resolve_via_sparql(unresolved)
-print(f"    resolved via SPARQL: {len(labels)} / {len(unresolved)}")
-
-
-def fix(v):
-    """Replace a QID with its label; leave normal strings untouched."""
-    if isinstance(v, str):
-        return labels.get(v, v) if QID_RE.match(v) else v
-    if isinstance(v, list):
-        out = []
-        for x in v:
-            y = labels.get(x, x) if QID_RE.match(x) else x
-            if y and not QID_RE.match(y) and y not in out:
-                out.append(y)
-        return out
-    return v
-
-
-for g in games:
-    for field in FIELDS:
-        if field in g:
-            g[field] = fix(g[field])
-
-# ---- 2. split gameplay genre from narrative theme ------------------------
-def classify(values, table):
-    out = []
-    for raw in values or []:
-        low = raw.lower()
-        for keys, canon in table:
-            if any(k in low for k in keys):
-                if canon not in out:
-                    out.append(canon)
-                break
-    return out
-
-
-for g in games:
-    g["themes"] = classify(g.get("genres"), THEME_MAP)
-    g["genres"] = classify(g.get("genres"), GENRE_MAP)
-
-# ---- 3. drop unusable rows, add slug ------------------------------------
-before = len(games)
-games = [g for g in games if g.get("name") and not QID_RE.match(g["name"])]
-dropped = before - len(games)
-
-
-def slugify(text):
+def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "game"
 
 
-title_count = Counter(g["name"] for g in games)
-for g in games:
-    base = slugify(g["name"])
-    if title_count[g["name"]] > 1 and g.get("year"):
-        base = f"{base}-{g['year']}"
-    g["slug"] = base
-    g.pop("source", None)
+def _replace_qids(value: Any, labels: Mapping[str, str]) -> Any:
+    if isinstance(value, str):
+        return labels.get(value, value) if QID_RE.match(value) else value
+    if isinstance(value, list):
+        output: list[str] = []
+        for item in value:
+            replacement = labels.get(item, item) if isinstance(item, str) and QID_RE.match(item) else item
+            if replacement and isinstance(replacement, str) and not QID_RE.match(replacement) and replacement not in output:
+                output.append(replacement)
+        return output
+    return value
 
-games.sort(key=lambda g: (g.get("year") or 9999, g["name"]))
 
-with open("wd_games_clean.json", "w", encoding="utf-8") as fh:
-    json.dump(games, fh, ensure_ascii=False, indent=1)
+def _classify(values: Any, table: Sequence[tuple[tuple[str, ...], str]]) -> list[str]:
+    output: list[str] = []
+    for raw in values or []:
+        if not isinstance(raw, str):
+            continue
+        lower = raw.lower()
+        for keys, canonical in table:
+            if any(key in lower for key in keys):
+                if canonical not in output:
+                    output.append(canonical)
+                break
+    return output
 
-print(f"\n[3] dropped (no usable title): {dropped}")
-print(f"    final games: {len(games)}")
-for field in ("year", "genres", "developers", "publishers", "platforms", "themes", "description"):
-    n = sum(1 for g in games if g.get(field))
-    print(f"    {field:12} {n:5}  ({n * 100 // len(games)}%)")
 
-print("\ncanonical genres:")
-for k, c in Counter(x for g in games for x in g["genres"]).most_common():
-    print(f"  {c:5}  {k}")
-print("\nthemes:")
-for k, c in Counter(x for g in games for x in g["themes"]).most_common():
-    print(f"  {c:5}  {k}")
-print("\ntop platforms:")
-for k, c in Counter(x for g in games for x in g.get("platforms", [])).most_common(15):
-    print(f"  {c:5}  {k}")
-print(f"\nminified size = {len(json.dumps(games)) / 1024 / 1024:.2f} MB")
+def _classify_or_preserve(
+    values: Any,
+    table: Sequence[tuple[tuple[str, ...], str]],
+    canonical_values: set[str],
+) -> list[str]:
+    if isinstance(values, list) and all(
+        isinstance(value, str) and value in canonical_values for value in values
+    ):
+        return list(dict.fromkeys(values))
+    return _classify(values, table)
 
-print("\n--- sample cards ---")
-for g in games[::150]:
-    print(f"  {g.get('year')}  {g['name'][:40]:42} "
-          f"{(g.get('genres') or ['-'])[0][:16]:18} "
-          f"{(g.get('developers') or ['-'])[0][:20]:22} "
-          f"plat={len(g.get('platforms', []))} "
-          f"slug={g['slug'][:34]}")
-    print(f"        {g.get('description','')[:100]}")
+
+def clean_games(
+    games: Sequence[Mapping[str, Any]],
+    resolver: Callable[[set[str]], Mapping[str, str]] | None = None,
+) -> list[dict[str, Any]]:
+    """Clean records in memory, resolving raw QID labels only when needed."""
+
+    resolver = resolver or resolve_via_sparql
+    cleaned = [dict(game) for game in games]
+    unresolved: set[str] = set()
+    for game in cleaned:
+        for field in FIELDS:
+            value = game.get(field)
+            if isinstance(value, str) and QID_RE.match(value):
+                unresolved.add(value)
+            elif isinstance(value, list):
+                unresolved.update(item for item in value if isinstance(item, str) and QID_RE.match(item))
+    labels = dict(resolver(unresolved)) if unresolved else {}
+    for game in cleaned:
+        for field in FIELDS:
+            if field in game:
+                game[field] = _replace_qids(game[field], labels)
+        raw_genres = game.get("genres")
+        raw_themes = game.get("themes")
+        theme_source = raw_themes if raw_themes is not None else raw_genres
+        game["themes"] = _classify_or_preserve(theme_source, THEME_MAP, CANONICAL_THEMES)
+        game["genres"] = _classify_or_preserve(raw_genres, GENRE_MAP, CANONICAL_GENRES)
+
+    cleaned = [game for game in cleaned if game.get("name") and not QID_RE.match(str(game["name"]))]
+    from collections import Counter
+
+    title_count = Counter(game["name"] for game in cleaned)
+    for game in cleaned:
+        base = slugify(game["name"])
+        if title_count[game["name"]] > 1 and game.get("year"):
+            base = f"{base}-{game['year']}"
+        game["slug"] = base
+        game.pop("source", None)
+    cleaned.sort(key=lambda game: (game.get("year") or 9999, game["name"]))
+    return cleaned
+
+
+def _load(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, list):
+        raise ValueError("catalog JSON must contain a list")
+    return payload
+
+
+def _write(path: Path, games: Sequence[Mapping[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(list(games), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def clean_catalog(input_path: Path, output_path: Path, resolver=resolve_via_sparql) -> list[dict[str, Any]]:
+    games = clean_games(_load(Path(input_path)), resolver=resolver)
+    _write(Path(output_path), games)
+    return games
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", nargs="?", type=Path, default=ROOT / "wd_games_1500.json")
+    parser.add_argument("output", nargs="?", type=Path, default=ROOT / "wd_games_clean.json")
+    args = parser.parse_args(argv)
+    input_path = args.input if args.input.is_absolute() else ROOT / args.input
+    output_path = args.output if args.output.is_absolute() else ROOT / args.output
+    games = clean_catalog(input_path, output_path)
+    print(f"cleaned {len(games)} games -> {output_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+clean_wikidata = clean_catalog

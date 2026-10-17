@@ -1,28 +1,32 @@
 """Fetch a catalog of real video games from Wikidata (license: CC0).
 
-Strategy: resolve the top-N most notable video games once (ORDER BY sitelinks),
-then query each property separately with a VALUES clause and merge client-side.
-This avoids the cartesian explosion of joining everything in one query.
+The public functions keep network access isolated behind ``query_runner`` so
+the rest of the research pipeline can be exercised with local fixtures.
 """
+
+from __future__ import annotations
+
+import argparse
 import json
+from pathlib import Path
 import sys
 import time
 import urllib.parse
 import urllib.request
+from typing import Any, Callable, Iterable, Mapping
 
+
+ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = "https://query.wikidata.org/sparql"
 UA = "gamein-research/1.0 (local dev; wikidata catalog build)"
 
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 400
-OUT = sys.argv[2] if len(sys.argv) > 2 else "wd_games.json"
 
-
-def sparql(query: str, retries: int = 3):
+def sparql(query: str, retries: int = 3) -> dict[str, Any]:
     data = urllib.parse.urlencode({"query": query}).encode("utf-8")
-    last = None
+    last: Exception | None = None
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(
+            request = urllib.request.Request(
                 ENDPOINT,
                 data=data,
                 headers={
@@ -31,8 +35,8 @@ def sparql(query: str, retries: int = 3):
                     "Content-Type": "application/x-www-form-urlencoded",
                 },
             )
-            with urllib.request.urlopen(req, timeout=300) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+            with urllib.request.urlopen(request, timeout=300) as response:
+                return json.loads(response.read().decode("utf-8"))
         except Exception as exc:  # noqa: BLE001
             last = exc
             print(f"    attempt {attempt + 1} failed: {exc}", flush=True)
@@ -40,117 +44,139 @@ def sparql(query: str, retries: int = 3):
     raise RuntimeError(f"SPARQL failed after {retries} attempts: {last}")
 
 
-def rows(result):
-    for b in result["results"]["bindings"]:
-        yield {k: v["value"] for k, v in b.items()}
+def rows(result: Mapping[str, Any]) -> Iterable[dict[str, str]]:
+    for binding in result["results"]["bindings"]:
+        yield {key: value["value"] for key, value in binding.items()}
 
 
 def qid(uri: str) -> str:
     return uri.rsplit("/", 1)[-1]
 
 
-print(f"[1/7] resolving top {N} video games by sitelinks ...", flush=True)
-t0 = time.time()
-top = sparql(
-    "SELECT ?game WHERE { ?game wdt:P31 wd:Q7889 ; wikibase:sitelinks ?links . } "
-    f"ORDER BY DESC(?links) LIMIT {N}"
-)
-qids = [qid(r["game"]) for r in rows(top)]
-print(f"      got {len(qids)} games in {time.time() - t0:.1f}s", flush=True)
+def _write_json(records: list[dict[str, Any]], output_path: Path) -> None:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(records, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+    )
 
-values = " ".join(f"wd:{q}" for q in qids)
 
-QUERIES = {
-    "core": (
-        "SELECT ?game ?gameLabel ?gameDescription ?date WHERE { "
-        f"VALUES ?game {{ {values} }} "
-        "?game wdt:P577 ?date . "
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
-    ),
-    "genres": (
-        "SELECT ?game ?genreLabel WHERE { "
-        f"VALUES ?game {{ {values} }} "
-        "?game wdt:P136 ?genre . "
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
-    ),
-    "developers": (
-        "SELECT ?game ?devLabel WHERE { "
-        f"VALUES ?game {{ {values} }} "
-        "?game wdt:P178 ?dev . "
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
-    ),
-    "publishers": (
-        "SELECT ?game ?pubLabel WHERE { "
-        f"VALUES ?game {{ {values} }} "
-        "?game wdt:P123 ?pub . "
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
-    ),
-    "platforms": (
-        "SELECT ?game ?platLabel WHERE { "
-        f"VALUES ?game {{ {values} }} "
-        "?game wdt:P400 ?plat . "
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
-    ),
-    "series": (
-        "SELECT ?game ?seriesLabel WHERE { "
-        f"VALUES ?game {{ {values} }} "
-        "?game wdt:P179 ?series . "
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
-    ),
-}
+def fetch_games(
+    count: int,
+    output_path: Path,
+    query_runner: Callable[[str], dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch and write raw Wikidata records to an explicit path."""
 
-games: dict[str, dict] = {q: {"id": q} for q in qids}
+    query_runner = query_runner or sparql
+    if count < 1:
+        raise ValueError("count must be at least 1")
+    print(f"[1/7] resolving top {count} video games by sitelinks ...", flush=True)
+    started = time.time()
+    top = query_runner(
+        "SELECT ?game WHERE { ?game wdt:P31 wd:Q7889 ; wikibase:sitelinks ?links . } "
+        f"ORDER BY DESC(?links) LIMIT {count}"
+    )
+    qids = [qid(row["game"]) for row in rows(top)]
+    print(f"      got {len(qids)} games in {time.time() - started:.1f}s", flush=True)
+    if not qids:
+        raise ValueError("Wikidata returned no games")
 
-for step, (name, query) in enumerate(QUERIES.items(), start=2):
-    print(f"[{step}/7] fetching {name} ...", flush=True)
-    t = time.time()
-    result = sparql(query)
-    count = 0
-    for r in rows(result):
-        g = games.setdefault(qid(r["game"]), {"id": qid(r["game"])})
-        count += 1
-        if name == "core":
-            if r.get("gameLabel"):
-                g.setdefault("name", r["gameLabel"])
-            if r.get("gameDescription"):
-                g.setdefault("description", r["gameDescription"])
-            # note: "mul" (multilingual) labels are language-neutral brand names
-            if r.get("date"):
-                g.setdefault("releaseDates", []).append(r["date"])
-        else:
-            key = {"genres": "genres", "developers": "developers",
-                   "publishers": "publishers", "platforms": "platforms",
-                   "series": "series"}[name]
-            label = r.get(
-                {"genres": "genreLabel", "developers": "devLabel",
-                 "publishers": "pubLabel", "platforms": "platLabel",
-                 "series": "seriesLabel"}[name]
-            )
-            if label:
-                g.setdefault(key, [])
-                if label not in g[key]:
-                    g[key].append(label)
-    print(f"      {count} rows in {time.time() - t:.1f}s", flush=True)
+    values = " ".join(f"wd:{value}" for value in qids)
+    queries = {
+        "core": (
+            "SELECT ?game ?gameLabel ?gameDescription ?date WHERE { "
+            f"VALUES ?game {{ {values} }} "
+            "?game wdt:P577 ?date . "
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
+        ),
+        "genres": (
+            "SELECT ?game ?genreLabel WHERE { "
+            f"VALUES ?game {{ {values} }} "
+            "?game wdt:P136 ?genre . "
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
+        ),
+        "developers": (
+            "SELECT ?game ?devLabel WHERE { "
+            f"VALUES ?game {{ {values} }} "
+            "?game wdt:P178 ?dev . "
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
+        ),
+        "publishers": (
+            "SELECT ?game ?pubLabel WHERE { "
+            f"VALUES ?game {{ {values} }} "
+            "?game wdt:P123 ?pub . "
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
+        ),
+        "platforms": (
+            "SELECT ?game ?platLabel WHERE { "
+            f"VALUES ?game {{ {values} }} "
+            "?game wdt:P400 ?plat . "
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
+        ),
+        "series": (
+            "SELECT ?game ?seriesLabel WHERE { "
+            f"VALUES ?game {{ {values} }} "
+            "?game wdt:P179 ?series . "
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,id,mul". } }'
+        ),
+    }
+    games: dict[str, dict[str, Any]] = {value: {"id": value} for value in qids}
+    labels = {
+        "genres": "genreLabel",
+        "developers": "devLabel",
+        "publishers": "pubLabel",
+        "platforms": "platLabel",
+        "series": "seriesLabel",
+    }
+    for step, (name, query) in enumerate(queries.items(), start=2):
+        print(f"[{step}/7] fetching {name} ...", flush=True)
+        started = time.time()
+        result = query_runner(query)
+        row_count = 0
+        for row in rows(result):
+            game = games.setdefault(qid(row["game"]), {"id": qid(row["game"])})
+            row_count += 1
+            if name == "core":
+                if row.get("gameLabel"):
+                    game.setdefault("name", row["gameLabel"])
+                if row.get("gameDescription"):
+                    game.setdefault("description", row["gameDescription"])
+                if row.get("date"):
+                    game.setdefault("releaseDates", []).append(row["date"])
+            else:
+                label = row.get(labels[name])
+                if label:
+                    values_for_field = game.setdefault(name, [])
+                    if label not in values_for_field:
+                        values_for_field.append(label)
+        print(f"      {row_count} rows in {time.time() - started:.1f}s", flush=True)
 
-# collapse release dates -> first release year
-out = []
-for g in games.values():
-    dates = sorted(g.pop("releaseDates", []))
-    if dates:
-        g["firstRelease"] = dates[0][:10]
-        g["year"] = int(dates[0][:4])
-    g["source"] = "wikidata"
-    out.append(g)
+    output: list[dict[str, Any]] = []
+    for game in games.values():
+        dates = sorted(game.pop("releaseDates", []))
+        if dates:
+            game["firstRelease"] = dates[0][:10]
+            game["year"] = int(dates[0][:4])
+        game["source"] = "wikidata"
+        output.append(game)
+    output.sort(key=lambda game: (game.get("year", 9999), game.get("name", "")))
+    _write_json(output, output_path)
+    print(f"\nwrote {output_path}: {len(output)} games")
+    return output
 
-out.sort(key=lambda g: (g.get("year", 9999), g.get("name", "")))
 
-with open(OUT, "w", encoding="utf-8") as fh:
-    json.dump(out, fh, ensure_ascii=False, indent=1)
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("count", nargs="?", type=int, default=400)
+    parser.add_argument("output", nargs="?", type=Path, default=ROOT / "wd_games.json")
+    args = parser.parse_args(argv)
+    fetch_games(args.count, args.output)
+    return 0
 
-with_name = sum(1 for g in out if g.get("name"))
-with_genre = sum(1 for g in out if g.get("genres"))
-with_year = sum(1 for g in out if g.get("year"))
-with_dev = sum(1 for g in out if g.get("developers"))
-with_plat = sum(1 for g in out if g.get("platforms"))
-print(f"\nwrote {OUT}: {len(out)} games")
-print(f"  name={with_name} year={with_year} genre={with_genre} dev={with_dev} platform={with_plat}")
+
+fetch_wikidata = fetch_games
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

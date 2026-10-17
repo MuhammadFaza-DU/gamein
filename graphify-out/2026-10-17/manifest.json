@@ -1,0 +1,68 @@
+{
+  "data/games.json": {
+    "mtime": 1791775215.5240426,
+    "seen": 1792230636.1740527,
+    "ast_hash": "4e555d8d57986274d986ae137939e0e3",
+    "semantic_hash": "4e555d8d57986274d986ae137939e0e3"
+  },
+  "graphify-wrapper.ps1": {
+    "mtime": 1792229563.320497,
+    "seen": 1792230636.1740527,
+    "ast_hash": "33511b9ebcf602731ab11c22bed186d0",
+    "semantic_hash": "33511b9ebcf602731ab11c22bed186d0"
+  },
+  "research/clean_wikidata.py": {
+    "mtime": 1791774242.711652,
+    "seen": 1792230636.1740527,
+    "ast_hash": "da76d1299f3d243e517321381579a6b9",
+    "semantic_hash": "da76d1299f3d243e517321381579a6b9"
+  },
+  "research/enrich_steam_appid.py": {
+    "mtime": 1791774662.6109438,
+    "seen": 1792230636.1740527,
+    "ast_hash": "c2ded406993bb7dd439d3adbf3a4b822",
+    "semantic_hash": "c2ded406993bb7dd439d3adbf3a4b822"
+  },
+  "research/fetch_wikidata.py": {
+    "mtime": 1791774182.9885657,
+    "seen": 1792230636.1740527,
+    "ast_hash": "4d24aa50e25151326ab02214e860a40d",
+    "semantic_hash": "4d24aa50e25151326ab02214e860a40d"
+  },
+  "research/fix_dataset.py": {
+    "mtime": 1791775207.8751285,
+    "seen": 1792230636.1740527,
+    "ast_hash": "264999b54ef6c4a1c0ad806b940afb36",
+    "semantic_hash": "264999b54ef6c4a1c0ad806b940afb36"
+  },
+  "research/probe_sources.py": {
+    "mtime": 1791776449.2193966,
+    "seen": 1792230636.1740527,
+    "ast_hash": "9b615f2187dc03ad5bfc3e53aee9f8db",
+    "semantic_hash": "9b615f2187dc03ad5bfc3e53aee9f8db"
+  },
+  "research/probe_wikipedia.py": {
+    "mtime": 1791775593.999683,
+    "seen": 1792230636.1756942,
+    "ast_hash": "e31b096043c9b415935844f07b613243",
+    "semantic_hash": "e31b096043c9b415935844f07b613243"
+  },
+  "PRD.md": {
+    "mtime": 1792232164.550267,
+    "seen": 1792232451.7321162,
+    "ast_hash": "18031d0cb9d722edc3e2ff338dc67452",
+    "semantic_hash": ""
+  },
+  "research/_probe_report.md": {
+    "mtime": 1791775612.844074,
+    "seen": 1792232451.7321162,
+    "ast_hash": "94f181172123b2b211f8cfdfdde1b4ad",
+    "semantic_hash": ""
+  },
+  "research/_sources_report.md": {
+    "mtime": 1791776471.077275,
+    "seen": 1792232451.7321162,
+    "ast_hash": "3f7284350d4ea42c73a3fab996123d5e",
+    "semantic_hash": ""
+  }
+}

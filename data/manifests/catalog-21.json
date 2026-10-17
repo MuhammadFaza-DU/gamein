@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "phase0.catalog-fixture.v1",
+  "selectorVersion": "v1",
+  "maxRecordsPerDecade": 3,
+  "selectionCapacity": 21,
+  "sourceDatasetSha256": "cc823b012031f3d2114f31c2d7c8797af65234b2f033037d721e057032b48331",
+  "recordCount": 21,
+  "fixtureRecordIds": [
+    "Q858294",
+    "Q731466",
+    "Q782919",
+    "Q1130125",
+    "Q748890",
+    "Q379904",
+    "Q126194",
+    "Q1043534",
+    "Q856904",
+    "Q207786",
+    "Q908008",
+    "Q1163986",
+    "Q1758399",
+    "Q200864",
+    "Q911827",
+    "Q29564198",
+    "Q650023",
+    "Q13576160",
+    "Q110367996",
+    "Q71701894",
+    "Q104817349"
+  ],
+  "decadeDistribution": {
+    "1950": 2,
+    "1960": 1,
+    "1970": 3,
+    "1980": 3,
+    "1990": 3,
+    "2000": 3,
+    "2010": 3,
+    "2020": 3
+  },
+  "steamIdDistribution": {
+    "present": 9,
+    "missing": 12
+  },
+  "optionalFieldCounts": {
+    "genres": {
+      "present": 21,
+      "missing": 0,
+      "empty": 6
+    },
+    "themes": {
+      "present": 21,
+      "missing": 0,
+      "empty": 15
+    },
+    "developers": {
+      "present": 21,
+      "missing": 0,
+      "empty": 10
+    },
+    "publishers": {
+      "present": 21,
+      "missing": 0,
+      "empty": 10
+    },
+    "platforms": {
+      "present": 21,
+      "missing": 0,
+      "empty": 1
+    },
+    "series": {
+      "present": 21,
+      "missing": 0,
+      "empty": 15
+    },
+    "steamAppId": {
+      "present": 9,
+      "missing": 12,
+      "empty": 0
+    }
+  },
+  "selectionRationale": "The selector allows at most three records per decade bucket. When a source bucket has fewer than three records, all available records are kept, and the requested size must not exceed the sum of min(3, bucket_size) across decades. Stable slug/ID ranking deliberately retains available Steam-ID and optional-metadata variation; this is a validation slice, not a claim of statistical representativeness.",
+  "selectionInputSha256": "69177bd8f55d056366708137b39307e067c2837168c813ca57ee76c5fcb63518"
+}

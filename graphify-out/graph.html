@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>graphify - graphify-out/graph.html</title>
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"
+        integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
+        crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f0f1a; color: #e0e0e0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; height: 100vh; overflow: hidden; }
+  #graph { flex: 1; }
+  #sidebar { width: 280px; background: #1a1a2e; border-left: 1px solid #2a2a4e; display: flex; flex-direction: column; overflow: hidden; }
+  #search-wrap { padding: 12px; border-bottom: 1px solid #2a2a4e; }
+  #search { width: 100%; background: #0f0f1a; border: 1px solid #3a3a5e; color: #e0e0e0; padding: 7px 10px; border-radius: 6px; font-size: 13px; outline: none; }
+  #search:focus { border-color: #4E79A7; }
+  #search-results { max-height: 140px; overflow-y: auto; padding: 4px 12px; border-bottom: 1px solid #2a2a4e; display: none; }
+  .search-item { padding: 4px 6px; cursor: pointer; border-radius: 4px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .search-item:hover { background: #2a2a4e; }
+  #info-panel { padding: 14px; border-bottom: 1px solid #2a2a4e; min-height: 140px; }
+  #info-panel h3 { font-size: 13px; color: #aaa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  #info-content { font-size: 13px; color: #ccc; line-height: 1.6; }
+  #info-content .field { margin-bottom: 5px; }
+  #info-content .field b { color: #e0e0e0; }
+  #info-content .empty { color: #555; font-style: italic; }
+  .neighbor-link { display: block; padding: 2px 6px; margin: 2px 0; border-radius: 3px; cursor: pointer; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid #333; }
+  .neighbor-link:hover { background: #2a2a4e; }
+  #neighbors-list { max-height: 160px; overflow-y: auto; margin-top: 4px; }
+  #legend-wrap { flex: 1; overflow-y: auto; padding: 12px; }
+  #legend-wrap h3 { font-size: 13px; color: #aaa; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .legend-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; border-radius: 4px; font-size: 12px; }
+  .legend-item:hover { background: #2a2a4e; padding-left: 4px; }
+  .legend-item.dimmed { opacity: 0.35; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .legend-count { color: #666; font-size: 11px; }
+  #stats { padding: 10px 14px; border-top: 1px solid #2a2a4e; font-size: 11px; color: #555; }
+  #legend-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 4px 0; }
+  #legend-controls label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: #aaa; user-select: none; }
+  #legend-controls label:hover { color: #e0e0e0; }
+  .legend-cb, #select-all-cb { appearance: none; -webkit-appearance: none; width: 14px; height: 14px; border: 1.5px solid #3a3a5e; border-radius: 3px; background: #0f0f1a; cursor: pointer; position: relative; flex-shrink: 0; }
+  .legend-cb:checked, #select-all-cb:checked { background: #4E79A7; border-color: #4E79A7; }
+  .legend-cb:checked::after, #select-all-cb:checked::after { content: ''; position: absolute; left: 3.5px; top: 1px; width: 4px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  #select-all-cb:indeterminate { background: #4E79A7; border-color: #4E79A7; }
+  #select-all-cb:indeterminate::after { content: ''; position: absolute; left: 2px; top: 5px; width: 8px; height: 2px; background: #fff; border: none; transform: none; }
+</style>
+</head>
+<body>
+<div id="graph"></div>
+<div id="sidebar">
+  <div id="search-wrap">
+    <input id="search" type="text" placeholder="Search nodes..." autocomplete="off">
+    <div id="search-results"></div>
+  </div>
+  <div id="info-panel">
+    <h3>Node Info</h3>
+    <div id="info-content"><span class="empty">Click a node to inspect it</span></div>
+  </div>
+  <div id="legend-wrap">
+    <h3>Communities</h3>
+    <div id="legend-controls">
+      <label><input type="checkbox" id="select-all-cb" checked onchange="toggleAllCommunities(!this.checked)">Select All</label>
+    </div>
+    <div id="legend"></div>
+  </div>
+  <div id="stats">82 nodes &middot; 72 edges &middot; 15 communities</div>
+</div>
+<script>
+const RAW_NODES = [{"id": "research_clean_wikidata_classify", "label": "classify()", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "classify()", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "code", "degree": 1}, {"id": "research_clean_wikidata_fix", "label": "fix()", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 16.0, "font": {"size": 12, "color": "#ffffff"}, "title": "fix()", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "code", "degree": 2}, {"id": "research_clean_wikidata_resolve_via_sparql", "label": "resolve_via_sparql()", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 16.0, "font": {"size": 12, "color": "#ffffff"}, "title": "resolve_via_sparql()", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "code", "degree": 2}, {"id": "research_clean_wikidata_slugify", "label": "slugify()", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "slugify()", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "code", "degree": 1}, {"id": "research_fetch_wikidata_qid", "label": "qid()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "qid()", "community": 1, "community_name": "Video Game Catalog Fetch", "source_file": "research/fetch_wikidata.py", "file_type": "code", "degree": 1}, {"id": "research_fetch_wikidata_rows", "label": "rows()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "rows()", "community": 1, "community_name": "Video Game Catalog Fetch", "source_file": "research/fetch_wikidata.py", "file_type": "code", "degree": 1}, {"id": "research_fetch_wikidata_sparql", "label": "sparql()", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "sparql()", "community": 1, "community_name": "Video Game Catalog Fetch", "source_file": "research/fetch_wikidata.py", "file_type": "code", "degree": 1}, {"id": "research_enrich_steam_appid_sparql", "label": "sparql()", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "sparql()", "community": 2, "community_name": "Steam App ID Enrichment", "source_file": "research/enrich_steam_appid.py", "file_type": "code", "degree": 1}, {"id": "research_probe_sources_say", "label": "say()", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "say()", "community": 3, "community_name": "Description Source Coverage", "source_file": "research/probe_sources.py", "file_type": "code", "degree": 1}, {"id": "research_probe_wikipedia_say", "label": "say()", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "say()", "community": 4, "community_name": "Wikipedia Description Probe", "source_file": "research/probe_wikipedia.py", "file_type": "code", "degree": 1}, {"id": "research_clean_wikidata", "label": "clean_wikidata.py", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "clean_wikidata.py", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "code", "degree": 5}, {"id": "research_clean_wikidata_rationale_1", "label": "Clean the raw Wikidata catalog. Defects found in the raw pull and how they are\u2026", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Clean the raw Wikidata catalog. Defects found in the raw pull and how they are\u2026", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "rationale", "degree": 1}, {"id": "research_clean_wikidata_rationale_133", "label": "Replace a QID with its label; leave normal strings untouched.", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Replace a QID with its label; leave normal strings untouched.", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "rationale", "degree": 1}, {"id": "research_clean_wikidata_rationale_74", "label": "Map QID -> label using one SPARQL query (avoids Wikimedia API rate limits).", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Map QID -&gt; label using one SPARQL query (avoids Wikimedia API rate limits).", "community": 0, "community_name": "Wikidata Catalog Cleaning", "source_file": "research/clean_wikidata.py", "file_type": "rationale", "degree": 1}, {"id": "research_fetch_wikidata", "label": "fetch_wikidata.py", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 22.0, "font": {"size": 12, "color": "#ffffff"}, "title": "fetch_wikidata.py", "community": 1, "community_name": "Video Game Catalog Fetch", "source_file": "research/fetch_wikidata.py", "file_type": "code", "degree": 4}, {"id": "research_fetch_wikidata_rationale_1", "label": "Fetch a catalog of real video games from Wikidata (license: CC0). Strategy:\u2026", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Fetch a catalog of real video games from Wikidata (license: CC0). Strategy:\u2026", "community": 1, "community_name": "Video Game Catalog Fetch", "source_file": "research/fetch_wikidata.py", "file_type": "rationale", "degree": 1}, {"id": "prd_1_executive_summary", "label": "1. Executive Summary", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 28.0, "font": {"size": 12, "color": "#ffffff"}, "title": "1. Executive Summary", "community": 10, "community_name": "1. Executive Summary", "source_file": "PRD.md", "file_type": "document", "degree": 6}, {"id": "prd_keputusan_konsep_yang_sudah_diterapkan_di_draft_ini", "label": "Keputusan konsep yang sudah diterapkan di draft ini", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Keputusan konsep yang sudah diterapkan di draft ini", "community": 10, "community_name": "1. Executive Summary", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_problem_statement", "label": "Problem Statement", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Problem Statement", "community": 10, "community_name": "1. Executive Summary", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_product_promise", "label": "Product Promise", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Product Promise", "community": 10, "community_name": "1. Executive Summary", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_proposed_solution", "label": "Proposed Solution", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Proposed Solution", "community": 10, "community_name": "1. Executive Summary", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_success_criteria", "label": "Success Criteria", "color": {"background": "#4E79A7", "border": "#4E79A7", "highlight": {"background": "#ffffff", "border": "#4E79A7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Success Criteria", "community": 10, "community_name": "1. Executive Summary", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_2_4_user_stories_and_acceptance_criteria", "label": "2.4 User Stories and Acceptance Criteria", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 28.0, "font": {"size": 12, "color": "#ffffff"}, "title": "2.4 User Stories and Acceptance Criteria", "community": 11, "community_name": "2.4 User Stories and Acceptance Criteria", "source_file": "PRD.md", "file_type": "document", "degree": 6}, {"id": "prd_a_katalog_dan_penemuan", "label": "A. Katalog dan penemuan", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "A. Katalog dan penemuan", "community": 11, "community_name": "2.4 User Stories and Acceptance Criteria", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_b_beranda_dan_hubungan_konten", "label": "B. Beranda dan hubungan konten", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "B. Beranda dan hubungan konten", "community": 11, "community_name": "2.4 User Stories and Acceptance Criteria", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_c_main_dan_mini_game", "label": "C. Main dan mini-game", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "C. Main dan mini-game", "community": 11, "community_name": "2.4 User Stories and Acceptance Criteria", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_d_baca_dan_editorial", "label": "D. Baca dan editorial", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "D. Baca dan editorial", "community": 11, "community_name": "2.4 User Stories and Acceptance Criteria", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_e_akses_dan_locale", "label": "E. Akses dan locale", "color": {"background": "#F28E2B", "border": "#F28E2B", "highlight": {"background": "#ffffff", "border": "#F28E2B"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "E. Akses dan locale", "community": 11, "community_name": "2.4 User Stories and Acceptance Criteria", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "research_probe_report", "label": "_probe_report.md", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "_probe_report.md", "community": 12, "community_name": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "source_file": "research/_probe_report.md", "file_type": "document", "degree": 1}, {"id": "research_probe_report_catatan_lisensi", "label": "Catatan lisensi", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Catatan lisensi", "community": 12, "community_name": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "source_file": "research/_probe_report.md", "file_type": "document", "degree": 1}, {"id": "research_probe_report_hasil_7_8_berhasil_mengambil_ringkasan_nyata", "label": "Hasil: **7/8** berhasil mengambil ringkasan nyata", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Hasil: **7/8** berhasil mengambil ringkasan nyata", "community": 12, "community_name": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "source_file": "research/_probe_report.md", "file_type": "document", "degree": 1}, {"id": "research_probe_report_pemetaan_ke_artikel_wikipedia_7_8", "label": "Pemetaan ke artikel Wikipedia: 7/8", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Pemetaan ke artikel Wikipedia: 7/8", "community": 12, "community_name": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "source_file": "research/_probe_report.md", "file_type": "document", "degree": 1}, {"id": "research_probe_report_probe_deskripsi_wikipedia_sebagai_pengganti_stub_wikidata", "label": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "community": 12, "community_name": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "source_file": "research/_probe_report.md", "file_type": "document", "degree": 5}, {"id": "research_probe_report_sampel_deskripsi_wikidata_saat_ini", "label": "Sampel (deskripsi Wikidata saat ini)", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Sampel (deskripsi Wikidata saat ini)", "community": 12, "community_name": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "source_file": "research/_probe_report.md", "file_type": "document", "degree": 1}, {"id": "research_sources_report", "label": "_sources_report.md", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "_sources_report.md", "community": 13, "community_name": "Cakupan sumber deskripsi (sampel acak)", "source_file": "research/_sources_report.md", "file_type": "document", "degree": 1}, {"id": "research_sources_report_1_wikipedia_lewat_sitelink_wikidata", "label": "1. Wikipedia (lewat sitelink Wikidata)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "1. Wikipedia (lewat sitelink Wikidata)", "community": 13, "community_name": "Cakupan sumber deskripsi (sampel acak)", "source_file": "research/_sources_report.md", "file_type": "document", "degree": 1}, {"id": "research_sources_report_2_uji_ambil_teks_nyata_idwiki", "label": "2. Uji ambil teks nyata (idwiki)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "2. Uji ambil teks nyata (idwiki)", "community": 13, "community_name": "Cakupan sumber deskripsi (sampel acak)", "source_file": "research/_sources_report.md", "file_type": "document", "degree": 1}, {"id": "research_sources_report_3_steam_store_appdetails_hanya_untuk_760_game_ber_steamappid", "label": "3. Steam Store appdetails (hanya untuk 760 game ber-steamAppId)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "3. Steam Store appdetails (hanya untuk 760 game ber-steamAppId)", "community": 13, "community_name": "Cakupan sumber deskripsi (sampel acak)", "source_file": "research/_sources_report.md", "file_type": "document", "degree": 1}, {"id": "research_sources_report_cakupan_sumber_deskripsi_sampel_acak", "label": "Cakupan sumber deskripsi (sampel acak)", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Cakupan sumber deskripsi (sampel acak)", "community": 13, "community_name": "Cakupan sumber deskripsi (sampel acak)", "source_file": "research/_sources_report.md", "file_type": "document", "degree": 5}, {"id": "research_sources_report_catatan_lisensi_per_sumber", "label": "Catatan lisensi per sumber", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Catatan lisensi per sumber", "community": 13, "community_name": "Cakupan sumber deskripsi (sampel acak)", "source_file": "research/_sources_report.md", "file_type": "document", "degree": 1}, {"id": "prd_5_1_phased_rollout", "label": "5.1 Phased Rollout", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "5.1 Phased Rollout", "community": 14, "community_name": "5. Risks & Roadmap", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_5_2_technical_and_product_risks", "label": "5.2 Technical and Product Risks", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "5.2 Technical and Product Risks", "community": 14, "community_name": "5. Risks & Roadmap", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_5_3_open_decisions", "label": "5.3 Open Decisions", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "5.3 Open Decisions", "community": 14, "community_name": "5. Risks & Roadmap", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_5_4_non_blocking_assumptions_for_this_draft", "label": "5.4 Non-Blocking Assumptions for This Draft", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "5.4 Non-Blocking Assumptions for This Draft", "community": 14, "community_name": "5. Risks & Roadmap", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_5_risks_roadmap", "label": "5. Risks & Roadmap", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 25.0, "font": {"size": 12, "color": "#ffffff"}, "title": "5. Risks &amp; Roadmap", "community": 14, "community_name": "5. Risks & Roadmap", "source_file": "PRD.md", "file_type": "document", "degree": 5}, {"id": "research_enrich_steam_appid", "label": "enrich_steam_appid.py", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 16.0, "font": {"size": 12, "color": "#ffffff"}, "title": "enrich_steam_appid.py", "community": 2, "community_name": "Steam App ID Enrichment", "source_file": "research/enrich_steam_appid.py", "file_type": "code", "degree": 2}, {"id": "research_enrich_steam_appid_rationale_1", "label": "Enrich data/games.json with Steam App IDs (Wikidata property P1733). Why: cover\u2026", "color": {"background": "#E15759", "border": "#E15759", "highlight": {"background": "#ffffff", "border": "#E15759"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Enrich data/games.json with Steam App IDs (Wikidata property P1733). Why: cover\u2026", "community": 2, "community_name": "Steam App ID Enrichment", "source_file": "research/enrich_steam_appid.py", "file_type": "rationale", "degree": 1}, {"id": "research_probe_sources", "label": "probe_sources.py", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 16.0, "font": {"size": 12, "color": "#ffffff"}, "title": "probe_sources.py", "community": 3, "community_name": "Description Source Coverage", "source_file": "research/probe_sources.py", "file_type": "code", "degree": 2}, {"id": "research_probe_sources_rationale_1", "label": "Measure real coverage of candidate description sources. The dataset's own\u2026", "color": {"background": "#76B7B2", "border": "#76B7B2", "highlight": {"background": "#ffffff", "border": "#76B7B2"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Measure real coverage of candidate description sources. The dataset&#x27;s own\u2026", "community": 3, "community_name": "Description Source Coverage", "source_file": "research/probe_sources.py", "file_type": "rationale", "degree": 1}, {"id": "research_probe_wikipedia", "label": "probe_wikipedia.py", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 16.0, "font": {"size": 12, "color": "#ffffff"}, "title": "probe_wikipedia.py", "community": 4, "community_name": "Wikipedia Description Probe", "source_file": "research/probe_wikipedia.py", "file_type": "code", "degree": 2}, {"id": "research_probe_wikipedia_rationale_1", "label": "Feasibility probe: can we replace the useless Wikidata description stubs with\u2026", "color": {"background": "#59A14F", "border": "#59A14F", "highlight": {"background": "#ffffff", "border": "#59A14F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Feasibility probe: can we replace the useless Wikidata description stubs with\u2026", "community": 4, "community_name": "Wikipedia Description Probe", "source_file": "research/probe_wikipedia.py", "file_type": "rationale", "degree": 1}, {"id": "research_fix_dataset", "label": "fix_dataset.py", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "fix_dataset.py", "community": 5, "community_name": "Dataset Defect Fixes", "source_file": "research/fix_dataset.py", "file_type": "code", "degree": 1}, {"id": "research_fix_dataset_rationale_1", "label": "Fix two defects found by the builder check, applied to data/games.json. Defect\u2026", "color": {"background": "#EDC948", "border": "#EDC948", "highlight": {"background": "#ffffff", "border": "#EDC948"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Fix two defects found by the builder check, applied to data/games.json. Defect\u2026", "community": 5, "community_name": "Dataset Defect Fixes", "source_file": "research/fix_dataset.py", "file_type": "rationale", "degree": 1}, {"id": "graphify_wrapper", "label": "graphify-wrapper.ps1", "color": {"background": "#B07AA1", "border": "#B07AA1", "highlight": {"background": "#ffffff", "border": "#B07AA1"}}, "size": 10.0, "font": {"size": 0, "color": "#ffffff"}, "title": "graphify-wrapper.ps1", "community": 6, "community_name": "Graphify Wrapper Script", "source_file": "graphify-wrapper.ps1", "file_type": "code", "degree": 0}, {"id": "prd", "label": "PRD.md", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "PRD.md", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_3_1_runtime", "label": "3.1 Runtime", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "3.1 Runtime", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_3_2_build_time_assistance", "label": "3.2 Build-time assistance", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "3.2 Build-time assistance", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_3_3_evaluation_strategy", "label": "3.3 Evaluation Strategy", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "3.3 Evaluation Strategy", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_3_ai_system_requirements", "label": "3. AI System Requirements", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 22.0, "font": {"size": 12, "color": "#ffffff"}, "title": "3. AI System Requirements", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 4}, {"id": "prd_a_1_yang_sudah_terverifikasi", "label": "A.1 Yang sudah terverifikasi", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "A.1 Yang sudah terverifikasi", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_a_2_yang_belum_siap_atau_perlu_diperbaiki", "label": "A.2 Yang belum siap atau perlu diperbaiki", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "A.2 Yang belum siap atau perlu diperbaiki", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_a_3_gate_sebelum_workflow_build", "label": "A.3 Gate sebelum workflow build", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "A.3 Gate sebelum workflow build", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_appendix_a_current_evidence_and_resource_readiness", "label": "Appendix A: Current Evidence and Resource Readiness", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 22.0, "font": {"size": 12, "color": "#ffffff"}, "title": "Appendix A: Current Evidence and Resource Readiness", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 4}, {"id": "prd_prd_gamein", "label": "PRD: gamein", "color": {"background": "#FF9DA7", "border": "#FF9DA7", "highlight": {"background": "#ffffff", "border": "#FF9DA7"}}, "size": 31.0, "font": {"size": 12, "color": "#ffffff"}, "title": "PRD: gamein", "community": 7, "community_name": "PRD: gamein", "source_file": "PRD.md", "file_type": "document", "degree": 7}, {"id": "prd_4_1_proposed_architecture", "label": "4.1 Proposed Architecture", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.1 Proposed Architecture", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_2_data_contract", "label": "4.2 Data Contract", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.2 Data Contract", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_3_provenance_and_licensing", "label": "4.3 Provenance and Licensing", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.3 Provenance and Licensing", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_4_asset_pipeline", "label": "4.4 Asset Pipeline", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.4 Asset Pipeline", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_5_search_and_filter", "label": "4.5 Search and Filter", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.5 Search and Filter", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_6_localization", "label": "4.6 Localization", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.6 Localization", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_7_accessibility_and_states", "label": "4.7 Accessibility and States", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.7 Accessibility and States", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_8_security_and_privacy", "label": "4.8 Security and Privacy", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.8 Security and Privacy", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_9_verification", "label": "4.9 Verification", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "4.9 Verification", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_4_technical_specifications", "label": "4. Technical Specifications", "color": {"background": "#9C755F", "border": "#9C755F", "highlight": {"background": "#ffffff", "border": "#9C755F"}}, "size": 40.0, "font": {"size": 12, "color": "#ffffff"}, "title": "4. Technical Specifications", "community": 8, "community_name": "4. Technical Specifications", "source_file": "PRD.md", "file_type": "document", "degree": 10}, {"id": "prd_2_1_user_personas", "label": "2.1 User Personas", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "2.1 User Personas", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_2_2_information_architecture", "label": "2.2 Information Architecture", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "2.2 Information Architecture", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_2_3_core_user_flow", "label": "2.3 Core User Flow", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 22.0, "font": {"size": 12, "color": "#ffffff"}, "title": "2.3 Core User Flow", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 4}, {"id": "prd_2_5_non_goals", "label": "2.5 Non-Goals", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "2.5 Non-Goals", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_2_user_experience_functionality", "label": "2. User Experience & Functionality", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 28.0, "font": {"size": 12, "color": "#ffffff"}, "title": "2. User Experience &amp; Functionality", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 6}, {"id": "prd_flow_pendukung_bermain", "label": "Flow pendukung: bermain", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Flow pendukung: bermain", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_flow_pendukung_membaca", "label": "Flow pendukung: membaca", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Flow pendukung: membaca", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 1}, {"id": "prd_flow_utama_menemukan_game", "label": "Flow utama: menemukan game", "color": {"background": "#BAB0AC", "border": "#BAB0AC", "highlight": {"background": "#ffffff", "border": "#BAB0AC"}}, "size": 13.0, "font": {"size": 0, "color": "#ffffff"}, "title": "Flow utama: menemukan game", "community": 9, "community_name": "2. User Experience & Functionality", "source_file": "PRD.md", "file_type": "document", "degree": 1}];
+const RAW_EDGES = [{"from": "research_clean_wikidata_classify", "to": "research_clean_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_clean_wikidata_fix", "to": "research_clean_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_clean_wikidata_fix", "to": "research_clean_wikidata_rationale_133", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_clean_wikidata_resolve_via_sparql", "to": "research_clean_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_clean_wikidata_resolve_via_sparql", "to": "research_clean_wikidata_rationale_74", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_clean_wikidata_slugify", "to": "research_clean_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_fetch_wikidata_qid", "to": "research_fetch_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_fetch_wikidata_rows", "to": "research_fetch_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_fetch_wikidata_sparql", "to": "research_fetch_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_enrich_steam_appid_sparql", "to": "research_enrich_steam_appid", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_sources_say", "to": "research_probe_sources", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_wikipedia_say", "to": "research_probe_wikipedia", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_clean_wikidata", "to": "research_clean_wikidata_rationale_1", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_fetch_wikidata", "to": "research_fetch_wikidata_rationale_1", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_1_executive_summary", "to": "prd_proposed_solution", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_1_executive_summary", "to": "prd_success_criteria", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_1_executive_summary", "to": "prd_product_promise", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_1_executive_summary", "to": "prd_keputusan_konsep_yang_sudah_diterapkan_di_draft_ini", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_1_executive_summary", "to": "prd_problem_statement", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_1_executive_summary", "to": "prd_prd_gamein", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_4_user_stories_and_acceptance_criteria", "to": "prd_a_katalog_dan_penemuan", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_4_user_stories_and_acceptance_criteria", "to": "prd_b_beranda_dan_hubungan_konten", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_4_user_stories_and_acceptance_criteria", "to": "prd_c_main_dan_mini_game", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_4_user_stories_and_acceptance_criteria", "to": "prd_d_baca_dan_editorial", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_4_user_stories_and_acceptance_criteria", "to": "prd_e_akses_dan_locale", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_4_user_stories_and_acceptance_criteria", "to": "prd_2_user_experience_functionality", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_report", "to": "research_probe_report_probe_deskripsi_wikipedia_sebagai_pengganti_stub_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_report_catatan_lisensi", "to": "research_probe_report_probe_deskripsi_wikipedia_sebagai_pengganti_stub_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_report_hasil_7_8_berhasil_mengambil_ringkasan_nyata", "to": "research_probe_report_probe_deskripsi_wikipedia_sebagai_pengganti_stub_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_report_pemetaan_ke_artikel_wikipedia_7_8", "to": "research_probe_report_probe_deskripsi_wikipedia_sebagai_pengganti_stub_wikidata", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_report_probe_deskripsi_wikipedia_sebagai_pengganti_stub_wikidata", "to": "research_probe_report_sampel_deskripsi_wikidata_saat_ini", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_sources_report", "to": "research_sources_report_cakupan_sumber_deskripsi_sampel_acak", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_sources_report_1_wikipedia_lewat_sitelink_wikidata", "to": "research_sources_report_cakupan_sumber_deskripsi_sampel_acak", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_sources_report_2_uji_ambil_teks_nyata_idwiki", "to": "research_sources_report_cakupan_sumber_deskripsi_sampel_acak", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_sources_report_3_steam_store_appdetails_hanya_untuk_760_game_ber_steamappid", "to": "research_sources_report_cakupan_sumber_deskripsi_sampel_acak", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_sources_report_cakupan_sumber_deskripsi_sampel_acak", "to": "research_sources_report_catatan_lisensi_per_sumber", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_5_1_phased_rollout", "to": "prd_5_risks_roadmap", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_5_2_technical_and_product_risks", "to": "prd_5_risks_roadmap", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_5_3_open_decisions", "to": "prd_5_risks_roadmap", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_5_4_non_blocking_assumptions_for_this_draft", "to": "prd_5_risks_roadmap", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_5_risks_roadmap", "to": "prd_prd_gamein", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_enrich_steam_appid", "to": "research_enrich_steam_appid_rationale_1", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_sources", "to": "research_probe_sources_rationale_1", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_probe_wikipedia", "to": "research_probe_wikipedia_rationale_1", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "research_fix_dataset", "to": "research_fix_dataset_rationale_1", "label": "rationale_for", "title": "rationale_for [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd", "to": "prd_prd_gamein", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_3_1_runtime", "to": "prd_3_ai_system_requirements", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_3_2_build_time_assistance", "to": "prd_3_ai_system_requirements", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_3_3_evaluation_strategy", "to": "prd_3_ai_system_requirements", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_3_ai_system_requirements", "to": "prd_prd_gamein", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_a_1_yang_sudah_terverifikasi", "to": "prd_appendix_a_current_evidence_and_resource_readiness", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_a_2_yang_belum_siap_atau_perlu_diperbaiki", "to": "prd_appendix_a_current_evidence_and_resource_readiness", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_a_3_gate_sebelum_workflow_build", "to": "prd_appendix_a_current_evidence_and_resource_readiness", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_appendix_a_current_evidence_and_resource_readiness", "to": "prd_prd_gamein", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_prd_gamein", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_prd_gamein", "to": "prd_2_user_experience_functionality", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_1_proposed_architecture", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_2_data_contract", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_3_provenance_and_licensing", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_4_asset_pipeline", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_5_search_and_filter", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_6_localization", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_7_accessibility_and_states", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_8_security_and_privacy", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_4_9_verification", "to": "prd_4_technical_specifications", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_1_user_personas", "to": "prd_2_user_experience_functionality", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_2_information_architecture", "to": "prd_2_user_experience_functionality", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_3_core_user_flow", "to": "prd_flow_pendukung_membaca", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_3_core_user_flow", "to": "prd_flow_pendukung_bermain", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_3_core_user_flow", "to": "prd_flow_utama_menemukan_game", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_3_core_user_flow", "to": "prd_2_user_experience_functionality", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}, {"from": "prd_2_5_non_goals", "to": "prd_2_user_experience_functionality", "label": "contains", "title": "contains [EXTRACTED]", "dashes": false, "width": 2, "color": {"opacity": 0.7}, "confidence": "EXTRACTED"}];
+const LEGEND = [{"cid": 0, "color": "#4E79A7", "label": "Wikidata Catalog Cleaning", "count": 8}, {"cid": 1, "color": "#F28E2B", "label": "Video Game Catalog Fetch", "count": 5}, {"cid": 2, "color": "#E15759", "label": "Steam App ID Enrichment", "count": 3}, {"cid": 3, "color": "#76B7B2", "label": "Description Source Coverage", "count": 3}, {"cid": 4, "color": "#59A14F", "label": "Wikipedia Description Probe", "count": 3}, {"cid": 5, "color": "#EDC948", "label": "Dataset Defect Fixes", "count": 2}, {"cid": 6, "color": "#B07AA1", "label": "Graphify Wrapper Script", "count": 1}, {"cid": 7, "color": "#FF9DA7", "label": "PRD: gamein", "count": 10}, {"cid": 8, "color": "#9C755F", "label": "4. Technical Specifications", "count": 10}, {"cid": 9, "color": "#BAB0AC", "label": "2. User Experience &amp; Functionality", "count": 8}, {"cid": 10, "color": "#4E79A7", "label": "1. Executive Summary", "count": 6}, {"cid": 11, "color": "#F28E2B", "label": "2.4 User Stories and Acceptance Criteria", "count": 6}, {"cid": 12, "color": "#E15759", "label": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata", "count": 6}, {"cid": 13, "color": "#76B7B2", "label": "Cakupan sumber deskripsi (sampel acak)", "count": 6}, {"cid": 14, "color": "#59A14F", "label": "5. Risks &amp; Roadmap", "count": 5}];
+
+// HTML-escape helper — prevents XSS when injecting graph data into innerHTML
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// Build vis datasets
+const nodesDS = new vis.DataSet(RAW_NODES.map(n => ({
+  id: n.id, label: n.label, color: n.color, size: n.size,
+  font: n.font, title: n.title,
+  _community: n.community, _community_name: n.community_name,
+  _source_file: n.source_file, _file_type: n.file_type, _degree: n.degree,
+})));
+
+const edgesDS = new vis.DataSet(RAW_EDGES.map((e, i) => ({
+  id: i, from: e.from, to: e.to,
+  label: '',
+  title: e.title,
+  dashes: e.dashes,
+  width: e.width,
+  color: e.color,
+  arrows: { to: { enabled: true, scaleFactor: 0.5 } },
+})));
+
+const container = document.getElementById('graph');
+const network = new vis.Network(container, { nodes: nodesDS, edges: edgesDS }, {
+  physics: {
+    enabled: true,
+    solver: 'forceAtlas2Based',
+    forceAtlas2Based: {
+      gravitationalConstant: -60,
+      centralGravity: 0.005,
+      springLength: 120,
+      springConstant: 0.08,
+      damping: 0.4,
+      avoidOverlap: 0.8,
+    },
+    stabilization: { iterations: 200, fit: true },
+  },
+  interaction: {
+    hover: true,
+    tooltipDelay: 100,
+    hideEdgesOnDrag: true,
+    navigationButtons: false,
+    keyboard: false,
+  },
+  nodes: { shape: 'dot', borderWidth: 1.5 },
+  edges: { smooth: { type: 'continuous', roundness: 0.2 }, selectionWidth: 3 },
+});
+
+network.once('stabilizationIterationsDone', () => {
+  network.setOptions({ physics: { enabled: false } });
+});
+
+function showInfo(nodeId) {
+  const n = nodesDS.get(nodeId);
+  if (!n) return;
+  const neighborIds = network.getConnectedNodes(nodeId);
+  const neighborItems = neighborIds.map(nid => {
+    const nb = nodesDS.get(nid);
+    const color = nb ? nb.color.background : '#555';
+    return `<span class="neighbor-link" style="border-left-color:${esc(color)}" data-nid="${esc(nid)}">${esc(nb ? nb.label : nid)}</span>`;
+  }).join('');
+  document.getElementById('info-content').innerHTML = `
+    <div class="field"><b>${esc(n.label)}</b></div>
+    <div class="field">Type: ${esc(n._file_type || 'unknown')}</div>
+    <div class="field">Community: ${esc(n._community_name)}</div>
+    <div class="field">Source: ${esc(n._source_file || '-')}</div>
+    <div class="field">Degree: ${n._degree}</div>
+    ${neighborIds.length ? `<div class="field" style="margin-top:8px;color:#aaa;font-size:11px">Neighbors (${neighborIds.length})</div><div id="neighbors-list">${neighborItems}</div>` : ''}
+  `;
+}
+
+function focusNode(nodeId) {
+  network.focus(nodeId, { scale: 1.4, animation: true });
+  network.selectNodes([nodeId]);
+  showInfo(nodeId);
+}
+
+// Neighbor links use a data attribute + one delegated listener rather than an
+// inline onclick. A node id/label sourced from a document or a scraped URL
+// (graphify add) can contain a double-quote; dropping the stringified id
+// unescaped into a quoted onclick both broke every link and allowed a hostile
+// source to inject an event handler into the local report (stored XSS, #1838).
+// esc() on data-nid keeps the value inside the attribute; the listener reads it
+// back verbatim. Bound to document so it survives the innerHTML rebuild that
+// recreates #neighbors-list on each showInfo().
+document.addEventListener('click', e => {
+  const el = e.target.closest('.neighbor-link');
+  if (el && el.dataset.nid !== undefined) focusNode(el.dataset.nid);
+});
+
+// Track hovered node — hover detection is more reliable than click params
+let hoveredNodeId = null;
+network.on('hoverNode', params => {
+  hoveredNodeId = params.node;
+  container.style.cursor = 'pointer';
+});
+network.on('blurNode', () => {
+  hoveredNodeId = null;
+  container.style.cursor = 'default';
+});
+container.addEventListener('click', () => {
+  if (hoveredNodeId !== null) {
+    showInfo(hoveredNodeId);
+    network.selectNodes([hoveredNodeId]);
+  }
+});
+network.on('click', params => {
+  if (params.nodes.length > 0) {
+    showInfo(params.nodes[0]);
+  } else if (hoveredNodeId === null) {
+    document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
+  }
+});
+
+const searchInput = document.getElementById('search');
+const searchResults = document.getElementById('search-results');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  searchResults.innerHTML = '';
+  if (!q) { searchResults.style.display = 'none'; return; }
+  const matches = RAW_NODES.filter(n => n.label.toLowerCase().includes(q)).slice(0, 20);
+  if (!matches.length) { searchResults.style.display = 'none'; return; }
+  searchResults.style.display = 'block';
+  matches.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'search-item';
+    el.textContent = n.label;
+    el.style.borderLeft = `3px solid ${n.color.background}`;
+    el.style.paddingLeft = '8px';
+    el.onclick = () => {
+      network.focus(n.id, { scale: 1.5, animation: true });
+      network.selectNodes([n.id]);
+      showInfo(n.id);
+      searchResults.style.display = 'none';
+      searchInput.value = '';
+    };
+    searchResults.appendChild(el);
+  });
+});
+document.addEventListener('click', e => {
+  if (!searchResults.contains(e.target) && e.target !== searchInput)
+    searchResults.style.display = 'none';
+});
+
+const hiddenCommunities = new Set();
+
+const selectAllCb = document.getElementById('select-all-cb');
+
+function updateSelectAllState() {
+  const total = LEGEND.length;
+  const hidden = hiddenCommunities.size;
+  selectAllCb.checked = hidden === 0;
+  selectAllCb.indeterminate = hidden > 0 && hidden < total;
+}
+
+function toggleAllCommunities(hide) {
+  document.querySelectorAll('.legend-item').forEach(item => {
+    hide ? item.classList.add('dimmed') : item.classList.remove('dimmed');
+  });
+  document.querySelectorAll('.legend-cb').forEach(cb => {
+    cb.checked = !hide;
+  });
+  LEGEND.forEach(c => {
+    if (hide) hiddenCommunities.add(c.cid); else hiddenCommunities.delete(c.cid);
+  });
+  const updates = RAW_NODES.map(n => ({ id: n.id, hidden: hide }));
+  nodesDS.update(updates);
+  updateSelectAllState();
+}
+
+const legendEl = document.getElementById('legend');
+LEGEND.forEach(c => {
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.className = 'legend-cb';
+  cb.checked = true;
+  cb.addEventListener('change', (e) => {
+    e.stopPropagation();
+    if (cb.checked) {
+      hiddenCommunities.delete(c.cid);
+      item.classList.remove('dimmed');
+    } else {
+      hiddenCommunities.add(c.cid);
+      item.classList.add('dimmed');
+    }
+    const updates = RAW_NODES
+      .filter(n => n.community === c.cid)
+      .map(n => ({ id: n.id, hidden: !cb.checked }));
+    nodesDS.update(updates);
+    updateSelectAllState();
+  });
+  item.innerHTML = `<div class="legend-dot" style="background:${c.color}"></div>
+    <span class="legend-label">${c.label}</span>
+    <span class="legend-count">${c.count}</span>`;
+  item.prepend(cb);
+  item.onclick = (e) => {
+    if (e.target === cb) return;
+    cb.checked = !cb.checked;
+    cb.dispatchEvent(new Event('change'));
+  };
+  legendEl.appendChild(item);
+});
+</script>
+<script>
+// Render hyperedges as shaded regions
+const hyperedges = [];
+// afterDrawing passes ctx already transformed to network coordinate space.
+// Draw node positions raw — no manual pan/zoom/DPR math needed.
+
+// Andrew's monotone chain. Returns the hull in counter-clockwise order, which
+// is what the perimeter must be traced in. Collinear and duplicate points
+// collapse to the extremes, so degenerate member sets render as a segment
+// rather than a zero-area crossed path.
+function convexHull(pts) {
+    const p = pts.slice().sort((a, b) => (a.x - b.x) || (a.y - b.y));
+    if (p.length < 3) return p;
+    const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+    const build = seq => {
+        const out = [];
+        for (const q of seq) {
+            while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
+            out.push(q);
+        }
+        out.pop();
+        return out;
+    };
+    const hull = build(p).concat(build(p.slice().reverse()));
+    return hull.length >= 3 ? hull : p;
+}
+network.on('afterDrawing', function(ctx) {
+    hyperedges.forEach(h => {
+        const positions = h.nodes
+            .map(nid => network.getPositions([nid])[nid])
+            .filter(p => p !== undefined);
+        if (positions.length < 2) return;
+        ctx.save();
+        ctx.globalAlpha = 0.12;
+        ctx.fillStyle = '#6366f1';
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        // Centroid and expanded hull in network coordinates.
+        // The perimeter must follow hull order, not h.nodes order: tracing the
+        // raw member order self-intersects whenever the layout does not happen
+        // to place members in angular order, filling as crossed wedges.
+        const cx = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+        const cy = positions.reduce((s, p) => s + p.y, 0) / positions.length;
+        const hull = convexHull(positions);
+        const expanded = hull.map(p => ({
+            x: cx + (p.x - cx) * 1.15,
+            y: cy + (p.y - cy) * 1.15
+        }));
+        ctx.moveTo(expanded[0].x, expanded[0].y);
+        expanded.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill();
+        ctx.globalAlpha = 0.4;
+        ctx.stroke();
+        // Label
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = '#4f46e5';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(h.label, cx, cy - 5);
+        ctx.restore();
+    });
+});
+</script>
+</body>
+</html>

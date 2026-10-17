@@ -1,535 +1,466 @@
-# PRD — gamein
+# PRD: gamein
 
-| | |
-|---|---|
-| **Versi** | 1.0 (draft) |
-| **Tanggal** | 2026-10-12 |
-| **Status** | Menunggu persetujuan |
-| **Pemilik** | User |
-| **Bentuk** | Situs web statis, multi-halaman, dua bahasa |
-
-> **Catatan pembacaan:** bagian yang ditandai **(keputusan Agent)** adalah hal yang saya putuskan sendiri setelah kamu menyerahkan pilihan itu ke saya — bukan sesuatu yang kamu setujui. Semuanya bisa ditolak atau diubah.
-
----
+> Status: Arah produk disetujui. Workflow implementasi dan build belum dimulai.
+>
+> Prinsip konsep: **katalog adalah poros; Main dan Baca memperkaya perjalanan menemukan game.**
 
 ## 1. Executive Summary
 
 ### Problem Statement
 
-Tidak ada satu tempat ringkas untuk **memainkan game kasual sejenak**, **menjelajah katalog game**, dan **membaca tulisan tentang game** tanpa akun, tanpa iklan, dan tanpa menunggu apa pun dimuat.
+Orang yang ingin menemukan game sering harus berpindah antara katalog, artikel, dan halaman sumber yang terpisah. Hasilnya, pencarian game terasa seperti pekerjaan mengumpulkan informasi, bukan pengalaman menemukan sesuatu yang layak dimainkan atau dibaca.
+
+Project saat ini memiliki dataset 1.496 game dan riset sumber awal, tetapi PRD sebelumnya mencampur katalog, tiga mini-game, dan editorial sebagai tiga produk yang sama besar. Scope tersebut belum memberi prioritas yang jelas dan belum memiliki kontrak data serta pipeline aset yang dapat diulang.
 
 ### Proposed Solution
 
-`gamein` — hub game retro-modern berbahasa Indonesia & Inggris, terdiri dari tiga pilar dalam satu situs statis:
+`gamein` adalah katalog game web bilingual yang membantu pengunjung menemukan game melalui tiga jalur yang saling terhubung:
 
-1. **Main** — 3 mini-game orisinal (Snake, Breakout, Memory Match) yang bisa langsung dimainkan di browser, dengan skor terbaik tersimpan lokal.
-2. **Jelajah** — katalog **1.496 game nyata** (1952–2026) dengan pencarian, filter genre/platform/tahun/tema, dan satu halaman detail per game.
-3. **Baca** — 30 review editorial berskor + 12 artikel panjang.
+1. **Jelajah** adalah poros utama: pencarian, filter, kartu katalog, halaman detail, dan sumber data.
+2. **Main** adalah lapisan rekreasi singkat: mini-game orisinal yang menjadi pintu masuk atau jeda, bukan pengganti katalog.
+3. **Baca** adalah lapisan konteks: review dan artikel yang selalu terhubung ke entri katalog, bukan majalah terpisah.
 
-Seluruhnya berjalan tanpa server, tanpa login, dan tanpa API key — bisa dibuka siapa pun, di mana pun.
+Pengunjung dapat masuk dari salah satu jalur, tetapi struktur navigasi dan hubungan konten selalu membantu mereka kembali ke katalog.
 
 ### Success Criteria
 
-Ukuran keberhasilan disesuaikan dengan apa yang kamu sebut sebagai sukses: **"tampilan keren & rapi"**. Karena itu kriteria di bawah ini menekankan kualitas tampilan dan ketahanan, bukan jumlah pengguna.
+Target berikut berlaku setelah fase yang bersangkutan selesai. Angka yang masih menunggu keputusan pemilik diberi label TBD.
 
-| # | Kriteria | Target terukur |
-|---|---|---|
-| SC-1 | Kualitas tampilan (ukuran utama) | Kamu menyatakan grid katalog — yang mencampur artwork asli dan cover buatan — **terbaca sebagai satu sistem yang rapi**, tanpa satu pun kartu terlihat "rusak" atau "seperti template AI" |
-| SC-2 | Kelengkapan katalog | 1.496/1.496 game punya cover, halaman detail, dan slug unik yang bisa dibuka |
-| SC-3 | Kinerja | Lighthouse **Performance ≥ 95** pada halaman Beranda, Katalog, Detail game, dan Arcade (mobile & desktop, throttled) |
-| SC-4 | Aksesibilitas | Lighthouse **Accessibility = 100** di semua tipe halaman; seluruh mini-game dapat dimainkan **hanya dengan keyboard** |
-| SC-5 | Responsivitas interaksi | Filter + pencarian katalog merespons **< 100 ms** setelah data termuat (tanpa reload) |
-| SC-6 | Mini-game | 3/3 mini-game berjalan **60 fps** di perangkat kelas menengah, dengan kontrol touch **dan** keyboard |
-| SC-7 | Statis & mandiri | 0 permintaan API saat runtime; seluruh situs berfungsi tanpa backend |
-| SC-8 | Dua bahasa | **MVP:** 100% string antarmuka tersedia dalam **ID dan EN**, rute berprefiks untuk keduanya. **v1.1:** seluruh konten editorial (30 review + 12 artikel) juga tersedia di kedua bahasa |
+| ID | Kriteria | Target terukur | Fase |
+|---|---|---|---|
+| SC-1 | Validitas katalog | 21/21 record vertical slice lolos kontrak schema pada Catalog MVP; 1.496/1.496 record lolos pada Catalog v1; slug dan ID unik di setiap fase | Catalog MVP dan Catalog v1 |
+| SC-2 | Penemuan game | Filter dan pencarian lokal memiliki p95 waktu respons maksimal 100 ms pada benchmark 21 record di Catalog MVP dan dataset penuh di Catalog v1 | Catalog MVP dan Catalog v1 |
+| SC-3 | Integritas rute | 100% route yang dihasilkan dari manifest slice memiliki halaman valid pada Catalog MVP; target yang sama berlaku untuk 1.496 record pada Catalog v1 | Catalog MVP dan Catalog v1 |
+| SC-4 | Kualitas akses | Tidak ada pelanggaran kritis atau serious pada page types Catalog MVP; alur pencarian, filter, navigasi, dan detail dapat digunakan dengan keyboard | Catalog MVP |
+| SC-5 | Kinerja | Halaman beranda, katalog, dan detail mencapai Core Web Vitals target pada perangkat uji yang ditentukan; arcade diukur saat Main v1 dirilis; ambang final TBD setelah baseline | Catalog MVP, Catalog v1, dan Main v1 |
+| SC-6 | Sumber dan atribusi | Setiap record pada slice memiliki daftar sumber yang dapat ditelusuri; cakupan provenance diperluas ke seluruh dataset pada Catalog v1 | Catalog MVP dan Catalog v1 |
+| SC-7 | Hubungan tiga pilar | Setiap halaman Baca dan Main yang dirilis memiliki tautan kontekstual yang benar ke katalog atau beranda; tidak ada pilar yang menjadi halaman yatim | Setelah pilar terkait dirilis |
+| SC-8 | Bilingual | Semua string antarmuka pada route ID dan EN tersedia dan memiliki `lang`, canonical, serta `hreflang` yang benar | Catalog MVP |
 
-### Non-Goals (eksplisit: tidak dibangun)
+### Product Promise
 
-- **Tanpa login/akun** — tidak ada autentikasi, tidak ada profil pengguna.
-- **Tanpa backend/database** — tidak ada server, tidak ada API, tidak ada penyimpanan terpusat.
-- **Tanpa leaderboard global** — skor hanya tersimpan di perangkat masing-masing.
-- **Tanpa monetisasi** — tidak ada iklan, langganan, atau transaksi.
-- **Tanpa game pihak ketiga yang di-embed** — katalog bersifat *informasi*, bukan *hosting* game orang lain. Hanya 3 mini-game buatan sendiri yang benar-benar bisa dimainkan.
-- **Tanpa unggah konten pengguna** — tidak ada komentar, rating, atau kiriman dari pengunjung.
+> Temukan game yang menarik, pahami konteksnya, lalu pilih apakah ingin menjelajah lebih jauh, membaca, atau bermain sebentar.
 
-### Anti-Goals (kegagalan meski secara teknis "jalan")
+### Keputusan konsep yang sudah diterapkan di draft ini
 
-- Grid katalog terlihat seperti dua situs berbeda yang ditempel jadi satu (artwork asli vs cover buatan tidak nyambung).
-- Terasa seperti template AI generik: gradien ungu-biru, kartu serba rounded, ikon stok.
-- Situs berat: katalog 1.496 game membuat halaman lemot atau gambar membanjiri koneksi.
-- Mini-game terasa seperti demo teknis, bukan sesuatu yang mau dimainkan dua kali.
-
----
+- Catalog MVP memakai 21 record yang dipilih secara stratified. Catalog v1 baru membawa seluruh 1.496 record.
+- Catalog MVP adalah validasi internal, bukan release publik. Release publik pertama baru dipertimbangkan setelah Catalog v1 memenuhi quality gate.
+- Main tetap berisi Snake, Breakout, dan Memory Match, tetapi dikerjakan setelah katalog stabil dan dapat dirilis bertahap.
+- Baca memakai satu katalog `/baca` dengan tipe konten `review` dan `artikel`.
+- Locale ID dan EN berlaku untuk UI sejak Catalog MVP. Deskripsi katalog boleh memakai bahasa sumber atau fallback yang diberi label; terjemahan penuh bukan syarat MVP.
+- Cover procedural menjadi default untuk release publik. Artwork Steam hanya dapat masuk setelah keputusan hak pakai dan manifest sumber selesai.
+- Target deployment awal adalah static hosting Netlify atau Vercel. Provider final masih perlu dipilih.
+- Provenance disimpan per record dalam daftar sumber, bukan hanya dicatat di dokumen metodologi.
+- Wikipedia dipakai sebagai sumber riset untuk tulisan ulang, bukan sebagai teks yang disalin langsung ke halaman.
+- Target 30 review dan 12 artikel dikerjakan bertahap setelah template editorial dan quality gate siap.
+- Baseline performa ditetapkan setelah vertical slice diukur pada target deployment.
+- Lisensi source code dan dataset turunan wajib diputuskan sebelum release publik, tetapi tidak menghalangi validasi internal.
 
 ## 2. User Experience & Functionality
 
-### 2.1 Personas
+### 2.1 User Personas
 
-| Persona | Deskripsi | Kebutuhan utama |
+| Persona | Situasi | Kebutuhan |
 |---|---|---|
-| **Pemain singkat** (utama) | Punya 2–5 menit luang, ingin langsung main tanpa baca apa pun | Mini-game yang mulai dalam 1 klik, kontrol jelas, skor tersimpan |
-| **Penjelajah** | Suka melihat-lihat katalog dan menemukan game yang belum dikenal | Filter & pencarian cepat, kartu yang enak dipandang, detail informatif |
-| **Pembaca** | Datang untuk opini/tulisan, bukan main | Review berskor dengan pro/kontra, artikel yang enak dibaca |
-| **Pemilik** (kamu) | Ingin project web yang bisa dibanggakan dan terlihat rapi | Konsistensi visual, kode bersih, mudah diperbarui |
+| Penjelajah utama | Ingin mencari game berdasarkan era, genre, tema, atau platform | Katalog yang dapat dipindai, filter yang jelas, dan detail yang dapat dipercaya |
+| Pemain singkat | Memiliki waktu beberapa menit dan ingin interaksi ringan | Akses cepat ke mini-game, kontrol yang jelas, dan sesi yang tidak membutuhkan akun |
+| Pembaca konteks | Ingin memahami mengapa sebuah game penting atau menarik | Tulisan terkurasi yang terhubung langsung ke game dan sumbernya |
+| Pemilik proyek | Ingin project yang rapi, dapat dirawat, dan dapat dibanggakan | Scope yang terkendali, data reproducible, desain konsisten, dan kualitas yang bisa diverifikasi |
 
-### 2.2 Arsitektur Informasi (peta halaman)
+### 2.2 Information Architecture
 
-```
-/                          Beranda — hero + game unggulan yang langsung bisa dimainkan
-/arcade                    Daftar 3 mini-game
-/arcade/snake              Snake (playable)
-/arcade/breakout           Breakout (playable)
-/arcade/memory             Memory Match (playable)
-/katalog                   Katalog 1.496 game + pencarian + filter
-/katalog/[slug]            1.496 halaman detail game
-/review                    Daftar 30 review
-/review/[slug]             30 halaman review
-/artikel                   Daftar 12 artikel
-/artikel/[slug]            12 halaman artikel
-/tentang                   Tentang gamein + sumber data & lisensi
-/kontak                    Kontak
-/404                       Halaman tidak ditemukan
+Katalog menjadi struktur utama. Main dan Baca tidak boleh membuat navigasi utama berubah menjadi daftar fitur yang tidak berhubungan.
+
+```text
+/                         Beranda: pintu masuk ke Jelajah, Main, dan Baca
+/id/ dan /en/             Locale dengan prefix yang konsisten
+/id/katalog               Katalog, pencarian, filter, dan pagination
+/id/katalog/[slug]        Detail satu game
+/id/arcade                Daftar mini-game yang sudah dirilis
+/id/arcade/[slug]         Satu mini-game yang dapat dimainkan
+/id/baca                  Daftar review dan artikel yang sudah tersedia
+/id/baca/[slug]           Detail tulisan dan game terkait
+/id/tentang               Sumber data, lisensi, metodologi, dan batasan
+/id/404                   Halaman tidak ditemukan
 ```
 
-Setiap rute tersedia dalam dua bahasa: `/id/...` dan `/en/...`.
+Prefix `/en/` memakai struktur yang sama. Diagram di atas hanya menampilkan satu locale.
 
-> **Diputuskan:** bahasa default **selalu berprefiks** — `/id/katalog` dan `/en/katalog`. URL `/` mengalihkan ke `/id/`. `hreflang` timbal balik: `id`, `en`, dan `x-default`. Tidak ada URL tanpa prefiks, sehingga canonical tidak pernah ambigu.
+URL `/` mengarahkan pengunjung ke `/id/`; seluruh halaman produk memakai prefix locale.
 
-**Perkiraan total halaman ter-generate:** ±1.550 rute × 2 bahasa ≈ **±3.100 halaman statis**.
+Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang kanal kontak. Jangan menaruh link ke halaman yang belum memiliki tujuan nyata.
 
-### 2.3 User Stories & Acceptance Criteria
+### 2.3 Core User Flow
 
-#### A. Mini-game
+#### Flow utama: menemukan game
 
-**US-A1** — Sebagai pemain singkat, saya ingin bisa mulai main dalam satu klik dari beranda, supaya saya tidak perlu mencari-cari.
+1. Pengunjung membuka beranda atau langsung membuka katalog.
+2. Pengunjung mencari judul atau memilih filter genre, tema, platform, dan rentang tahun.
+3. Hasil diperbarui tanpa reload dan filter tercermin di URL.
+4. Pengunjung membuka halaman detail.
+5. Detail menampilkan metadata, deskripsi dengan provenance, cover atau placeholder jujur, dan tautan ke tulisan atau mini-game yang benar-benar tersedia.
+6. Pengunjung dapat kembali ke hasil sebelumnya tanpa kehilangan filter.
 
-- AC: Beranda menampilkan satu game unggulan yang bisa dimainkan **langsung di beranda** (bukan sekadar gambar + tombol).
-- AC: Game di beranda memuat dan siap dimainkan dalam **< 1,5 s** setelah halaman siap.
-- AC: Ada tombol "layar penuh" dan tombol "ganti game" tanpa berpindah halaman.
+#### Flow pendukung: membaca
 
-**US-A2** — Sebagai pemain, saya ingin kontrol yang jelas di HP maupun desktop.
+1. Pengunjung menemukan review atau artikel dari beranda, halaman detail, atau halaman Baca.
+2. Tulisan menampilkan game terkait dan sumber yang digunakan.
+3. Pengunjung dapat kembali ke detail game atau hasil katalog.
 
-- AC: **Snake** — swipe (touch) dan tombol panah / WASD (keyboard).
-- AC: **Breakout** — drag/geser paddle di layar sentuh, panah kiri-kanan atau mouse di desktop.
-- AC: **Memory Match** — tap/klik dua kartu untuk mencocokkan.
-- AC: Setiap game menampilkan petunjuk kontrol singkat sebelum sesi pertama.
-- AC: Tombol **Pause** tersedia di ketiga game dan bisa dijangkau keyboard (`Esc` atau `P`).
+#### Flow pendukung: bermain
 
-**US-A3** — Sebagai pemain, saya ingin tahu apakah saya memecahkan rekor saya sendiri.
+1. Pengunjung memilih mini-game dari beranda atau Arcade.
+2. Halaman menjelaskan kontrol sebelum sesi dimulai.
+3. Pengunjung dapat mulai, pause, mengulang, dan kembali ke katalog tanpa kehilangan konteks navigasi.
 
-- AC: Skor terbaik per game disimpan di browser (`localStorage`) dan ditampilkan di kartu game serta di akhir sesi.
-- AC: Saat rekor baru tercapai, muncul perayaan singkat yang tidak menghalangi permainan.
-- AC: Ada tombol "reset rekor" per game.
-- AC: Bila `localStorage` tidak tersedia (mode privat), game tetap berjalan dan situs memberi tahu dengan sopan bahwa skor tidak akan tersimpan.
+### 2.4 User Stories and Acceptance Criteria
 
-**US-A4** — Sebagai pemain, saya ingin permainan berhenti dengan sopan.
+#### A. Katalog dan penemuan
 
-- AC: Game **pause otomatis** saat tab kehilangan fokus atau game keluar dari layar.
-- AC: Animasi dihormati: bila pengguna mengaktifkan `prefers-reduced-motion`, efek getar/kilat dikurangi.
+**US-A1**: Sebagai penjelajah, saya ingin mencari game berdasarkan judul agar dapat langsung menemukan entri yang saya kenal.
 
-#### B. Katalog
+- Input pencarian mencocokkan judul tanpa membedakan huruf besar dan kecil.
+- Pencarian mengabaikan diakritik, sehingga `pokemon` dapat menemukan `Pokémon`.
+- Hasil kosong menampilkan jumlah hasil dan tindakan untuk menghapus query atau filter.
+- Pengukuran performa memakai benchmark yang ditentukan dan melaporkan p95, bukan satu pengukuran terbaik.
 
-**US-B1** — Sebagai penjelajah, saya ingin menjelajahi 1.496 game dengan cepat.
+**US-A2**: Sebagai penjelajah, saya ingin menyaring katalog berdasarkan metadata yang tersedia.
 
-- AC: Grid kartu menampilkan: cover, judul, tahun, genre utama, dan penanda platform.
-- AC: **Filter** tersedia untuk: genre (19), tema (10), platform, dan rentang tahun.
-- AC: **Pencarian judul** mencocokkan tanpa membedakan huruf besar/kecil **dan** mengabaikan diakritik (mis. "pokemon" menemukan "Pokémon"). Pencarian toleran salah ketik **bukan** syarat — dibatalkan di 5.4 karena Pagefind tidak mendukungnya.
-- AC: Filter dan pencarian merespons **< 100 ms** tanpa memuat ulang halaman.
-- AC: Kombinasi filter yang tidak menghasilkan apa pun menampilkan *empty state* yang menjelaskan dan menawarkan cara menghapus filter.
-- AC: Filter aktif tercermin di URL (mis. `/katalog?genre=rpg&tahun=1990-1999`) sehingga bisa dibagikan dan dimuat ulang.
-- AC: Daftar panjang memakai tombol **"Muat lebih banyak"** — 48 kartu per batch — dan nomor batch tercermin di URL (`?page=2`) sehingga bisa dibagikan dan dimuat ulang.
-- AC: Semua kartu yang sudah dimuat adalah **tautan `<a href>` sungguhan** (bukan `div` ber-`onclick`), sehingga bisa di-crawl mesin pencari dan dijangkau keyboard. Batch pertama tetap ada di HTML hasil build meski JavaScript mati.
-- AC: Ukuran batch pertama dibatasi agar halaman awal tetap ringan (anggaran di 4.8).
+- Filter minimum: genre, tema, platform, dan rentang tahun.
+- Filter tema memiliki status eksplisit `tidak tercatat` karena banyak record belum memiliki tema.
+- Kombinasi filter dapat dibagikan melalui URL.
+- URL dapat dimuat ulang dan menghasilkan keadaan filter yang sama.
+- Nilai filter yang tidak lagi tersedia ditangani sebagai keadaan invalid yang dapat dipulihkan, bukan error diam-diam.
 
-**US-B2** — Sebagai penjelajah, saya ingin halaman detail yang informatif.
+**US-A3**: Sebagai penjelajah, saya ingin membuka detail yang konsisten untuk setiap game.
 
-- AC: Setiap game punya halaman di `/katalog/[slug]` dengan slug **dijamin unik** — bila judul+tahun masih bertabrakan, QID ditambahkan (mis. `sonic-the-hedgehog-1991-q37115`). Keunikan dijaga assertion saat build.
-- AC: Halaman menampilkan: cover besar, judul, tahun rilis pertama, deskripsi, genre, tema, developer, publisher, platform, dan seri (bila ada).
-- AC: Bila game punya review, halaman detail menautkannya. Bila tidak, bagian itu tidak ditampilkan (bukan tampil kosong).
-- AC: Tersedia navigasi "game sebelumnya / berikutnya" sesuai urutan kronologis.
+- Setiap record valid menghasilkan satu route detail.
+- Detail menampilkan nama, tahun, genre, tema bila tersedia, platform bila tersedia, developer bila tersedia, publisher bila tersedia, series bila tersedia, deskripsi, provenance, dan status cover.
+- Field kosong tidak ditampilkan sebagai fakta yang dibuat-buat.
+- Link ke Baca atau Main hanya muncul bila konten tersebut benar-benar tersedia.
+- Navigasi kembali mempertahankan query katalog bila pengguna datang dari hasil filter.
 
-**US-B3** — Sebagai pengunjung, saya ingin tahu dari mana datanya.
+#### B. Beranda dan hubungan konten
 
-- AC: Halaman `/tentang` mencantumkan sumber data (**Wikidata, lisensi CC0**), tanggal pengambilan, dan jumlah entri.
-- AC: Ada catatan jujur bahwa atribusi studio bisa keliru karena data berasal dari suntingan sukarela.
+**US-B1**: Sebagai pengunjung baru, saya ingin memahami apa yang dapat saya lakukan di gamein tanpa membaca penjelasan panjang.
 
-#### C. Review & Artikel
+- Beranda menjelaskan katalog sebagai fungsi utama.
+- Beranda menyediakan jalur yang jelas ke katalog, Arcade, dan Baca.
+- Contoh game, artikel, atau mini-game yang ditampilkan harus berasal dari data atau konten nyata.
+- Tidak boleh ada statistik pengguna, testimoni, atau klaim popularitas yang tidak memiliki sumber.
 
-**US-C1** — Sebagai pembaca, saya ingin review yang cepat memberi kesimpulan.
+**US-B2**: Sebagai pembaca atau pemain, saya ingin menemukan katalog dari konten pendukung.
 
-- AC: Setiap review menampilkan skor (mis. `8,5/10`), ringkasan satu paragraf, daftar **pro** dan **kontra**, lalu isi panjang.
-- AC: Setiap review tertaut ke game yang dibahas di katalog.
-- AC: **30 review**, tersebar merata lintas genre dan dekade.
+- Setiap tulisan yang membahas game memiliki link ke detail game terkait.
+- Setiap mini-game memiliki link kembali ke beranda atau katalog.
+- Link tidak mengarah ke halaman placeholder yang belum berfungsi.
 
-**US-C2** — Sebagai pembaca, saya ingin artikel yang enak dibaca.
+#### C. Main dan mini-game
 
-- AC: **12 artikel** panjang, dengan daftar isi otomatis dan estimasi waktu baca.
-- AC: Tipografi baca: lebar baris 60–75 karakter, tinggi baris lega, kontras memenuhi WCAG AA.
+**US-C1**: Sebagai pemain singkat, saya ingin memainkan mini-game tanpa akun atau backend.
 
-#### D. Umum
+- Mini-game yang dirilis berjalan tanpa API runtime.
+- Kontrol, tujuan, dan cara pause terlihat sebelum permainan dimulai.
+- Tombol mulai, pause, ulang, dan kembali merupakan kontrol DOM yang dapat difokus.
+- Skor lokal bersifat opsional dan tidak menghalangi permainan bila `localStorage` tidak tersedia.
+- Efek gerak dan suara mengikuti preferensi pengguna.
 
-**US-D1** — Sebagai pengunjung, saya ingin situs terasa cepat dan rapi di perangkat apa pun.
+Jumlah mini-game target adalah tiga sesuai ide awal, tetapi setiap mini-game harus melewati quality gate sendiri sebelum ditambahkan ke release. Menambahkan tiga game sekaligus tidak boleh menurunkan kualitas katalog.
 
-- AC: Tampilan diuji pada 360 px, 768 px, 1280 px, dan 1920 px tanpa scroll horizontal.
-- AC: Semua gambar punya `alt` bermakna; cover dekoratif diberi `alt=""`.
-- AC: Navigasi bisa dioperasikan penuh dengan keyboard, fokus terlihat jelas, ada "skip to content".
-- AC: Mode terang/gelap: situs **mengikuti preferensi sistem** secara default, dengan sakelar manual yang tersimpan lokal.
+Baseline Main yang dibawa dari PRD lama:
 
-**US-D2** — Sebagai pengunjung berbahasa Inggris/Indonesia.
+| Game | Aturan inti | Papan | Kontrol utama | Skor awal |
+|---|---|---|---|---|
+| Snake | Ular memanjang, mengambil makanan, dan kalah saat menabrak dinding atau diri sendiri | Grid 24 x 24, mulai 3 segmen | Swipe, panah, atau WASD | 10 x makanan x level |
+| Breakout | Bola memantul dan menghancurkan bata | Kanvas rasio 4:3, 10 kolom x 6 baris, 5 level | Geser paddle atau panah kiri-kanan | 1 x bata x level, bonus 100 saat level selesai tanpa kehilangan nyawa |
+| Memory Match | Membuka dua kartu dan mencocokkan pasangan | Grid 4 x 4, 8 pasang | Tap, klik, Tab, dan Enter/Space | 10000 dikurangi langkah dan waktu, minimum 0 |
 
-- AC: Sakelar bahasa tersedia di header dan mempertahankan halaman yang sedang dibuka.
-- AC: `<html lang>` benar, dan halaman menyediakan `hreflang` timbal balik.
-- AC: Tanggal dan angka diformat sesuai lokal (mis. `12 Oktober 2026` vs `12 October 2026`).
+Detail angka seperti kenaikan kecepatan, jumlah nyawa, pause, reduced motion, dan storage key harus dibawa ke spesifikasi Main sebelum implementasi game dimulai. Main v1 boleh merilis satu game lebih dahulu.
 
----
+#### D. Baca dan editorial
+
+**US-D1**: Sebagai pembaca, saya ingin tulisan memberi konteks yang spesifik tentang game.
+
+- Setiap tulisan memiliki game terkait, tanggal atau status editorial, dan sumber fakta bila diperlukan.
+- Review berskor hanya dirilis bila skala, alasan skor, pro, dan kontra sudah ditentukan.
+- Artikel tidak boleh dibuat untuk memenuhi kuota bila tidak memiliki sudut pandang dan sumber yang jelas.
+- Jumlah 30 review dan 12 artikel adalah target kurasi, bukan filler requirement.
+
+Kontrak konten awal:
+
+- `review` memiliki tepat satu game utama.
+- `artikel` dapat memiliki satu atau lebih game terkait.
+- Keduanya hidup dalam satu route `/baca/[slug]` dan dibedakan oleh `contentType`.
+- Halaman detail game hanya menampilkan tulisan yang memiliki relasi valid ke game tersebut.
+
+#### E. Akses dan locale
+
+**US-E1**: Sebagai pengguna keyboard, saya ingin menavigasi fungsi katalog tanpa mouse.
+
+- Semua link, input, filter, pagination, dan dialog dapat dicapai dan dioperasikan dengan keyboard.
+- Focus indicator terlihat.
+- Ada skip link.
+- Empty, loading, dan error state tersedia untuk bagian yang mengambil atau memproses data.
+
+**US-E2**: Sebagai pengguna Indonesia atau Inggris, saya ingin menggunakan antarmuka dalam bahasa saya.
+
+- Route ID dan EN menggunakan prefix yang konsisten.
+- `html lang`, canonical, dan `hreflang` sesuai locale.
+- Tanggal dan angka diformat sesuai locale.
+- Katalog tidak menerjemahkan nama resmi game secara sembarangan.
+
+### 2.5 Non-Goals
+
+- Akun, autentikasi, profil, dan sinkronisasi skor.
+- Backend, database runtime, API runtime, komentar, rating pengguna, atau leaderboard global.
+- Sistem rekomendasi AI.
+- Hosting atau embedding game pihak ketiga.
+- Marketplace, monetisasi, iklan, dan tracking berbasis cookie.
+- Mengisi kuota editorial dengan teks generik atau klaim yang tidak memiliki sumber.
+- Menyelesaikan seluruh masalah atribusi Wikidata secara otomatis tanpa sumber pembanding.
 
 ## 3. AI System Requirements
 
-**Tidak berlaku.** `gamein` tidak memuat fitur AI saat runtime: tidak ada LLM, tidak ada pencarian semantik, tidak ada rekomendasi berbasis model.
+### 3.1 Runtime
 
-Satu-satunya penggunaan AI adalah **saat pembuatan** — Agent menulis draf 30 review dan 12 artikel, serta menyusun skrip pengambilan data. Hasilnya menjadi teks dan data statis yang diperiksa dan diedit manusia.
+Tidak ada fitur AI saat runtime. Situs yang sudah dibangun tidak boleh membutuhkan LLM, API key, atau layanan inference.
 
-- **Kriteria evaluasi draf tulisan:** setiap review harus memuat minimal satu detail spesifik yang bisa diverifikasi tentang game tersebut (tahun, platform, atau mekanik khas) — bukan kalimat pemasaran umum. Draf yang gagal kriteria ini ditulis ulang.
-- **Transparansi:** `/tentang` menyatakan bahwa teks editorial adalah draf yang disunting, bukan klaim jurnalistik.
+### 3.2 Build-time assistance
 
----
+AI dapat dipakai untuk membantu membuat draf atau mengelompokkan data, tetapi hasilnya bukan sumber kebenaran.
+
+- Metadata faktual harus berasal dari sumber yang dapat ditelusuri.
+- Teks yang dibuat atau diterjemahkan dengan bantuan AI harus ditinjau manusia sebelum dirilis.
+- Setiap fakta editorial harus memiliki sumber atau ditandai sebagai opini.
+- Dilarang menyalin `short_description` Steam ke situs.
+- Jika memakai teks Wikipedia, provenance, atribusi, tautan sumber, dan kebijakan share-alike harus ditentukan sebelum publikasi.
+
+### 3.3 Evaluation Strategy
+
+Sebelum konten editorial dirilis:
+
+- Buat daftar fakta yang harus benar untuk setiap tulisan.
+- Periksa judul game, tahun, platform, developer, publisher, dan mekanik yang disebut.
+- Tandai opini sebagai opini dan pisahkan dari fakta.
+- Tolak tulisan yang hanya berisi pujian umum atau tidak memiliki detail yang dapat diverifikasi.
 
 ## 4. Technical Specifications
 
-### 4.1 Keputusan Stack **(keputusan Agent)**
+### 4.1 Proposed Architecture
 
-Kamu menyerahkan pilihan stack ke saya. Ini pilihan saya, beserta alasannya — semuanya bisa ditolak.
+Stack berikut adalah rekomendasi untuk didiskusikan, bukan keputusan final yang sudah disetujui.
 
-| Lapisan | Pilihan | Alasan |
+| Lapisan | Rekomendasi | Alasan |
 |---|---|---|
-| Framework | **Astro 5** (static output) | Situs ini pada dasarnya **±3.100 halaman konten** + 3 pulau interaktif. Astro menghasilkan HTML statis tanpa JavaScript bawaan, punya *content collections* untuk review/artikel, dan **i18n routing resmi** — persis kebutuhan kita. Next.js akan mengirim JS lebih banyak untuk hasil yang sama. |
-| Styling | **Tailwind CSS v4 + design token CSS custom properties** | Token memudahkan menjaga konsistensi "retro-modern" (palet, skala spasi 8 px, radius, bayangan) dan memudahkannya dipakai ulang oleh cover prosedural. |
-| Mini-game | **TypeScript + Canvas 2D**, dimuat sebagai Astro island | Tidak butuh React/Vue untuk 3 game. Canvas memberi kontrol penuh atas 60 fps dan membuat game tetap ringan. |
-| Pencarian | **Filter klien atas indeks JSON ringan**; **Pagefind** khusus konten editorial | Filter fakta (genre/platform/tahun) cukup di sisi klien karena data hanya ±0,6 MB. Pagefind membangun indeks pencarian statis tanpa server — tetapi ia **tidak** bisa pencarian toleran salah ketik, sehingga AC itu dibatalkan (lihat 5.4). |
-| Bahasa | **Astro i18n bawaan**, rute `/id/` dan `/en/` | Default `id`; tanpa dependensi tambahan. |
-| Pengujian | **Vitest** (logika murni) + **Playwright** (alur & mini-game) + **Lighthouse CI** | Logika skor, filter, dan slug adalah fungsi murni → cepat diuji. Alur katalog & kontrol game butuh browser sungguhan. |
+| Framework | Astro static output | Cocok untuk katalog dan konten yang dominan HTML dengan pulau interaktif terbatas |
+| Styling | CSS token atau utility layer yang tetap memiliki token pusat | Menjaga konsistensi cover, kartu, detail, dan locale |
+| Interaksi katalog | TypeScript dengan indeks JSON terukur | Tidak membutuhkan backend untuk dataset statis |
+| Mini-game | TypeScript dan Canvas 2D dengan kontrol DOM | Menjaga payload kecil sambil mempertahankan akses keyboard |
+| Konten editorial | File markdown atau content collections dengan schema | Review dan artikel dapat divalidasi saat build |
+| Pengujian | Unit test, browser test, accessibility check, dan performance budget | Requirement katalog mencakup data, perilaku, dan kualitas halaman |
 
-**Ditolak secara sadar:** React/Next.js (JS berlebih untuk situs konten), Supabase/DB apa pun (melanggar non-goal), Phaser/Three.js (berlebihan untuk 3 game 2D).
+Pemilihan stack final dilakukan setelah vertical slice katalog terbukti dapat dibangun dan diukur.
 
-### 4.2 Arsitektur
+### 4.2 Data Contract
 
-```
-        ┌─────────────────────────────────────────────┐
-        │  Sumber data (sekali, saat pembuatan)        │
-        │  Wikidata SPARQL (CC0) → data/games.json     │
-        │  Steam CDN → cover asli (opsional)           │
-        └───────────────────────┬─────────────────────┘
-                                │  skrip di /research (bukan runtime)
-                                ▼
-        ┌─────────────────────────────────────────────┐
-        │  Build Astro (static)                        │
-        │  content collections: review, artikel        │
-        │  + generator cover prosedural                │
-        │  + Pagefind index                            │
-        └───────────────────────┬─────────────────────┘
-                                ▼
-        ┌─────────────────────────────────────────────┐
-        │  Keluaran: /dist  (HTML + CSS + aset)        │
-        │  Tanpa server. Tanpa API. Tanpa database.    │
-        └───────────────────────┬─────────────────────┘
-                                ▼
-        Pengunjung ──► localStorage (rekor skor, tema, bahasa)
-```
+Sumber saat ini adalah `data/games.json` dengan 1.496 record. Sebelum dipakai oleh aplikasi, schema harus dinormalisasi dan divalidasi.
 
-### 4.3 Model Data
-
-Sumber: `data/games.json` — **1.496 entri, 0,57 MB (minified)**, lisensi **CC0**.
+Field inti:
 
 ```jsonc
 {
-  "id": "Q37123",                          // QID Wikidata — identitas stabil
-  "slug": "sonic-the-hedgehog-1991-q37123",// dijamin unik (lihat catatan di bawah)
-  "name": "Sonic the Hedgehog",
-  "description": "1991 video game",
+  "id": "Q...",
+  "name": "Nama game",
+  "slug": "nama-game-1991-q...",
+  "description": "Deskripsi dengan provenance",
   "year": 1991,
   "firstRelease": "1991-06-23",
-  "genres": ["Platformer"],                // 19 nilai kanonik
-  "themes": [],                            // 10 nilai kanonik; sering kosong
-  "developers": ["Konami", "Sonic Team"],
-  "publishers": ["Sega"],
-  "platforms": ["Sega Genesis", "..."],
-  "series": ["Sonic the Hedgehog"],
-  "steamAppId": 12345                      // OPSIONAL — key-nya tidak ada di 736 entri
+  "genres": ["Platformer"],
+  "themes": [],
+  "developers": [],
+  "publishers": [],
+  "platforms": [],
+  "series": [],
+  "steamAppId": 12345,
+  "sources": [
+    {
+      "kind": "wikidata",
+      "id": "Q...",
+      "url": "https://www.wikidata.org/wiki/Q...",
+      "retrievedAt": "YYYY-MM-DD"
+    }
+  ]
 }
 ```
 
-> **Penting untuk implementasi:** tidak semua field ada di setiap entri. `steamAppId`, `series`, `platforms`, `genres`, `developers`, `publishers` bisa **tidak ada key-nya sama sekali** — bukan `null`, bukan array kosong. Tipe TypeScript-nya harus opsional, dan kode wajib memakai penjagaan sebelum mengaksesnya. Hanya 8 dari 13 field yang selalu ada: `id`, `name`, `slug`, `description`, `year`, `firstRelease`, `genres`, `themes`.
+Kontrak yang harus diputuskan dan kemudian dijaga oleh validator:
 
-**Kualitas data hasil audit (diukur langsung dari `data/games.json`, bukan asumsi):**
+- Semua field array dinormalisasi menjadi array, termasuk saat sumbernya tidak memiliki key.
+- `id` adalah identifier Wikidata dan harus unik.
+- `slug` harus unik, stabil, lowercase, dan tidak berubah hanya karena urutan dataset berubah.
+- `year` harus berupa tahun valid dalam rentang yang disepakati.
+- `firstRelease` harus berupa tanggal ISO atau `null` dengan aturan yang konsisten.
+- Nilai kosong tidak boleh diubah menjadi string seperti `Unknown` tanpa keputusan tampilan yang jelas.
+- `sources` berisi satu atau lebih sumber yang menjelaskan asal data atau teks pada record. Struktur awalnya memuat jenis sumber, identifier atau URL, dan tanggal pengambilan.
+- Provenance per field belum diwajibkan pada Catalog MVP. Jika satu sumber hanya mendukung sebagian record, pipeline harus mencatat batas cakupannya.
+- Setiap perubahan dataset menghasilkan report jumlah record, field kosong, duplicate, dan perubahan slug.
 
-| Field | Ada & terisi | Catatan |
-|---|---|---|
-| `year`, `firstRelease`, `name`, `slug`, `description`, `themes` | 100% | `themes` terisi hanya 34% (lihat baris bawah) |
-| `platforms` | 99,9% | 224 nilai unik; satu game punya 33 platform |
-| `genres` | 97,3% | 19 nilai kanonik |
-| `developers` | 97,7% | |
-| `publishers` | 96,3% | |
-| `series` | 80,1% | tidak selalu ada |
-| `themes` **terisi** | **34,5%** | 980 game tidak punya tema → filter tema harus punya opsi "tidak tercatat" |
-| `steamAppId` | **760 (50,8%)** | tepat sesuai rencana aset cover |
-| Rentang tahun | 1952 – 2026 | |
+### 4.3 Provenance and Licensing
 
-**Kualitas deskripsi — masalah nyata yang harus disadari:**
+Metadata dan aset harus dipisahkan secara konseptual:
 
-| Ukuran | Nilai |
-|---|---|
-| Deskripsi yang isinya **persis** `"<tahun> video game"` | **645 (43%)** |
-| Deskripsi yang **berakhiran** "video game" (termasuk varian seperti `"1958 sports video game"`) | **971 (64%)** |
-| Deskripsi di bawah 60 karakter | **1.373 (91,8%)** |
-| Panjang deskripsi | min 12, median **23**, maks 105 karakter |
+- Wikidata menjadi sumber metadata awal dengan lisensi CC0.
+- Wikipedia dapat menjadi sumber ringkasan atau fakta tambahan dengan atribusi CC BY-SA 4.0, bila kebijakan penggunaan dan share-alike sudah disetujui.
+- Steam App ID adalah metadata referensi. Artwork dan teks Steam memiliki risiko hak cipta berbeda dari ID-nya.
+- Cover Steam tidak boleh dianggap CC0 hanya karena record gamenya berasal dari Wikidata.
+- Dataset final harus memiliki provenance per record melalui field `sources`. Manifest global boleh ditambahkan untuk metadata pengambilan, tetapi tidak menggantikan sumber pada record.
 
-Artinya: deskripsi dari Wikidata adalah **stub, bukan sinopsis**. Halaman detail tidak boleh mengandalkan field ini sebagai isi utama.
+### 4.4 Asset Pipeline
 
-**Jalur perbaikan sudah diuji, bukan asumsi — dan memakai beberapa sumber.** `research/probe_wikipedia.py` dan `research/probe_sources.py` mengukur cakupan nyata pada sampel acak 120 game:
+Resource cover belum siap. Sebelum build katalog penuh, siapkan pipeline yang:
 
-| Prioritas | Sumber | Cakupan terukur | Lisensi | Peran |
-|---|---|---|---|---|
-| 1 | **Wikipedia Indonesia** (idwiki) | **42%** | CC BY-SA 4.0 | Deskripsi **bahasa Indonesia asli** untuk locale `/id/`. Terverifikasi 5/5 mengembalikan teks nyata |
-| 2 | **Wikipedia Inggris** (enwiki) | **99%** | CC BY-SA 4.0 | Deskripsi untuk locale `/en/`; dasar terjemahan untuk locale `/id/` |
-| 3 | **Wikidata** (sudah ada) | 100% | CC0 | Cadangan terakhir; sering berupa stub |
-| 4 | **Steam `short_description`** | 100% dari 760 game Steam | **Hak cipta penerbit** | **Hanya sebagai bahan rujukan menulis** — tidak pernah disalin ke situs |
-| 5 | **Tulisan editorial kita** | 30 game | Milik sendiri | Deskripsi tulis sendiri untuk game yang kita review |
+1. Membuat daftar aset yang dibutuhkan dari dataset final.
+2. Mengambil hanya sumber yang diizinkan.
+3. Menghasilkan ukuran, format, aspect ratio, dan checksum yang konsisten.
+4. Mencatat source URL, tanggal pengambilan, status lisensi, dan fallback.
+5. Menghasilkan cover prosedural yang secara sadar merupakan bagian dari bahasa visual, bukan placeholder yang disamarkan.
+6. Menjadikan cover procedural sebagai default release publik.
+7. Menyimpan artwork Steam hanya bila keputusan hak pakai, disclosure, dan manifest sumber sudah disetujui.
 
-**Cara kerja pipeline (diputuskan):**
+Angka cakupan artwork dan estimasi ukuran tidak boleh dimasukkan sebagai komitmen sebelum seluruh pipeline atau metode pengukurannya tersedia di repository.
 
-1. Locale `/id/` — pakai idwiki bila ada (42%); bila tidak, terjemahkan ringkasan enwiki; bila tidak ada juga, pakai deskripsi Wikidata.
-2. Locale `/en/` — pakai enwiki (99%); cadangan Wikidata.
-3. Setiap deskripsi yang berasal dari Wikipedia **wajib** menyertakan atribusi + tautan ke artikel sumbernya.
-4. Teks dari Steam **tidak pernah disalin** — hanya dibaca sebagai konteks saat menulis deskripsi sendiri.
-5. Semua pengambilan terjadi **saat build**, bukan saat runtime — tidak ada permintaan ke luar dari situs yang sudah jadi.
+### 4.5 Search and Filter
 
-**Bukti hasil uji (8 game dengan deskripsi terburuk):** 7/8 berhasil, panjang 465–928 karakter, berisi tahun, pengembang, dan isi permainan yang sesungguhnya. Contoh: *"Tennis for Two is a 1958 sports video game designed by the American physicist William Higinbotham at the Brookhaven National Laboratory…"*
+- Dataset katalog dimuat dengan strategi yang tidak mengirim 1.496 kartu penuh ke DOM pada saat pertama.
+- Pencarian judul menggunakan normalisasi case dan diakritik.
+- Filter menggunakan vocabulary yang berasal dari dataset final, bukan daftar yang diketik terpisah.
+- Filter URL harus memiliki parser dan serializer yang diuji bolak-balik.
+- Pagination atau load-more harus memiliki aturan canonical yang jelas dan tidak membuat halaman yang sama terindeks berkali-kali.
+- Benchmark dilakukan pada dataset penuh, bukan hanya contoh kecil.
 
-**Perbedaan lisensi yang wajib diperhatikan:** teks Wikipedia berlisensi **CC BY-SA 4.0**, sedangkan data katalog kita **CC0**. Karena itu atribusi per halaman bukan opsional, melainkan syarat pakai. Bila kamu ingin lisensi 100% bersih CC0, deskripsi cukup dibiarkan apa adanya — keputusan ini bisa dibalik kapan pun.
+### 4.6 Localization
 
-**Cacat data yang sudah diperbaiki saat riset:**
+- Semua string UI berada di sumber terjemahan terstruktur.
+- Route locale menggunakan prefix.
+- Detail game tidak menerjemahkan nama resmi tanpa sumber atau keputusan editorial.
+- Catalog MVP tidak mewajibkan deskripsi penuh dalam dua bahasa. Tampilkan bahasa sumber atau fallback dengan label yang jelas dan jangan menyamarkan teks sebagai terjemahan manusia.
+- Konten editorial bilingual hanya dianggap selesai setelah kedua locale melewati pemeriksaan kelengkapan dan kualitas.
 
-1. Label gagal ter-resolve karena item seperti Xbox 360 tidak punya label bahasa Inggris (labelnya di `mul`) → fallback bahasa `en,id,mul`, sekarang **0 label gagal**.
-2. Genre tercampur tema naratif ("post-apocalyptic video game") → dipisah menjadi `genres` (permainan) dan `themes` (latar).
-3. **Slug tidak unik** — ditemukan oleh builder check: 5 slug dipakai bersama oleh 10 game (`sonic-the-hedgehog-1991` dipakai 2 game, `dead-space` 2 game, `simcity` 2 game, dst). Penyebabnya pembeda tahun hanya ditambahkan saat *nama* identik, sehingga varian kapitalisasi/pungtuasi lolos, dan pasangan nama+tahun sama tetap bertabrakan. **Diperbaiki:** QID ditambahkan pada tabrakan yang tersisa → **1.496/1.496 slug unik**, diverifikasi dengan assertion di `research/fix_dataset.py`.
-4. **Genre dan tema tumpang tindih** — 88 game menampilkan kata yang sama di kedua field (Horror 76, Sports 12), karena "horror"/"sports"/"racing" terdaftar di kedua tabel pemetaan. **Diperbaiki:** sebuah nilai hanya boleh ada di `themes` bila bukan `genres` → **88 → 0**.
+### 4.7 Accessibility and States
 
-**Cacat data yang TIDAK bisa diperbaiki otomatis (diterima & diungkap):**
+Komponen yang menampilkan data wajib memiliki keadaan loading, empty, error, dan populated bila keadaan tersebut relevan.
 
-- Atribusi studio bisa salah pada sebagian kecil entri. Contoh terbukti: `Q37123` (Sonic 1991) mencantumkan **Konami** sebagai developer, padahal keliru. Ini berasal dari Wikidata, bukan dari pengolahan kita. Mitigasi: catatan di `/tentang`; tidak ada perbaikan otomatis karena tidak ada sumber pembanding gratis.
+Untuk mini-game:
 
-### 4.4 Pipeline Aset Cover **(keputusan Agent, berdasarkan riset nyata)**
+- Canvas bukan satu-satunya antarmuka.
+- Status permainan, skor, dan instruksi tersedia sebagai teks yang dapat dibaca assistive technology.
+- Kontrol mulai, pause, ulang, dan kembali adalah DOM controls.
+- Keyboard dan touch memiliki jalur yang jelas.
+- Reduced motion dihormati.
 
-Masalah: hanya **760/1.496 (50,8%)** game yang punya Steam App ID, sehingga hanya itu yang punya sumber artwork. 736 game sisanya tidak punya halaman Steam sama sekali.
+### 4.8 Security and Privacy
 
-Komposisi 736 game tanpa Steam itu **tidak sesederhana "game lama"**: hanya **295** yang rilis sebelum 2003, sedangkan **441 justru rilis 2003 atau setelahnya** (eksklusif konsol/mobile, atau belum pernah masuk Steam). Sebaliknya, **134 dari 429** game pra-2003 tetap punya halaman Steam.
+- Tidak ada API key di hasil build.
+- Tidak ada data pribadi yang dikumpulkan pada MVP.
+- Konten markdown diproses melalui pipeline yang aman dan tidak dimasukkan ke DOM dengan `innerHTML` tanpa sanitasi.
+- Link eksternal yang mengarah ke sumber harus dapat dibedakan dari navigasi internal.
+- Jika analytics ditambahkan, keputusan privasi dan disclosure harus diperbarui di PRD terlebih dahulu.
 
-Strategi bertingkat, dengan angka hasil uji sampel 80 game:
+### 4.9 Verification
 
-| Prioritas | Sumber | Cakupan terukur | Ukuran |
-|---|---|---|---|
-| 1 | Steam `library_600x900.jpg` (poster portrait) | 80% | ~41 KB → WebP ~10–32 KB |
-| 2 | Steam `header.jpg` (fallback) | 16% | ~30 KB |
-| 3 | Steam `capsule_616x353.jpg` (fallback) | 0% (cadangan) | ~55 KB |
-| 4 | **Cover prosedural buatan sendiri** | sisa | SVG/WebP, sangat kecil |
+Minimum verification sebelum release setiap fase:
 
-**Perhitungan ekstrapolasinya (dibuat eksplisit agar tidak salah baca):** dari 80 game Steam yang diuji, 64 memakai `library_600x900.jpg`, 13 memakai `header.jpg`, dan 3 tidak punya gambar sama sekali → **64 + 13 = 77 dari 80 = 96,2%**. Persentase ini berlaku pada **sampel 80**, bukan pada 760. Maka: 760 × 0,9625 = **~732 game memakai artwork asli**, dan 1.496 − 732 = **~764 game memakai cover prosedural**. Total aset gambar **±15 MB** setelah dikompres ke WebP 400×600.
-
-**Aturan desain wajib** (agar grid tidak terlihat rusak):
-
-- Semua cover dinormalkan ke **satu rasio tetap** dan melewati **bingkai yang sama** (tepi, ketebalan, sudut, baris label bawah berisi judul + tahun).
-- Cover prosedural dibuat sebagai **label cartridge retro** — bahasa desain yang sengaja, bukan gambar gagal. Ia harus terbaca "memang dibuat begitu", bukan "gambarnya tidak ketemu".
-- Artwork asli yang di-crop tidak boleh memotong judul atau wajah karakter secara aneh.
-- Kriteria lulus: **SC-1** (penilaian kamu).
-
-**Catatan risiko hak cipta (jujur):** artwork asli dari CDN Steam berhak cipta. Situs ini memakainya sebagai *thumbnail* untuk keperluan pengenalan/identifikasi dalam project pribadi — praktik yang lazim, tetapi tetap bukan tanpa risiko bila situs menjadi publik dan ramai. Bila kamu ingin nol risiko, satu perubahan konfigurasi (matikan sumber Steam) membuat seluruh 1.496 cover menjadi prosedural.
-
-### 4.5 Spesifikasi Mini-game
-
-**Aturan & angka beku (keputusan Agent)** — ditulis eksplisit supaya dua pembangun menghasilkan game yang sama, bukan interpretasi masing-masing:
-
-| Parameter | Snake | Breakout | Memory Match |
-|---|---|---|---|
-| **Inti** | Ular memanjang, makan, jangan menabrak | Pantulkan bola, hancurkan bata | Balik dua kartu, cocokkan pasangan |
-| **Papan** | Grid 24×24, ular mulai 3 segmen | Kanvas 4:3, bata 10 kolom × 6 baris | Grid 4×4 = 8 pasang |
-| **Kecepatan** | 8 langkah/detik, **+0,5 per 5 makanan**, batas atas 16 | Bola +6% tiap bata hancur | — |
-| **Dinding** | **Tidak tembus** — menabrak dinding atau diri = sesi selesai | Bola memantul di tepi | — |
-| **Level** | Kecepatan naik terus (tanpa level terpisah) | **5 level**; tata letak bata bergeser tiap level | — |
-| **Nyawa** | 1 | **3** | — |
-| **Rumus skor** | `+10 × makanan × level` | `+1 × bata × level`; **+100** bila level selesai tanpa kehilangan nyawa | `10000 − (langkah × 50) − (detik × 10)`, minimum 0 |
-| **Rekor** | Skor tertinggi | Skor tertinggi | Skor tertinggi (rumus di atas; makin kecil langkah & waktu, makin tinggi) |
-| **Touch** | Swipe | Geser paddle | Tap |
-| **Keyboard** | Panah / WASD | Panah kiri-kanan | Tab + Enter/Space |
-| **Tema retro-modern** | Grid gelap, garis neon, ekor memudar | Bata bertekstur, partikel hancur | Kartu dengan belakang bermotif pixel |
-
-**Lapisan kontrol DOM — wajib, bukan opsional (keputusan Agent).**
-
-Canvas 2D **hanya untuk menampilkan**. Sebuah `<canvas>` telanjang adalah gambar tanpa label dan tanpa kontrol yang bisa difokus — mustahil memenuhi SC-4 (harus bisa dimainkan penuh dengan keyboard). Karena itu setiap game wajib menyertakan:
-
-- **Kontrol DOM sungguhan** yang bisa difokus: tombol arah, tombol aksi, atau grid dengan *roving tabindex*.
-- **Skor & status diumumkan** lewat `aria-live="polite"` (bukan hanya digambar di kanvas).
-- **Alternatif teks** untuk kanvas (`role="img"` + deskripsi status papan).
-- **Tombol Mulai / Pause / Ulang** yang nyata, bisa dijangkau Tab.
-- `Esc` atau `P` untuk pause dari mana pun.
-
-Ketentuan teknis bersama:
-
-- Target **60 fps**; gunakan `requestAnimationFrame` dengan **delta time**, bukan hitungan frame.
-- **Pause otomatis** saat tab kehilangan fokus atau game keluar dari layar.
-- Ukuran kanvas mengikuti **device pixel ratio** agar tajam di layar Retina.
-- Tidak ada audio yang berbunyi otomatis; efek suara default **mati**, dengan sakelar.
-- Anggaran muat: **< 40 KB terkompresi per game**.
-- Beranda hanya memuat **satu** game unggulan; dua game lain dimuat saat pertama kali dipilih (agar AC "< 1,5 s" tetap terpenuhi).
-
-### 4.6 Penyimpanan Lokal
-
-Kunci `localStorage` dengan namespace `gamein:`:
-
-| Kunci | Isi |
-|---|---|
-| `gamein:scores:v1` | `{ snake: 120, breakout: 45, memory: { score, moves, ms } }` |
-| `gamein:settings:v1` | `{ sound: false, contrast: "normal" \| "high", reducedMotion: false }` |
-| `gamein:theme` | `"light" \| "dark" \| "system"` |
-| `gamein:lang` | `"id" \| "en"` |
-
-- Semua akses dibungkus `try/catch`; bila gagal, situs tetap berfungsi penuh tanpa menyimpan.
-- Versi disertakan (`v1`) agar perubahan skema di masa depan tidak merusak data lama.
-
-### 4.7 Aksesibilitas
-
-- Target **WCAG 2.2 AA**, dengan Lighthouse Accessibility = 100 (SC-4).
-- Kontras teks minimal 4.5:1; fokus terlihat jelas dan tidak pernah dihilangkan tanpa pengganti.
-- Mini-game menyediakan **mode kontras tinggi** dan **mode tanpa getar/kilat**.
-- Semua kontrol dapat dioperasikan keyboard; urutan tab logis; tersedia tautan "lewati ke konten".
-- `prefers-reduced-motion` dihormati di seluruh situs dan game.
-
-### 4.8 Kinerja
-
-| Metrik | Anggaran |
-|---|---|
-| HTML halaman katalog (sebelum data) | < 30 KB terkompresi |
-| JS halaman katalog | < 60 KB terkompresi |
-| JS halaman detail game | < 15 KB terkompresi |
-| Payload mini-game | < 40 KB terkompresi per game |
-| LCP di 4G lambat | < 2,5 s |
-| CLS | < 0,05 |
-| Total aset gambar | ±15 MB (dimuat bertahap) |
-
-- Cover dimuat *lazy* dengan `width`/`height` eksplisit untuk mencegah layout shift.
-- Daftar 1.496 kartu **tidak dirender sekaligus** — gunakan pemuatan bertahap/paginasi.
-
-### 4.9 Keamanan & Privasi
-
-- **Tidak ada data pribadi yang dikumpulkan.** Tidak ada analytics, cookie pelacak, atau form yang mengirim data ke mana pun.
-- Tanpa backend berarti tidak ada permukaan serangan server. Risiko utama hanya **XSS dari konten** — karena itu konten editorial disimpan sebagai file, bukan HTML mentah yang di-`innerHTML`.
-- Halaman `/kontak` tidak mengirim data: hanya menampilkan alamat kontak.
-- Bila kelak ditambah analitik, wajib memakai yang bebas cookie dan diungkapkan di `/tentang`.
-
-### 4.10 Dua Bahasa
-
-- Rute: `/id/...` (default) dan `/en/...`.
-- Semua string antarmuka lewat berkas terjemahan; **tidak ada teks keras di dalam komponen**.
-- Konten editorial (30 review + 12 artikel) tersedia di kedua bahasa sebagai berkas terpisah.
-- Data katalog (nama game, genre, platform) **tidak** diterjemahkan — nama judul game memang tidak diterjemahkan; istilah genre dipetakan ke label terlokalisasi.
-
----
+- Validator schema dan uniqueness.
+- Test search, filter, query serialization, dan slug.
+- Browser test untuk beranda, katalog, filter, detail, locale, dan empty state.
+- Keyboard pass untuk semua kontrol utama.
+- Pemeriksaan responsive pada 360 px, 768 px, 1280 px, dan 1920 px.
+- Performance measurement pada page types yang disepakati.
+- Pemeriksaan tidak ada request runtime ke endpoint yang tidak diizinkan.
 
 ## 5. Risks & Roadmap
 
-### 5.1 Roadmap Bertahap
+### 5.1 Phased Rollout
 
-| Fase | Isi | Definisi selesai |
-|---|---|---|
-| **MVP** | Kerangka situs, sistem desain, 3 mini-game, katalog + detail (deskripsi diperkaya multi-sumber), filter & pencarian, muat-lebih-banyak, `/tentang`, dua bahasa (string antarmuka), mode gelap utama + terang sederhana | SC-2, SC-5, SC-6, SC-7 lulus; **SC-8 sebatas string antarmuka**; SC-1 disetujui untuk halaman Beranda, Katalog, Detail, Arcade |
-| **v1.1** | **30 review + 12 artikel lengkap (dua bahasa)**, halaman koleksi/tema, mode kontras tinggi penuh | SC-1 lulus untuk seluruh situs; SC-3 & SC-4 tercapai di semua tipe halaman; **SC-8 lengkap** |
-| **v2.0** | Penambahan mini-game ke-4+, optimasi aset lanjutan, kurasi lanjutan | Ditentukan setelah v1.1 dinilai |
-
-**Diputuskan:** konten editorial masuk **v1.1**, bukan MVP. Alasannya: menulis 30 review + 12 artikel di dua bahasa sebelum sistem desain tervalidasi berisiko menghasilkan tulisan yang harus dirombak. Urutan ini juga menjaga MVP tetap fokus pada bagian paling berisiko teknis.
-
-**Catatan:** di MVP, rute `/review` dan `/artikel` **tetap ada** dengan *empty state* yang jujur ("review sedang disiapkan"), bukan halaman 404 — agar struktur navigasi sudah terbukti sejak awal.
-
-**Urutan pengerjaan yang saya usulkan:** sistem desain dulu → mini-game (paling berisiko teknis) → katalog → konten editorial. Alasannya: mini-game adalah bagian yang paling mungkin memaksa perubahan sistem desain, jadi lebih baik ditemukan lebih awal.
-
-### 5.2 Risiko Teknis
-
-| Risiko | Dampak | Kemungkinan | Mitigasi |
+| Fase | Tujuan | Isi | Exit criteria |
 |---|---|---|---|
-| **Grid campuran (artwork asli + cover buatan) terlihat tidak konsisten** | Tinggi — langsung menyerang SC-1 | Tinggi | Bingkai & perlakuan seragam; cover prosedural bergaya cartridge yang sengaja; review visual lebih awal di Pen; sakelar untuk menjadikan seluruh cover prosedural |
-| **Risiko hak cipta artwork Steam** | Sedang–tinggi bila situs menjadi publik | Sedang | Diungkap di `/tentang`; satu tombol konfigurasi untuk beralih ke 100% cover prosedural |
-| **Kesalahan atribusi studio dari Wikidata** | Sedang — kredibilitas | Sudah terbukti ada | Catatan jujur di `/tentang`; ruang untuk koreksi manual per entri |
-| **Waktu build membengkak** (±3.100 halaman × 2 bahasa) | Sedang — memperlambat iterasi | Sedang | Ukur waktu build sejak awal; bila > 5 menit, pisahkan bahasa atau render katalog on-demand |
-| **Pemuatan 1.496 kartu membuat HP lemot** | Sedang | Sedang | Pemuatan bertahap, `content-visibility`, gambar lazy dengan dimensi eksplisit |
-| **Kontrol touch terasa tidak pas di HP** | Sedang | Sedang | Uji langsung di perangkat; area sentuh ≥ 44 px; uji Playwright untuk jalur keyboard |
-| **Mini-game terasa seperti demo teknis** | Sedang — menyerang anti-goal | Sedang | Polesan umpan balik (getar, partikel, perayaan rekor) + kurva kesulitan, bukan hanya mekanik dasar |
+| Phase 0: Product and data foundation | Menghilangkan ketidakpastian sebelum UI besar | Kontrak data, validator, pipeline satu perintah, provenance, dan pemilihan 21 record yang mewakili variasi dataset | Schema dan pipeline dapat dijalankan ulang; 21 record memiliki sumber dan manifest yang valid |
+| Catalog MVP | Membuktikan poros produk pada scope terkendali | Beranda dasar, katalog internal 21 record, search, filter, detail, locale UI, tentang/sumber, dan cover procedural | SC-1 sampai SC-4 dan SC-6 tercapai pada page types yang disepakati |
+| Catalog v1 | Menyiapkan release publik pertama | Dataset 1.496 record, asset pipeline, optimasi image, URL dan SEO, detail yang kaya | Dataset penuh lolos validator; asset manifest lengkap; baseline performance tercapai; keputusan lisensi publik tersedia |
+| Main v1 | Menambahkan lapisan rekreasi | Mini-game pertama lalu game kedua dan ketiga setelah quality gate | Setiap mini-game lolos kontrol, state, performance, dan accessibility |
+| Baca v1 | Menambahkan konteks editorial | Review dan artikel terkurasi yang terhubung ke katalog, dirilis bertahap sampai target kurasi tercapai | Setiap tulisan memiliki sumber, status editorial, locale, dan link valid |
 
-### 5.3 Keputusan yang Sudah Dikunci
+Urutan ini mempertahankan ide tiga pilar tanpa memaksa tiga produk selesai bersamaan.
 
-| # | Keputusan | Nilai |
+### 5.2 Technical and Product Risks
+
+| Risiko | Dampak | Mitigasi |
 |---|---|---|
-| D1 | Perkaya deskripsi game | **Ya, multi-sumber**: idwiki (42%) → enwiki (99%) → Wikidata → tulisan sendiri. Steam hanya jadi rujukan tulis, tidak disalin |
-| D2 | Konten editorial di MVP? | **Tidak** — masuk v1.1. Rute `/review` & `/artikel` tetap ada dengan empty state |
-| D3 | Bentuk daftar katalog | **"Muat lebih banyak"**, 48 per batch, nomor batch di URL (`?page=`) |
-| D4 | Bentuk URL bahasa | **Selalu berprefiks** `/id/` dan `/en/`; `/` → `/id/` |
-| D5 | Mode terang | **Gelap utama + terang sederhana** (bukan dua desain penuh) |
-| D6 | Jumlah mini-game MVP | **3** (Snake, Breakout, Memory). Game ke-4 dievaluasi setelah MVP |
-| D7 | Halaman koleksi/tema | **v1.1**, bukan MVP |
-| D8 | Pencarian toleran salah ketik | **Dibatalkan** — diganti pencocokan substring yang mengabaikan diakritik |
-| D9 | Aksesibilitas mini-game | **Canvas untuk tampilan saja + lapisan kontrol DOM wajib** |
-| D10 | Filter tema kosong (65% katalog) | Tambah opsi eksplisit **"Tema tidak tercatat"** |
+| Scope tiga pilar membesar | Iterasi lambat dan kualitas tidak merata | Katalog menjadi quality gate; Main dan Baca masuk setelah jalur utama stabil |
+| Dataset berubah tetapi route dan asset tidak ikut berubah | Link mati dan cover salah | Validator, manifest, checksum, dan build assertion |
+| Data Wikidata tidak lengkap atau salah | Detail kehilangan kredibilitas | Provenance, empty state jujur, dan jalur koreksi manual |
+| Atribusi Wikipedia tidak sesuai kebutuhan lisensi | Risiko publikasi | Tetapkan kebijakan legal dan attribution template sebelum enrichment massal |
+| Artwork Steam tidak dapat dipakai secara aman | Risiko hak cipta dan perubahan CDN | Mode procedural-only dan manifest source/license |
+| Ribuan halaman membuat build lambat | Feedback loop buruk | Ukur sejak Phase 0; optimasi atau ubah strategi bila melewati budget TBD |
+| Terjemahan bilingual menggandakan pekerjaan | Konten tidak sinkron | UI bilingual lebih dahulu; editorial bilingual hanya setelah proses review siap |
 
-### 5.4 Pertanyaan Terbuka (TBD)
+### 5.3 Open Decisions
 
-Hanya tiga hal tersisa — semuanya **tidak menghalangi** mulainya tahap desain:
+Keputusan berikut masih perlu persetujuan pemilik sebelum implementasi terkait dimulai:
 
-| # | Pertanyaan | Perlu dijawab sebelum |
-|---|---|---|
-| **T1** | **Nama domain / target deploy?** (GitHub Pages, Netlify, Vercel, atau lokal saja) | Deploy pertama |
-| **T2** | **Lisensi project?** (MIT, CC-BY, atau tanpa lisensi) | Publikasi |
-| **T3** | **Deskripsi hasil perkaya Wikipedia**: tampilkan apa adanya, atau aku parafrase ulang agar lebih bebas? | Saat pipeline deskripsi dibangun |
+1. Provider static hosting final: Netlify atau Vercel.
+2. Lisensi source code dan aturan lisensi dataset turunan.
+3. Apakah artwork Steam boleh ditambahkan setelah legal review, atau release publik tetap procedural-only.
+4. Skala final dan urutan bahasa untuk editorial.
 
-### 5.5 Keputusan yang Saya Ambil Setelah Builder Check **(keputusan Agent)**
+Keputusan yang sudah diambil untuk draft ini dan tidak lagi menjadi open decision:
 
-Sebuah reviewer segar memeriksa PRD ini terhadap data dan folder project yang nyata. Ia menemukan 8 masalah. Berikut yang saya putuskan sendiri — bukan sesuatu yang kamu setujui:
+- Catalog MVP adalah validasi internal dengan 21 record; release publik pertama menunggu Catalog v1 dengan 1.496 record.
+- Main dikerjakan setelah katalog stabil dan boleh dirilis satu per satu. Target awal tetap Snake, Breakout, dan Memory Match.
+- Review dan artikel memakai satu route family `/baca`.
+- UI ID dan EN wajib pada Catalog MVP; deskripsi katalog menggunakan bahasa sumber atau fallback yang diberi label.
+- Wikipedia dipakai sebagai sumber riset untuk tulisan ulang, bukan sebagai teks yang disalin langsung.
+- Procedural cover adalah default release publik. Artwork Steam hanya dipertimbangkan setelah legal review dan manifest sumber selesai.
+- Baseline performa ditetapkan setelah vertical slice diukur pada target deployment.
+- Lisensi source code dan dataset turunan wajib diputuskan sebelum release publik.
 
-| Temuan reviewer | Keputusan saya |
-|---|---|
-| 5 slug tidak unik → SC-2 tidak tercapai | **Diperbaiki di data**, bukan di PRD. QID ditambahkan pada tabrakan → 1.496/1.496 unik, dijaga assertion. Semua game dipertahankan, tidak ada yang dibuang |
-| Genre & tema tumpang tindih di 88 game | **Diperbaiki di data** → 0 |
-| Contoh JSON di PRD salah (Q37123 `themes` bukan `["Sci-Fi"]`, `slug` tidak seperti tertulis) | **Diperbaiki** di bagian 4.3 |
-| Klaim "game pra-2003 tidak punya Steam" salah (134 di antaranya punya) | **Diperbaiki** di bagian 4.4 |
-| 4 field bisa **tidak ada key-nya sama sekali** (`steamAppId`, `series`, dll.) | **Ditambahkan peringatan eksplisit** di 4.3: tipe opsional, wajib penjagaan sebelum akses |
-| Filter tema kosong untuk 65% katalog | **Diputuskan:** tambahkan opsi filter eksplisit **"Tema tidak tercatat"** agar 980 game itu tidak hilang diam-diam dari hasil filter |
-| Mini-game berbasis Canvas bertabrakan dengan SC-4 (harus bisa dimainkan penuh dengan keyboard) | **Diputuskan:** Canvas hanya untuk *tampilan*. Setiap game wajib punya **lapisan kontrol DOM sungguhan** (tombol focusable / grid roving-tabindex) + `aria-live` untuk skor. Aksesibilitas tidak dinegosiasikan. **Bagian 4.1 dan 4.5 saya perbarui** sesuai ini |
-| Pencarian judul "toleran salah ketik" tidak bisa dilakukan Pagefind | **Diputuskan:** batalkan AC "toleran salah ketik" sebagai syarat. Pencarian judul = pencocokan substring yang mengabaikan diakritik & besar-kecil huruf, di sisi klien. Pagefind hanya untuk konten editorial |
-| Aturan & skor mini-game belum cukup rinci untuk dua pembangun menghasilkan game yang sama | **Diputuskan:** angka beku ditulis di 4.5 (ukuran grid, kurva kecepatan, rumus skor) |
-| Rantai skrip riset terputus (nama berkas berbeda-beda, tidak ada yang menghasilkan `data/games.json`) | **Diakui sebagai utang.** `fetch_wikidata.py` → `clean_wikidata.py` → `fix_dataset.py` → `enrich_steam_appid.py`. Perlu dirapikan jadi satu alur bernama argumen sebelum MVP selesai |
-| Tema gelap/terang: kunci `localStorage` untuk suara & kontras tinggi belum ada di tabel 4.6 | **Diputuskan:** tambahkan `gamein:settings:v1 = { sound, contrast, reducedMotion }` |
+### 5.4 Non-Blocking Assumptions for This Draft
 
-**Satu temuan reviewer yang saya tolak** (dengan bukti): ia menyatakan ekstrapolasi aset cover "tidak konsisten" karena 80% × 760 + 16% × 760 ≈ 632, bukan 732. Itu **salah baca**: persentase 80% dan 16% dihitung dari **sampel 80 game**, bukan dari 760. Perhitungan yang benar adalah (64 + 13) / 80 = 96,2%, lalu 760 × 0,9625 = 732. Angka di PRD sudah benar; saya hanya membuat perhitungannya eksplisit di 4.4 agar tidak salah baca lagi.
+- Dataset 1.496 record menjadi basis awal, tetapi jumlah tersebut bukan janji bahwa semua metadata lengkap.
+- Tidak ada akun atau backend pada release awal.
+- Nama `gamein` tetap digunakan untuk draft ini.
+- Target deployment adalah static hosting Netlify atau Vercel; provider final belum dipilih.
+- Desain visual belum dikunci karena `DESIGN.md` dan `design.pen` sudah dihapus oleh pemilik dan pembahasan desain sengaja dilakukan setelah PRD dan resource stabil.
 
----
+## Appendix A: Current Evidence and Resource Readiness
 
-## Lampiran A — Aset Riset yang Sudah Ada di Project
+### A.1 Yang sudah terverifikasi
 
-| Berkas | Isi |
-|---|---|
-| `data/games.json` | 1.496 game bersih (CC0), termasuk `steamAppId`, slug unik |
-| `research/fetch_wikidata.py` | Pengambil data dari Wikidata SPARQL |
-| `research/clean_wikidata.py` | Pembersih: resolve label, pisah genre/tema, slug |
-| `research/fix_dataset.py` | Memperbaiki tabrakan slug + tumpang tindih genre/tema (idempoten) |
-| `research/enrich_steam_appid.py` | Menambah `steamAppId` ke dataset |
-| `research/probe_wikipedia.py` | Uji kelayakan pengayaan deskripsi dari Wikipedia |
-| `research/probe_sources.py` | Mengukur cakupan semua sumber deskripsi (sampel 120 game) |
-| `research/_probe_report.md` | Bukti hasil uji Wikipedia (7/8 berhasil) |
-| `research/_sources_report.md` | Bukti cakupan: enwiki 99%, idwiki 42%, Steam 100% dari game Steam |
+- `data/games.json` berisi 1.496 record.
+- 1.496 slug unik.
+- Rentang tahun saat ini 1952 sampai 2026.
+- 760 record memiliki `steamAppId`.
+- Coverage report Wikipedia tersedia untuk sampel 120 record.
+- Probe ringkasan Wikipedia mengembalikan 7 dari 8 sampel.
+- Script riset tersedia untuk fetch, clean, fix, enrichment, dan probe.
+- Graphify menghasilkan `graphify-out/GRAPH_REPORT.md`, `graph.json`, dan `graph.html`, tetapi semantic extraction untuk tiga dokumen gagal karena response model kosong. Graph tersebut hanya menjadi referensi parsial.
 
-Script ini bisa dijalankan ulang kapan pun untuk memperbarui atau memperluas katalog (menambah jumlah game, menambah field) tanpa riset dari nol.
+### A.2 Yang belum siap atau perlu diperbaiki
 
-> **Utang teknis yang diakui:** rantai skrip ini **belum rapi**. `fetch_wikidata.py` masih memakai nama berkas bawaan (`wd_games.json`), sedangkan `clean_wikidata.py` masih menulis `wd_games_clean.json` dengan nama berkas yang di-hardcode — tidak ada yang langsung menghasilkan `data/games.json` tanpa langkah penyalinan manual. Perlu dirapikan menjadi satu alur dengan argumen path sebelum MVP selesai (lihat 5.4).
+- Tidak ada aplikasi web source code di repository saat ini.
+- Pipeline riset belum memiliki satu entry point yang reproducible.
+- Asset cover dan manifest lisensinya belum ada.
+- Provenance belum menjadi bagian dari schema dataset final; draft v2 menetapkan `sources` per record sebagai target.
+- Angka kualitas deskripsi di PRD lama tidak seluruhnya cocok dengan dataset saat ini dan harus dihasilkan otomatis.
+- Klaim `short_description` Steam 100% dari 760 belum dibuktikan oleh report yang ada; report langsung menguji lima App ID.
+- Graphify sudah menghasilkan graph parsial, tetapi belum cukup lengkap untuk menggantikan audit manual karena tiga dokumen semantic tidak menghasilkan node.
 
-## Lampiran B — Metode Riset & Kejujuran Angka
+### A.3 Gate sebelum workflow build
 
-- Sumber data: **Wikidata Query Service**, kelas "video game" (`Q7889`), diurutkan berdasarkan jumlah sitelink (menunjukkan seberapa terkenal game tersebut), diambil 1.500 teratas.
-- Lisensi: **CC0** (domain publik) — bebas dipakai, termasuk komersial.
-- **Yang gagal dan tidak dipakai:** SteamSpy (`request=all` dibatasi, hanya mengembalikan 100 entri), beberapa URL dataset GitHub (404), dan Wikidata Entity API (kena rate limit). Angka cakupan cover berasal dari **uji sampel nyata 80 + 60 game**, bukan perkiraan.
-- **Keterbatasan pengukuran:** cakupan cover diekstrapolasi dari sampel 80 game. Angka sebenarnya bisa bergeser beberapa persen saat seluruh 760 game diambil.
+Workflow build baru dibahas setelah:
+
+1. PRD v2 disetujui.
+2. Kontrak data dan keputusan lisensi disetujui.
+3. Pipeline dataset dapat dijalankan ulang dari input sampai output untuk vertical slice 21 record.
+4. Resource cover memiliki manifest dan fallback procedural yang jelas.
+5. Page types, locale scope, dan quality gates Catalog MVP disepakati.

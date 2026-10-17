@@ -1,0 +1,669 @@
+[
+  {
+    "id": "Q858294",
+    "name": "Tennis for Two",
+    "description": "1958 sports video game",
+    "genres": [
+      "Sports"
+    ],
+    "platforms": [
+      "Donner Model 30"
+    ],
+    "firstRelease": "1958-10-18",
+    "year": 1958,
+    "themes": [],
+    "slug": "tennis-for-two",
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q858294",
+        "url": "https://www.wikidata.org/wiki/Q858294",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q731466",
+    "name": "OXO",
+    "description": "1952 video game: naughts and crosses simulator",
+    "genres": [
+      "Puzzle"
+    ],
+    "developers": [
+      "Sandy Douglas"
+    ],
+    "publishers": [
+      "University of Cambridge"
+    ],
+    "platforms": [
+      "Electronic Delay Storage Automatic Calculator"
+    ],
+    "firstRelease": "1952-01-01",
+    "year": 1952,
+    "themes": [],
+    "slug": "oxo",
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q731466",
+        "url": "https://www.wikidata.org/wiki/Q731466",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q782919",
+    "name": "Spacewar!",
+    "description": "1962 space combat video game",
+    "genres": [
+      "Shooter",
+      "Simulation"
+    ],
+    "developers": [
+      "Steve Russell"
+    ],
+    "publishers": [
+      "Steve Russell"
+    ],
+    "platforms": [
+      "Microsoft Windows",
+      "mainframe computer",
+      "PDP-1"
+    ],
+    "firstRelease": "1962-01-01",
+    "year": 1962,
+    "themes": [
+      "Sci-Fi"
+    ],
+    "slug": "spacewar",
+    "steamAppId": 480,
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q782919",
+        "url": "https://www.wikidata.org/wiki/Q782919",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q1130125",
+    "name": "Snake",
+    "description": "1978 video game",
+    "genres": [
+      "Action"
+    ],
+    "platforms": [
+      "Linux",
+      "Microsoft Windows",
+      "TRS-80 Model I"
+    ],
+    "firstRelease": "1976-10-01",
+    "year": 1976,
+    "themes": [],
+    "slug": "snake",
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q1130125",
+        "url": "https://www.wikidata.org/wiki/Q1130125",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q748890",
+    "name": "Asteroids",
+    "description": "1979 video game",
+    "genres": [
+      "Shooter"
+    ],
+    "developers": [
+      "Atari, Inc."
+    ],
+    "publishers": [
+      "Atari, Inc."
+    ],
+    "platforms": [
+      "Android",
+      "Microsoft Windows",
+      "Xbox 360",
+      "iOS",
+      "arcade video game machine",
+      "Atari 2600",
+      "MOS Technology 6502",
+      "Atari 7800"
+    ],
+    "series": [
+      "Asteroids"
+    ],
+    "firstRelease": "1979-11-01",
+    "year": 1979,
+    "themes": [
+      "Sci-Fi"
+    ],
+    "slug": "asteroids",
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q748890",
+        "url": "https://www.wikidata.org/wiki/Q748890",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q379904",
+    "name": "Colossal Cave Adventure",
+    "description": "1976 video game",
+    "genres": [
+      "Adventure"
+    ],
+    "developers": [
+      "William Crowther",
+      "Don Woods"
+    ],
+    "platforms": [
+      "Unix-like operating system",
+      "Commodore 64",
+      "mainframe computer",
+      "PDP-10"
+    ],
+    "firstRelease": "1976-01-01",
+    "year": 1976,
+    "themes": [],
+    "slug": "colossal-cave-adventure",
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q379904",
+        "url": "https://www.wikidata.org/wiki/Q379904",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q126194",
+    "name": "Minesweeper",
+    "description": "logic puzzle video game genre",
+    "genres": [
+      "Puzzle"
+    ],
+    "platforms": [
+      "Android",
+      "Linux",
+      "Microsoft Windows",
+      "iOS"
+    ],
+    "firstRelease": "1989-01-01",
+    "year": 1989,
+    "themes": [],
+    "slug": "minesweeper",
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q126194",
+        "url": "https://www.wikidata.org/wiki/Q126194",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q1043534",
+    "name": "Galaga",
+    "description": "1981 video game",
+    "genres": [
+      "Shooter"
+    ],
+    "developers": [
+      "Namco"
+    ],
+    "publishers": [
+      "Midway Games",
+      "Namco"
+    ],
+    "platforms": [
+      "Android",
+      "Microsoft Windows",
+      "iOS",
+      "Commodore 64",
+      "Commodore Amiga",
+      "Famicom Disk System",
+      "Nintendo Entertainment System",
+      "Atari 7800",
+      "MSX",
+      "SG-1000",
+      "Namco Galaga"
+    ],
+    "series": [
+      "Galaxian",
+      "Galaga"
+    ],
+    "firstRelease": "1981-01-01",
+    "year": 1981,
+    "themes": [],
+    "slug": "galaga",
+    "steamAppId": 403430,
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q1043534",
+        "url": "https://www.wikidata.org/wiki/Q1043534",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q856904",
+    "name": "NetHack",
+    "description": "classical roguelike ASCII graphics computer game released in 1987",
+    "genres": [
+      "RPG"
+    ],
+    "platforms": [
+      "Android",
+      "Linux",
+      "Microsoft Windows",
+      "macOS",
+      "Commodore Amiga",
+      "Atari ST",
+      "Classic Mac OS"
+    ],
+    "firstRelease": "1987-07-01",
+    "year": 1987,
+    "themes": [],
+    "slug": "nethack",
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q856904",
+        "url": "https://www.wikidata.org/wiki/Q856904",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q207786",
+    "name": "Tamagotchi",
+    "description": "handheld digital pet",
+    "genres": [],
+    "firstRelease": "1996-11-01",
+    "year": 1996,
+    "themes": [],
+    "slug": "tamagotchi",
+    "developers": [],
+    "publishers": [],
+    "platforms": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q207786",
+        "url": "https://www.wikidata.org/wiki/Q207786",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q908008",
+    "name": "Caesar III",
+    "description": "1998 city-building video game",
+    "genres": [
+      "Simulation"
+    ],
+    "developers": [
+      "Impressions Games"
+    ],
+    "publishers": [
+      "Sierra Entertainment"
+    ],
+    "platforms": [
+      "Microsoft Windows",
+      "Mac operating system",
+      "Classic Mac OS"
+    ],
+    "series": [
+      "Caesar"
+    ],
+    "firstRelease": "1998-01-01",
+    "year": 1998,
+    "themes": [
+      "Historical"
+    ],
+    "slug": "caesar-iii",
+    "steamAppId": 517790,
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q908008",
+        "url": "https://www.wikidata.org/wiki/Q908008",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q1163986",
+    "name": "FlightGear",
+    "description": "free, open source multi-platform flight simulator",
+    "genres": [
+      "Simulation"
+    ],
+    "platforms": [
+      "Linux",
+      "Microsoft Windows",
+      "macOS",
+      "Classic Mac OS"
+    ],
+    "firstRelease": "1997-01-01",
+    "year": 1997,
+    "themes": [],
+    "slug": "flightgear",
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q1163986",
+        "url": "https://www.wikidata.org/wiki/Q1163986",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q1758399",
+    "name": "PlayStation Home",
+    "description": "online social game platform on the PlayStation 3",
+    "platforms": [
+      "PlayStation 3"
+    ],
+    "firstRelease": "2008-12-11",
+    "year": 2008,
+    "themes": [],
+    "genres": [],
+    "slug": "playstation-home",
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q1758399",
+        "url": "https://www.wikidata.org/wiki/Q1758399",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q200864",
+    "name": "Assassin's Creed",
+    "description": "2007 video game",
+    "genres": [
+      "Action-Adventure"
+    ],
+    "developers": [
+      "Ubisoft Montreal"
+    ],
+    "publishers": [
+      "Ubisoft"
+    ],
+    "platforms": [
+      "Microsoft Windows",
+      "PlayStation 3",
+      "Xbox 360"
+    ],
+    "series": [
+      "Assassin's Creed"
+    ],
+    "firstRelease": "2007-11-13",
+    "year": 2007,
+    "themes": [
+      "Historical",
+      "Inclusive"
+    ],
+    "slug": "assassin-s-creed",
+    "steamAppId": 15100,
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q200864",
+        "url": "https://www.wikidata.org/wiki/Q200864",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q911827",
+    "name": "SuperTux",
+    "description": "free and open-source two-dimensional platform game published under the GNU General Public License",
+    "genres": [
+      "Platformer"
+    ],
+    "platforms": [
+      "Linux",
+      "Microsoft Windows",
+      "macOS"
+    ],
+    "firstRelease": "2004-05-11",
+    "year": 2004,
+    "themes": [],
+    "slug": "supertux",
+    "steamAppId": 1572920,
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q911827",
+        "url": "https://www.wikidata.org/wiki/Q911827",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q29564198",
+    "name": "Mobile Legends: Bang Bang",
+    "description": "2016 multiplayer online battle arena mobile game",
+    "genres": [],
+    "publishers": [
+      "Moonton",
+      "Elex"
+    ],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "firstRelease": "2016-07-14",
+    "year": 2016,
+    "themes": [],
+    "slug": "mobile-legends-bang-bang",
+    "developers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q29564198",
+        "url": "https://www.wikidata.org/wiki/Q29564198",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q650023",
+    "name": "Alien Swarm",
+    "description": "2010 video game",
+    "genres": [
+      "Shooter"
+    ],
+    "developers": [
+      "Valve Corporation"
+    ],
+    "publishers": [
+      "Valve Corporation"
+    ],
+    "platforms": [
+      "Microsoft Windows"
+    ],
+    "series": [
+      "Alien Swarm"
+    ],
+    "firstRelease": "2010-07-19",
+    "year": 2010,
+    "themes": [
+      "Sci-Fi"
+    ],
+    "slug": "alien-swarm",
+    "steamAppId": 630,
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q650023",
+        "url": "https://www.wikidata.org/wiki/Q650023",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q13576160",
+    "name": "GeoGuessr",
+    "description": "2013 geographic discovery video game",
+    "genres": [],
+    "platforms": [
+      "Microsoft Windows",
+      "web browser"
+    ],
+    "firstRelease": "2013-05-09",
+    "year": 2013,
+    "themes": [],
+    "slug": "geoguessr",
+    "steamAppId": 3478870,
+    "developers": [],
+    "publishers": [],
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q13576160",
+        "url": "https://www.wikidata.org/wiki/Q13576160",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q110367996",
+    "name": "Wordle",
+    "description": "web-based word logic game",
+    "genres": [],
+    "developers": [
+      "Josh Wardle"
+    ],
+    "publishers": [
+      "The New York Times"
+    ],
+    "platforms": [
+      "web browser"
+    ],
+    "firstRelease": "2021-10-01",
+    "year": 2021,
+    "themes": [],
+    "slug": "wordle",
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q110367996",
+        "url": "https://www.wikidata.org/wiki/Q110367996",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q71701894",
+    "name": "Crusader Kings III",
+    "description": "2020 video game developed by Paradox Development Studio",
+    "genres": [
+      "Strategy",
+      "RPG"
+    ],
+    "developers": [
+      "Development Studio",
+      "Lab42"
+    ],
+    "publishers": [
+      "Paradox Interactive"
+    ],
+    "platforms": [
+      "Linux",
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 5",
+      "Xbox Series X and Series S"
+    ],
+    "series": [
+      "Crusader Kings"
+    ],
+    "firstRelease": "2020-09-01",
+    "year": 2020,
+    "themes": [
+      "Military"
+    ],
+    "slug": "crusader-kings-iii",
+    "steamAppId": 1158310,
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q71701894",
+        "url": "https://www.wikidata.org/wiki/Q71701894",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  },
+  {
+    "id": "Q104817349",
+    "name": "Naraka: Bladepoint",
+    "description": "2021 video game",
+    "genres": [],
+    "developers": [
+      "24 Entertainment"
+    ],
+    "publishers": [
+      "NetEase Games Montréal"
+    ],
+    "platforms": [
+      "Microsoft Windows",
+      "PlayStation 5",
+      "Xbox Series X and Series S"
+    ],
+    "firstRelease": "2021-08-12",
+    "year": 2021,
+    "themes": [],
+    "slug": "naraka-bladepoint",
+    "steamAppId": 1203220,
+    "series": [],
+    "sources": [
+      {
+        "kind": "wikidata",
+        "id": "Q104817349",
+        "url": "https://www.wikidata.org/wiki/Q104817349",
+        "retrievedAt": "2026-10-17"
+      }
+    ]
+  }
+]

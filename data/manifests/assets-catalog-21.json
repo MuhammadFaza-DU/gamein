@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "phase0.asset-manifest.v1",
+  "strategy": "procedural",
+  "status": "planned",
+  "recordCount": 21,
+  "assetCount": 21,
+  "assets": {
+    "tennis-for-two": {
+      "assetKey": "tennis-for-two",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q858294",
+      "title": "Tennis for Two",
+      "year": 1958,
+      "altTextInput": "Tennis for Two (1958)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "oxo": {
+      "assetKey": "oxo",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q731466",
+      "title": "OXO",
+      "year": 1952,
+      "altTextInput": "OXO (1952)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "spacewar": {
+      "assetKey": "spacewar",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q782919",
+      "title": "Spacewar!",
+      "year": 1962,
+      "altTextInput": "Spacewar! (1962)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "snake": {
+      "assetKey": "snake",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q1130125",
+      "title": "Snake",
+      "year": 1976,
+      "altTextInput": "Snake (1976)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "asteroids": {
+      "assetKey": "asteroids",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q748890",
+      "title": "Asteroids",
+      "year": 1979,
+      "altTextInput": "Asteroids (1979)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "colossal-cave-adventure": {
+      "assetKey": "colossal-cave-adventure",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q379904",
+      "title": "Colossal Cave Adventure",
+      "year": 1976,
+      "altTextInput": "Colossal Cave Adventure (1976)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "minesweeper": {
+      "assetKey": "minesweeper",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q126194",
+      "title": "Minesweeper",
+      "year": 1989,
+      "altTextInput": "Minesweeper (1989)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "galaga": {
+      "assetKey": "galaga",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q1043534",
+      "title": "Galaga",
+      "year": 1981,
+      "altTextInput": "Galaga (1981)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "nethack": {
+      "assetKey": "nethack",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q856904",
+      "title": "NetHack",
+      "year": 1987,
+      "altTextInput": "NetHack (1987)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "tamagotchi": {
+      "assetKey": "tamagotchi",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q207786",
+      "title": "Tamagotchi",
+      "year": 1996,
+      "altTextInput": "Tamagotchi (1996)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "caesar-iii": {
+      "assetKey": "caesar-iii",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q908008",
+      "title": "Caesar III",
+      "year": 1998,
+      "altTextInput": "Caesar III (1998)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "flightgear": {
+      "assetKey": "flightgear",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q1163986",
+      "title": "FlightGear",
+      "year": 1997,
+      "altTextInput": "FlightGear (1997)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "playstation-home": {
+      "assetKey": "playstation-home",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q1758399",
+      "title": "PlayStation Home",
+      "year": 2008,
+      "altTextInput": "PlayStation Home (2008)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "assassin-s-creed": {
+      "assetKey": "assassin-s-creed",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q200864",
+      "title": "Assassin's Creed",
+      "year": 2007,
+      "altTextInput": "Assassin's Creed (2007)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "supertux": {
+      "assetKey": "supertux",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q911827",
+      "title": "SuperTux",
+      "year": 2004,
+      "altTextInput": "SuperTux (2004)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "mobile-legends-bang-bang": {
+      "assetKey": "mobile-legends-bang-bang",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q29564198",
+      "title": "Mobile Legends: Bang Bang",
+      "year": 2016,
+      "altTextInput": "Mobile Legends: Bang Bang (2016)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "alien-swarm": {
+      "assetKey": "alien-swarm",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q650023",
+      "title": "Alien Swarm",
+      "year": 2010,
+      "altTextInput": "Alien Swarm (2010)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "geoguessr": {
+      "assetKey": "geoguessr",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q13576160",
+      "title": "GeoGuessr",
+      "year": 2013,
+      "altTextInput": "GeoGuessr (2013)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "wordle": {
+      "assetKey": "wordle",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q110367996",
+      "title": "Wordle",
+      "year": 2021,
+      "altTextInput": "Wordle (2021)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "crusader-kings-iii": {
+      "assetKey": "crusader-kings-iii",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q71701894",
+      "title": "Crusader Kings III",
+      "year": 2020,
+      "altTextInput": "Crusader Kings III (2020)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    },
+    "naraka-bladepoint": {
+      "assetKey": "naraka-bladepoint",
+      "strategy": "procedural",
+      "status": "planned",
+      "sourceRecordId": "Q104817349",
+      "title": "Naraka: Bladepoint",
+      "year": 2021,
+      "altTextInput": "Naraka: Bladepoint (2021)",
+      "composition": "open-for-design-system-definition",
+      "sourceDependencies": [
+        "catalog record title",
+        "catalog record year"
+      ]
+    }
+  },
+  "honestyNote": "Entries describe planned assets only. No generated image file is claimed or referenced in Phase 0."
+}
