@@ -1,0 +1,236 @@
+{
+  "note": "Thumbnail lokal untuk canvas. Tidak untuk didistribusikan. Lisensi belum diverifikasi.",
+  "records": [
+    {
+      "slug": "tennis-for-two",
+      "name": "Tennis for Two",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Tennis_For_Two_on_a_DuMont_Lab_Oscilloscope_Type_304-A.jpg/960px-Tennis_For_Two_on_a_DuMont_Lab_Oscilloscope_Type_304-A.jpg",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Tennis_For_Two_on_a_DuMont_Lab_Oscilloscope_Type_304-A.jpg",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/tennis-for-two.jpg",
+      "status": "ok",
+      "bytes": 113565
+    },
+    {
+      "slug": "oxo",
+      "name": "OXO",
+      "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/5/59/OXO_emulated_screenshot.png/960px-OXO_emulated_screenshot.png",
+      "source": "English Wikipedia",
+      "page": "https://en.wikipedia.org/wiki/File:OXO_emulated_screenshot.png",
+      "license": "Non-free screenshot; fair use; verify before production",
+      "local": "design/images/oxo.png",
+      "status": "ok",
+      "bytes": 114989
+    },
+    {
+      "slug": "spacewar",
+      "name": "Spacewar!",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Spacewar%21-PDP-1-20070512.jpg/960px-Spacewar%21-PDP-1-20070512.jpg",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Spacewar!-PDP-1-20070512.jpg",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/spacewar.jpg",
+      "status": "ok",
+      "bytes": 127023
+    },
+    {
+      "slug": "snake",
+      "name": "Snake",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/MEMPTR_Snake.png",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:MEMPTR_Snake.png",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/snake.png",
+      "status": "ok",
+      "bytes": 738
+    },
+    {
+      "slug": "asteroids",
+      "name": "Asteroids",
+      "url": "https://upload.wikimedia.org/wikipedia/en/8/81/Asteroids-arcadegame.jpg",
+      "source": "English Wikipedia",
+      "page": "https://en.wikipedia.org/wiki/File:Asteroids-arcadegame.jpg",
+      "license": "Non-free screenshot; fair use; verify before production",
+      "local": "design/images/asteroids.jpg",
+      "status": "ok",
+      "bytes": 33781
+    },
+    {
+      "slug": "colossal-cave-adventure",
+      "name": "Colossal Cave Adventure",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/ADVENT_--_Crowther_Woods.png/960px-ADVENT_--_Crowther_Woods.png",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:ADVENT_--_Crowther_Woods.png",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/colossal-cave-adventure.png",
+      "status": "ok",
+      "bytes": 272272
+    },
+    {
+      "slug": "minesweeper",
+      "name": "Minesweeper",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Kmines_Expert_Game_with_Numbers_1-8.png/960px-Kmines_Expert_Game_with_Numbers_1-8.png",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Kmines_Expert_Game_with_Numbers_1-8.png",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/minesweeper.png",
+      "status": "ok",
+      "bytes": 360124
+    },
+    {
+      "slug": "galaga",
+      "name": "Galaga",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/403430/header.jpg",
+      "source": "Steam CDN",
+      "page": "https://store.steampowered.com/app/403430/",
+      "license": "Official store header; verify Steam usage terms",
+      "local": "design/images/galaga.jpg",
+      "status": "ok",
+      "bytes": 53665
+    },
+    {
+      "slug": "nethack",
+      "name": "NetHack",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/NetHack.png/960px-NetHack.png",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:NetHack.png",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/nethack.png",
+      "status": "ok",
+      "bytes": 92569
+    },
+    {
+      "slug": "tamagotchi",
+      "name": "Tamagotchi",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Tamagotchi_0124_ubt.jpeg/960px-Tamagotchi_0124_ubt.jpeg",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Tamagotchi_0124_ubt.jpeg",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/tamagotchi.jpeg",
+      "status": "ok",
+      "bytes": 88922
+    },
+    {
+      "slug": "caesar-iii",
+      "name": "Caesar III",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/517790/header.jpg",
+      "source": "Steam CDN",
+      "page": "https://store.steampowered.com/app/517790/",
+      "license": "Official store header; verify Steam usage terms",
+      "local": "design/images/caesar-iii.jpg",
+      "status": "ok",
+      "bytes": 33980
+    },
+    {
+      "slug": "flightgear",
+      "name": "FlightGear",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/FlightGear_Screenshot.jpg/960px-FlightGear_Screenshot.jpg",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:FlightGear_Screenshot.jpg",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/flightgear.jpg",
+      "status": "ok",
+      "bytes": 143339
+    },
+    {
+      "slug": "playstation-home",
+      "name": "PlayStation Home",
+      "url": "https://upload.wikimedia.org/wikipedia/en/e/ec/PlayStation_Home_Logo.png",
+      "source": "English Wikipedia",
+      "page": "https://en.wikipedia.org/wiki/File:PlayStation_Home_Logo.png",
+      "license": "Non-free logo; fair use; verify before production",
+      "local": "design/images/playstation-home.png",
+      "status": "ok",
+      "bytes": 32941
+    },
+    {
+      "slug": "assassins-creed",
+      "name": "Assassin's Creed",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/15100/header.jpg",
+      "source": "Steam CDN",
+      "page": "https://store.steampowered.com/app/15100/",
+      "license": "Official store header; verify Steam usage terms",
+      "local": "design/images/assassins-creed.jpg",
+      "status": "ok",
+      "bytes": 23237
+    },
+    {
+      "slug": "supertux",
+      "name": "SuperTux",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/1572920/header.jpg",
+      "source": "Steam CDN",
+      "page": "https://store.steampowered.com/app/1572920/",
+      "license": "Official store header; verify Steam usage terms",
+      "local": "design/images/supertux.jpg",
+      "status": "ok",
+      "bytes": 46462
+    },
+    {
+      "slug": "mobile-legends",
+      "name": "Mobile Legends: Bang Bang",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/MobileIsLegends.png",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:MobileIsLegends.png",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/mobile-legends.png",
+      "status": "ok",
+      "bytes": 45745
+    },
+    {
+      "slug": "alien-swarm",
+      "name": "Alien Swarm",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/630/header.jpg",
+      "source": "Steam CDN",
+      "page": "https://store.steampowered.com/app/630/",
+      "license": "Official store header; verify Steam usage terms",
+      "local": "design/images/alien-swarm.jpg",
+      "status": "ok",
+      "bytes": 35195
+    },
+    {
+      "slug": "geoguessr",
+      "name": "GeoGuessr",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/GeoGuessr_logo_2025.svg/960px-GeoGuessr_logo_2025.svg.png",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:GeoGuessr_logo_2025.svg",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/geoguessr.png",
+      "status": "ok",
+      "bytes": 32644
+    },
+    {
+      "slug": "wordle",
+      "name": "Wordle",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Wordle_196_example.png",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Wordle_196_example.png",
+      "license": "Wikimedia Commons; verify file license",
+      "local": "design/images/wordle.png",
+      "status": "ok",
+      "bytes": 16632
+    },
+    {
+      "slug": "crusader-kings-iii",
+      "name": "Crusader Kings III",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/1158310/header.jpg",
+      "source": "Steam CDN",
+      "page": "https://store.steampowered.com/app/1158310/",
+      "license": "Official store header; verify Steam usage terms",
+      "local": "design/images/crusader-kings-iii.jpg",
+      "status": "ok",
+      "bytes": 39936
+    },
+    {
+      "slug": "naraka-bladepoint",
+      "name": "Naraka: Bladepoint",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/1203220/header.jpg",
+      "source": "Steam CDN",
+      "page": "https://store.steampowered.com/app/1203220/",
+      "license": "Official store header; verify Steam usage terms",
+      "local": "design/images/naraka-bladepoint.jpg",
+      "status": "ok",
+      "bytes": 43939
+    }
+  ]
+}
