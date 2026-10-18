@@ -1,17 +1,1 @@
-{
-  "0": "Wikidata Catalog Cleaning",
-  "1": "Video Game Catalog Fetch",
-  "2": "Steam App ID Enrichment",
-  "3": "Description Source Coverage",
-  "4": "Wikipedia Description Probe",
-  "5": "Dataset Defect Fixes",
-  "6": "Graphify Wrapper Script",
-  "7": "PRD: gamein",
-  "8": "4. Technical Specifications",
-  "9": "2. User Experience & Functionality",
-  "10": "1. Executive Summary",
-  "11": "2.4 User Stories and Acceptance Criteria",
-  "12": "Probe: deskripsi Wikipedia sebagai pengganti stub Wikidata",
-  "13": "Cakupan sumber deskripsi (sampel acak)",
-  "14": "5. Risks & Roadmap"
-}
+{"0": "index.ts", "1": "run_pipeline.py", "2": "validate_catalog", "3": "[lang]/index.astro", "4": "select_fixture", "5": "catalog.ts", "6": "collections.ts", "7": "snake.ts", "8": "createBreakout", "9": "build_asset_manifest", "10": "package.json", "11": "clean_wikidata.py", "12": "verify_phase0", "13": "filter-url.ts", "14": "engine.ts", "15": "GameCard.astro", "16": "createSnake", "17": "CHECKPOINT.md", "18": "breakout.ts", "19": "Front End Build Plan (Catalog MVP)", "20": "dependencies", "21": "fetch_games", "22": "ProceduralCover.astro", "23": "createMemory", "24": "tokens.test.ts", "25": "vitest", "26": "GameController", "27": "scripts", "28": "tsconfig.json", "29": "devDependencies", "30": "probe_sources.py", "31": "probe_wikipedia.py", "32": "content.config.ts", "33": "NetHack ASCII Dungeon Interface Screenshot", "34": "Spacewar! on DEC PDP-1 Type 30 CRT Display Photo", "35": "Tennis for Two Cathode-Ray Oscillograph Screen Photo", "36": "graphify-wrapper.ps1", "37": "Sources Coverage Report", "38": "__init__.py", "39": "Assassin's Creed Cover Image", "40": "Caesar III Logo Art", "41": "Crusader Kings III Key Art", "42": "FlightGear Flight Simulator Screenshot", "43": "GeoGuessr Logo Graphic", "44": "Mobile Legends Logo Graphic", "45": "Naraka: Bladepoint Season 15 Mirage Promo Art", "46": "EDSAC OXO Noughts and Crosses Simulator Screenshot", "47": "PlayStation Home Icon Logo", "48": "Snake Computer Game Gameplay Screenshot", "49": "SuperTux Title Banner Illustration", "50": "Tamagotchi Digital Pet Handheld Device Photo", "51": "Wordle Grid Puzzle Gameplay Screenshot", "52": "Colossal Cave Adventure", "53": "Galaga", "54": "Minesweeper", "55": "env.d.ts"}

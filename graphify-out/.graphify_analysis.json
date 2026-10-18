@@ -1,112 +1,905 @@
 {
   "communities": {
     "0": [
-      "research_clean_wikidata",
-      "research_clean_wikidata_classify",
-      "research_clean_wikidata_fix",
-      "research_clean_wikidata_rationale_1",
-      "research_clean_wikidata_rationale_133",
-      "research_clean_wikidata_rationale_74",
-      "research_clean_wikidata_resolve_via_sparql",
-      "research_clean_wikidata_slugify"
+      "components",
+      "src_assets_brand_mascot_head",
+      "src_components_catalog_filterbar",
+      "src_components_catalog_filterpanel",
+      "src_components_chrome_footer",
+      "src_components_chrome_footergame",
+      "src_components_chrome_mascotmark",
+      "src_components_chrome_mascotmark_cleaned",
+      "src_components_chrome_mobilebottomnav",
+      "src_components_chrome_mobilebottomnav_browseactive",
+      "src_components_chrome_mobilebottomnav_isactive",
+      "src_components_chrome_mobilebottomnav_items",
+      "src_components_chrome_mobiledrawer",
+      "src_components_chrome_moleculebackdrop",
+      "src_components_chrome_sidebar",
+      "src_components_chrome_sidebaritem",
+      "src_components_chrome_themetoggle",
+      "src_components_chrome_topbar",
+      "src_components_chrome_wordmark",
+      "src_components_game_boardframe",
+      "src_components_game_hud",
+      "src_components_game_overlay",
+      "src_components_game_overlay_keys",
+      "src_components_search_searchoverlay",
+      "src_components_state_errorstate",
+      "src_components_ui_button",
+      "src_components_ui_button_islink",
+      "src_components_ui_button_variants",
+      "src_components_ui_icon",
+      "src_components_ui_icon_string",
+      "src_i18n_en",
+      "src_i18n_en_en",
+      "src_i18n_id",
+      "src_i18n_id_dict",
+      "src_i18n_id_id",
+      "src_i18n_index",
+      "src_i18n_index_dict",
+      "src_i18n_index_dicts",
+      "src_i18n_index_lang",
+      "src_i18n_index_langs",
+      "src_i18n_index_otherlang",
+      "src_i18n_index_t",
+      "src_layouts_baselayout",
+      "src_layouts_publiclayout",
+      "src_layouts_publiclayout_closedrawer",
+      "src_layouts_publiclayout_navitems",
+      "src_layouts_publiclayout_opendrawer",
+      "src_layouts_publiclayout_spysections",
+      "src_lib_catalog_theme_unrecorded",
+      "src_lib_paths",
+      "src_lib_paths_navhref",
+      "src_lib_paths_navkey",
+      "src_lib_paths_segments",
+      "src_lib_paths_switchlangpath",
+      "src_pages_404",
+      "src_pages_lang_404",
+      "src_pages_lang_404_getstaticpaths",
+      "src_pages_lang_arcade_index",
+      "src_pages_lang_arcade_index_getstaticpaths",
+      "src_pages_lang_arcade_slug",
+      "src_pages_lang_arcade_slug_if",
+      "src_pages_lang_arcade_slug_onlevel",
+      "src_pages_lang_arcade_slug_onlives",
+      "src_pages_lang_arcade_slug_onscore",
+      "src_pages_lang_arcade_slug_ontime",
+      "src_pages_lang_katalog_index",
+      "src_pages_lang_katalog_index_getstaticpaths",
+      "src_pages_lang_tentang_index",
+      "src_pages_lang_tentang_index_getstaticpaths",
+      "tests_i18n_test",
+      "tests_i18n_test_anyrecord",
+      "tests_i18n_test_collect",
+      "tests_i18n_test_t2",
+      "tests_i18n_test_walk",
+      "tests_paths_test"
     ],
     "1": [
-      "research_fetch_wikidata",
-      "research_fetch_wikidata_qid",
-      "research_fetch_wikidata_rationale_1",
-      "research_fetch_wikidata_rows",
-      "research_fetch_wikidata_sparql"
+      "research_enrich_steam_appid",
+      "research_enrich_steam_appid_enrich_catalog",
+      "research_enrich_steam_appid_enrich_games",
+      "research_enrich_steam_appid_fetch_steam_ids",
+      "research_enrich_steam_appid_load",
+      "research_enrich_steam_appid_main",
+      "research_enrich_steam_appid_py_any",
+      "research_enrich_steam_appid_py_path",
+      "research_enrich_steam_appid_rationale_1",
+      "research_enrich_steam_appid_sparql",
+      "research_fix_dataset",
+      "research_fix_dataset_fix_dataset",
+      "research_fix_dataset_fix_games",
+      "research_fix_dataset_load",
+      "research_fix_dataset_main",
+      "research_fix_dataset_py_any",
+      "research_fix_dataset_py_path",
+      "research_fix_dataset_rationale_1",
+      "research_run_pipeline",
+      "research_run_pipeline_atomic_write",
+      "research_run_pipeline_check_paths",
+      "research_run_pipeline_inside",
+      "research_run_pipeline_load_records",
+      "research_run_pipeline_main",
+      "research_run_pipeline_pipelinereport",
+      "research_run_pipeline_pipelinereport_is_valid",
+      "research_run_pipeline_pipelinereport_to_dict",
+      "research_run_pipeline_py_any",
+      "research_run_pipeline_py_path",
+      "research_run_pipeline_rationale_1",
+      "research_run_pipeline_rationale_139",
+      "research_run_pipeline_resolved",
+      "research_run_pipeline_run_pipeline",
+      "research_run_pipeline_source_entry",
+      "research_run_pipeline_write_records",
+      "research_tests_test_fixture_selection_fixtureselectiontests_test_cli_default_size_generates_21_records",
+      "research_tests_test_legacy_cli_safety",
+      "research_tests_test_legacy_cli_safety_legacyclisafetytests",
+      "research_tests_test_legacy_cli_safety_legacyclisafetytests_test_default_legacy_invocations_refuse_to_choose_dataset_as_output",
+      "research_tests_test_legacy_cli_safety_legacyclisafetytests_test_explicit_output_path_keeps_legacy_stage_non_destructive",
+      "research_tests_test_legacy_cli_safety_legacyclisafetytests_test_failed_enrichment_preserves_in_place_input_bytes",
+      "research_tests_test_legacy_cli_safety_legacyclisafetytests_test_failed_fix_stage_preserves_in_place_input_bytes",
+      "research_tests_test_pipeline",
+      "research_tests_test_pipeline_pipeline_input",
+      "research_tests_test_pipeline_pipelinetests",
+      "research_tests_test_pipeline_pipelinetests_test_allow_shrink_explicitly_replaces_scratch_catalog",
+      "research_tests_test_pipeline_pipelinetests_test_clean_stage_preserves_existing_theme_values_and_classifies_raw_genres",
+      "research_tests_test_pipeline_pipelinetests_test_cli_works_from_a_different_working_directory",
+      "research_tests_test_pipeline_pipelinetests_test_existing_stages_accept_explicit_input_and_output_paths",
+      "research_tests_test_pipeline_pipelinetests_test_failed_pipeline_preserves_existing_output_bytes",
+      "research_tests_test_pipeline_pipelinetests_test_input_output_and_stage_aliases_are_rejected_before_writes",
+      "research_tests_test_pipeline_pipelinetests_test_pipeline_adds_valid_wikidata_provenance_to_every_record",
+      "research_tests_test_pipeline_pipelinetests_test_same_or_larger_candidate_writes_without_shrink_override",
+      "research_tests_test_pipeline_pipelinetests_test_shorter_valid_candidate_preserves_existing_output_by_default",
+      "research_tests_test_pipeline_py_path",
+      "research_tests_test_pipeline_write_json",
+      "research_tests_test_support",
+      "research_tests_test_support_project_scratch",
+      "research_tests_test_support_py_path",
+      "research_tests_test_support_rationale_1",
+      "research_tests_test_support_subprocess_environment"
     ],
     "2": [
-      "research_enrich_steam_appid",
-      "research_enrich_steam_appid_rationale_1",
-      "research_enrich_steam_appid_sparql"
+      "research_data_contract",
+      "research_data_contract_field_counts",
+      "research_data_contract_is_iso_date",
+      "research_data_contract_normalize_record",
+      "research_data_contract_py_any",
+      "research_data_contract_rationale_1",
+      "research_data_contract_rationale_100",
+      "research_data_contract_rationale_181",
+      "research_data_contract_rationale_35",
+      "research_data_contract_rationale_52",
+      "research_data_contract_valid_source",
+      "research_data_contract_validate_catalog",
+      "research_data_contract_validate_record",
+      "research_data_contract_validationreport",
+      "research_data_contract_validationreport_is_valid",
+      "research_data_contract_validationreport_to_dict",
+      "research_report_phase0",
+      "research_report_phase0_build_phase0_report",
+      "research_report_phase0_format_counts",
+      "research_report_phase0_load_json",
+      "research_report_phase0_main",
+      "research_report_phase0_path",
+      "research_report_phase0_py_any",
+      "research_report_phase0_rationale_1",
+      "research_report_phase0_rationale_71",
+      "research_report_phase0_records",
+      "research_report_phase0_sha256",
+      "research_report_phase0_source_coverage",
+      "research_tests_test_data_contract",
+      "research_tests_test_data_contract_complete_record",
+      "research_tests_test_data_contract_datacontracttests",
+      "research_tests_test_data_contract_datacontracttests_test_catalog_report_exposes_duplicates_and_field_counts",
+      "research_tests_test_data_contract_datacontracttests_test_duplicate_ids_are_rejected_independently_of_slug_duplicates",
+      "research_tests_test_data_contract_datacontracttests_test_duplicate_slugs_are_rejected_independently_of_id_duplicates",
+      "research_tests_test_data_contract_datacontracttests_test_invalid_scalar_values_are_reported",
+      "research_tests_test_data_contract_datacontracttests_test_missing_catalog_arrays_become_empty_lists",
+      "research_tests_test_data_contract_datacontracttests_test_missing_required_fields_are_reported",
+      "research_tests_test_data_contract_datacontracttests_test_non_list_catalog_fields_are_reported",
+      "research_tests_test_data_contract_datacontracttests_test_normalization_keeps_complete_record_semantically_unchanged",
+      "research_tests_test_data_contract_datacontracttests_test_required_sources_reject_missing_locator_and_non_iso_retrieval_date",
+      "research_tests_test_data_contract_datacontracttests_test_steam_app_id_is_optional",
+      "research_tests_test_phase0_report",
+      "research_tests_test_phase0_report_phase0reporttests",
+      "research_tests_test_phase0_report_phase0reporttests_test_report_contains_evidence_and_phase_boundary_statements",
+      "research_tests_test_phase0_report_phase0reporttests_test_report_derives_counts_from_artifacts",
+      "research_tests_test_phase0_report_phase0reporttests_test_report_includes_independent_hash_and_command_evidence",
+      "research_validate_dataset",
+      "research_validate_dataset_format_report",
+      "research_validate_dataset_load_records",
+      "research_validate_dataset_main",
+      "research_validate_dataset_project_path",
+      "research_validate_dataset_py_any",
+      "research_validate_dataset_py_path",
+      "research_validate_dataset_rationale_1",
+      "research_validate_dataset_rationale_28"
     ],
     "3": [
+      "astro_content",
+      "src_components_cards_editorialcard",
+      "src_components_eve_sectionheader",
+      "src_components_state_emptystate",
+      "src_components_state_emptystate_string",
+      "src_components_ui_badge",
+      "src_components_ui_chip",
+      "src_components_ui_chip_classes",
+      "src_components_ui_chip_countclasses",
+      "src_i18n_index_localetag",
+      "src_lib_catalog_getgamebyslug",
+      "src_lib_catalog_getgames",
+      "src_lib_format",
+      "src_lib_format_formatdate",
+      "src_lib_format_formatnumber",
+      "src_lib_thumbnails_thumbsourcefor",
+      "src_pages_lang_baca_index",
+      "src_pages_lang_baca_index_getstaticpaths",
+      "src_pages_lang_baca_slug",
+      "src_pages_lang_baca_slug_getstaticpaths",
+      "src_pages_lang_index",
+      "src_pages_lang_index_getstaticpaths",
+      "src_pages_lang_index_t",
+      "src_pages_lang_katalog_slug",
+      "src_pages_lang_katalog_slug_getstaticpaths"
+    ],
+    "4": [
+      "research_select_fixture",
+      "research_select_fixture_canonical_hash",
+      "research_select_fixture_choose_bucket",
+      "research_select_fixture_coverage",
+      "research_select_fixture_decade",
+      "research_select_fixture_load",
+      "research_select_fixture_main",
+      "research_select_fixture_py_any",
+      "research_select_fixture_py_path",
+      "research_select_fixture_rationale_1",
+      "research_select_fixture_rationale_47",
+      "research_select_fixture_rationale_85",
+      "research_select_fixture_select_fixture",
+      "research_select_fixture_stable_key",
+      "research_select_fixture_write",
+      "research_tests_test_fixture_selection",
+      "research_tests_test_fixture_selection_balanced_records",
+      "research_tests_test_fixture_selection_fixtureselectiontests",
+      "research_tests_test_fixture_selection_fixtureselectiontests_test_actual_dataset_preserves_shortages_and_caps_every_decade",
+      "research_tests_test_fixture_selection_fixtureselectiontests_test_actual_dataset_rejects_request_above_true_input_capacity",
+      "research_tests_test_fixture_selection_fixtureselectiontests_test_input_without_enough_records_for_strata_fails_clearly",
+      "research_tests_test_fixture_selection_fixtureselectiontests_test_same_input_and_selector_version_produce_same_fixture_and_manifest",
+      "research_tests_test_fixture_selection_fixtureselectiontests_test_selection_includes_metadata_variation_when_input_permits",
+      "research_tests_test_fixture_selection_fixtureselectiontests_test_selects_exactly_three_records_per_decade_bucket_when_capacity_allows"
+    ],
+    "5": [
+      "src_lib_catalog",
+      "src_lib_catalog_computefacets",
+      "src_lib_catalog_countvalues",
+      "src_lib_catalog_decadefacet",
+      "src_lib_catalog_decadeof",
+      "src_lib_catalog_detailfield",
+      "src_lib_catalog_detailfieldkey",
+      "src_lib_catalog_empty_filter",
+      "src_lib_catalog_era_decades",
+      "src_lib_catalog_eratokenof",
+      "src_lib_catalog_explainnoresults",
+      "src_lib_catalog_facetvalue",
+      "src_lib_catalog_filtergames",
+      "src_lib_catalog_games",
+      "src_lib_catalog_matchany",
+      "src_lib_catalog_noresultcause",
+      "src_lib_catalog_normalizetext",
+      "src_lib_catalog_searchgames",
+      "src_lib_catalog_sortkey",
+      "src_lib_catalog_sourceref",
+      "src_lib_catalog_visibledetailfields",
+      "tests_catalog_test",
+      "tests_catalog_test_games"
+    ],
+    "6": [
+      "src_components_eve_collectionview",
+      "src_i18n_index_decadelabel",
+      "src_i18n_index_gameslabel",
+      "src_lib_catalog_sortgames",
+      "src_lib_collections",
+      "src_lib_collections_collectionvalue",
+      "src_lib_collections_collectionvalues",
+      "src_lib_collections_dimension",
+      "src_lib_collections_dimensions",
+      "src_lib_collections_gamesforvalue",
+      "src_lib_collections_nextsuggestion",
+      "src_lib_collections_platformlabel",
+      "src_lib_collections_slugifyvalue",
+      "src_lib_collections_sortedgamesforvalue",
+      "src_lib_collections_topvalue",
+      "src_pages_lang_koleksi_dimensi_index",
+      "src_pages_lang_koleksi_dimensi_index_getstaticpaths",
+      "src_pages_lang_koleksi_dimensi_index_lang_dimensi",
+      "src_pages_lang_koleksi_dimensi_nilai",
+      "src_pages_lang_koleksi_dimensi_nilai_getstaticpaths",
+      "src_pages_lang_koleksi_dimensi_nilai_lang_dimensi_nilai"
+    ],
+    "7": [
+      "src_games_breakout_breakout_levels",
+      "src_games_breakout_breakout_lives",
+      "src_games_breakout_breakoutoptions",
+      "src_games_engine_createloop",
+      "src_games_engine_gamehooks",
+      "src_games_engine_gamestatus",
+      "src_games_memory",
+      "src_games_memory_memory_move_delay",
+      "src_games_memory_memory_pairs",
+      "src_games_memory_memoryoptions",
+      "src_games_snake",
+      "src_games_snake_cell",
+      "src_games_snake_drawroundedrect",
+      "src_games_snake_snake_food_per_level",
+      "src_games_snake_snake_grid",
+      "src_games_snake_snake_start_segments",
+      "src_games_snake_snakelevel",
+      "src_games_snake_snakeoptions",
+      "src_games_snake_snakescore",
+      "tests_games_test"
+    ],
+    "8": [
+      "src_games_breakout_breakoutballspeed",
+      "src_games_breakout_breakoutbrickpoints",
+      "src_games_breakout_breakoutclearbonus",
+      "src_games_breakout_createbreakout",
+      "src_games_breakout_createbreakout_advanceball",
+      "src_games_breakout_createbreakout_attachball",
+      "src_games_breakout_createbreakout_buildbricks",
+      "src_games_breakout_createbreakout_launchball",
+      "src_games_breakout_createbreakout_movepaddle",
+      "src_games_breakout_createbreakout_onblur",
+      "src_games_breakout_createbreakout_onkeyup",
+      "src_games_breakout_createbreakout_onpointermove",
+      "src_games_breakout_createbreakout_resetstate",
+      "src_games_breakout_createbreakout_setstatus",
+      "src_games_breakout_createbreakout_update",
+      "src_games_engine_clamp",
+      "src_games_engine_readpalette",
+      "src_games_engine_watchtheme"
+    ],
+    "9": [
+      "research_build_asset_manifest",
+      "research_build_asset_manifest_asset_key",
+      "research_build_asset_manifest_build_asset_manifest",
+      "research_build_asset_manifest_load",
+      "research_build_asset_manifest_main",
+      "research_build_asset_manifest_py_any",
+      "research_build_asset_manifest_py_path",
+      "research_build_asset_manifest_rationale_1",
+      "research_build_asset_manifest_rationale_28",
+      "research_tests_test_asset_manifest",
+      "research_tests_test_asset_manifest_assetmanifesttests",
+      "research_tests_test_asset_manifest_assetmanifesttests_test_duplicate_asset_keys_are_rejected",
+      "research_tests_test_asset_manifest_assetmanifesttests_test_existing_image_file_references_are_not_claimed",
+      "research_tests_test_asset_manifest_assetmanifesttests_test_manifest_has_one_planned_procedural_asset_per_record",
+      "research_tests_test_asset_manifest_assetmanifesttests_test_manifest_preserves_title_and_year_for_alt_text_input",
+      "research_tests_test_asset_manifest_assetmanifesttests_test_only_procedural_planned_entries_are_accepted",
+      "research_tests_test_asset_manifest_fixture_records"
+    ],
+    "10": [
+      "astro_config",
+      "package",
+      "package_name",
+      "package_private",
+      "package_type",
+      "package_version",
+      "ref_astro_icon",
+      "ref_astrojs_check",
+      "ref_fontsource_variable_bricolage_grotesque",
+      "ref_fontsource_variable_hanken_grotesk",
+      "ref_iconify_json_lucide",
+      "ref_tailwindcss",
+      "ref_tailwindcss_vite",
+      "ref_types_node",
+      "ref_typescript"
+    ],
+    "11": [
+      "research_clean_wikidata",
+      "research_clean_wikidata_classify",
+      "research_clean_wikidata_classify_or_preserve",
+      "research_clean_wikidata_clean_catalog",
+      "research_clean_wikidata_clean_games",
+      "research_clean_wikidata_load",
+      "research_clean_wikidata_main",
+      "research_clean_wikidata_py_any",
+      "research_clean_wikidata_py_path",
+      "research_clean_wikidata_rationale_1",
+      "research_clean_wikidata_rationale_152",
+      "research_clean_wikidata_replace_qids",
+      "research_clean_wikidata_resolve_via_sparql",
+      "research_clean_wikidata_slugify",
+      "research_clean_wikidata_write"
+    ],
+    "12": [
+      "research_tests_test_phase0_verification",
+      "research_tests_test_phase0_verification_phase0verificationtests",
+      "research_tests_test_phase0_verification_phase0verificationtests_test_verification_records_equal_catalog_hashes_and_command_evidence",
+      "research_verify_phase0",
+      "research_verify_phase0_main",
+      "research_verify_phase0_project_path",
+      "research_verify_phase0_project_scratch_root",
+      "research_verify_phase0_py_any",
+      "research_verify_phase0_py_path",
+      "research_verify_phase0_rationale_1",
+      "research_verify_phase0_rationale_22",
+      "research_verify_phase0_rationale_63",
+      "research_verify_phase0_sha256",
+      "research_verify_phase0_verification_environment",
+      "research_verify_phase0_verify_phase0"
+    ],
+    "13": [
+      "src_lib_catalog_facets",
+      "src_lib_catalog_filterstate",
+      "src_lib_filter_url",
+      "src_lib_filter_url_filter_keys",
+      "src_lib_filter_url_intorundefined",
+      "src_lib_filter_url_parsefilter",
+      "src_lib_filter_url_parsesort",
+      "src_lib_filter_url_recoverfilter",
+      "src_lib_filter_url_recoverresult",
+      "src_lib_filter_url_serializefilter",
+      "src_lib_filter_url_sorted",
+      "src_lib_filter_url_splitvalues",
+      "tests_filter_url_test",
+      "tests_filter_url_test_cases",
+      "tests_filter_url_test_sorted"
+    ],
+    "14": [
+      "src_games_engine",
+      "src_games_engine_announce",
+      "src_games_engine_fallback_palette",
+      "src_games_engine_formattime",
+      "src_games_engine_gamepalette",
+      "src_games_engine_loophandle",
+      "src_games_engine_loophandle_start",
+      "src_games_engine_loophandle_stop",
+      "src_games_engine_prefersreducedmotion",
+      "src_games_engine_readstoredbest",
+      "src_games_engine_safestorageget",
+      "src_games_engine_safestorageset",
+      "src_games_engine_savebest",
+      "src_pages_lang_arcade_slug_onstatus"
+    ],
+    "15": [
+      "astro_assets",
+      "ref_astro",
+      "src_components_cards_featuredcard",
+      "src_components_cards_gamecard",
+      "src_components_cards_gamecard_thumb",
+      "src_components_eve_decaderail",
+      "src_lib_catalog_game",
+      "src_lib_thumbnails",
+      "src_lib_thumbnails_manifestrecord",
+      "src_lib_thumbnails_manifestsources",
+      "src_lib_thumbnails_thumbnailfor",
+      "src_lib_thumbnails_thumbnails",
+      "src_lib_thumbnails_thumbsource"
+    ],
+    "16": [
+      "src_games_snake_createsnake",
+      "src_games_snake_createsnake_draw",
+      "src_games_snake_createsnake_emitstats",
+      "src_games_snake_createsnake_isopposite",
+      "src_games_snake_createsnake_onkeydown",
+      "src_games_snake_createsnake_ontouchend",
+      "src_games_snake_createsnake_ontouchstart",
+      "src_games_snake_createsnake_randomfood",
+      "src_games_snake_createsnake_resetstate",
+      "src_games_snake_createsnake_setdirection",
+      "src_games_snake_createsnake_setstatus",
+      "src_games_snake_createsnake_step",
+      "src_games_snake_snakestepms"
+    ],
+    "17": [
+      "agents_md",
+      "checkpoint_md",
+      "concept_kai_mascot",
+      "concept_three_pillars",
+      "design_brand_icon_svg",
+      "design_brand_logo_png",
+      "design_brand_mascot_head_svg",
+      "design_brand_prompts_md",
+      "design_game_references_md",
+      "design_md",
+      "design_readme_md",
+      "prd_md"
+    ],
+    "18": [
+      "src_games_breakout",
+      "src_games_breakout_breakout_base_speed",
+      "src_games_breakout_breakout_brick_cols",
+      "src_games_breakout_breakout_brick_rows",
+      "src_games_breakout_brick",
+      "src_games_breakout_createbreakout_draw",
+      "src_games_breakout_createbreakout_onkeydown",
+      "src_games_breakout_drawroundedrect",
+      "src_games_breakout_row_alpha",
+      "src_games_breakout_row_tokens",
+      "src_games_engine_iseditabletarget",
+      "src_games_engine_withalpha"
+    ],
+    "19": [
+      "docs_superpowers_plans_2026_10_17_preflight_data_foundation_md",
+      "docs_superpowers_plans_2026_10_18_frontend_build_md",
+      "public_favicon_svg",
+      "research_probe_report_md",
+      "research_reports_phase_0_data_report_md",
+      "src_assets_brand_mascot_head_svg",
+      "src_assets_games_alien_swarm_jpg",
+      "src_assets_games_asteroids_jpg",
+      "src_assets_games_colossal_cave_adventure_png",
+      "src_assets_games_galaga_jpg",
+      "src_assets_games_minesweeper_png"
+    ],
+    "20": [
+      "package_dependencies",
+      "package_dependencies_astro",
+      "package_dependencies_astro_icon",
+      "package_dependencies_astrojs_check",
+      "package_dependencies_fontsource_variable_bricolage_grotesque",
+      "package_dependencies_fontsource_variable_hanken_grotesk",
+      "package_dependencies_iconify_json_lucide",
+      "package_dependencies_tailwindcss",
+      "package_dependencies_tailwindcss_vite",
+      "package_dependencies_typescript",
+      "package_dependencies_yaml"
+    ],
+    "21": [
+      "research_fetch_wikidata",
+      "research_fetch_wikidata_fetch_games",
+      "research_fetch_wikidata_main",
+      "research_fetch_wikidata_py_any",
+      "research_fetch_wikidata_py_path",
+      "research_fetch_wikidata_qid",
+      "research_fetch_wikidata_rationale_1",
+      "research_fetch_wikidata_rationale_69",
+      "research_fetch_wikidata_rows",
+      "research_fetch_wikidata_sparql",
+      "research_fetch_wikidata_write_json"
+    ],
+    "22": [
+      "src_components_cards_proceduralcover",
+      "src_components_cards_proceduralcover_bars",
+      "src_components_cards_proceduralcover_era",
+      "src_components_cards_proceduralcover_signal",
+      "src_components_cards_proceduralcover_variant",
+      "src_lib_covers",
+      "src_lib_covers_covervariant",
+      "src_lib_covers_variantfor",
+      "tests_covers_test"
+    ],
+    "23": [
+      "src_games_memory_creatememory",
+      "src_games_memory_creatememory_cleartimers",
+      "src_games_memory_creatememory_emitstats",
+      "src_games_memory_creatememory_flip",
+      "src_games_memory_creatememory_resetstate",
+      "src_games_memory_creatememory_setcardstate",
+      "src_games_memory_creatememory_setstatus",
+      "src_games_memory_creatememory_shuffle",
+      "src_games_memory_memoryscore"
+    ],
+    "24": [
+      "tests_tokens_test",
+      "tests_tokens_test_designfrontmatter",
+      "tests_tokens_test_designmd",
+      "tests_tokens_test_fm",
+      "tests_tokens_test_lightblock",
+      "tests_tokens_test_lightthemetable",
+      "tests_tokens_test_tokenscss",
+      "tests_tokens_test_typographycss"
+    ],
+    "25": [
+      "ref_vitest",
+      "ref_yaml",
+      "tests_content_test",
+      "tests_content_test_bacafrontmatter",
+      "tests_content_test_dir",
+      "tests_content_test_files",
+      "tests_content_test_fixtureslugs"
+    ],
+    "26": [
+      "src_games_engine_gamecontroller",
+      "src_games_engine_gamecontroller_destroy",
+      "src_games_engine_gamecontroller_pause",
+      "src_games_engine_gamecontroller_reset",
+      "src_games_engine_gamecontroller_resume",
+      "src_games_engine_gamecontroller_start",
+      "src_games_engine_gamecontroller_status"
+    ],
+    "27": [
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_check",
+      "package_scripts_dev",
+      "package_scripts_preview",
+      "package_scripts_test"
+    ],
+    "28": [
+      "ref_astro_tsconfigs_strict",
+      "tsconfig",
+      "tsconfig_exclude",
+      "tsconfig_extends",
+      "tsconfig_include"
+    ],
+    "29": [
+      "package_devdependencies",
+      "package_devdependencies_types_node",
+      "package_devdependencies_vitest"
+    ],
+    "30": [
       "research_probe_sources",
       "research_probe_sources_rationale_1",
       "research_probe_sources_say"
     ],
-    "4": [
+    "31": [
       "research_probe_wikipedia",
       "research_probe_wikipedia_rationale_1",
       "research_probe_wikipedia_say"
     ],
-    "5": [
-      "research_fix_dataset",
-      "research_fix_dataset_rationale_1"
+    "32": [
+      "src_content_config",
+      "src_content_config_baca",
+      "src_content_config_collections"
     ],
-    "6": [
+    "33": [
+      "src_assets_games_nethack_png",
+      "src_content_baca_nethack_nethack"
+    ],
+    "34": [
+      "src_assets_games_spacewar_jpg",
+      "src_content_baca_spacewar_spacewar"
+    ],
+    "35": [
+      "src_assets_games_tennis_for_two_jpg",
+      "src_content_baca_tennis_for_two_tennis_for_two"
+    ],
+    "36": [
       "graphify_wrapper"
+    ],
+    "37": [
+      "research_sources_report_md"
+    ],
+    "38": [
+      "research_tests_init"
+    ],
+    "39": [
+      "src_assets_games_assassins_creed_jpg"
+    ],
+    "40": [
+      "src_assets_games_caesar_iii_jpg"
+    ],
+    "41": [
+      "src_assets_games_crusader_kings_iii_jpg"
+    ],
+    "42": [
+      "src_assets_games_flightgear_jpg"
+    ],
+    "43": [
+      "src_assets_games_geoguessr_png"
+    ],
+    "44": [
+      "src_assets_games_mobile_legends_png"
+    ],
+    "45": [
+      "src_assets_games_naraka_bladepoint_jpg"
+    ],
+    "46": [
+      "src_assets_games_oxo_png"
+    ],
+    "47": [
+      "src_assets_games_playstation_home_png"
+    ],
+    "48": [
+      "src_assets_games_snake_png"
+    ],
+    "49": [
+      "src_assets_games_supertux_jpg"
+    ],
+    "50": [
+      "src_assets_games_tamagotchi_jpeg"
+    ],
+    "51": [
+      "src_assets_games_wordle_png"
+    ],
+    "52": [
+      "src_content_baca_colossal_cave_adventure_colossal_cave_adventure"
+    ],
+    "53": [
+      "src_content_baca_galaga_galaga"
+    ],
+    "54": [
+      "src_content_baca_minesweeper_minesweeper"
+    ],
+    "55": [
+      "src_env_d"
     ]
   },
   "cohesion": {
-    "0": 0.25,
-    "1": 0.4,
-    "2": 0.6666666666666666,
-    "3": 0.6666666666666666,
-    "4": 0.6666666666666666,
-    "5": 1.0,
-    "6": 1.0
+    "0": 0.06378378378378378,
+    "1": 0.08415300546448087,
+    "2": 0.08215488215488216,
+    "3": 0.13666666666666666,
+    "4": 0.18115942028985507,
+    "5": 0.1422924901185771,
+    "6": 0.18571428571428572,
+    "7": 0.15263157894736842,
+    "8": 0.1830065359477124,
+    "9": 0.23529411764705882,
+    "10": 0.14285714285714285,
+    "11": 0.2857142857142857,
+    "12": 0.24761904761904763,
+    "13": 0.20952380952380953,
+    "14": 0.17582417582417584,
+    "15": 0.23076923076923078,
+    "16": 0.3076923076923077,
+    "17": 0.21212121212121213,
+    "18": 0.18181818181818182,
+    "19": 0.2,
+    "20": 0.18181818181818182,
+    "21": 0.32727272727272727,
+    "22": 0.2777777777777778,
+    "23": 0.4444444444444444,
+    "24": 0.25,
+    "25": 0.2857142857142857,
+    "26": 0.2857142857142857,
+    "27": 0.3333333333333333,
+    "28": 0.4,
+    "29": 0.6666666666666666,
+    "30": 0.6666666666666666,
+    "31": 0.6666666666666666,
+    "32": 0.6666666666666666,
+    "33": 1.0,
+    "34": 1.0,
+    "35": 1.0,
+    "36": 1.0,
+    "37": 1.0,
+    "38": 1.0,
+    "39": 1.0,
+    "40": 1.0,
+    "41": 1.0,
+    "42": 1.0,
+    "43": 1.0,
+    "44": 1.0,
+    "45": 1.0,
+    "46": 1.0,
+    "47": 1.0,
+    "48": 1.0,
+    "49": 1.0,
+    "50": 1.0,
+    "51": 1.0,
+    "52": 1.0,
+    "53": 1.0,
+    "54": 1.0,
+    "55": 1.0
   },
   "gods": [
     {
-      "id": "research_clean_wikidata_fix",
-      "label": "fix()",
-      "degree": 2
+      "id": "src_i18n_index_t",
+      "label": "t()",
+      "degree": 27
     },
     {
-      "id": "research_clean_wikidata_resolve_via_sparql",
-      "label": "resolve_via_sparql()",
-      "degree": 2
+      "id": "research_run_pipeline_run_pipeline",
+      "label": "run_pipeline()",
+      "degree": 23
     },
     {
-      "id": "research_clean_wikidata_rationale_1",
-      "label": "Clean the raw Wikidata catalog. Defects found in the raw pull and how they are…",
-      "degree": 1
+      "id": "research_tests_test_support_project_scratch",
+      "label": "project_scratch()",
+      "degree": 23
     },
     {
-      "id": "research_clean_wikidata_rationale_133",
-      "label": "Replace a QID with its label; leave normal strings untouched.",
-      "degree": 1
+      "id": "research_data_contract_validate_catalog",
+      "label": "validate_catalog()",
+      "degree": 22
     },
     {
-      "id": "research_clean_wikidata_rationale_74",
-      "label": "Map QID -> label using one SPARQL query (avoids Wikimedia API rate limits).",
-      "degree": 1
+      "id": "src_lib_paths_navhref",
+      "label": "navHref()",
+      "degree": 17
     },
     {
-      "id": "research_fetch_wikidata_rationale_1",
-      "label": "Fetch a catalog of real video games from Wikidata (license: CC0). Strategy:…",
-      "degree": 1
+      "id": "src_lib_catalog_getgames",
+      "label": "getGames()",
+      "degree": 17
     },
     {
-      "id": "research_enrich_steam_appid_rationale_1",
-      "label": "Enrich data/games.json with Steam App IDs (Wikidata property P1733). Why: cover…",
-      "degree": 1
+      "id": "src_games_breakout_createbreakout",
+      "label": "createBreakout()",
+      "degree": 17
     },
     {
-      "id": "research_probe_sources_rationale_1",
-      "label": "Measure real coverage of candidate description sources. The dataset's own…",
-      "degree": 1
+      "id": "src_games_snake_createsnake",
+      "label": "createSnake()",
+      "degree": 16
     },
     {
-      "id": "research_probe_wikipedia_rationale_1",
-      "label": "Feasibility probe: can we replace the useless Wikidata description stubs with…",
-      "degree": 1
+      "id": "research_select_fixture_select_fixture",
+      "label": "select_fixture()",
+      "degree": 15
     },
     {
-      "id": "research_fix_dataset_rationale_1",
-      "label": "Fix two defects found by the builder check, applied to data/games.json. Defect…",
-      "degree": 1
+      "id": "research_report_phase0_build_phase0_report",
+      "label": "build_phase0_report()",
+      "degree": 14
     }
   ],
-  "surprises": [],
+  "surprises": [
+    {
+      "source": "Front End Build Plan (Catalog MVP)",
+      "target": "GameIn Mascot Head Favicon",
+      "source_files": [
+        "docs/superpowers/plans/2026-10-18-frontend-build.md",
+        "public/favicon.svg"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `GameIn Mascot Head Favicon` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+    },
+    {
+      "source": "Front End Build Plan (Catalog MVP)",
+      "target": "Alien Swarm Cover Image",
+      "source_files": [
+        "docs/superpowers/plans/2026-10-18-frontend-build.md",
+        "src/assets/games/alien-swarm.jpg"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Alien Swarm Cover Image` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+    },
+    {
+      "source": "Front End Build Plan (Catalog MVP)",
+      "target": "Asteroids Arcade Cabinet Poster",
+      "source_files": [
+        "docs/superpowers/plans/2026-10-18-frontend-build.md",
+        "src/assets/games/asteroids.jpg"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Asteroids Arcade Cabinet Poster` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+    },
+    {
+      "source": "Front End Build Plan (Catalog MVP)",
+      "target": "Colossal Cave Adventure Terminal Screenshot",
+      "source_files": [
+        "docs/superpowers/plans/2026-10-18-frontend-build.md",
+        "src/assets/games/colossal-cave-adventure.png"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Colossal Cave Adventure Terminal Screenshot` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+    },
+    {
+      "source": "Front End Build Plan (Catalog MVP)",
+      "target": "Galaga Arcade Title Graphic",
+      "source_files": [
+        "docs/superpowers/plans/2026-10-18-frontend-build.md",
+        "src/assets/games/galaga.jpg"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Galaga Arcade Title Graphic` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+    }
+  ],
   "questions": [
     {
-      "type": "no_signal",
-      "question": null,
-      "why": "Not enough signal to generate questions. This usually means the corpus has no AMBIGUOUS edges, no bridge nodes, no INFERRED relationships, and all communities are tightly cohesive. Add more files or run with --mode deep to extract richer edges."
+      "type": "bridge_node",
+      "question": "Why does `vitest` connect `vitest` to `index.ts`, `catalog.ts`, `snake.ts`, `package.json`, `filter-url.ts`, `ProceduralCover.astro`, `tokens.test.ts`?",
+      "why": "High betweenness centrality (0.083) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `validate_catalog()` connect `validate_catalog` to `run_pipeline.py`, `select_fixture`?",
+      "why": "High betweenness centrality (0.032) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `t()` connect `index.ts` to `[lang]/index.astro`, `collections.ts`, `GameCard.astro`?",
+      "why": "High betweenness centrality (0.024) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `AnyRecord`, `ManifestRecord`, `ThumbSource` to the rest of the system?",
+      "why": "123 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `index.ts` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.06378378378378378 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `run_pipeline.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08415300546448087 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `validate_catalog` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08215488215488216 - nodes in this community are weakly interconnected."
     }
   ]
 }
