@@ -15,6 +15,7 @@ export interface Props {
   exitLabel: string;
   exitHref: string;
   fullscreenLabel: string;
+  exitFullscreenLabel: string;
   class?: string;
 }
 
@@ -31,6 +32,7 @@ const {
   exitLabel,
   exitHref,
   fullscreenLabel,
+  exitFullscreenLabel,
   class: className,
 } = Astro.props;
 
@@ -79,8 +81,14 @@ const controlClass =
       <span>{exitLabel}</span>
     </a>
     <button type="button" data-game-fullscreen aria-pressed="false" class={controlClass}>
-      <Icon name="maximize" size={14} />
-      <span>{fullscreenLabel}</span>
+      <span class="fs-enter inline-flex items-center gap-1.5">
+        <Icon name="maximize" size={14} />
+        <span>{fullscreenLabel}</span>
+      </span>
+      <span class="fs-exit hidden items-center gap-1.5">
+        <Icon name="minimize" size={14} />
+        <span>{exitFullscreenLabel}</span>
+      </span>
     </button>
   </div>
 </div>

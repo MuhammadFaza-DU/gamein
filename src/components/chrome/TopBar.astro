@@ -28,7 +28,7 @@ const quickLinks = [
 ];
 ---
 
-<header class="border-b border-border bg-bg">
+<header class="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-[2px] supports-[backdrop-filter]:bg-bg/85">
   <div
     class="mx-auto flex h-[60px] w-full max-w-[1440px] items-center gap-3 px-4 md:h-[72px] md:gap-5 md:px-8"
   >
@@ -105,7 +105,7 @@ const quickLinks = [
       <button
         type="button"
         data-menu-open
-        class="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-raised lg:hidden"
+        class="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-raised md:hidden"
         aria-label={t(lang, 'topbar.openMenu')}
       >
         <Icon name="menu" size={18} class="text-text-secondary" />

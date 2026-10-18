@@ -279,6 +279,7 @@ export const id = {
     restart: 'Ulang',
     exit: 'Keluar',
     fullscreen: 'Fullscreen',
+    exitFullscreen: 'Keluar fullscreen',
     start: 'Mulai',
     resume: 'Lanjut',
     readyKicker: 'SIAP DIMULAI',

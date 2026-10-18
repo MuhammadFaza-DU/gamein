@@ -87,6 +87,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
     data-new-best={t(lang, 'game.newBest')}
     data-title={name}
     data-over-title={t(lang, 'game.gameOverTitle')}
+    style={`--board-ar:${slug === 'breakout' ? '1.3333' : '2'}`}
     class="mx-auto flex w-full max-w-[960px] flex-col gap-5"
   >
     <div data-game-header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -123,6 +124,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
       exitLabel={t(lang, 'game.exit')}
       exitHref={`/${lang}/arcade`}
       fullscreenLabel={t(lang, 'game.fullscreen')}
+      exitFullscreenLabel={t(lang, 'game.exitFullscreen')}
     />
 
     <BoardFrame
@@ -245,18 +247,24 @@ const levelValue = isMemory ? '0 / 8' : '1';
     opacity: 1;
   }
 
-  /* Mode fullscreen: chrome hilang, papan tumbuh (kontrak screen Fullscreen). */
+  /* Mode fullscreen: chrome hilang, board mengisi seluruh ruang (kontrak screen Fullscreen). */
   [data-game-root]:fullscreen {
     margin: 0;
     max-width: none;
-    padding: 20px 32px 10px;
-    gap: 12px;
+    padding: 14px 24px 8px;
+    gap: 8px;
     background: var(--bg);
     overflow: auto;
   }
 
   [data-game-root]:fullscreen [data-game-header] {
     display: none;
+  }
+
+  /* BoardFrame ikut melar agar board memakai ruang tersisa. */
+  [data-game-root]:fullscreen > section {
+    flex: 1 1 auto;
+    min-height: 0;
   }
 
   [data-game-root]:fullscreen [data-board-surface] {
@@ -267,15 +275,24 @@ const levelValue = isMemory ? '0 / 8' : '1';
     justify-content: center;
   }
 
+  /* Kanvas membesar: dibatasi lebar layar DAN tinggi tersisa (rasio via --board-ar). */
   [data-game-root]:fullscreen [data-board-surface] canvas {
-    width: auto;
+    width: min(100%, calc((100dvh - 190px) * var(--board-ar, 2)));
     height: auto;
     max-width: 100%;
-    max-height: calc(100dvh - 190px);
   }
 
   [data-game-root]:fullscreen [data-memory-grid] {
-    max-width: 640px;
+    max-width: min(92vw, calc((100dvh - 280px) * 3.1));
+  }
+
+  /* Tombol fullscreen berganti ke keadaan keluar: ikon minimize + label exit. */
+  [data-game-root]:fullscreen .fs-enter {
+    display: none;
+  }
+
+  [data-game-root]:fullscreen .fs-exit {
+    display: inline-flex;
   }
 </style>
 

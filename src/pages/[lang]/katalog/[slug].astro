@@ -252,7 +252,7 @@ const pageDescription = game.description;
         linkLabel={t(lang, 'detail.viewCatalog')}
         linkHref={navHref(lang, 'allGames')}
       />
-      <div class="flex gap-5 overflow-x-auto pb-1">
+      <div class="flex gap-5 overflow-x-auto px-2 pb-2 pt-1">
         {nearGames.map((near) => <GameCard game={near} lang={lang} class="w-[232px] shrink-0" />)}
       </div>
     </section>

@@ -7,23 +7,65 @@ export interface Props {
   href: string;
   count?: number;
   active?: boolean;
+  /** Kunci nav untuk scrollspy (mis. `decades`, `genres`). */
+  navKey?: string;
 }
 
-const { icon, label, href, count, active = false } = Astro.props;
+const { icon, label, href, count, active = false, navKey } = Astro.props;
 ---
 
 <a
   href={href}
-  class:list={[
-    'flex h-[38px] items-center gap-2.5 rounded-s px-2.5',
-    active ? 'bg-raised' : 'hover:bg-raised/40',
-  ]}
+  class="sidebar-item flex h-[38px] items-center gap-2.5 rounded-s px-2.5"
+  data-nav-key={navKey}
+  data-active={active ? 'true' : 'false'}
   aria-current={active ? 'page' : undefined}
 >
-  {active && <span class="h-[18px] w-[3px] shrink-0 rounded-[2px] bg-accent"></span>}
-  <Icon name={icon} size={17} class={active ? 'text-accent-strong' : 'text-muted'} />
-  <span class:list={['t-body flex-1 truncate', active ? 'font-semibold text-text' : 'text-text-secondary']}>
-    {label}
-  </span>
-  {active && count ? <span class="t-caption text-muted">{count}</span> : null}
+  <span class="sidebar-marker h-[18px] w-[3px] shrink-0 rounded-[2px] bg-accent" aria-hidden="true"></span>
+  <Icon name={icon} size={17} class="sidebar-icon" />
+  <span class="sidebar-label t-body flex-1 truncate">{label}</span>
+  {count !== undefined && <span class="sidebar-count t-caption text-muted">{count}</span>}
 </a>
+
+<style>
+  /* State aktif dikendalikan atribut `data-active` supaya scrollspy bisa
+     memindahkan marker tanpa merusak markup. */
+  .sidebar-item {
+    color: var(--text-secondary);
+    transition: background-color var(--duration-fast) var(--ease-in);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sidebar-item[data-active='false']:hover {
+      background: color-mix(in oklab, var(--raised) 55%, transparent);
+      color: var(--text);
+    }
+  }
+
+  .sidebar-marker,
+  .sidebar-count {
+    visibility: hidden;
+  }
+
+  .sidebar-icon {
+    color: var(--text-muted);
+  }
+
+  .sidebar-item[data-active='true'] {
+    background: var(--raised);
+  }
+
+  .sidebar-item[data-active='true'] .sidebar-marker,
+  .sidebar-item[data-active='true'] .sidebar-count {
+    visibility: visible;
+  }
+
+  .sidebar-item[data-active='true'] :global(.sidebar-icon) {
+    color: var(--accent-strong);
+  }
+
+  .sidebar-item[data-active='true'] .sidebar-label {
+    color: var(--text);
+    font-weight: 600;
+  }
+</style>

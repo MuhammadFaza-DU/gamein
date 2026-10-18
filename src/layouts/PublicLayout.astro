@@ -32,7 +32,11 @@ const { lang, title, description, active, noAlternates, localeSwitchHref, footer
     <div class="relative flex min-h-dvh flex-col">
       <TopBar lang={lang} active={active} switchHref={localeSwitchHref} />
       <div class="mx-auto flex w-full max-w-[1440px] flex-1">
-        <aside class="hidden shrink-0 lg:block"><Sidebar lang={lang} active={active} /></aside>
+        <aside
+          class="sticky top-[60px] hidden h-[calc(100dvh-60px)] w-[248px] shrink-0 overflow-y-auto border-r border-border md:top-[72px] md:block md:h-[calc(100dvh-72px)]"
+        >
+          <Sidebar lang={lang} active={active} />
+        </aside>
         <main id="konten" class="min-w-0 flex-1">
           <div class="mx-auto w-full max-w-[1112px] px-4 pb-14 pt-9 md:pb-14 lg:px-10 lg:pt-9">
             <slot />
@@ -109,4 +113,52 @@ const { lang, title, description, active, noAlternates, localeSwitchHref, footer
       first.focus();
     }
   });
+
+  /* Scrollspy: section bertanda `data-spy` memindahkan marker nav saat di-scroll.
+     Tanpa section (halaman katalog, detail, dan sejenisnya) nav tetap statis. */
+  const spySections = Array.from(document.querySelectorAll<HTMLElement>('[data-spy]')).filter(
+    (section) => section.getClientRects().length > 0,
+  );
+  const navItems = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-key]'));
+  const navRoot = document.querySelector<HTMLElement>('[data-default-active]');
+
+  if (spySections.length > 0 && navItems.length > 0 && navRoot) {
+    const defaultKey = navRoot.dataset.defaultActive ?? '';
+    const header = document.querySelector<HTMLElement>('header');
+    let current = defaultKey;
+    let ticking = false;
+
+    const setActive = (key: string) => {
+      if (key === current) return;
+      current = key;
+      for (const item of navItems) {
+        const on = item.dataset.navKey === key;
+        item.dataset.active = on ? 'true' : 'false';
+        if (on) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      }
+    };
+
+    const update = () => {
+      ticking = false;
+      const offset = (header?.getBoundingClientRect().height ?? 0) + 40;
+      let key = defaultKey;
+      for (const section of spySections) {
+        if (section.getBoundingClientRect().top <= offset) {
+          key = section.dataset.spy || defaultKey;
+        }
+      }
+      setActive(key);
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
 </script>

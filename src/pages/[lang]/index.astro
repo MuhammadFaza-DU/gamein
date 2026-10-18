@@ -159,11 +159,13 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
         ))
       }    </div>
 
-    <DecadeRail lang={lang} />
+    <div data-spy="decades">
+      <DecadeRail lang={lang} />
+    </div>
 
     <div class="border-t border-border"></div>
 
-    <section class="flex flex-col gap-4">
+    <section class="flex flex-col gap-4" data-spy="allGames">
       <SectionHeader
         eyebrow={t(lang, 'home.featuredEyebrow')}
         title={t(lang, 'home.featuredTitle')}
@@ -186,19 +188,19 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
       />
     </section>
 
-    <section class="flex flex-col gap-4">
+    <section class="flex flex-col gap-4" data-spy="allGames">
       <SectionHeader
         eyebrow={t(lang, 'home.picksEyebrow')}
         title={t(lang, 'home.picksTitle')}
         linkLabel={t(lang, 'home.picksLink')}
         linkHref={navHref(lang, 'allGames')}
       />
-      <div class="flex gap-5 overflow-x-auto pb-1">
+      <div class="flex gap-5 overflow-x-auto px-2 pb-2 pt-1">
         {picks.map((game) => <GameCard game={game} lang={lang} class="w-[232px] shrink-0" />)}
       </div>
     </section>
 
-    <section class="flex flex-col gap-4">
+    <section class="flex flex-col gap-4" data-spy="read">
       <div class="flex items-center justify-between gap-3">
         <p class="t-eyebrow text-accent-strong">{t(lang, 'home.bacaKicker')}</p>
         <a

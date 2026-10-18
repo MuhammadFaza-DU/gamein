@@ -35,9 +35,12 @@ const pillarItems = [
 
 const isActive = (key: string): boolean =>
   active === key || (key === 'allGames' && active === 'home');
+
+/** Kunci awal untuk scrollspy: halaman Home memulai dari "Semua game". */
+const defaultActive = active === 'home' ? 'allGames' : (active ?? '');
 ---
 
-<nav class="flex h-full w-[248px] flex-col gap-0.5 border-r border-border px-4 pb-8 pt-6">
+<nav class="flex h-full w-[248px] flex-col gap-0.5 px-4 pb-8 pt-6" data-default-active={defaultActive}>
   <p class="t-eyebrow text-muted">
     <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelBrowse')}</span>
   </p>
@@ -48,12 +51,13 @@ const isActive = (key: string): boolean =>
       href={item.href}
       count={item.count}
       active={isActive(item.key)}
+      navKey={item.key}
     />
   ))}
   <p class="t-eyebrow text-muted">
     <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelPillars')}</span>
   </p>
   {pillarItems.map((item) => (
-    <SidebarItem icon={item.icon} label={item.label} href={item.href} active={isActive(item.key)} />
+    <SidebarItem icon={item.icon} label={item.label} href={item.href} active={isActive(item.key)} navKey={item.key} />
   ))}
 </nav>

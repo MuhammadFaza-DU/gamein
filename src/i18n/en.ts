@@ -280,6 +280,7 @@ export const en: Dict = {
     restart: 'Restart',
     exit: 'Exit',
     fullscreen: 'Fullscreen',
+    exitFullscreen: 'Exit fullscreen',
     start: 'Start',
     resume: 'Resume',
     readyKicker: 'READY TO PLAY',
