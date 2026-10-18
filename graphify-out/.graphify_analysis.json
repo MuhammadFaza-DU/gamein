@@ -868,17 +868,17 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `vitest` connect `vitest` to `index.ts`, `catalog.ts`, `snake.ts`, `package.json`, `filter-url.ts`, `ProceduralCover.astro`, `tokens.test.ts`?",
+      "question": "Why does `vitest` connect `Content Fixture Tests` to `Astro Site Components`, `Catalog Facets & Filters`, `Game Modes & Constants`, `Project Configuration`, `Filter URL Parsing`, `Procedural Covers`, `Design Token Tests`?",
       "why": "High betweenness centrality (0.083) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `validate_catalog()` connect `validate_catalog` to `run_pipeline.py`, `select_fixture`?",
+      "question": "Why does `validate_catalog()` connect `Catalog Validation` to `Steam ID Enrichment`, `Fixture Selection`?",
       "why": "High betweenness centrality (0.032) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `t()` connect `index.ts` to `[lang]/index.astro`, `collections.ts`, `GameCard.astro`?",
+      "question": "Why does `t()` connect `Astro Site Components` to `Game Content Components`, `Collection Browsing`, `Game Cards & Thumbnails`?",
       "why": "High betweenness centrality (0.024) - this node is a cross-community bridge."
     },
     {
@@ -888,17 +888,17 @@
     },
     {
       "type": "low_cohesion",
-      "question": "Should `index.ts` be split into smaller, more focused modules?",
+      "question": "Should `Astro Site Components` be split into smaller, more focused modules?",
       "why": "Cohesion score 0.06378378378378378 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `run_pipeline.py` be split into smaller, more focused modules?",
+      "question": "Should `Steam ID Enrichment` be split into smaller, more focused modules?",
       "why": "Cohesion score 0.08415300546448087 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `validate_catalog` be split into smaller, more focused modules?",
+      "question": "Should `Catalog Validation` be split into smaller, more focused modules?",
       "why": "Cohesion score 0.08215488215488216 - nodes in this community are weakly interconnected."
     }
   ]

@@ -778,8 +778,8 @@
       "degree": 22
     },
     {
-      "id": "src_games_breakout_createbreakout",
-      "label": "createBreakout()",
+      "id": "src_lib_paths_navhref",
+      "label": "navHref()",
       "degree": 17
     },
     {
@@ -788,8 +788,8 @@
       "degree": 17
     },
     {
-      "id": "src_lib_paths_navhref",
-      "label": "navHref()",
+      "id": "src_games_breakout_createbreakout",
+      "label": "createBreakout()",
       "degree": 17
     },
     {
@@ -818,7 +818,7 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
-      "why": "crosses file types (doc \u2194 image); connects across different repos/directories; peripheral node `GameIn Mascot Head Favicon` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `GameIn Mascot Head Favicon` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
     },
     {
       "source": "Front End Build Plan (Catalog MVP)",
@@ -829,7 +829,7 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
-      "why": "crosses file types (doc \u2194 image); connects across different repos/directories; peripheral node `Alien Swarm Cover Image` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Alien Swarm Cover Image` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
     },
     {
       "source": "Front End Build Plan (Catalog MVP)",
@@ -840,7 +840,7 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
-      "why": "crosses file types (doc \u2194 image); connects across different repos/directories; peripheral node `Asteroids Arcade Cabinet Poster` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Asteroids Arcade Cabinet Poster` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
     },
     {
       "source": "Front End Build Plan (Catalog MVP)",
@@ -851,7 +851,7 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
-      "why": "crosses file types (doc \u2194 image); connects across different repos/directories; peripheral node `Colossal Cave Adventure Terminal Screenshot` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Colossal Cave Adventure Terminal Screenshot` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
     },
     {
       "source": "Front End Build Plan (Catalog MVP)",
@@ -862,11 +862,44 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
-      "why": "crosses file types (doc \u2194 image); connects across different repos/directories; peripheral node `Galaga Arcade Title Graphic` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Galaga Arcade Title Graphic` unexpectedly reaches hub `Front End Build Plan (Catalog MVP)`"
     }
   ],
-  "tokens": {
-    "input": 152980,
-    "output": 6654
-  }
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `vitest` connect `vitest` to `index.ts`, `catalog.ts`, `snake.ts`, `package.json`, `filter-url.ts`, `ProceduralCover.astro`, `tokens.test.ts`?",
+      "why": "High betweenness centrality (0.083) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `validate_catalog()` connect `validate_catalog` to `run_pipeline.py`, `select_fixture`?",
+      "why": "High betweenness centrality (0.032) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `t()` connect `index.ts` to `[lang]/index.astro`, `collections.ts`, `GameCard.astro`?",
+      "why": "High betweenness centrality (0.024) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `AnyRecord`, `ManifestRecord`, `ThumbSource` to the rest of the system?",
+      "why": "123 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `index.ts` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.06378378378378378 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `run_pipeline.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08415300546448087 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `validate_catalog` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.08215488215488216 - nodes in this community are weakly interconnected."
+    }
+  ]
 }
