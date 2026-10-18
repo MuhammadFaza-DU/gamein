@@ -1,0 +1,139 @@
+---
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import Button from '../../../components/ui/Button.astro';
+import { t, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const games = [
+  {
+    index: '01',
+    slug: 'snake',
+    name: 'Snake',
+    desc: t(lang, 'arcade.game1Desc'),
+    board: t(lang, 'arcade.game1Board'),
+    controls: t(lang, 'arcade.game1Controls'),
+  },
+  {
+    index: '02',
+    slug: 'breakout',
+    name: 'Breakout',
+    desc: t(lang, 'arcade.game2Desc'),
+    board: t(lang, 'arcade.game2Board'),
+    controls: t(lang, 'arcade.game2Controls'),
+  },
+  {
+    index: '03',
+    slug: 'memory-match',
+    name: 'Memory Match',
+    desc: t(lang, 'arcade.game3Desc'),
+    board: t(lang, 'arcade.game3Board'),
+    controls: t(lang, 'arcade.game3Controls'),
+  },
+];
+
+const pageTitle = `${t(lang, 'nav.play')} · GameIn`;
+---
+
+<PublicLayout lang={lang} title={pageTitle} description={t(lang, 'arcade.sub')} active="play">
+  <div class="flex flex-col gap-9">
+    <div class="flex flex-col gap-3">
+      <p class="t-eyebrow text-accent-strong">{t(lang, 'arcade.eyebrow')}</p>
+      <h1 class="t-display-xl hero-reveal text-text">{t(lang, 'arcade.title')}</h1>
+      <p class="t-body max-w-[700px] text-text-secondary">{t(lang, 'arcade.sub')}</p>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      {
+        games.map((game) => (
+          <article class="flex flex-col overflow-hidden rounded-l border border-border bg-surface sm:flex-row">
+            <div
+              class="relative h-[160px] w-full shrink-0 overflow-hidden bg-raised sm:h-[240px] sm:w-[360px]"
+              aria-hidden="true"
+            >
+              <span
+                class:list={[
+                  'absolute inset-0',
+                  game.slug === 'snake'
+                    ? 'opacity-[0.16] bg-era-1970'
+                    : game.slug === 'breakout'
+                      ? 'opacity-[0.14] bg-era-1980'
+                      : 'opacity-[0.14] bg-era-1990',
+                ]}
+              />
+
+              {game.slug === 'snake' && (
+                <div class="absolute inset-0">
+                  {[48, 102, 156, 210, 264].map((x) => (
+                    <span class="absolute top-0 h-full w-px bg-era-1970 opacity-25" style={`left:${x}px`} />
+                  ))}
+                  {[60, 120, 180].map((y) => (
+                    <span class="absolute left-0 h-px w-full bg-era-1970 opacity-25" style={`top:${y}px`} />
+                  ))}
+                  <span class="absolute left-[96px] top-[120px] h-[54px] w-[54px] bg-era-1970" />
+                  <span class="absolute left-[150px] top-[120px] h-[54px] w-[54px] bg-era-1970 opacity-70" />
+                  <span class="absolute left-[258px] top-[60px] h-[18px] w-[18px] rounded-pill bg-accent" />
+                </div>
+              )}
+
+              {game.slug === 'breakout' && (
+                <div class="absolute inset-0">
+                  <div class="absolute inset-x-[36px] top-[44px] grid grid-cols-5 gap-2.5">
+                    {Array.from({ length: 15 }).map(() => (
+                      <span class="h-[20px] rounded-xs bg-era-1980 opacity-80" />
+                    ))}
+                  </div>
+                  <span class="absolute left-[190px] top-[150px] h-[18px] w-[18px] rounded-pill bg-accent" />
+                  <span class="absolute bottom-[30px] left-[130px] h-[12px] w-[100px] rounded-pill bg-text" />
+                </div>
+              )}
+
+              {game.slug === 'memory-match' && (
+                <div class="absolute inset-x-[36px] top-[60px] grid grid-cols-4 gap-3">
+                  {Array.from({ length: 8 }).map((_, cell) => (
+                    <span
+                      class:list={[
+                        'h-[52px] rounded-chip border',
+                        cell === 0 || cell === 5
+                          ? 'border-accent bg-accent-soft'
+                          : 'border-border bg-raised',
+                      ]}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <span class="t-display-l absolute left-5 top-4 text-text opacity-90">{game.index}</span>
+            </div>
+
+            <div class="flex min-h-[236px] flex-1 flex-col justify-center gap-2.5 p-7">
+              <span class="flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-pill bg-accent" />
+                <span class="t-eyebrow text-muted">{t(lang, 'arcade.readyTag')}</span>
+              </span>
+              <h2 class="t-display-m text-text">{game.name}</h2>
+              <p class="t-body text-text-secondary">{game.desc}</p>
+              <div class="flex flex-wrap gap-5 pt-1">
+                <div class="flex flex-col">
+                  <span class="t-eyebrow text-muted">{t(lang, 'arcade.boardLabel')}</span>
+                  <span class="t-label text-text">{game.board}</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="t-eyebrow text-muted">{t(lang, 'arcade.controlsLabel')}</span>
+                  <span class="t-label text-text">{game.controls}</span>
+                </div>
+              </div>
+              <div class="pt-1.5">
+                <Button variant="primary" label={t(lang, 'arcade.playCta')} icon="play" href={`/${lang}/arcade/${game.slug}`} />
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</PublicLayout>

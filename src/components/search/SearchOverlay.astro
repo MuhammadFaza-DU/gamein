@@ -1,0 +1,200 @@
+---
+import Icon from '../ui/Icon.astro';
+import { getGames } from '../../lib/catalog';
+import { t, type Lang } from '../../i18n';
+import { navHref } from '../../lib/paths';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const index = getGames().map((game) => ({
+  s: game.slug,
+  n: game.name,
+  y: game.year,
+  g: game.genres.join(', '),
+}));
+
+const config = {
+  lang,
+  catalogHref: navHref(lang, 'allGames'),
+  labels: {
+    sectionGames: t(lang, 'search.sectionGames'),
+    searchInCatalog: t(lang, 'search.searchInCatalog'),
+    pressEnter: t(lang, 'search.pressEnter'),
+    resultCount: t(lang, 'search.resultCount'),
+    noResults: t(lang, 'search.noResults'),
+  },
+  games: index,
+};
+---
+
+<div class="fixed inset-0 z-[60] hidden" data-search-overlay>
+  <div class="absolute inset-0 bg-overlay" data-search-close></div>
+  <div
+    class="relative mx-auto mt-[10vh] w-[min(640px,92vw)] overflow-hidden rounded-card border border-border bg-surface"
+    role="dialog"
+    aria-modal="true"
+    aria-label={t(lang, 'topbar.openSearch')}
+  >
+    <div class="flex h-[56px] items-center gap-2.5 border-b border-border px-4">
+      <Icon name="search" size={18} class="text-muted" />
+      <label class="sr-only" for={`search-overlay-${lang}`}>{t(lang, 'search.placeholder')}</label>
+      <input
+        id={`search-overlay-${lang}`}
+        type="text"
+        autocomplete="off"
+        placeholder={t(lang, 'search.placeholder')}
+        class="t-subheading min-w-0 flex-1 bg-transparent text-text placeholder:text-muted"
+        data-search-input
+      />
+      <span class="t-caption rounded-[5px] border border-border bg-raised px-1.5 py-1 font-semibold text-muted">{t(lang, 'search.esc')}</span>
+    </div>
+    <div class="max-h-[52vh] overflow-y-auto p-3" data-search-results></div>
+    <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5">
+      <span class="t-caption text-muted">{t(lang, 'search.hints')}</span>
+      <span class="t-caption text-muted" data-search-count></span>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="search-index" set:html={JSON.stringify(config)} />
+
+<script>
+  const overlay = document.querySelector<HTMLElement>('[data-search-overlay]');
+  const configEl = document.getElementById('search-index');
+
+  if (overlay && configEl) {
+    const root = overlay;
+    const cfg = JSON.parse(configEl.textContent ?? '{}') as {
+      lang: string;
+      catalogHref: string;
+      labels: {
+        sectionGames: string;
+        searchInCatalog: string;
+        pressEnter: string;
+        resultCount: string;
+        noResults: string;
+      };
+      games: Array<{ s: string; n: string; y: number; g: string }>;
+    };
+
+    const input = overlay.querySelector<HTMLInputElement>('[data-search-input]');
+    const resultsEl = overlay.querySelector<HTMLElement>('[data-search-results]');
+    const countEl = overlay.querySelector<HTMLElement>('[data-search-count]');
+    const catalogSearch = () => document.querySelector<HTMLElement>('[data-catalog-search]');
+    let lastFocus: Element | null = null;
+
+    const normalize = (value: string) =>
+      value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').trim();
+    const fill = (template: string, vars: Record<string, string | number>) =>
+      Object.entries(vars).reduce((acc, [key, value]) => acc.replaceAll(`{${key}}`, String(value)), template);
+
+    function render(query: string) {
+      if (!resultsEl || !countEl) return;
+      resultsEl.textContent = '';
+      const q = normalize(query);
+      const matches = q ? cfg.games.filter((game) => normalize(game.n).includes(q)).slice(0, 8) : [];
+      countEl.textContent = fill(cfg.labels.resultCount, { count: matches.length });
+
+      if (matches.length === 0) {
+        if (q) {
+          const empty = document.createElement('p');
+          empty.className = 't-body-sm px-2 py-3 text-muted';
+          empty.textContent = fill(cfg.labels.noResults, { query });
+          resultsEl.appendChild(empty);
+        }
+        return;
+      }
+
+      const heading = document.createElement('p');
+      heading.className = 't-eyebrow px-2 pb-2 pt-1 text-muted';
+      heading.textContent = cfg.labels.sectionGames;
+      resultsEl.appendChild(heading);
+
+      for (const game of matches) {
+        const link = document.createElement('a');
+        link.href = `${cfg.catalogHref}/${game.s}`;
+        link.className =
+          'flex items-center justify-between gap-3 rounded-s px-2 py-2.5 hover:bg-raised focus-visible:bg-raised';
+        const title = document.createElement('span');
+        title.className = 't-body truncate text-text';
+        title.textContent = game.n;
+        const meta = document.createElement('span');
+        meta.className = 't-caption shrink-0 text-muted';
+        meta.textContent = [String(game.y), game.g].filter(Boolean).join(' / ');
+        link.append(title, meta);
+        resultsEl.appendChild(link);
+      }
+
+      const actionLink = document.createElement('a');
+      actionLink.href = `${cfg.catalogHref}?q=${encodeURIComponent(query)}`;
+      actionLink.className = 'mt-1 flex items-center justify-between gap-3 rounded-s border-t border-border px-2 pt-2.5';
+      const actionLabel = document.createElement('span');
+      actionLabel.className = 't-body-sm text-text-secondary';
+      actionLabel.textContent = fill(cfg.labels.searchInCatalog, { query });
+      const actionHint = document.createElement('span');
+      actionHint.className = 't-caption shrink-0 text-muted';
+      actionHint.textContent = cfg.labels.pressEnter;
+      actionLink.append(actionLabel, actionHint);
+      resultsEl.appendChild(actionLink);
+    }
+
+    function openOverlay() {
+      lastFocus = document.activeElement;
+      root.classList.remove('hidden');
+      if (input) input.value = '';
+      render('');
+      input?.focus();
+    }
+
+    function closeOverlay() {
+      root.classList.add('hidden');
+      if (lastFocus instanceof HTMLElement) lastFocus.focus();
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        openOverlay();
+      });
+    });
+    overlay.querySelector('[data-search-close]')?.addEventListener('click', closeOverlay);
+
+    input?.addEventListener('input', () => render(input.value));
+    input?.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeOverlay();
+        return;
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const links = Array.from(resultsEl?.querySelectorAll<HTMLAnchorElement>('a') ?? []);
+        if (links.length > 0) (event.key === 'ArrowDown' ? links[0] : links[links.length - 1]).focus();
+      }
+    });
+
+    resultsEl?.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const links = Array.from(resultsEl.querySelectorAll<HTMLAnchorElement>('a'));
+      const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+      if (index === -1) return;
+      event.preventDefault();
+      const next = event.key === 'ArrowDown' ? index + 1 : index - 1;
+      if (next < 0) input?.focus();
+      else if (next < links.length) links[next].focus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        if (catalogSearch()) return;
+        event.preventDefault();
+        openOverlay();
+      }
+      if (event.key === 'Escape' && !overlay.classList.contains('hidden')) closeOverlay();
+    });
+  }
+</script>

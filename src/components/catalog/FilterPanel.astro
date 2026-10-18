@@ -1,0 +1,237 @@
+---
+import Icon from '../ui/Icon.astro';
+import { computeFacets, getGames, THEME_UNRECORDED } from '../../lib/catalog';
+import { t, type Lang } from '../../i18n';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const games = getGames();
+const facets = computeFacets(games);
+const minYear = Math.min(...games.map((game) => game.year));
+const maxYear = Math.max(...games.map((game) => game.year));
+
+const PLATFORM_LIMIT = 8;
+const platforms = facets.platforms;
+---
+
+<div class="hidden rounded-card border border-border bg-surface p-5" data-filter-panel>
+  <div class="flex items-center justify-between gap-3">
+    <h2 class="t-heading text-text">{t(lang, 'catalog.filterCta')}</h2>
+    <div class="flex items-center gap-3">
+      <button type="button" class="t-label text-accent-strong hover:underline" data-catalog-reset>
+        {t(lang, 'catalog.panelReset')}
+      </button>
+      <button
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-raised"
+        data-panel-close
+        aria-label={t(lang, 'catalog.panelClose')}
+      >
+        <Icon name="close" size={15} class="text-text-secondary" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-5 grid gap-6 lg:grid-cols-2">
+    <section data-panel-section="decade">
+      <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="decade" aria-expanded="true">
+        <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupDecade')}</span>
+        <Icon name="chevron-down" size={14} class="text-muted" />
+      </button>
+      <div class="mt-2 flex flex-wrap gap-2" data-group-body="decade">
+        {
+          facets.decades.map((facet) => (
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
+              data-facet={`d:${facet.decade}`}
+              aria-pressed="false"
+            >
+              {facet.decade}
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <section data-panel-section="genre">
+      <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="genre" aria-expanded="true">
+        <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupGenre')}</span>
+        <Icon name="chevron-down" size={14} class="text-muted" />
+      </button>
+      <div class="mt-2 flex flex-wrap gap-2" data-group-body="genre">
+        {
+          facets.genres.map((facet) => (
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
+              data-facet={`g:${facet.value}`}
+              aria-pressed="false"
+            >
+              {facet.value}
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <section data-panel-section="theme">
+      <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="theme" aria-expanded="true">
+        <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupTheme')}</span>
+        <Icon name="chevron-down" size={14} class="text-muted" />
+      </button>
+      <div class="mt-2 flex flex-wrap gap-2" data-group-body="theme">
+        {
+          facets.themes.map((facet) => (
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
+              data-facet={`t:${facet.value}`}
+              aria-pressed="false"
+            >
+              {facet.value === THEME_UNRECORDED ? t(lang, 'catalog.themeUnrecorded') : facet.value}
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <section data-panel-section="platform">
+      <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="platform" aria-expanded="true">
+        <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupPlatform')}</span>
+        <Icon name="chevron-down" size={14} class="text-muted" />
+      </button>
+      <div class="mt-2 flex flex-wrap items-center gap-2" data-group-body="platform">
+        {
+          platforms.map((facet, index) => (
+            <button
+              type="button"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text',
+                index >= PLATFORM_LIMIT && 'hidden',
+              ]}
+              data-facet={`p:${facet.value}`}
+              data-platform-extra={index >= PLATFORM_LIMIT ? 'true' : undefined}
+              aria-pressed="false"
+            >
+              {facet.value}
+            </button>
+          ))
+        }
+        {
+          platforms.length > PLATFORM_LIMIT && (
+            <button
+              type="button"
+              class="t-label text-accent-strong hover:underline"
+              data-show-all="platform"
+            >
+              {t(lang, 'catalog.panelShowAll')}
+            </button>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="lg:col-span-2" data-panel-section="year">
+      <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="year" aria-expanded="true">
+        <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupYear')}</span>
+        <Icon name="chevron-down" size={14} class="text-muted" />
+      </button>
+      <div class="mt-3 max-w-[420px]" data-group-body="year">
+        <div class="relative h-6">
+          <span class="absolute left-0 right-0 top-1/2 h-0.5 -translate-y-1/2 rounded-pill bg-border-strong"></span>
+          <span class="absolute top-1/2 left-0 right-0 h-0.5 -translate-y-1/2 rounded-pill bg-accent" data-range-fill></span>
+          <input
+            type="range"
+            min={minYear}
+            max={maxYear}
+            value={minYear}
+            step="1"
+            class="range-input"
+            data-range-min
+            aria-label={t(lang, 'catalog.rangeFrom')}
+          />
+          <input
+            type="range"
+            min={minYear}
+            max={maxYear}
+            value={maxYear}
+            step="1"
+            class="range-input"
+            data-range-max
+            aria-label={t(lang, 'catalog.rangeTo')}
+          />
+        </div>
+        <div class="mt-1.5 flex items-center justify-between t-label text-muted">
+          <span data-range-min-label>{minYear}</span>
+          <span class="t-eyebrow">{t(lang, 'catalog.rangeFrom')} / {t(lang, 'catalog.rangeTo')}</span>
+          <span data-range-max-label>{maxYear}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-border pt-5">
+    <button
+      type="button"
+      class="inline-flex h-12 items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 t-subheading text-text transition-colors duration-[120ms] hover:bg-raised"
+      data-catalog-reset
+    >
+      {t(lang, 'common.clearAll')}
+    </button>
+    <button
+      type="button"
+      class="inline-flex h-12 items-center gap-2 rounded-pill bg-accent px-6 t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover"
+      data-catalog-apply
+    >
+      {t(lang, 'common.apply')}
+      <Icon name="check" size={18} />
+    </button>
+  </div>
+</div>
+
+<style>
+  .range-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .range-input::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    cursor: pointer;
+  }
+
+  .range-input::-moz-range-thumb {
+    pointer-events: auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    cursor: pointer;
+  }
+
+  .range-input:focus-visible {
+    outline: none;
+  }
+
+  .range-input:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+</style>

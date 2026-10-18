@@ -1,0 +1,73 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { Lang } from '../../i18n';
+import { t } from '../../i18n';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<button
+  type="button"
+  class="theme-toggle relative h-[34px] w-16 shrink-0 rounded-pill border border-border bg-raised"
+  data-theme-toggle
+  aria-label={t(lang, 'topbar.themeToggle')}
+>
+  <span class="theme-toggle-thumb"></span>
+  <span class="theme-toggle-icon theme-toggle-sun"><Icon name="sun" size={14} /></span>
+  <span class="theme-toggle-icon theme-toggle-moon"><Icon name="moon" size={14} /></span>
+</button>
+
+<style>
+  .theme-toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: transform var(--duration-base) var(--ease-in);
+  }
+
+  :global([data-theme='dark']) .theme-toggle-thumb {
+    transform: translateX(30px);
+  }
+  .theme-toggle-icon {
+    position: absolute;
+    top: 7px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-toggle-sun {
+    left: 6px;
+  }
+
+  .theme-toggle-moon {
+    right: 6px;
+  }
+
+  /* Ikon di atas thumb memakai ink; yang tidak aktif memakai muted. */
+  :global([data-theme='light']) .theme-toggle-sun :global(svg) {
+    color: var(--accent-ink);
+  }
+
+  :global([data-theme='light']) .theme-toggle-moon :global(svg) {
+    color: var(--text-muted);
+  }
+
+  :global([data-theme='dark']) .theme-toggle-sun :global(svg) {
+    color: var(--text-muted);
+  }
+
+  :global([data-theme='dark']) .theme-toggle-moon :global(svg) {
+    color: var(--accent-ink);
+  }
+</style>

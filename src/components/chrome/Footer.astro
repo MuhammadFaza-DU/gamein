@@ -1,0 +1,114 @@
+---
+import Wordmark from './Wordmark.astro';
+import { t, otherLang, type Lang } from '../../i18n';
+import { navHref, switchLangPath } from '../../lib/paths';
+
+export interface Props {
+  lang: Lang;
+  /** Override tujuan ganti bahasa (untuk halaman yang tidak punya pasangan locale). */
+  switchHref?: string;
+}
+
+const { lang, switchHref } = Astro.props;
+
+const other = otherLang(lang);
+const otherHref = switchHref ?? switchLangPath(Astro.url.pathname, other);
+const currentName = lang === 'id' ? t(lang, 'footer.localeId') : t(lang, 'footer.localeEn');
+const otherName = lang === 'id' ? t(lang, 'footer.localeEn') : t(lang, 'footer.localeId');
+
+const browseLinks = [
+  { label: t(lang, 'footer.catalog'), href: navHref(lang, 'allGames') },
+  { label: t(lang, 'footer.decades'), href: navHref(lang, 'decades') },
+  { label: t(lang, 'footer.genres'), href: navHref(lang, 'genres') },
+  { label: t(lang, 'footer.themes'), href: navHref(lang, 'themes') },
+  { label: t(lang, 'footer.platforms'), href: navHref(lang, 'platforms') },
+];
+const pillarLinks = [
+  { label: t(lang, 'footer.play'), href: navHref(lang, 'play') },
+  { label: t(lang, 'footer.read'), href: navHref(lang, 'read') },
+  { label: t(lang, 'footer.about'), href: navHref(lang, 'about') },
+];
+const sourceLinks = [
+  { label: t(lang, 'footer.methodology'), href: `${navHref(lang, 'about')}#metodologi` },
+  { label: t(lang, 'footer.license'), href: `${navHref(lang, 'about')}#lisensi` },
+  { label: t(lang, 'footer.dataStatus'), href: `${navHref(lang, 'about')}#status-data` },
+];
+const mobileLinks = [...browseLinks, ...pillarLinks];
+---
+
+<footer class="mt-auto border-t border-border bg-surface">
+  <div
+    class="mx-auto hidden w-full max-w-[1440px] grid-cols-[360px_1fr_1fr_1fr] gap-12 px-12 py-10 md:grid"
+  >
+    <div class="flex max-w-[360px] flex-col gap-2.5">
+      <Wordmark size={28} tracking={-1.2} class="w-fit" />
+      <p class="t-body-sm text-muted">{t(lang, 'footer.tagline')}</p>
+    </div>
+    <nav class="flex flex-col gap-2" aria-label={t(lang, 'footer.browseTitle')}>
+      <p class="t-caption font-bold tracking-[1.1px] text-muted">{t(lang, 'footer.browseTitle')}</p>
+      {
+        browseLinks.map((link) => (
+          <a class="t-body-sm w-fit text-text-secondary hover:text-text" href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <nav class="flex flex-col gap-2" aria-label={t(lang, 'footer.pillarsTitle')}>
+      <p class="t-caption font-bold tracking-[1.1px] text-muted">{t(lang, 'footer.pillarsTitle')}</p>
+      {
+        pillarLinks.map((link) => (
+          <a class="t-body-sm w-fit text-text-secondary hover:text-text" href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <nav class="flex flex-col gap-2" aria-label={t(lang, 'footer.sourcesTitle')}>
+      <p class="t-caption font-bold tracking-[1.1px] text-muted">{t(lang, 'footer.sourcesTitle')}</p>
+      {
+        sourceLinks.map((link) => (
+          <a class="t-body-sm w-fit text-text-secondary hover:text-text" href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div
+    class="mx-auto hidden w-full max-w-[1440px] items-center justify-between border-t border-border px-12 py-4 md:flex"
+  >
+    <p class="text-[12px] text-muted">{t(lang, 'footer.copyright')}</p>
+    <p class="text-[12px]">
+      <span class="font-semibold text-text-secondary">{currentName}</span>
+      <span class="text-muted"> / </span>
+      <a class="text-muted hover:text-text" href={otherHref} aria-label={t(lang, 'topbar.switchLanguage')}
+        >{otherName}</a
+      >
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-3 px-4 pb-6 pt-5 md:hidden">
+    <div class="flex items-start justify-between">
+      <div class="flex flex-col gap-0.5">
+        <Wordmark size={20} tracking={-0.9} class="w-fit" />
+        <p class="text-[11px] text-muted">{t(lang, 'footerMobile.tagline')}</p>
+      </div>
+      <a class="text-[11px] text-muted" href={otherHref} aria-label={t(lang, 'topbar.switchLanguage')}
+        >{t(lang, 'topbar.localeBadge')} / {t(other, 'topbar.localeBadge')}</a
+      >
+    </div>
+    <div class="h-px w-full bg-border"></div>
+    <div class="flex flex-wrap gap-x-3 gap-y-1.5">
+      {
+        mobileLinks.map((link) => (
+          <a class="text-[11px] text-text-secondary hover:text-text" href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+    <p class="text-[11px] text-muted">{t(lang, 'footer.copyright')}</p>
+  </div>
+</footer>

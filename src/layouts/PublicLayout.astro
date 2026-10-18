@@ -1,0 +1,112 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import MoleculeBackdrop from '../components/chrome/MoleculeBackdrop.astro';
+import TopBar from '../components/chrome/TopBar.astro';
+import Sidebar from '../components/chrome/Sidebar.astro';
+import Footer from '../components/chrome/Footer.astro';
+import FooterGame from '../components/chrome/FooterGame.astro';
+import MobileBottomNav from '../components/chrome/MobileBottomNav.astro';
+import MobileDrawer from '../components/chrome/MobileDrawer.astro';
+import SearchOverlay from '../components/search/SearchOverlay.astro';
+import type { Lang } from '../i18n';
+import type { NavKey } from '../lib/paths';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  active?: NavKey | 'home';
+  noAlternates?: boolean;
+  /** Override tujuan ganti bahasa (untuk halaman yang tidak punya pasangan locale). */
+  localeSwitchHref?: string;
+  /** `game` memakai footer mini tanpa kolom (shell permainan). */
+  footer?: 'full' | 'game';
+}
+
+const { lang, title, description, active, noAlternates, localeSwitchHref, footer = 'full' } = Astro.props;
+---
+
+<BaseLayout lang={lang} title={title} description={description} noAlternates={noAlternates}>
+  <div class="relative min-h-dvh overflow-x-clip">
+    <MoleculeBackdrop />
+    <div class="relative flex min-h-dvh flex-col">
+      <TopBar lang={lang} active={active} switchHref={localeSwitchHref} />
+      <div class="mx-auto flex w-full max-w-[1440px] flex-1">
+        <aside class="hidden shrink-0 lg:block"><Sidebar lang={lang} active={active} /></aside>
+        <main id="konten" class="min-w-0 flex-1">
+          <div class="mx-auto w-full max-w-[1112px] px-4 pb-14 pt-9 md:pb-14 lg:px-10 lg:pt-9">
+            <slot />
+          </div>
+        </main>
+      </div>
+      {footer === 'game' ? <FooterGame lang={lang} /> : <Footer lang={lang} switchHref={localeSwitchHref} />}
+    </div>
+    <MobileBottomNav lang={lang} active={active} />
+    <MobileDrawer lang={lang} active={active} />
+    <SearchOverlay lang={lang} />
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.documentElement;
+
+  function setTheme(next: string) {
+    root.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('gamein.theme', next);
+    } catch (error) {
+      /* storage tidak tersedia: tema tetap berlaku untuk sesi ini */
+    }
+  }
+
+  document.querySelectorAll('[data-theme-toggle], [data-theme-quick]').forEach((button) => {
+    button.addEventListener('click', () => {
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  const drawer = document.querySelector<HTMLElement>('[data-drawer]');
+  const panel = drawer?.querySelector<HTMLElement>('[role="dialog"]');
+  let lastFocus: Element | null = null;
+
+  function openDrawer() {
+    if (!drawer) return;
+    lastFocus = document.activeElement;
+    drawer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    drawer.querySelector<HTMLElement>('[data-drawer-close]')?.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (lastFocus instanceof HTMLElement) lastFocus.focus();
+  }
+
+  document.querySelectorAll('[data-menu-open]').forEach((button) => {
+    button.addEventListener('click', openDrawer);
+  });
+  document.querySelectorAll('[data-drawer-close]').forEach((button) => {
+    button.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && drawer?.classList.contains('is-open')) closeDrawer();
+  });
+
+  drawer?.addEventListener('keydown', (event: KeyboardEvent) => {
+    if (event.key !== 'Tab' || !panel) return;
+    const focusable = panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+</script>

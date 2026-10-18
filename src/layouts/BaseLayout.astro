@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { localeTag, t, type Lang } from '../i18n';
+import { switchLangPath } from '../lib/paths';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Halaman ID-only (mis. artikel Baca) tidak punya pasangan EN. */
+  noAlternates?: boolean;
+}
+
+const { lang, title, description, noAlternates = false } = Astro.props;
+
+const path = Astro.url.pathname;
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(path, site).href;
+const alternateId = new URL(switchLangPath(path, 'id'), site).href;
+const alternateEn = new URL(switchLangPath(path, 'en'), site).href;
+---
+
+<!doctype html>
+<html lang={localeTag(lang)} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!noAlternates && <link rel="alternate" hreflang="id" href={alternateId} />}
+    {!noAlternates && <link rel="alternate" hreflang="en" href={alternateEn} />}
+    {!noAlternates && <link rel="alternate" hreflang="x-default" href={alternateId} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('gamein.theme');
+          document.documentElement.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-bg text-text">
+    <a href="#konten" class="skip-link">{t(lang, 'skipToContent')}</a>
+    <slot />
+  </body>
+</html>

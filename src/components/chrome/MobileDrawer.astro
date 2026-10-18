@@ -1,0 +1,101 @@
+---
+import Icon from '../ui/Icon.astro';
+import MascotMark from './MascotMark.astro';
+import Wordmark from './Wordmark.astro';
+import SidebarItem from './SidebarItem.astro';
+import { computeFacets, getGames } from '../../lib/catalog';
+import { t, type Lang } from '../../i18n';
+import { navHref, type NavKey } from '../../lib/paths';
+
+export interface Props {
+  lang: Lang;
+  active?: NavKey | 'home';
+}
+
+const { lang, active } = Astro.props;
+
+const facets = computeFacets(getGames());
+
+const items = [
+  { key: 'allGames', icon: 'layout-grid', label: t(lang, 'nav.allGames'), href: navHref(lang, 'allGames'), count: getGames().length },
+  { key: 'decades', icon: 'clock', label: t(lang, 'nav.decades'), href: navHref(lang, 'decades'), count: facets.decades.length },
+  { key: 'genres', icon: 'shapes', label: t(lang, 'nav.genres'), href: navHref(lang, 'genres'), count: facets.genres.length },
+  { key: 'themes', icon: 'palette', label: t(lang, 'nav.themes'), href: navHref(lang, 'themes'), count: facets.themes.length },
+  { key: 'platforms', icon: 'monitor', label: t(lang, 'nav.platforms'), href: navHref(lang, 'platforms'), count: facets.platforms.length },
+  { key: 'play', icon: 'gamepad-2', label: t(lang, 'nav.play'), href: navHref(lang, 'play') },
+  { key: 'read', icon: 'book-open', label: t(lang, 'nav.read'), href: navHref(lang, 'read') },
+  { key: 'about', icon: 'info', label: t(lang, 'nav.about'), href: navHref(lang, 'about') },
+];
+
+const isActive = (key: string): boolean =>
+  active === key || (key === 'allGames' && active === 'home');
+---
+
+<div class="fixed inset-0 z-50" data-drawer>
+  <div class="drawer-scrim absolute inset-0 bg-overlay opacity-0" data-drawer-close></div>
+  <aside
+    class="drawer-panel absolute right-0 top-0 flex h-full w-80 max-w-[85vw] translate-x-full flex-col gap-0.5 overflow-y-auto border-l border-border bg-bg px-4 pb-8 pt-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label={t(lang, 'topbar.openMenu')}
+  >
+    <div class="mb-5 flex items-center justify-between">
+      <span class="flex items-center gap-2">
+        <MascotMark size={30} />
+        <Wordmark size={24} tracking={-1} />
+      </span>
+      <button
+        type="button"
+        data-drawer-close
+        class="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-raised"
+        aria-label={t(lang, 'topbar.closeMenu')}
+      >
+        <Icon name="close" size={16} class="text-text-secondary" />
+      </button>
+    </div>
+    <p class="t-eyebrow text-muted">
+      <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelBrowse')}</span>
+    </p>
+    {
+      items.map((item) => (
+        <SidebarItem
+          icon={item.icon}
+          label={item.label}
+          href={item.href}
+          count={item.count}
+          active={isActive(item.key)}
+        />
+      ))
+    }
+  </aside>
+</div>
+
+<style>
+  [data-drawer] {
+    visibility: hidden;
+  }
+
+  [data-drawer] .drawer-panel {
+    transform: translateX(100%);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  [data-drawer] .drawer-scrim {
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  [data-drawer].is-open {
+    visibility: visible;
+  }
+
+  [data-drawer].is-open .drawer-panel {
+    transform: translateX(0);
+    transition: transform var(--duration-slow) var(--ease-in);
+  }
+
+  [data-drawer].is-open .drawer-scrim {
+    opacity: 1;
+    transition: opacity var(--duration-slow) var(--ease-in);
+  }
+</style>

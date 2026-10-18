@@ -1,0 +1,87 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  kind: 'start' | 'pause';
+  action: 'start' | 'resume';
+  title: string;
+  body?: string;
+  actionLabel: string;
+  kicker?: string;
+  icon?: string;
+  showKeys?: boolean;
+  class?: string;
+}
+
+const {
+  kind,
+  action,
+  title,
+  body,
+  actionLabel,
+  kicker,
+  icon,
+  showKeys = false,
+  class: className,
+} = Astro.props;
+
+const keys = ['\u2190', '\u2191', '\u2193', '\u2192'];
+---
+
+<div
+  data-overlay={kind}
+  data-visible="false"
+  aria-hidden="true"
+  class:list={['absolute inset-0 z-10 flex items-center justify-center bg-overlay p-4', className]}
+>
+  <div
+    class="flex w-full max-w-[420px] flex-col items-center gap-2.5 p-4 text-center md:gap-3.5 md:p-8"
+  >
+    {kicker && <p data-overlay-kicker class="t-eyebrow text-accent-strong">{kicker}</p>}
+    {icon && <Icon name={icon} size={28} class="text-accent" />}
+    <h2
+      data-overlay-title
+      class:list={['text-text', kind === 'pause' ? 't-display-m' : 't-display-l']}
+    >
+      {title}
+    </h2>
+    {body && <p class="t-body-sm max-w-[320px] text-text-secondary">{body}</p>}
+    {
+      showKeys && (
+        <div class="hidden items-center gap-2 md:flex" aria-hidden="true">
+          {keys.map((key) => (
+            <span class="flex h-8 w-8 items-center justify-center rounded-s border border-border bg-raised t-body text-text">
+              {key}
+            </span>
+          ))}
+        </div>
+      )
+    }
+    <button
+      type="button"
+      {...{ [`data-game-${action}`]: true }}
+      class="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-pill bg-accent px-6 py-[14px] t-subheading text-accent-ink transition-[background-color,transform] duration-[120ms] hover:bg-accent-hover motion-safe:active:scale-[0.98]"
+    >
+      <Icon name="play" size={18} />
+      <span>{actionLabel}</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  [data-overlay] {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      visibility 0s var(--duration-fast);
+  }
+
+  [data-overlay][data-visible='true'] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--duration-base) var(--ease-in),
+      visibility 0s;
+  }
+</style>

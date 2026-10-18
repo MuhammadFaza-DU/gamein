@@ -1,0 +1,123 @@
+/* GameIn design tokens — kontrak: DESIGN.md (approved 2026-10-18).
+   Dark = default (:root), light = html[data-theme="light"].
+   `@theme inline` membuat utility Tailwind mereferensikan var runtime
+   sehingga pergantian tema tidak butuh build ulang. */
+
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Colors — dark (default) */
+  --bg: #0B100D;
+  --surface: #111713;
+  --raised: #18211B;
+  --border: #243028;
+  --border-strong: #334238;
+  --text: #F3F6EF;
+  --text-secondary: #C9D2C6;
+  --text-muted: #8E9C90;
+  --accent: #C6F24E;
+  --accent-hover: #D8FF74;
+  --accent-ink: #0B100D;
+  --accent-strong: #C6F24E;
+  --accent-soft: #1E2A12;
+  --danger: #FF6B5A;
+  --warning: #F2B84B;
+  --info: #58D6E8;
+  --success: #6FE39A;
+  --overlay: #00000099;
+
+  /* Era palette (hanya di dalam art kartu) */
+  --era-1950: #D9A441;
+  --era-1960: #E86A4A;
+  --era-1970: #9BC53D;
+  --era-1980: #4CC9D9;
+  --era-1990: #9B8AFB;
+  --era-2000: #5B8DEF;
+  --era-2010: #E86AA6;
+  --era-2020: #4FD18B;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --duration-hero: 400ms;
+  --ease-in: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.4, 0, 1, 1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #F6F8F2;
+  --surface: #FBFCF8;
+  --raised: #EEF2E8;
+  --border: #DDE4D6;
+  --border-strong: #C3CDBD;
+  --text: #111713;
+  --text-secondary: #2A352D;
+  --text-muted: #5E6A60;
+  --accent: #C6F24E;
+  --accent-hover: #D8FF74;
+  --accent-ink: #0B100D;
+  --accent-strong: #567015;
+  --accent-soft: #E8F6C2;
+  --danger: #C93D2E;
+  --warning: #9A6A00;
+  --info: #0E7490;
+  --success: #1F7A4D;
+  --overlay: #11171399;
+
+  --era-1950: #9A6A00;
+  --era-1960: #B03A22;
+  --era-1970: #5F7D18;
+  --era-1980: #0E7490;
+  --era-1990: #5B4BC4;
+  --era-2000: #2F5BB7;
+  --era-2010: #A63D72;
+  --era-2020: #1F7A4D;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-overlay: var(--overlay);
+  --color-era-1950: var(--era-1950);
+  --color-era-1960: var(--era-1960);
+  --color-era-1970: var(--era-1970);
+  --color-era-1980: var(--era-1980);
+  --color-era-1990: var(--era-1990);
+  --color-era-2000: var(--era-2000);
+  --color-era-2010: var(--era-2010);
+  --color-era-2020: var(--era-2020);
+
+  --radius-xs: 4px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --radius-card: 14px;
+  --radius-card-featured: 20px;
+  --radius-chip: 10px;
+  --radius-badge: 6px;
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+}

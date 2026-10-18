@@ -1,0 +1,560 @@
+---
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import FilterBar from '../../../components/catalog/FilterBar.astro';
+import FilterPanel from '../../../components/catalog/FilterPanel.astro';
+import GameCard from '../../../components/cards/GameCard.astro';
+import { computeFacets, getGames, sortGames, THEME_UNRECORDED } from '../../../lib/catalog';
+import { gamesLabel, t, type Lang } from '../../../i18n';
+import { navHref } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const games = getGames();
+const facets = computeFacets(games);
+const years = games.map((game) => game.year);
+const minYear = Math.min(...years);
+const maxYear = Math.max(...years);
+const ordered = sortGames(games, 'baru');
+
+const [crumbSection, crumbCurrent] = t(lang, 'catalog.breadcrumb').split(' / ');
+
+const config = {
+  lang,
+  minYear,
+  maxYear,
+  facets: {
+    g: facets.genres.map((facet) => facet.value),
+    t: facets.themes.filter((facet) => facet.value !== THEME_UNRECORDED).map((facet) => facet.value),
+    p: facets.platforms.map((facet) => facet.value),
+    decades: facets.decades.map((facet) => facet.decade),
+  },
+  labels: {
+    themeUnrecorded: t(lang, 'catalog.themeUnrecorded'),
+    activeGenre: t(lang, 'catalog.activeGenre'),
+    activeTheme: t(lang, 'catalog.activeTheme'),
+    activePlatform: t(lang, 'catalog.activePlatform'),
+    activeDecade: t(lang, 'catalog.activeDecade'),
+    activeYear: t(lang, 'catalog.activeYear'),
+    result: t(lang, 'catalog.result'),
+    range: t(lang, 'catalog.range'),
+    invalidNotice: t(lang, 'catalog.invalidNotice'),
+    emptyTitle: t(lang, 'catalog.emptyTitle'),
+    emptyQuery: t(lang, 'catalog.emptyQuery'),
+    emptyFilters: t(lang, 'catalog.emptyFilters'),
+    emptyBoth: t(lang, 'catalog.emptyBoth'),
+    emptyClearFilters: t(lang, 'catalog.emptyClearFilters'),
+    emptyClearQuery: t(lang, 'catalog.emptyClearQuery'),
+  },
+};
+
+const pageTitle = lang === 'id' ? 'Katalog game' : 'Game catalog';
+---
+
+<PublicLayout lang={lang} title={`${pageTitle} · GameIn`} description={t(lang, 'catalog.subtitle', { count: games.length, min: minYear, max: maxYear })} active="allGames">
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="flex flex-col gap-3">
+        <nav class="t-caption text-muted" aria-label="Breadcrumb">
+          <a class="hover:text-text" href={navHref(lang, 'home')}>{crumbSection}</a>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">{crumbCurrent}</span>
+        </nav>
+        <h1 class="t-display-xl hero-reveal text-text">{pageTitle}</h1>
+        <p class="t-body max-w-[560px] text-text-secondary">
+          {t(lang, 'catalog.subtitle', { count: games.length, min: minYear, max: maxYear })}
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-col items-end gap-0.5">
+        <span class="t-display-l text-text" data-catalog-count>{games.length}</span>
+        <span class="t-eyebrow text-muted">{t(lang, 'catalog.countLabel')}</span>
+      </div>
+    </div>
+
+    <FilterBar lang={lang} initialQuery="" />
+    <FilterPanel lang={lang} />
+
+    <div class="hidden flex-wrap items-center gap-2" data-active-row>
+      <span class="t-eyebrow text-muted">{t(lang, 'catalog.activeLabel')}</span>
+      <div class="flex flex-wrap items-center gap-2" data-active-chips></div>
+      <button type="button" class="t-label text-accent-strong hover:underline" data-catalog-clear>
+        {t(lang, 'common.clearAll')}
+      </button>
+    </div>
+
+    <div class="hidden items-start justify-between gap-3 rounded-card border border-warning/60 bg-surface p-4" data-invalid-notice role="status">
+      <p class="t-body-sm text-text-secondary" data-invalid-text></p>
+      <button type="button" class="t-label text-accent-strong hover:underline" data-notice-dismiss>
+        {t(lang, 'catalog.invalidDismiss')}
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="t-body-sm text-text-secondary" data-result aria-live="polite">
+        {t(lang, 'catalog.result', { games: gamesLabel(lang, games.length) })}
+      </p>
+      <label class="flex min-h-11 items-center gap-2 t-body-sm text-text-secondary">
+        <span>{t(lang, 'catalog.sortLabel')}</span>
+        <span class="relative flex items-center">
+          <select
+            class="cursor-pointer appearance-none bg-transparent py-2 pr-5 t-body-sm font-medium text-text"
+            data-sort
+          >
+            <option value="baru">{t(lang, 'catalog.sortNewest')}</option>
+            <option value="lama">{t(lang, 'catalog.sortOldest')}</option>
+            <option value="judul">{t(lang, 'catalog.sortTitle')}</option>
+          </select>
+          <Icon name="chevron-down" size={14} class="pointer-events-none absolute right-0 text-muted" />
+        </span>
+      </label>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5" data-catalog-grid>
+      {
+        ordered.map((game) => (
+          <li
+            data-card
+            data-slug={game.slug}
+            data-name={game.name}
+            data-year={game.year}
+            data-genres={game.genres.join(',')}
+            data-themes={game.themes.join(',')}
+            data-platforms={game.platforms.join(',')}
+          >
+            <GameCard game={game} lang={lang} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden flex-col items-center gap-2.5 rounded-card border border-border bg-surface px-7 py-9 text-center" data-empty role="status">
+      <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-raised">
+        <Icon name="search" size={22} class="text-muted" />
+      </span>
+      <h2 class="t-heading mt-1 text-text" data-empty-title>{t(lang, 'catalog.emptyTitle')}</h2>
+      <p class="t-body-sm max-w-[360px] text-muted" data-empty-body></p>
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          type="button"
+          class="hidden items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 py-3 t-subheading text-text transition-colors duration-[120ms] hover:bg-raised"
+          data-empty-action="filters"
+        >
+          {t(lang, 'catalog.emptyClearFilters')}
+        </button>
+        <button
+          type="button"
+          class="hidden items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 py-3 t-subheading text-text transition-colors duration-[120ms] hover:bg-raised"
+          data-empty-action="query"
+        >
+          {t(lang, 'catalog.emptyClearQuery')}
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+      <p class="t-body-sm text-text-secondary" data-catalog-range>
+        {t(lang, 'catalog.range', { n: games.length, games: gamesLabel(lang, games.length) })}
+      </p>
+      <span
+        class="inline-flex items-center rounded-pill border border-border bg-raised px-3 py-1.5 t-label text-text"
+        aria-current="page">1</span
+      >
+    </div>
+  </div>
+</PublicLayout>
+
+<script type="application/json" id="catalog-config" set:html={JSON.stringify(config)} />
+
+<script>
+  import { parseFilter, recoverFilter, serializeFilter } from '../../../lib/filter-url';
+  import { EMPTY_FILTER, THEME_UNRECORDED, type FilterState } from '../../../lib/catalog';
+  import { gamesLabel, t, type Lang } from '../../../i18n';
+
+  const configEl = document.getElementById('catalog-config');
+  if (configEl) {
+    const cfg = JSON.parse(configEl.textContent ?? '{}') as {
+      lang: Lang;
+      minYear: number;
+      maxYear: number;
+      facets: { g: string[]; t: string[]; p: string[]; decades: number[] };
+      labels: Record<string, string>;
+    };
+
+    const grid = document.querySelector<HTMLElement>('[data-catalog-grid]');
+    const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-card]')) : [];
+    const searchInput = document.querySelector<HTMLInputElement>('[data-catalog-search]');
+    const searchForm = searchInput?.closest('form');
+    const panel = document.querySelector<HTMLElement>('[data-filter-panel]');
+    const panelToggle = document.querySelector<HTMLButtonElement>('[data-panel-toggle]');
+    const activeRow = document.querySelector<HTMLElement>('[data-active-row]');
+    const activeChips = document.querySelector<HTMLElement>('[data-active-chips]');
+    const resultEl = document.querySelector<HTMLElement>('[data-result]');
+    const rangeEl = document.querySelector<HTMLElement>('[data-catalog-range]');
+    const countEl = document.querySelector<HTMLElement>('[data-catalog-count]');
+    const sortSelect = document.querySelector<HTMLSelectElement>('[data-sort]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
+    const emptyTitle = document.querySelector<HTMLElement>('[data-empty-title]');
+    const emptyBody = document.querySelector<HTMLElement>('[data-empty-body]');
+    const noticeEl = document.querySelector<HTMLElement>('[data-invalid-notice]');
+    const noticeText = document.querySelector<HTMLElement>('[data-invalid-text]');
+    const rangeMin = document.querySelector<HTMLInputElement>('[data-range-min]');
+    const rangeMax = document.querySelector<HTMLInputElement>('[data-range-max]');
+    const rangeFill = document.querySelector<HTMLElement>('[data-range-fill]');
+    const rangeMinLabel = document.querySelector<HTMLElement>('[data-range-min-label]');
+    const rangeMaxLabel = document.querySelector<HTMLElement>('[data-range-max-label]');
+
+    const facetShim = {
+      genres: cfg.facets.g.map((value) => ({ value, count: 0 })),
+      themes: cfg.facets.t.map((value) => ({ value, count: 0 })),
+      platforms: cfg.facets.p.map((value) => ({ value, count: 0 })),
+      decades: cfg.facets.decades.map((decade) => ({ decade, count: 0 })),
+    };
+
+    const parsed = parseFilter(new URLSearchParams(window.location.search));
+    const recovered = recoverFilter(parsed, facetShim, { min: cfg.minYear, max: cfg.maxYear });
+    let state: FilterState = recovered.state;
+
+    const normalize = (value: string) =>
+      value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').trim();
+
+    const dataList = (el: HTMLElement, key: 'genres' | 'themes' | 'platforms') =>
+      (el.dataset[key] ?? '').split(',').filter(Boolean);
+
+    function matches(el: HTMLElement): boolean {
+      if (state.q && !normalize(el.dataset.name ?? '').includes(normalize(state.q))) return false;
+      if (state.g.length > 0 && !state.g.some((value) => dataList(el, 'genres').includes(value))) return false;
+      if (
+        state.t.length > 0 &&
+        !state.t.some((value) =>
+          value === THEME_UNRECORDED ? dataList(el, 'themes').length === 0 : dataList(el, 'themes').includes(value),
+        )
+      ) {
+        return false;
+      }
+      if (state.p.length > 0 && !state.p.some((value) => dataList(el, 'platforms').includes(value))) return false;
+      const year = Number(el.dataset.year);
+      if (state.dari !== undefined && year < state.dari) return false;
+      if (state.sampai !== undefined && year > state.sampai) return false;
+      return true;
+    }
+
+    const decadeOfValue = (value: number) => `${value}${cfg.lang === 'id' ? '-an' : 's'}`;
+    const fill = (template: string, vars: Record<string, string | number>) =>
+      Object.entries(vars).reduce((acc, [key, value]) => acc.replaceAll(`{${key}}`, String(value)), template);
+
+    function chipLabel(kind: 'g' | 't' | 'p', value: string): string {
+      const shown = kind === 't' && value === THEME_UNRECORDED ? cfg.labels.themeUnrecorded : value;
+      const template =
+        kind === 'g' ? cfg.labels.activeGenre : kind === 't' ? cfg.labels.activeTheme : cfg.labels.activePlatform;
+      return fill(template, { value: shown });
+    }
+
+    function renderActive(): void {
+      if (!activeRow || !activeChips) return;
+      activeChips.textContent = '';
+      const entries: Array<{ key: string; label: string }> = [];
+      for (const value of state.g) entries.push({ key: `g:${value}`, label: chipLabel('g', value) });
+      for (const value of state.t) entries.push({ key: `t:${value}`, label: chipLabel('t', value) });
+      for (const value of state.p) entries.push({ key: `p:${value}`, label: chipLabel('p', value) });
+      if (state.dari !== undefined || state.sampai !== undefined) {
+        const isFullDecade =
+          state.dari !== undefined && state.sampai !== undefined && state.dari % 10 === 0 && state.sampai === state.dari + 9;
+        const label = isFullDecade
+          ? fill(cfg.labels.activeDecade, { value: decadeOfValue(state.dari as number) })
+          : fill(cfg.labels.activeYear, { from: state.dari ?? cfg.minYear, to: state.sampai ?? cfg.maxYear });
+        entries.push({ key: 'd', label });
+      }
+      for (const entry of entries) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.remove = entry.key;
+        button.className =
+          'inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3 py-1.5 t-label text-text-secondary transition-colors duration-[120ms] hover:text-text';
+        button.textContent = entry.label;
+        button.style.setProperty('cursor', 'pointer');
+        activeChips.appendChild(button);
+      }
+      activeRow.classList.toggle('hidden', entries.length === 0);
+      activeRow.classList.toggle('flex', entries.length > 0);
+    }
+
+    function applyFacetButtons(): void {
+      document.querySelectorAll<HTMLButtonElement>('[data-facet]').forEach((button) => {
+        const [kind, value] = (button.dataset.facet ?? '').split(':');
+        const active =
+          (kind === 'g' && state.g.includes(value)) ||
+          (kind === 't' && state.t.includes(value)) ||
+          (kind === 'p' && state.p.includes(value)) ||
+          (kind === 'd' &&
+            state.dari === Number(value) &&
+            state.sampai === Number(value) + 9);
+        button.classList.toggle('border-transparent', active);
+        button.classList.toggle('bg-accent', active);
+        button.classList.toggle('text-accent-ink', active);
+        button.classList.toggle('font-semibold', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      document.querySelectorAll<HTMLElement>('[data-chip-count]').forEach((countEl2) => {
+        const kind = countEl2.dataset.chipCount as 'g' | 't' | 'p';
+        const count = state[kind].length;
+        countEl2.textContent = String(count);
+        countEl2.classList.toggle('hidden', count === 0);
+      });
+    }
+
+    function applyRange(): void {
+      if (!rangeMin || !rangeMax) return;
+      const span = cfg.maxYear - cfg.minYear || 1;
+      const minValue = state.dari ?? cfg.minYear;
+      const maxValue = state.sampai ?? cfg.maxYear;
+      rangeMin.value = String(minValue);
+      rangeMax.value = String(maxValue);
+      if (rangeMinLabel) rangeMinLabel.textContent = String(minValue);
+      if (rangeMaxLabel) rangeMaxLabel.textContent = String(maxValue);
+      if (rangeFill) {
+        const left = ((minValue - cfg.minYear) / span) * 100;
+        const right = ((cfg.maxYear - maxValue) / span) * 100;
+        rangeFill.style.left = `${left}%`;
+        rangeFill.style.right = `${right}%`;
+      }
+    }
+
+    function applyState(): void {
+      if (!grid) return;
+      const matched = cards.filter((el) => matches(el));
+      const nameOf = (el: HTMLElement) => normalize(el.dataset.name ?? '');
+      const sorted = [...matched].sort((a, b) => {
+        if (state.urut === 'judul') return nameOf(a).localeCompare(nameOf(b));
+        const diff = Number(a.dataset.year) - Number(b.dataset.year);
+        return state.urut === 'lama' ? diff || nameOf(a).localeCompare(nameOf(b)) : -diff || nameOf(a).localeCompare(nameOf(b));
+      });
+      for (const el of sorted) grid.appendChild(el);
+      for (const el of cards) {
+        if (!matched.includes(el)) grid.appendChild(el);
+        el.hidden = !matched.includes(el);
+      }
+
+      const total = matched.length;
+      const gamesText = gamesLabel(cfg.lang, total);
+      if (resultEl) resultEl.textContent = fill(cfg.labels.result, { games: gamesText });
+      if (rangeEl) rangeEl.textContent = fill(cfg.labels.range, { n: total, games: gamesText });
+      if (countEl) countEl.textContent = String(total);
+
+      if (searchInput && document.activeElement !== searchInput) searchInput.value = state.q;
+      if (sortSelect) sortSelect.value = state.urut;
+
+      const hasFilters =
+        state.g.length > 0 ||
+        state.t.length > 0 ||
+        state.p.length > 0 ||
+        state.dari !== undefined ||
+        state.sampai !== undefined;
+
+      if (emptyEl) {
+        const isEmpty = total === 0;
+        emptyEl.classList.toggle('hidden', !isEmpty);
+        emptyEl.classList.toggle('flex', isEmpty);
+        if (isEmpty) {
+          const both = Boolean(state.q) && hasFilters;
+          if (emptyTitle) emptyTitle.textContent = cfg.labels.emptyTitle;
+          if (emptyBody) {
+            emptyBody.textContent = both
+              ? cfg.labels.emptyBoth
+              : state.q
+                ? cfg.labels.emptyQuery
+                : cfg.labels.emptyFilters;
+          }
+          document.querySelectorAll<HTMLElement>('[data-empty-action]').forEach((button) => {
+            const show = button.dataset.emptyAction === 'query' ? Boolean(state.q) : hasFilters;
+            button.classList.toggle('hidden', !show);
+            button.classList.toggle('flex', show);
+          });
+        }
+      }
+
+      renderActive();
+      applyFacetButtons();
+      applyRange();
+
+      const query = serializeFilter(state);
+      const url = `${window.location.pathname}${query ? `?${query}` : ''}`;
+      try {
+        sessionStorage.setItem('gamein.lastCatalog', url);
+      } catch (error) {
+        /* storage opsional */
+      }
+      window.history.replaceState(null, '', url);
+    }
+
+    function setFacet(kind: 'g' | 't' | 'p', value: string): void {
+      const list = state[kind];
+      state = { ...state, [kind]: list.includes(value) ? list.filter((item) => item !== value) : [...list, value] };
+    }
+
+    function setDecade(decade: number): void {
+      const active = state.dari === decade && state.sampai === decade + 9;
+      state = { ...state, dari: active ? undefined : decade, sampai: active ? undefined : decade + 9 };
+    }
+
+    function clearFilters(): void {
+      state = { ...EMPTY_FILTER, q: state.q, urut: state.urut };
+    }
+
+    if (recovered.invalid.length > 0 && noticeEl && noticeText) {
+      noticeText.textContent = fill(cfg.labels.invalidNotice, { list: recovered.invalid.join(', ') });
+      noticeEl.classList.remove('hidden');
+      noticeEl.classList.add('flex');
+    }
+    document.querySelector('[data-notice-dismiss]')?.addEventListener('click', () => {
+      noticeEl?.classList.add('hidden');
+      noticeEl?.classList.remove('flex');
+    });
+
+    let debounce: number | undefined;
+    searchInput?.addEventListener('input', () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(() => {
+        state = { ...state, q: searchInput.value };
+        applyState();
+      }, 150);
+    });
+    searchForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      state = { ...state, q: searchInput?.value ?? '' };
+      applyState();
+    });
+
+    sortSelect?.addEventListener('change', () => {
+      state = { ...state, urut: (sortSelect.value as FilterState['urut']) ?? 'baru' };
+      applyState();
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-facet]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const [kind, value] = (button.dataset.facet ?? '').split(':');
+        if (kind === 'd') setDecade(Number(value));
+        else setFacet(kind as 'g' | 't' | 'p', value);
+        applyState();
+      });
+    });
+
+    activeChips?.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement).closest<HTMLElement>('[data-remove]');
+      if (!target) return;
+      const [kind, value] = (target.dataset.remove ?? '').split(':');
+      if (kind === 'd') {
+        state = { ...state, dari: undefined, sampai: undefined };
+      } else {
+        setFacet(kind as 'g' | 't' | 'p', value);
+      }
+      applyState();
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-catalog-reset]').forEach((button) => {
+      button.addEventListener('click', () => {
+        clearFilters();
+        applyState();
+      });
+    });
+    document.querySelectorAll<HTMLElement>('[data-catalog-clear]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state = { ...EMPTY_FILTER };
+        applyState();
+      });
+    });
+    document.querySelectorAll<HTMLElement>('[data-empty-action]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.dataset.emptyAction === 'query') {
+          state = { ...state, q: '' };
+          if (searchInput) searchInput.value = '';
+        } else {
+          clearFilters();
+        }
+        applyState();
+      });
+    });
+    document.querySelector('[data-catalog-apply]')?.addEventListener('click', () => {
+      panel?.classList.add('hidden');
+      panelToggle?.setAttribute('aria-expanded', 'false');
+    });
+
+    panelToggle?.addEventListener('click', () => {
+      const open = panel?.classList.toggle('hidden') === false;
+      panelToggle.setAttribute('aria-expanded', String(open));
+      if (open) panel?.scrollIntoView({ block: 'nearest' });
+    });
+    document.querySelector('[data-panel-close]')?.addEventListener('click', () => {
+      panel?.classList.add('hidden');
+      panelToggle?.setAttribute('aria-expanded', 'false');
+      panelToggle?.focus();
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-panel-group]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.dataset.panelGroup ?? '';
+        panel?.classList.remove('hidden');
+        panelToggle?.setAttribute('aria-expanded', 'true');
+        const body = document.querySelector<HTMLElement>(`[data-group-body="${group}"]`);
+        body?.classList.remove('hidden');
+        const header = document.querySelector<HTMLElement>(`[data-group-toggle="${group}"]`);
+        header?.setAttribute('aria-expanded', 'true');
+        panel?.scrollIntoView({ block: 'nearest' });
+        body?.querySelector<HTMLElement>('button')?.focus();
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-group-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.dataset.groupToggle ?? '';
+        const body = document.querySelector<HTMLElement>(`[data-group-body="${group}"]`);
+        const nowHidden = body?.classList.toggle('hidden') ?? false;
+        button.setAttribute('aria-expanded', String(!nowHidden));
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-show-all]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.dataset.showAll ?? '';
+        document.querySelectorAll<HTMLElement>(`[data-facet^="${groupKey(group)}"]`).forEach((chip) => {
+          if (chip.dataset.platformExtra === 'true') chip.classList.toggle('hidden');
+        });
+        const showingAll = button.dataset.expanded === 'true';
+        button.dataset.expanded = String(!showingAll);
+        button.textContent = showingAll ? t(cfg.lang, 'catalog.panelShowAll') : t(cfg.lang, 'catalog.panelShowLess');
+      });
+    });
+    const groupKey = (group: string) => (group === 'platform' ? 'p:' : group === 'genre' ? 'g:' : group === 'theme' ? 't:' : 'd:');
+
+    function clampRange(changed: 'min' | 'max'): void {
+      if (!rangeMin || !rangeMax) return;
+      let min = Number(rangeMin.value);
+      let max = Number(rangeMax.value);
+      if (min > max) {
+        if (changed === 'min') min = max;
+        else max = min;
+      }
+      state = {
+        ...state,
+        dari: min > cfg.minYear ? min : undefined,
+        sampai: max < cfg.maxYear ? max : undefined,
+      };
+      applyState();
+    }
+    rangeMin?.addEventListener('input', () => clampRange('min'));
+    rangeMax?.addEventListener('input', () => clampRange('max'));
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInput?.focus();
+        searchInput?.select();
+      }
+    });
+
+    applyState();
+  }
+</script>

@@ -1,0 +1,272 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import SectionHeader from '../../../components/eve/SectionHeader.astro';
+import GameCard from '../../../components/cards/GameCard.astro';
+import EditorialCard from '../../../components/cards/EditorialCard.astro';
+import ProceduralCover from '../../../components/cards/ProceduralCover.astro';
+import { decadeOf, eraTokenOf, getGameBySlug, getGames } from '../../../lib/catalog';
+import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
+import { formatDate } from '../../../lib/format';
+import { t, type Lang } from '../../../i18n';
+import { navHref } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return ['id', 'en'].flatMap((lang) =>
+    getGames().map((game) => ({ params: { lang, slug: game.slug } })),
+  );
+}
+
+const { lang, slug: rawSlug } = Astro.params as { lang: Lang; slug: string };
+const game = getGameBySlug(rawSlug) ?? getGames()[0];
+
+const thumb = thumbnailFor(game.slug);
+const thumbSource = thumbSourceFor(game.slug);
+const eraToken = eraTokenOf(game.year) as `era-${number}`;
+const eraLabel = `${decadeOf(game.year)}s`;
+
+const posts = (await getCollection('baca')).filter(
+  (entry) => entry.data.relatedGames.includes(game.slug) && entry.data.lang === lang,
+);
+const primaryPost = posts[0] ?? null;
+
+const arcadeSlugs = ['snake', 'breakout', 'memory-match'];
+const arcadeHref = arcadeSlugs.includes(game.slug) ? `/${lang}/arcade/${game.slug}` : null;
+
+const nearGames = getGames()
+  .filter((item) => item.slug !== game.slug)
+  .sort(
+    (a, b) =>
+      Math.abs(a.year - game.year) - Math.abs(b.year - game.year) || a.name.localeCompare(b.name),
+  )
+  .slice(0, 4);
+
+const notRecorded = t(lang, 'detail.notRecorded');
+const metaCells = [
+  { label: t(lang, 'detail.year'), value: String(game.year) },
+  { label: t(lang, 'detail.genre'), value: game.genres.length > 0 ? game.genres.join(', ') : notRecorded },
+  { label: t(lang, 'detail.theme'), value: game.themes.length > 0 ? game.themes.join(', ') : notRecorded },
+  {
+    label: t(lang, 'detail.platform'),
+    value: game.platforms.length > 0 ? game.platforms.join(', ') : notRecorded,
+  },
+];
+
+const factRows = [
+  { label: t(lang, 'detail.factDeveloper'), value: game.developers.length > 0 ? game.developers.join(', ') : notRecorded },
+  { label: t(lang, 'detail.factPublisher'), value: game.publishers.length > 0 ? game.publishers.join(', ') : notRecorded },
+  { label: t(lang, 'detail.factFirstRelease'), value: game.firstRelease ? formatDate(lang, game.firstRelease) : notRecorded },
+  { label: t(lang, 'detail.factSeries'), value: game.series.length > 0 ? game.series.join(', ') : notRecorded },
+  { label: t(lang, 'detail.factCover'), value: thumb ? t(lang, 'detail.coverOfficial') : t(lang, 'detail.coverProcedural') },
+  { label: t(lang, 'detail.factRecordId'), value: game.id },
+];
+
+const coverCaption = thumbSource
+  ? t(lang, 'detail.coverCaption', { name: game.name, source: thumbSource.source })
+  : null;
+
+const pageDescription = game.description;
+---
+
+<PublicLayout lang={lang} title={`${game.name} · GameIn`} description={pageDescription} active="allGames">
+  <div class="flex flex-col gap-9">
+    <nav class="t-label text-muted" aria-label="Breadcrumb">
+      <a class="hover:text-text" href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a>
+      <span aria-hidden="true"> / </span>
+      <a class="hover:text-text" href={navHref(lang, 'allGames')} data-catalog-back>{t(lang, 'catalog.title')}</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page" class="text-text-secondary">{game.name}</span>
+    </nav>
+
+    <section class="relative overflow-hidden rounded-card-featured border border-border bg-surface">
+      <div class="relative h-[420px] md:h-[480px]">
+        {
+          thumb ? (
+            <Image
+              src={thumb}
+              alt=""
+              widths={[760, 1520]}
+              sizes="(max-width: 1112px) 100vw, 1112px"
+              loading="eager"
+              fetchpriority="high"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <ProceduralCover slug={game.slug} year={game.year} class="absolute inset-0 h-full w-full" />
+          )
+        }
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(to top, rgba(11, 16, 13, 0.94) 0%, rgba(11, 16, 13, 0.66) 45%, rgba(11, 16, 13, 0.18) 100%)"
+        >
+        </div>
+        <span class="t-numeral-hero absolute left-6 top-4 text-[#F3F6EF] max-md:[font-size:56px] md:left-8 md:top-6">
+          {game.year}
+        </span>
+        {coverCaption && <span class="absolute bottom-4 right-6 text-[12px] text-[#8E9C90]">{coverCaption}</span>}
+        <div class="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 md:p-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <Badge label={eraLabel} era={eraToken} />
+            <Badge label={t(lang, 'detail.statusVerified')} icon="badge-check" />
+          </div>
+          <h1 class="t-display-xl hero-reveal text-[#F3F6EF]">{game.name}</h1>
+          <p class="t-subheading max-w-[620px] text-[#C9D2C6]">{game.description}</p>
+          <p class="text-[12px] text-[#8E9C90]">{t(lang, 'detail.sourceNote')}</p>
+          <div class="mt-1 flex flex-wrap items-center gap-2.5">
+            {
+              primaryPost && (
+                <a
+                  href={`/${lang}/baca/${primaryPost.id}`}
+                  class="inline-flex items-center gap-2 rounded-pill bg-accent px-6 py-[14px] t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover motion-safe:active:scale-[0.98]"
+                >
+                  {t(lang, 'detail.readContext')}
+                  <Icon name="book-open" size={18} />
+                </a>
+              )
+            }
+            {
+              arcadeHref && (
+                <a
+                  href={arcadeHref}
+                  class="inline-flex items-center gap-2 rounded-pill border-[1.5px] border-white/40 px-6 py-[12.5px] t-subheading text-[#F3F6EF] transition-colors duration-[120ms] hover:bg-white/10 motion-safe:active:scale-[0.98]"
+                >
+                  {t(lang, 'detail.openArcade')}
+                  <Icon name="gamepad-2" size={18} />
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-border pb-6 md:grid-cols-4" aria-label={t(lang, 'detail.factsTitle')}>
+      {
+        metaCells.map((cell) => (
+          <div class="flex flex-col gap-1">
+            <span class="t-eyebrow text-muted">{cell.label}</span>
+            <span class="t-body-sm text-text">{cell.value}</span>
+          </div>
+        ))
+      }
+    </section>
+
+    {
+      primaryPost && (
+        <section class="flex flex-col gap-3">
+          <span class="t-eyebrow text-muted">{t(lang, 'detail.aboutLabel')}</span>
+          <p class="t-subheading max-w-[720px] text-text-secondary">{primaryPost.data.description}</p>
+          <a
+            href={`/${lang}/baca/${primaryPost.id}`}
+            class="t-label flex items-center gap-1.5 text-accent-strong hover:underline"
+          >
+            {t(lang, 'detail.readFullContext')}
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </section>
+      )
+    }
+
+    <section class="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <div class="flex flex-col gap-2">
+        <span class="t-eyebrow text-muted">{t(lang, 'detail.provenanceLabel')}</span>
+        <p class="t-body max-w-[640px] text-text-secondary">{t(lang, 'detail.provenanceNote')}</p>
+      </div>
+      <ul class="flex flex-col gap-2.5">
+        {
+          game.sources.map((source) => (
+            <li class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-body-sm flex items-center gap-1.5 text-text hover:text-accent-strong"
+              >
+                <Icon name="external-link" size={14} class="text-muted" />
+                {source.kind === 'wikidata' ? `Wikidata / ${source.id ?? ''}` : `${source.kind} / ${source.id ?? source.url}`}
+              </a>
+              <span class="t-caption text-muted">{t(lang, 'detail.offlineSnapshot')}</span>
+            </li>
+          ))
+        }
+        {
+          game.steamAppId && (
+            <li class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`https://store.steampowered.com/app/${game.steamAppId}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-body-sm flex items-center gap-1.5 text-text hover:text-accent-strong"
+              >
+                <Icon name="external-link" size={14} class="text-muted" />
+                Steam App ID {game.steamAppId}
+              </a>
+              <span class="t-caption text-muted">{t(lang, 'detail.offlineSnapshot')}</span>
+            </li>
+          )
+        }
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <span class="t-eyebrow text-muted">{t(lang, 'detail.factsTitle')}</span>
+      <dl class="grid gap-x-10 gap-y-3 md:grid-cols-2">
+        {
+          factRows.map((row) => (
+            <div class="flex items-center justify-between gap-4 border-b border-border pb-2">
+              <dt class="t-label text-muted">{row.label}</dt>
+              <dd class="t-label text-text">{row.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    {
+      posts.length > 0 && (
+        <section class="flex flex-col gap-4">
+          <h2 class="t-eyebrow text-muted">{t(lang, 'detail.relatedTitle')}</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            {posts.map((post) => (
+              <EditorialCard
+                typeLabel={`${post.data.contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${post.data.status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')}`}
+                title={post.data.title}
+                excerpt={post.data.description}
+                href={`/${lang}/baca/${post.id}`}
+                gameLabel={game.name}
+                metaLabel={formatDate(lang, post.data.date)}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="flex flex-col gap-4">
+      <SectionHeader
+        eyebrow={t(lang, 'detail.eraSection')}
+        title={t(lang, 'detail.eraTitle')}
+        linkLabel={t(lang, 'detail.viewCatalog')}
+        linkHref={navHref(lang, 'allGames')}
+      />
+      <div class="flex gap-5 overflow-x-auto pb-1">
+        {nearGames.map((near) => <GameCard game={near} lang={lang} class="w-[232px] shrink-0" />)}
+      </div>
+    </section>
+  </div>
+</PublicLayout>
+
+<script>
+  const backLink = document.querySelector<HTMLAnchorElement>('[data-catalog-back]');
+  if (backLink) {
+    try {
+      const saved = sessionStorage.getItem('gamein.lastCatalog');
+      if (saved) backLink.setAttribute('href', saved);
+    } catch (error) {
+      /* tanpa storage: tetap ke katalog default */
+    }
+  }
+</script>

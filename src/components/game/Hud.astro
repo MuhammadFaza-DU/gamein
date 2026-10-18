@@ -1,0 +1,86 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  scoreLabel: string;
+  scoreValue: string;
+  levelLabel: string;
+  levelValue: string;
+  timeLabel: string;
+  timeValue: string;
+  /** Template stat tambahan dengan placeholder {count} (breakout: NYAWA {count}). */
+  livesTemplate?: string;
+  pauseLabel: string;
+  restartLabel: string;
+  exitLabel: string;
+  exitHref: string;
+  fullscreenLabel: string;
+  class?: string;
+}
+
+const {
+  scoreLabel,
+  scoreValue,
+  levelLabel,
+  levelValue,
+  timeLabel,
+  timeValue,
+  livesTemplate,
+  pauseLabel,
+  restartLabel,
+  exitLabel,
+  exitHref,
+  fullscreenLabel,
+  class: className,
+} = Astro.props;
+
+const controlClass =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-s border border-border bg-raised px-3 t-label text-text-secondary transition-colors duration-[120ms] hover:text-text';
+---
+
+<div
+  class:list={[
+    'flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-m border border-border bg-surface px-[18px] py-2',
+    className,
+  ]}
+>
+  <div class="flex flex-wrap items-center gap-5">
+    <div class="flex flex-col">
+      <span class="t-eyebrow text-muted">{scoreLabel}</span>
+      <span data-hud-score class="t-heading text-text">{scoreValue}</span>
+    </div>
+    <div class="flex flex-col">
+      <span class="t-eyebrow text-muted">{levelLabel}</span>
+      <span data-hud-level class="t-heading text-text">{levelValue}</span>
+    </div>
+    <div class="flex flex-col">
+      <span class="t-eyebrow text-muted">{timeLabel}</span>
+      <span data-hud-time class="t-heading text-text">{timeValue}</span>
+    </div>
+    {
+      livesTemplate && (
+        <span data-hud-lives class="t-label font-semibold text-text" data-template={livesTemplate}>
+          {livesTemplate.replace('{count}', '3')}
+        </span>
+      )
+    }
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" data-game-pause aria-pressed="false" class={controlClass}>
+      <Icon name="pause" size={14} />
+      <span>{pauseLabel}</span>
+    </button>
+    <button type="button" data-game-restart class={controlClass}>
+      <Icon name="rotate-ccw" size={14} />
+      <span>{restartLabel}</span>
+    </button>
+    <a href={exitHref} data-game-exit class={controlClass}>
+      <Icon name="x" size={14} />
+      <span>{exitLabel}</span>
+    </a>
+    <button type="button" data-game-fullscreen aria-pressed="false" class={controlClass}>
+      <Icon name="maximize" size={14} />
+      <span>{fullscreenLabel}</span>
+    </button>
+  </div>
+</div>

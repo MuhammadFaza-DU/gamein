@@ -1,0 +1,33 @@
+---
+import raw from '../../assets/brand/mascot-head.svg?raw';
+
+export interface Props {
+  size?: number;
+  class?: string;
+}
+
+const { size = 34, class: className } = Astro.props;
+
+const cleaned = raw
+  .replace(/<\?xml[^>]*\?>\s*/g, '')
+  .replace(/<title>[\s\S]*?<\/title>\s*/g, '')
+  .replace(/<desc>[\s\S]*?<\/desc>\s*/g, '')
+  .replace(/<svg([^>]*)>/, (_match, attrs: string) => {
+    const stripped = attrs.replace(/\s(?:width|height)="[^"]*"/g, '');
+    return `<svg${stripped} width="100%" height="100%" aria-hidden="true" focusable="false">`;
+  });
+---
+
+<span
+  class:list={['mascot-mark inline-block shrink-0', className]}
+  style={`width:${size}px;height:${size}px`}
+  set:html={cleaned}
+/>
+
+<style>
+  .mascot-mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

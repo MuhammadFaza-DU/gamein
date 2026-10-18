@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import { computeFacets, decadeOf, getGames } from '../../lib/catalog';
+import { thumbnailFor } from '../../lib/thumbnails';
+import { gamesLabel, t, type Lang } from '../../i18n';
+import ProceduralCover from '../cards/ProceduralCover.astro';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const games = getGames();
+const facets = computeFacets(games);
+const active = facets.decades[facets.decades.length - 1];
+const activeGames = games.filter((game) => decadeOf(game.year) === active.decade).slice(0, 3);
+
+const stopHref = (decade: number) => `/${lang}/koleksi/dekade/${decade}`;
+const barHeight = (count: number) => 8 + count * 8;
+---
+
+<div class="flex flex-col gap-3">
+  <div class="flex items-center justify-between gap-3">
+    <p class="t-label text-text">{t(lang, 'home.railTitle')}</p>
+    <p class="t-caption text-muted lg:hidden">{t(lang, 'home.railSwipe')}</p>
+    <p class="t-caption hidden text-muted lg:block">{t(lang, 'home.railNote')}</p>
+  </div>
+
+  <div class="hidden items-center gap-7 lg:flex">
+    <div class="flex w-[296px] shrink-0 flex-col gap-1.5 rounded-card border border-border bg-raised p-3">
+      <p class="t-display-m text-text">{active.decade}</p>
+      <p class="flex items-center gap-2 t-caption font-medium text-muted">
+        <span>{active.decade} - {active.decade + 9}</span>
+        <span class="h-0.5 w-0.5 rounded-pill bg-border-strong" aria-hidden="true"></span>
+        <span>{gamesLabel(lang, active.count)}</span>
+      </p>
+      <div class="mt-1 grid h-12 grid-cols-3 gap-1.5">
+        {
+          activeGames.map((game) => {
+            const thumb = thumbnailFor(game.slug);
+            return thumb ? (
+              <Image src={thumb} alt="" width={88} height={48} class="h-12 w-full rounded-s object-cover" />
+            ) : (
+              <ProceduralCover slug={game.slug} year={game.year} class="h-12 w-full rounded-s" />
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <ol class="grid min-w-0 flex-1 grid-cols-8 items-end gap-2 border-b border-border pb-px">
+      {
+        facets.decades.map((facet) => {
+          const isActive = facet.decade === active.decade;
+          return (
+            <li class="flex flex-col items-center">
+              <a
+                href={stopHref(facet.decade)}
+                class="flex w-full flex-col items-center gap-1.5 rounded-s px-1 pt-2 opacity-90 transition-opacity duration-[120ms] hover:opacity-100"
+              >
+                <span class:list={['t-label', isActive ? 'font-bold text-text' : 'font-medium text-muted']}>
+                  {facet.decade}
+                </span>
+                <span class="t-caption leading-none text-muted">{gamesLabel(lang, facet.count)}</span>
+                <span
+                  class="w-[26px] rounded-xs"
+                  style={`height:${barHeight(facet.count)}px;background:var(--${isActive ? 'accent' : 'border-strong'})`}
+                />
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+
+  <div class="flex gap-2 overflow-x-auto pb-1 lg:hidden">
+    {
+      facets.decades.map((facet) => (
+        <a
+          href={stopHref(facet.decade)}
+          class="flex shrink-0 flex-col items-center gap-1 rounded-s border border-border bg-raised px-4 py-2"
+        >
+          <span class="t-label text-text">{facet.decade}</span>
+          <span class="t-caption leading-none text-muted">{facet.count}</span>
+          <span
+            class="mt-0.5 h-1.5 w-1.5 rounded-pill"
+            style={`background:var(--${facet.decade === active.decade ? 'accent' : 'border-strong'})`}
+          />
+        </a>
+      ))
+    }
+  </div>
+</div>

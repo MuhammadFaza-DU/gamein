@@ -1,0 +1,66 @@
+---
+import { Icon as AstroIcon } from 'astro-icon/components';
+
+export interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 17, class: className } = Astro.props;
+
+/** Nama semantik -> set ikon. Canvas memakai Lucide sebagai placeholder;
+ *  saat set final tersedia, cukup ganti nilai di map ini. */
+const ICON_MAP: Record<string, string> = {
+  search: 'lucide:search',
+  menu: 'lucide:menu',
+  close: 'lucide:x',
+  sun: 'lucide:sun',
+  moon: 'lucide:moon',
+  globe: 'lucide:globe',
+  'chevron-right': 'lucide:chevron-right',
+  'chevron-down': 'lucide:chevron-down',
+  'arrow-right': 'lucide:arrow-right',
+  'arrow-left': 'lucide:arrow-left',
+  'layout-grid': 'lucide:layout-grid',
+  clock: 'lucide:clock',
+  shapes: 'lucide:shapes',
+  palette: 'lucide:palette',
+  monitor: 'lucide:monitor',
+  'gamepad-2': 'lucide:gamepad-2',
+  'book-open': 'lucide:book-open',
+  info: 'lucide:info',
+  'external-link': 'lucide:external-link',
+  play: 'lucide:play',
+  pause: 'lucide:pause',
+  'rotate-ccw': 'lucide:rotate-ccw',
+  maximize: 'lucide:maximize',
+  minimize: 'lucide:minimize',
+  check: 'lucide:check',
+  'alert-triangle': 'lucide:alert-triangle',
+  filter: 'lucide:filter',
+  'sliders-horizontal': 'lucide:sliders-horizontal',
+  compass: 'lucide:compass',
+  trophy: 'lucide:trophy',
+  heart: 'lucide:heart',
+  list: 'lucide:list',
+  'folder-open': 'lucide:folder-open',
+  'circle-help': 'lucide:circle-help',
+  'file-text': 'lucide:file-text',
+  'gem': 'lucide:gem',
+  'key': 'lucide:key',
+  'sparkles': 'lucide:sparkles',
+  'keyboard': 'lucide:keyboard',
+  'mouse-pointer': 'lucide:mouse-pointer-2',
+  'hand': 'lucide:hand',
+  'timer': 'lucide:timer',
+  'star': 'lucide:star',
+  'flag': 'lucide:flag',
+  'x': 'lucide:x',
+  'badge-check': 'lucide:badge-check',
+};
+
+const iconName = ICON_MAP[name] ?? (name.includes(':') ? name : `lucide:${name}`);
+---
+
+<AstroIcon name={iconName} size={size} class={className} aria-hidden="true" />

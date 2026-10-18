@@ -1,0 +1,263 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import Icon from '../ui/Icon.astro';
+import GameCard from '../cards/GameCard.astro';
+import { getGames, sortGames } from '../../lib/catalog';
+import {
+  collectionValues,
+  gamesForValue,
+  nextSuggestion,
+  type Dimension,
+} from '../../lib/collections';
+import { gamesLabel, t, type Lang } from '../../i18n';
+import { navHref } from '../../lib/paths';
+
+export interface Props {
+  lang: Lang;
+  dimension: Dimension;
+  value?: string;
+}
+
+const { lang, dimension, value } = Astro.props;
+
+const rawGames = getGames();
+const values = collectionValues(lang, dimension);
+const selected = value ? (values.find((item) => item.id === value) ?? null) : null;
+
+const filtered = selected ? gamesForValue(rawGames, dimension, selected.value) : rawGames;
+const sorted = sortGames(filtered, 'lama');
+
+const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+const dimLabel = t(lang, `collection.dimension${capital(dimension)}`);
+const singLabel = t(lang, `collection.sing${capital(dimension)}`);
+
+const title = selected ? `${dimLabel} ${selected.label}` : dimLabel;
+
+const fill = (template: string, vars: Record<string, string | number>) =>
+  Object.entries(vars).reduce((acc, [key, val]) => acc.replaceAll(`{${key}}`, String(val)), template);
+
+const countText = gamesLabel(lang, sorted.length);
+let subtitle: string;
+if (selected && dimension === 'dekade') {
+  subtitle = fill(t(lang, 'collection.subDecade'), {
+    count: countText,
+    from: selected.value,
+    to: Number(selected.value) + 9,
+  });
+} else if (selected) {
+  const key = `collection.sub${capital(dimension)}` as const;
+  subtitle = fill(t(lang, key), { count: countText, value: selected.label });
+} else {
+  subtitle = fill(t(lang, 'collection.subAll'), { count: countText, dimension: singLabel });
+}
+
+const CHIP_LIMIT = 8;
+const visibleValues = values.length > CHIP_LIMIT ? values.slice(0, 6) : values;
+const extraValues = values.length > CHIP_LIMIT ? values.slice(6) : [];
+
+const chipBaseClass =
+  'inline-flex items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
+const chipActiveClass = 'border-transparent bg-accent font-semibold text-accent-ink';
+const chipIdleClass = 'border-border bg-raised font-medium text-text-secondary hover:text-text';
+
+const suggestion = selected ? nextSuggestion(dimension, selected.value, filtered) : null;
+let nextEntry: { id: string; label: string } | null = null;
+if (suggestion?.kind === 'collection' && suggestion.dimension && suggestion.value) {
+  const nextValues = collectionValues(lang, suggestion.dimension);
+  const found = nextValues.find((item) => item.value === suggestion.value);
+  nextEntry = found ? { id: found.id, label: found.label } : null;
+}
+const nextDimensionLabel = suggestion?.dimension
+  ? t(lang, `collection.dimension${capital(suggestion.dimension)}`)
+  : '';
+const nextSingLabel = suggestion?.dimension ? t(lang, `collection.sing${capital(suggestion.dimension)}`) : '';
+
+const isDecadeNext = dimension === 'dekade';
+---
+
+<PublicLayout
+  lang={lang}
+  title={`${title} · GameIn`}
+  description={subtitle}
+  active={dimension === 'dekade' ? 'decades' : dimension === 'genre' ? 'genres' : dimension === 'tema' ? 'themes' : 'platforms'}
+>
+  <div class="flex flex-col gap-9">
+    <div class="flex flex-col gap-6">
+      <nav class="t-label uppercase tracking-[1.1px] text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-text" href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a>
+        <span aria-hidden="true"> / </span>
+        {
+          selected ? (
+            <a class="hover:text-text" href={`/${lang}/koleksi/${dimension}`}>{dimLabel}</a>
+          ) : (
+            <span aria-current="page">{dimLabel}</span>
+          )
+        }
+      </nav>
+
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="flex flex-col gap-3">
+          <h1 class="t-display-xl hero-reveal text-text">{title}</h1>
+          <p class="t-body max-w-[560px] text-text-secondary">{subtitle}</p>
+        </div>
+        <div class="flex shrink-0 flex-col items-end gap-0.5">
+          <span class="t-display-l text-text">{sorted.length}</span>
+          <span class="t-eyebrow text-muted">{t(lang, 'collection.countLabel')}</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2" data-collection-chips>
+        <a
+          href={`/${lang}/koleksi/${dimension}`}
+          class:list={[chipBaseClass, !selected ? chipActiveClass : chipIdleClass]}
+          aria-current={!selected ? 'page' : undefined}
+        >
+          {t(lang, 'collection.chipAll')}
+        </a>
+        {
+          visibleValues.map((item) => {
+            const isActive = selected?.id === item.id;
+            return (
+              <a
+                href={`/${lang}/koleksi/${dimension}/${item.id}`}
+                class:list={[chipBaseClass, isActive ? chipActiveClass : chipIdleClass]}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+        {
+          extraValues.map((item) => {
+            const isActive = selected?.id === item.id;
+            return (
+              <a
+                href={`/${lang}/koleksi/${dimension}/${item.id}`}
+                class:list={[chipBaseClass, isActive ? chipActiveClass : chipIdleClass, 'hidden']}
+                data-collection-extra
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+        {
+          extraValues.length > 0 && (
+            <button
+              type="button"
+              class="t-label text-accent-strong hover:underline"
+              data-collection-more
+              data-label-more={t(lang, 'collection.chipMore')}
+              data-label-less={t(lang, 'collection.chipLess')}
+              aria-expanded="false"
+            >
+              {t(lang, 'collection.chipMore')}
+            </button>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      sorted.length > 0 ? (
+        <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5">
+          {sorted.map((game) => (
+            <li>
+              <GameCard game={game} lang={lang} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="flex flex-col items-center gap-2.5 rounded-card border border-border bg-surface px-7 py-9 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-raised">
+            <Icon name="compass" size={22} class="text-muted" />
+          </span>
+          <h2 class="t-heading mt-1 text-text">{t(lang, 'collection.emptyTitle')}</h2>
+          <p class="t-body-sm max-w-[320px] text-muted">{t(lang, 'collection.emptyBody')}</p>
+        </div>
+      )
+    }
+
+    {
+      selected && sorted.length > 0 && (
+        <div class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-6">
+            <h2 class="t-heading text-text">
+              {dimension === 'dekade' ? t(lang, 'collection.outroDecadeTitle') : t(lang, 'collection.outroTitle')}
+            </h2>
+            <p class="t-body-sm text-muted">
+              {dimension === 'dekade'
+                ? fill(t(lang, 'collection.outroDecadeBody'), {
+                    count: sorted.length,
+                    value: selected.label,
+                  })
+                : t(lang, 'collection.outroBody')}
+            </p>
+          </div>
+
+          {nextEntry && suggestion?.dimension && (
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div class="flex flex-col gap-[3px]">
+                <p class="t-eyebrow text-accent-strong">
+                  {isDecadeNext ? t(lang, 'collection.nextDecadeEyebrow') : t(lang, 'collection.nextEyebrow')}
+                </p>
+                <h2 class="t-display-m text-text">
+                  {isDecadeNext
+                    ? fill(t(lang, 'collection.nextDecadeTitle'), { value: nextEntry.label })
+                    : fill(t(lang, 'collection.nextTitle'), {
+                        dimension: nextDimensionLabel,
+                        value: nextEntry.label,
+                      })}
+                </h2>
+              </div>
+              <a
+                href={`/${lang}/koleksi/${suggestion.dimension}/${nextEntry.id}`}
+                class="t-body-sm flex items-center gap-1.5 font-semibold text-text-secondary hover:text-text"
+              >
+                {isDecadeNext
+                  ? fill(t(lang, 'collection.nextDecadeLink'), { value: nextEntry.label })
+                  : fill(t(lang, 'collection.nextLink'), { dimension: nextSingLabel })}
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          )}
+
+          {suggestion?.kind === 'catalog' && (
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div class="flex flex-col gap-[3px]">
+                <p class="t-eyebrow text-accent-strong">
+                  {t(lang, 'collection.nextEyebrow')}
+                </p>
+                <h2 class="t-display-m text-text">{t(lang, 'collection.nextCatalogTitle')}</h2>
+              </div>
+              <a
+                href={navHref(lang, 'allGames')}
+                class="t-body-sm flex items-center gap-1.5 font-semibold text-text-secondary hover:text-text"
+              >
+                {t(lang, 'collection.nextCatalogLink')}
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          )}
+        </div>
+      )
+    }
+  </div>
+</PublicLayout>
+
+<script>
+  const moreButton = document.querySelector<HTMLButtonElement>('[data-collection-more]');
+  moreButton?.addEventListener('click', () => {
+    const expanded = moreButton.dataset.expanded === 'true';
+    document.querySelectorAll<HTMLElement>('[data-collection-extra]').forEach((chip) => {
+      chip.classList.toggle('hidden', expanded);
+    });
+    moreButton.dataset.expanded = String(!expanded);
+    moreButton.setAttribute('aria-expanded', String(!expanded));
+    moreButton.textContent = expanded
+      ? (moreButton.dataset.labelMore ?? '')
+      : (moreButton.dataset.labelLess ?? '');
+  });
+</script>

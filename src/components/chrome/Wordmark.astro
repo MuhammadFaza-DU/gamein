@@ -1,0 +1,18 @@
+---
+export interface Props {
+  /** Ukuran px (nilai kanvas, wordmark dikecualikan dari 12 peran). */
+  size?: number;
+  /** Tracking px sesuai kanvas per konteks. */
+  tracking?: number;
+  class?: string;
+}
+
+const { size = 26, tracking = -1.2, class: className } = Astro.props;
+---
+
+<span
+  class:list={['wordmark font-display inline-flex leading-none font-extrabold select-none', className]}
+  style={`font-size:${size}px;letter-spacing:${tracking}px`}
+>
+  <span class="text-text">Game</span><span class="text-accent-strong">In</span>
+</span>

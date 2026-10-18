@@ -1,0 +1,30 @@
+---
+export interface Props {
+  typeLabel: string;
+  title: string;
+  excerpt: string;
+  href: string;
+  gameLabel?: string;
+  metaLabel?: string;
+  class?: string;
+}
+
+const { typeLabel, title, excerpt, href, gameLabel, metaLabel, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'group flex flex-col gap-3.5 rounded-card border border-border bg-surface p-5 transition-colors duration-[120ms] hover:border-border-strong',
+    className,
+  ]}
+>
+  <p class="t-eyebrow text-accent-strong">{typeLabel}</p>
+  <h3 class="t-heading text-text">{title}</h3>
+  <p class="t-body-sm line-clamp-3 text-muted">{excerpt}</p>
+  <div class="mt-auto flex items-center gap-2 t-label text-muted">
+    {gameLabel && <span class="font-semibold text-text-secondary">{gameLabel}</span>}
+    {gameLabel && metaLabel && <span aria-hidden="true">/</span>}
+    {metaLabel && <span>{metaLabel}</span>}
+  </div>
+</a>

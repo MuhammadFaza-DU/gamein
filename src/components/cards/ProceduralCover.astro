@@ -1,0 +1,60 @@
+---
+import { eraTokenOf } from '../../lib/catalog';
+import { variantFor } from '../../lib/covers';
+
+export interface Props {
+  slug: string;
+  year: number;
+  class?: string;
+}
+
+const { slug, year, class: className } = Astro.props;
+const variant = variantFor(slug);
+const era = eraTokenOf(year);
+
+const bars = [16, 30, 22, 44, 26, 34];
+const signal = [12, 26, 40, 26, 12];
+---
+
+<div class:list={['relative overflow-hidden rounded-chip bg-raised', className]} aria-hidden="true">
+  <span class="absolute inset-0 opacity-[0.08]" style={`background: var(--${era})`}></span>
+  <span class="relative z-10 block pl-3.5 pt-3">
+    <span class="t-display-l block text-text">{year}</span>
+  </span>
+  {
+    variant === 'bars' && (
+      <div class="absolute inset-x-3.5 bottom-3.5 flex h-[44px] items-end gap-1">
+        {bars.map((height) => (
+          <span class="flex-1 rounded-xs" style={`height:${height}px;background:var(--${era})`} />
+        ))}
+      </div>
+    )
+  }
+  {
+    variant === 'orbit' && (
+      <div class="absolute inset-x-0 bottom-0 h-[70px]">
+        <span
+          class="absolute bottom-[-30px] left-[58%] h-[110px] w-[110px] rounded-pill border"
+          style={`border-color: var(--${era})`}
+        />
+        <span
+          class="absolute bottom-[-6px] left-[70%] h-[50px] w-[50px] rounded-pill border"
+          style={`border-color: var(--${era})`}
+        />
+        <span
+          class="absolute bottom-[18px] left-[79%] h-3 w-3 rounded-pill"
+          style={`background: var(--${era})`}
+        />
+      </div>
+    )
+  }
+  {
+    variant === 'signal' && (
+      <div class="absolute inset-x-3.5 bottom-3.5 flex h-[40px] items-end justify-center gap-1.5">
+        {signal.map((height) => (
+          <span class="w-[10%] rounded-xs" style={`height:${height}px;background:var(--${era})`} />
+        ))}
+      </div>
+    )
+  }
+</div>

@@ -1,0 +1,19 @@
+---
+import CollectionView from '../../../../components/eve/CollectionView.astro';
+import { DIMENSIONS, collectionValues, type Dimension } from '../../../../lib/collections';
+import type { Lang } from '../../../../i18n';
+
+export function getStaticPaths() {
+  return ['id', 'en'].flatMap((lang) =>
+    DIMENSIONS.flatMap((dimensi) =>
+      collectionValues(lang as Lang, dimensi).map((value) => ({
+        params: { lang, dimensi, nilai: value.id },
+      })),
+    ),
+  );
+}
+
+const { lang, dimensi, nilai } = Astro.params as { lang: Lang; dimensi: Dimension; nilai: string };
+---
+
+<CollectionView lang={lang} dimension={dimensi} value={nilai} />

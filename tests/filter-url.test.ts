@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { EMPTY_FILTER, computeFacets, getGames, type FilterState } from '../src/lib/catalog';
+import { parseFilter, recoverFilter, serializeFilter } from '../src/lib/filter-url';
+
+const cases: FilterState[] = [
+  { ...EMPTY_FILTER },
+  { ...EMPTY_FILTER, q: 'space' },
+  { ...EMPTY_FILTER, q: 'tennis for two', g: ['Sports'] },
+  { ...EMPTY_FILTER, g: ['Shooter', 'Puzzle'] },
+  { ...EMPTY_FILTER, t: ['Sci-Fi', 'tidak-tercatat'] },
+  { ...EMPTY_FILTER, p: ['Xbox Series X and Series S', 'Microsoft Windows'] },
+  { ...EMPTY_FILTER, dari: 1980, sampai: 1999 },
+  { ...EMPTY_FILTER, q: 'a,b', t: ['Historical'], dari: 1952 },
+  { ...EMPTY_FILTER, urut: 'judul' },
+  { ...EMPTY_FILTER, urut: 'lama', g: ['RPG'] },
+];
+
+const sorted = (values: string[]) => [...values].sort();
+
+describe('parse/serialize round-trip', () => {
+  for (const [index, state] of cases.entries()) {
+    it(`kasus ${index}`, () => {
+      const round = parseFilter(new URLSearchParams(serializeFilter(state)));
+      const normalized: FilterState = {
+        ...state,
+        g: sorted(state.g),
+        t: sorted(state.t),
+        p: sorted(state.p),
+      };
+      expect(round).toEqual(normalized);
+    });
+  }
+});
+
+describe('parse toleran', () => {
+  it('nilai tahun non-angka diabaikan', () => {
+    const filter = parseFilter(new URLSearchParams('dari=abc&sampai=199x'));
+    expect(filter.dari).toBeUndefined();
+    expect(filter.sampai).toBeUndefined();
+  });
+
+  it('duplikat, spasi, dan bagian kosong dibersihkan', () => {
+    const filter = parseFilter(new URLSearchParams('g=Shooter,%20Shooter,,Puzzle'));
+    expect(filter.g).toEqual(['Shooter', 'Puzzle']);
+  });
+
+  it('urut tidak dikenal jatuh ke default baru', () => {
+    expect(parseFilter(new URLSearchParams('urut=xx')).urut).toBe('baru');
+    expect(parseFilter(new URLSearchParams('urut=judul')).urut).toBe('judul');
+  });
+});
+
+describe('recoverFilter', () => {
+  const facets = computeFacets(getGames());
+
+  it('membuang nilai tak dikenal dan melaporkannya', () => {
+    const result = recoverFilter({ ...EMPTY_FILTER, g: ['nonexist', 'Puzzle'], t: ['Hantu'] }, facets);
+    expect(result.state.g).toEqual(['Puzzle']);
+    expect(result.state.t).toEqual([]);
+    expect(result.invalid).toContain('g:nonexist');
+    expect(result.invalid).toContain('t:Hantu');
+  });
+
+  it('mempertahankan nilai sah termasuk tidak-tercatat', () => {
+    const result = recoverFilter({ ...EMPTY_FILTER, t: ['tidak-tercatat'] }, facets);
+    expect(result.invalid).toEqual([]);
+    expect(result.state.t).toEqual(['tidak-tercatat']);
+  });
+
+  it('mengoreksi rentang tahun di luar dataset dan melaporkannya', () => {
+    const high = recoverFilter({ ...EMPTY_FILTER, dari: 9999 }, facets, { min: 1952, max: 2021 });
+    expect(high.state.dari).toBe(2021);
+    expect(high.invalid).toContain('dari:9999');
+
+    const low = recoverFilter({ ...EMPTY_FILTER, sampai: 1000 }, facets, { min: 1952, max: 2021 });
+    expect(low.state.sampai).toBe(1952);
+    expect(low.invalid).toContain('sampai:1000');
+
+    const clean = recoverFilter({ ...EMPTY_FILTER, dari: 1980, sampai: 1999 }, facets, {
+      min: 1952,
+      max: 2021,
+    });
+    expect(clean.state.dari).toBe(1980);
+    expect(clean.state.sampai).toBe(1999);
+    expect(clean.invalid).toEqual([]);
+  });
+});

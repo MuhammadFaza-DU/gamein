@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string;
+  type?: 'button' | 'submit';
+  label: string;
+  icon?: string;
+  iconPosition?: 'start' | 'end';
+  disabled?: boolean;
+  loading?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  href,
+  type = 'button',
+  label,
+  icon,
+  iconPosition = 'start',
+  disabled = false,
+  loading = false,
+  class: className,
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[color,background-color,border-color,transform] duration-[120ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:active:scale-[0.98]';
+
+const variants = {
+  primary: 'rounded-pill bg-accent px-6 py-[14px] t-subheading text-accent-ink hover:bg-accent-hover',
+  secondary:
+    'rounded-pill border-[1.5px] border-border-strong px-6 py-[12.5px] t-subheading text-text hover:bg-raised',
+  ghost: 'rounded-chip px-4 py-3 t-body font-medium text-text-secondary hover:text-text',
+};
+
+const classes = `${base} ${variants[variant]} ${className ?? ''}`;
+const isLink = Boolean(href);
+const Tag = isLink ? 'a' : 'button';
+---
+
+<Tag
+  href={isLink ? href : undefined}
+  type={isLink ? undefined : type}
+  class={classes}
+  disabled={!isLink && (disabled || loading) ? true : undefined}
+  aria-busy={loading ? 'true' : undefined}
+  aria-disabled={isLink && disabled ? 'true' : undefined}
+>
+  {
+    loading ? (
+      <span
+        class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none"
+        aria-hidden="true"
+      />
+    ) : (
+      icon && iconPosition === 'start' && <Icon name={icon} size={18} />
+    )
+  }
+  <span>{label}</span>
+  {icon && iconPosition === 'end' && !loading && <Icon name={icon} size={18} />}
+</Tag>

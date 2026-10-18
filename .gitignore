@@ -38,6 +38,9 @@ lighthouse-reports/
 # local scratch
 .scratch-*/
 
+# playwright-cli artifacts
+.playwright-cli/
+
 # third-party design library and thumbnails (local reference, not distributed)
 design/*.lib.pen
 design/images/

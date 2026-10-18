@@ -1,0 +1,31 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  eyebrow: string;
+  title: string;
+  linkLabel?: string;
+  linkHref?: string;
+  class?: string;
+}
+
+const { eyebrow, title, linkLabel, linkHref, class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-wrap items-end justify-between gap-3', className]}>
+  <div class="flex flex-col gap-[3px]">
+    <p class="t-eyebrow text-accent-strong">{eyebrow}</p>
+    <h2 class="t-display-m text-text">{title}</h2>
+  </div>
+  {
+    linkLabel && linkHref && (
+      <a
+        href={linkHref}
+        class="t-body-sm flex items-center gap-1.5 font-semibold text-text-secondary hover:text-text"
+      >
+        {linkLabel}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    )
+  }
+</div>

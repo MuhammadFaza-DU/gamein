@@ -1,0 +1,28 @@
+---
+import Icon from '../ui/Icon.astro';
+
+export interface Props {
+  title: string;
+  body: string;
+  retryLabel: string;
+  retryHref: string;
+  class?: string;
+}
+
+const { title, body, retryLabel, retryHref, class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-2.5 rounded-card border border-danger bg-surface p-7', className]} role="alert">
+  <div class="flex items-center gap-2.5">
+    <Icon name="alert-triangle" size={20} class="text-danger" />
+    <h3 class="t-heading text-text">{title}</h3>
+  </div>
+  <p class="t-body-sm text-muted">{body}</p>
+  <a
+    href={retryHref}
+    class="mt-1 inline-flex w-fit items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 py-[12.5px] t-subheading text-text transition-colors duration-[120ms] hover:bg-raised"
+  >
+    {retryLabel}
+    <Icon name="rotate-ccw" size={18} />
+  </a>
+</div>

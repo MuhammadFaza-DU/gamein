@@ -1,0 +1,234 @@
+---
+import { getCollection } from 'astro:content';
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import EmptyState from '../../../components/state/EmptyState.astro';
+import { Image } from 'astro:assets';
+import { getGameBySlug } from '../../../lib/catalog';
+import { thumbnailFor } from '../../../lib/thumbnails';
+import { formatDate } from '../../../lib/format';
+import { t, type Lang } from '../../../i18n';
+import { navHref } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const posts = (await getCollection('baca'))
+  .filter((entry) => entry.data.lang === lang)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title));
+
+const published = posts.filter((entry) => entry.data.status === 'terbit');
+const drafts = posts.filter((entry) => entry.data.status === 'draf');
+const featured = drafts[0] ?? posts[0] ?? null;
+const rest = posts.filter((entry) => entry.id !== featured?.id);
+
+const typeLabelOf = (contentType: string, status: string) =>
+  `${contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${
+    status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')
+  }`;
+
+const counts = {
+  all: posts.length,
+  review: posts.filter((entry) => entry.data.contentType === 'review').length,
+  artikel: posts.filter((entry) => entry.data.contentType === 'artikel').length,
+};
+
+const chipBase =
+  'inline-flex items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
+const chipActive = 'border-transparent bg-accent font-semibold text-accent-ink';
+const chipIdle = 'border-border bg-raised font-medium text-text-secondary hover:text-text';
+
+const pageTitle = lang === 'id' ? 'Baca' : 'Read';
+---
+
+<PublicLayout lang={lang} title={`${pageTitle} · GameIn`} description={t(lang, 'baca.sub')} active="read">
+  <div class="flex flex-col gap-9">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="flex flex-col gap-3">
+        <p class="t-eyebrow text-accent-strong">{t(lang, 'baca.eyebrow')}</p>
+        <h1 class="t-display-xl hero-reveal text-text">{t(lang, 'baca.title')}</h1>
+        <p class="t-body max-w-[560px] text-text-secondary">{t(lang, 'baca.sub')}</p>
+      </div>
+      <div class="flex shrink-0 flex-col items-end gap-0.5">
+        <span class="t-display-l text-text">{published.length}</span>
+        <span class="t-eyebrow text-muted">{t(lang, 'baca.publishedLabel')}</span>
+      </div>
+    </div>
+
+    {
+      lang === 'id' && posts.length > 0 && (
+        <div class="flex flex-wrap items-center gap-2" data-baca-chips>
+          <button type="button" class:list={[chipBase, chipActive]} data-baca-filter="all" aria-pressed="true">
+            {t(lang, 'baca.chipAll')}
+            <span class="t-caption text-accent-ink">{counts.all}</span>
+          </button>
+          <button type="button" class:list={[chipBase, chipIdle]} data-baca-filter="review" aria-pressed="false">
+            {t(lang, 'baca.chipReview')}
+            <span class="t-caption text-muted">{counts.review}</span>
+          </button>
+          <button type="button" class:list={[chipBase, chipIdle]} data-baca-filter="artikel" aria-pressed="false">
+            {t(lang, 'baca.chipArtikel')}
+            <span class="t-caption text-muted">{counts.artikel}</span>
+          </button>
+        </div>
+      )
+    }
+
+    {lang === 'id' && drafts.length > 0 && <p class="t-body-sm text-muted">{t(lang, 'baca.draftNotice', { count: drafts.length })}</p>}
+
+    {
+      featured && (
+        <a
+          href={`/${lang}/baca/${featured.id}`}
+          class="group relative block overflow-hidden rounded-card-featured border border-border bg-surface"
+          data-baca-card
+          data-type={featured.data.contentType}
+        >
+          <div class="relative h-[320px] md:h-[380px]">
+            {(() => {
+              const related = getGameBySlug(featured.data.relatedGames[0]);
+              const thumb = related ? thumbnailFor(related.slug) : undefined;
+              return thumb ? (
+                <Image
+                  src={thumb}
+                  alt=""
+                  widths={[760, 1520]}
+                  sizes="(max-width: 1112px) 100vw, 1112px"
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : null;
+            })()}
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(to top, rgba(11, 16, 13, 0.94) 0%, rgba(11, 16, 13, 0.62) 45%, rgba(11, 16, 13, 0.14) 100%)"
+            >
+            </div>
+            {(() => {
+              const related = getGameBySlug(featured.data.relatedGames[0]);
+              return related ? (
+                <span class="t-numeral-hero absolute left-6 top-4 text-[#F3F6EF] max-md:[font-size:56px]">
+                  {related.year}
+                </span>
+              ) : null;
+            })()}
+            <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 p-6 md:p-8">
+              <p class="t-eyebrow text-accent-strong">
+                {typeLabelOf(featured.data.contentType, featured.data.status)}
+              </p>
+              <h2 class="t-display-m max-w-[720px] text-[#F3F6EF]">{featured.data.title}</h2>
+              <p class="t-body max-w-[640px] text-[#C9D2C6]">{featured.data.description}</p>
+              <p class="t-caption text-[#8E9C90]">
+                {(() => {
+                  const related = getGameBySlug(featured.data.relatedGames[0]);
+                  return related ? `${related.name} / ${formatDate(lang, featured.data.date)}` : formatDate(lang, featured.data.date);
+                })()}
+              </p>
+            </div>
+          </div>
+        </a>
+      )
+    }
+
+    {
+      rest.length > 0 && (
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {rest.map((entry) => {
+            const related = getGameBySlug(entry.data.relatedGames[0]);
+            return (
+              <div data-baca-card data-type={entry.data.contentType}>
+                <a
+                  href={`/${lang}/baca/${entry.id}`}
+                  class="flex h-full flex-col gap-3 rounded-card border border-border bg-surface p-5 transition-colors duration-[120ms] hover:border-border-strong"
+                >
+                  <p class="t-eyebrow text-accent-strong">
+                    {typeLabelOf(entry.data.contentType, entry.data.status)}
+                  </p>
+                  <h3 class="t-heading text-text">{entry.data.title}</h3>
+                  <p class="t-body-sm line-clamp-3 text-muted">{entry.data.description}</p>
+                  <p class="t-label mt-auto flex flex-wrap items-center gap-2 text-muted">
+                    {related && <span class="font-semibold text-text-secondary">{related.name}</span>}
+                    <span aria-hidden="true">/</span>
+                    <span>{formatDate(lang, entry.data.date)}</span>
+                  </p>
+                </a>
+              </div>
+            );
+          })}
+        </div>
+      )
+    }
+
+    {
+      lang === 'id' && posts.length === 0 && (
+        <div class="flex flex-col items-center gap-2.5 rounded-card border border-border bg-surface px-7 py-9 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-raised">
+            <Icon name="book-open" size={22} class="text-muted" />
+          </span>
+          <h2 class="t-heading mt-1 text-text">{t(lang, 'baca.emptyTitle')}</h2>
+          <p class="t-body-sm max-w-[360px] text-muted">{t(lang, 'baca.emptyBody')}</p>
+        </div>
+      )
+    }
+
+    {
+      lang === 'en' && (
+        <EmptyState
+          icon="book-open"
+          title={t(lang, 'baca.emptyLangTitle')}
+          body={t(lang, 'baca.emptyLangBody')}
+          actions={[
+            { label: 'Baca (ID)', href: navHref('id', 'read'), icon: 'arrow-right', variant: 'secondary' },
+          ]}
+        />
+      )
+    }
+
+    <div class="flex flex-col gap-2 rounded-card border border-border bg-surface p-6">
+      <p class="t-eyebrow text-muted">{t(lang, 'baca.howLabel')}</p>
+      <h2 class="t-heading text-text">{t(lang, 'baca.howTitle')}</h2>
+      <p class="t-body-sm max-w-[640px] text-muted">{t(lang, 'baca.howBody')}</p>
+      <a
+        href={`${navHref(lang, 'about')}#metodologi`}
+        class="t-label mt-1 flex w-fit items-center gap-1.5 text-accent-strong hover:underline"
+      >
+        {t(lang, 'baca.howLink')}
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+  </div>
+</PublicLayout>
+
+<script>
+  const chipButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-baca-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-baca-card]'));
+  const activeClass = ['border-transparent', 'bg-accent', 'font-semibold', 'text-accent-ink'];
+  const idleClass = ['border-border', 'bg-raised', 'font-medium', 'text-text-secondary'];
+
+  function applyBacaFilter(kind: string): void {
+    for (const button of chipButtons) {
+      const active = button.dataset.bacaFilter === kind;
+      button.setAttribute('aria-pressed', String(active));
+      for (const cls of active ? idleClass : activeClass) button.classList.remove(cls);
+      for (const cls of active ? activeClass : idleClass) button.classList.add(cls);
+    }
+    for (const card of cards) {
+      const show = kind === 'all' || card.dataset.type === kind;
+      card.classList.toggle('hidden', !show);
+    }
+    const params = new URLSearchParams(window.location.search);
+    if (kind === 'all') params.delete('tipe');
+    else params.set('tipe', kind);
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
+  }
+
+  const initial = new URLSearchParams(window.location.search).get('tipe');
+  if (chipButtons.length > 0) applyBacaFilter(initial === 'review' || initial === 'artikel' ? initial : 'all');
+
+  for (const button of chipButtons) {
+    button.addEventListener('click', () => applyBacaFilter(button.dataset.bacaFilter ?? 'all'));
+  }
+</script>

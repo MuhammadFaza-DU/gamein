@@ -1,0 +1,478 @@
+---
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import Button from '../../../components/ui/Button.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import Hud from '../../../components/game/Hud.astro';
+import BoardFrame from '../../../components/game/BoardFrame.astro';
+import Overlay from '../../../components/game/Overlay.astro';
+import ErrorState from '../../../components/state/ErrorState.astro';
+import { t, type Lang } from '../../../i18n';
+
+type GameSlug = 'snake' | 'breakout' | 'memory-match';
+
+const GAME_DEFS: Record<
+  GameSlug,
+  { name: string; sub: string; overlay: string; hint: string; controls: string; bestKey: string }
+> = {
+  snake: {
+    name: 'Snake',
+    sub: 'arcade.subSnake',
+    overlay: 'game.overlaySnake',
+    hint: 'game.hintSnake',
+    controls: 'arcade.game1Controls',
+    bestKey: 'gamein.snake.best',
+  },
+  breakout: {
+    name: 'Breakout',
+    sub: 'arcade.subBreakout',
+    overlay: 'game.overlayBreakout',
+    hint: 'game.hintBreakout',
+    controls: 'arcade.game2Controls',
+    bestKey: 'gamein.breakout.best',
+  },
+  'memory-match': {
+    name: 'Memory Match',
+    sub: 'arcade.subMemory',
+    overlay: 'game.overlayMemory',
+    hint: 'game.hintMemory',
+    controls: 'arcade.game3Controls',
+    bestKey: 'gamein.memory.best',
+  },
+};
+
+export function getStaticPaths() {
+  const slugs: GameSlug[] = ['snake', 'breakout', 'memory-match'];
+  return ['id', 'en'].flatMap((lang) => slugs.map((slug) => ({ params: { lang, slug } })));
+}
+
+const { lang, slug: rawSlug } = Astro.params as { lang: Lang; slug: GameSlug };
+const slug: GameSlug = rawSlug in GAME_DEFS ? rawSlug : 'snake';
+const def = GAME_DEFS[slug];
+const name = def.name;
+const sub = t(lang, def.sub);
+const isMemory = slug === 'memory-match';
+
+const pictograms = [
+  'star',
+  'star',
+  'heart',
+  'heart',
+  'gem',
+  'gem',
+  'key',
+  'key',
+  'flag',
+  'flag',
+  'trophy',
+  'trophy',
+  'sparkles',
+  'sparkles',
+  'compass',
+  'compass',
+];
+
+const levelValue = isMemory ? '0 / 8' : '1';
+---
+
+<PublicLayout lang={lang} title={`${name} · GameIn`} description={sub} active="play" footer="game">
+  <div
+    data-game-root
+    data-game={slug}
+    data-best-key={def.bestKey}
+    data-status-ready={t(lang, 'game.statusReady')}
+    data-status-playing={t(lang, 'game.statusPlaying')}
+    data-status-paused={t(lang, 'game.statusPaused')}
+    data-status-over={t(lang, 'game.statusOver')}
+    data-best-label={t(lang, 'game.best', { score: '{score}' })}
+    data-new-best={t(lang, 'game.newBest')}
+    data-title={name}
+    data-over-title={t(lang, 'game.gameOverTitle')}
+    class="mx-auto flex w-full max-w-[960px] flex-col gap-5"
+  >
+    <div data-game-header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="flex flex-col gap-1.5">
+        <a
+          href={`/${lang}/arcade`}
+          class="t-eyebrow text-accent-strong hover:underline"
+        >
+          {t(lang, 'arcade.crumb', { name })}
+        </a>
+        <h1 class="t-display-l text-text">{name}</h1>
+        <p class="t-body text-muted">{sub}</p>
+      </div>
+      <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+        <Button
+          variant="secondary"
+          label={t(lang, 'arcade.backToArcade')}
+          icon="arrow-left"
+          href={`/${lang}/arcade`}
+        />
+      </div>
+    </div>
+
+    <Hud
+      scoreLabel={t(lang, 'game.score')}
+      scoreValue="0"
+      levelLabel={t(lang, 'game.level')}
+      levelValue={levelValue}
+      timeLabel={t(lang, 'game.time')}
+      timeValue="00:00"
+      livesTemplate={slug === 'breakout' ? t(lang, 'game.lives', { count: '{count}' }) : undefined}
+      pauseLabel={t(lang, 'game.pause')}
+      restartLabel={t(lang, 'game.restart')}
+      exitLabel={t(lang, 'game.exit')}
+      exitHref={`/${lang}/arcade`}
+      fullscreenLabel={t(lang, 'game.fullscreen')}
+    />
+
+    <BoardFrame
+      label={t(lang, 'game.boardLabel')}
+      shortHint={t(lang, def.controls)}
+      hint={t(lang, def.hint)}
+      status={t(lang, 'game.statusReady')}
+      note={t(lang, 'game.fullscreenNote')}
+    >
+      {
+        !isMemory && (
+          <canvas
+            data-board-canvas
+            width={slug === 'breakout' ? 800 : 960}
+            height={slug === 'breakout' ? 600 : 480}
+            aria-hidden="true"
+            class="block h-auto w-full touch-none"
+          />
+        )
+      }
+
+      {
+        isMemory && (
+          <div class="flex w-full items-center justify-center p-6">
+            <div data-memory-grid class="grid w-full max-w-[420px] grid-cols-4 gap-3">
+              {pictograms.map((iconName, index) => (
+                <button
+                  type="button"
+                  data-memory-card
+                  data-icon={iconName}
+                  data-state="hidden"
+                  aria-pressed="false"
+                  aria-label={`${t(lang, 'game.boardLabel')} ${index + 1}`}
+                  class="relative aspect-[96/112] rounded-chip border bg-raised"
+                >
+                  <span
+                    class="memory-back t-display-m absolute inset-0 flex items-center justify-center text-muted"
+                    aria-hidden="true"
+                  >
+                    ?
+                  </span>
+                  <span class="memory-front absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <Icon name={iconName} size={32} class="text-accent-strong" />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <Overlay
+        kind="start"
+        action="start"
+        kicker={t(lang, 'game.readyKicker')}
+        title={name}
+        body={t(lang, def.overlay)}
+        actionLabel={t(lang, 'game.start')}
+        showKeys={slug === 'snake'}
+      />
+
+      <Overlay
+        kind="pause"
+        action="resume"
+        icon="pause"
+        title={t(lang, 'game.pausedTitle')}
+        body={t(lang, 'game.pausedBody')}
+        actionLabel={t(lang, 'game.resume')}
+      />
+    </BoardFrame>
+
+    <div data-game-error hidden>
+      <ErrorState
+        title={t(lang, 'game.errorTitle')}
+        body={t(lang, 'game.errorBody')}
+        retryLabel={t(lang, 'game.reload')}
+        retryHref={Astro.url.pathname}
+      />
+    </div>
+  </div>
+</PublicLayout>
+
+<style is:global>
+  /* Kartu Memory: back = raised/border, face = accent-soft/accent (kontrak kanvas). */
+  [data-memory-card] {
+    background: var(--raised);
+    border-color: var(--border);
+    transition:
+      background-color var(--duration-fast) var(--ease-in),
+      border-color var(--duration-fast) var(--ease-in);
+  }
+
+  [data-memory-card][data-state='revealed'],
+  [data-memory-card][data-state='matched'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    border-width: 2px;
+  }
+
+  [data-memory-card][data-state='matched'] {
+    cursor: default;
+  }
+
+  [data-memory-card] .memory-back,
+  [data-memory-card] .memory-front {
+    transition: opacity var(--duration-fast) var(--ease-in);
+  }
+
+  [data-memory-card] .memory-front {
+    opacity: 0;
+  }
+
+  [data-memory-card][data-state='revealed'] .memory-back,
+  [data-memory-card][data-state='matched'] .memory-back {
+    opacity: 0;
+  }
+
+  [data-memory-card][data-state='revealed'] .memory-front,
+  [data-memory-card][data-state='matched'] .memory-front {
+    opacity: 1;
+  }
+
+  /* Mode fullscreen: chrome hilang, papan tumbuh (kontrak screen Fullscreen). */
+  [data-game-root]:fullscreen {
+    margin: 0;
+    max-width: none;
+    padding: 20px 32px 10px;
+    gap: 12px;
+    background: var(--bg);
+    overflow: auto;
+  }
+
+  [data-game-root]:fullscreen [data-game-header] {
+    display: none;
+  }
+
+  [data-game-root]:fullscreen [data-board-surface] {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-game-root]:fullscreen [data-board-surface] canvas {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 190px);
+  }
+
+  [data-game-root]:fullscreen [data-memory-grid] {
+    max-width: 640px;
+  }
+</style>
+
+<script>
+  import {
+    announce,
+    formatTime,
+    isEditableTarget,
+    readStoredBest,
+    saveBest,
+  } from '../../../games/engine';
+  import type { GameController, GameStatus } from '../../../games/engine';
+  import { createSnake } from '../../../games/snake';
+  import { createBreakout } from '../../../games/breakout';
+  import { createMemory } from '../../../games/memory';
+
+  const root = document.querySelector<HTMLElement>('[data-game-root]');
+
+  if (root) {
+    const slug = root.dataset.game ?? 'snake';
+    const bestKey = root.dataset.bestKey ?? '';
+    const strings: Record<GameStatus, string> = {
+      ready: root.dataset.statusReady ?? '',
+      playing: root.dataset.statusPlaying ?? '',
+      paused: root.dataset.statusPaused ?? '',
+      over: root.dataset.statusOver ?? '',
+    };
+    const bestLabel = root.dataset.bestLabel ?? '{score}';
+    const newBestLabel = root.dataset.newBest ?? '';
+    const gameTitle = root.dataset.title ?? '';
+    const overTitle = root.dataset.overTitle ?? '';
+
+    const scoreEl = root.querySelector<HTMLElement>('[data-hud-score]');
+    const levelEl = root.querySelector<HTMLElement>('[data-hud-level]');
+    const timeEl = root.querySelector<HTMLElement>('[data-hud-time]');
+    const livesEl = root.querySelector<HTMLElement>('[data-hud-lives]');
+    const statusEl = root.querySelector<HTMLElement>('[data-game-status]');
+    const bestEl = root.querySelector<HTMLElement>('[data-game-best]');
+    const noteEl = root.querySelector<HTMLElement>('[data-game-note]');
+    const startOverlay = root.querySelector<HTMLElement>('[data-overlay="start"]');
+    const pauseOverlay = root.querySelector<HTMLElement>('[data-overlay="pause"]');
+    const overlayTitle = startOverlay?.querySelector<HTMLElement>('[data-overlay-title]');
+    const overlayKicker = startOverlay?.querySelector<HTMLElement>('[data-overlay-kicker]');
+    const startButton = root.querySelector<HTMLButtonElement>('[data-game-start]');
+    const resumeButton = root.querySelector<HTMLButtonElement>('[data-game-resume]');
+    const pauseButton = root.querySelector<HTMLButtonElement>('[data-game-pause]');
+    const restartButton = root.querySelector<HTMLButtonElement>('[data-game-restart]');
+    const fullscreenButton = root.querySelector<HTMLButtonElement>('[data-game-fullscreen]');
+    const surface = root.querySelector<HTMLElement>('[data-board-surface]');
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-board-canvas]');
+    const grid = root.querySelector<HTMLElement>('[data-memory-grid]');
+
+    let best = readStoredBest(bestKey);
+    let lastScore = 0;
+    let newRecord = false;
+    let status: GameStatus = 'ready';
+
+    function renderBest(): void {
+      if (!bestEl) return;
+      if (best <= 0 && !newRecord) {
+        bestEl.hidden = true;
+        bestEl.textContent = '';
+        return;
+      }
+      const base = bestLabel.replace('{score}', String(best));
+      bestEl.textContent = newRecord ? `${base} \u00b7 ${newBestLabel}` : base;
+      bestEl.hidden = false;
+    }
+
+    function showOverlay(element: HTMLElement | null, visible: boolean): void {
+      if (!element) return;
+      element.dataset.visible = visible ? 'true' : 'false';
+      element.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    }
+
+    function pinFocus(): void {
+      if (status === 'playing') {
+        if (slug === 'memory-match') {
+          grid?.querySelector<HTMLButtonElement>('[data-memory-card]:not([disabled])')?.focus();
+        } else {
+          surface?.focus();
+        }
+        return;
+      }
+      if (status === 'paused') resumeButton?.focus();
+      else startButton?.focus();
+    }
+
+    const hooks = {
+      onScore(value: number) {
+        lastScore = value;
+        if (scoreEl) scoreEl.textContent = String(value);
+      },
+      onLevel(label: string) {
+        if (levelEl) levelEl.textContent = label;
+      },
+      onTime(seconds: number) {
+        if (timeEl) timeEl.textContent = formatTime(seconds);
+      },
+      onLives(count: number) {
+        if (livesEl) livesEl.textContent = (livesEl.dataset.template ?? '').replace('{count}', String(count));
+      },
+      onStatus(next: GameStatus) {
+        status = next;
+        announce(statusEl, strings[next]);
+        if (next === 'over' && lastScore > best) {
+          best = lastScore;
+          saveBest(bestKey, best);
+          newRecord = true;
+          renderBest();
+        }
+        if (overlayTitle) overlayTitle.textContent = next === 'over' ? overTitle : gameTitle;
+        if (overlayKicker) overlayKicker.hidden = next === 'over';
+        showOverlay(startOverlay, next === 'ready' || next === 'over');
+        showOverlay(pauseOverlay, next === 'paused');
+        pauseButton?.setAttribute('aria-pressed', next === 'paused' ? 'true' : 'false');
+        pinFocus();
+      },
+    };
+
+    let controller: GameController | null = null;
+    try {
+      if (slug === 'snake' && canvas) controller = createSnake({ canvas, hooks });
+      else if (slug === 'breakout' && canvas) controller = createBreakout({ canvas, hooks });
+      else if (slug === 'memory-match' && grid) controller = createMemory({ grid, hooks });
+    } catch (error) {
+      controller = null;
+    }
+
+    const engineMissing = !controller && Boolean(canvas || grid);
+    if (engineMissing) {
+      if (surface) surface.hidden = true;
+      showOverlay(startOverlay, false);
+      showOverlay(pauseOverlay, false);
+      const errorEl = root.querySelector<HTMLElement>('[data-game-error]');
+      if (errorEl) errorEl.hidden = false;
+      announce(statusEl, strings.over);
+    } else {
+      renderBest();
+      showOverlay(startOverlay, true);
+      showOverlay(pauseOverlay, false);
+    }
+
+    startButton?.addEventListener('click', () => {
+      newRecord = false;
+      renderBest();
+      if (overlayTitle) overlayTitle.textContent = gameTitle;
+      if (overlayKicker) overlayKicker.hidden = false;
+      controller?.start();
+    });
+
+    resumeButton?.addEventListener('click', () => controller?.resume());
+
+    pauseButton?.addEventListener('click', () => {
+      if (!controller) return;
+      const current = controller.status();
+      if (current === 'playing') controller.pause();
+      else if (current === 'paused') controller.resume();
+    });
+
+    restartButton?.addEventListener('click', () => {
+      newRecord = false;
+      renderBest();
+      if (overlayTitle) overlayTitle.textContent = gameTitle;
+      if (overlayKicker) overlayKicker.hidden = false;
+      controller?.reset();
+    });
+
+    fullscreenButton?.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        void document.exitFullscreen();
+      } else {
+        void root.requestFullscreen().catch(() => {});
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      const active = Boolean(document.fullscreenElement);
+      fullscreenButton?.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (noteEl) noteEl.hidden = !active;
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!controller || isEditableTarget(event.target)) return;
+      if (event.key === 'p' || event.key === 'P') {
+        const current = controller.status();
+        if (current === 'playing') controller.pause();
+        else if (current === 'paused') controller.resume();
+        return;
+      }
+      if (event.key === 'Escape' && !document.fullscreenElement && controller.status() === 'playing') {
+        controller.pause();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && controller?.status() === 'playing') controller.pause();
+    });
+  }
+</script>

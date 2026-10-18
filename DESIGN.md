@@ -133,6 +133,8 @@ spacing:
 
 GameIn adalah katalog game web lintas era dengan tiga pilar: Jelajah sebagai poros, Main sebagai lapisan rekreasi singkat, dan Baca sebagai lapisan konteks. Arah visualnya dark-first dengan satu accent lime, display grotesque untuk judul dan angka, humanist sans untuk isi, serta warna era yang mengkodekan dekade tiap record. Katalog adalah permukaan utama; Main dan Baca adalah lapisan di atasnya, bukan produk terpisah.
 
+**Status kontrak:** `Approved canvas: design.pen, approved by user in chat` (2026-10-18). Dokumen ini disetujui user sebagai kontrak implementasi Front End; canvas `design.pen` adalah sumber visual dan copy. Stack FE: Astro + Tailwind v4 + TypeScript (vanilla islands).
+
 ## Colors
 
 - `bg` untuk latar halaman, `surface` untuk panel dan kartu, `raised` untuk permukaan aktif, hover, dan kontrol terpilih. Tidak ada lapisan yang lebih dalam dari `bg`.

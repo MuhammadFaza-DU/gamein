@@ -1,0 +1,257 @@
+---
+import { getCollection } from 'astro:content';
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Chip from '../../components/ui/Chip.astro';
+import SectionHeader from '../../components/eve/SectionHeader.astro';
+import DecadeRail from '../../components/eve/DecadeRail.astro';
+import GameCard from '../../components/cards/GameCard.astro';
+import FeaturedCard from '../../components/cards/FeaturedCard.astro';
+import EditorialCard from '../../components/cards/EditorialCard.astro';
+import { computeFacets, getGameBySlug, getGames } from '../../lib/catalog';
+import { slugifyValue } from '../../lib/collections';
+import { formatDate } from '../../lib/format';
+import { decadeLabel, t, type Lang } from '../../i18n';
+import { navHref } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const games = getGames();
+const facets = computeFacets(games);
+const years = games.map((game) => game.year);
+const range = `${Math.min(...years)} - ${Math.max(...years)}`;
+
+const featured = getGameBySlug('spacewar') ?? games[0];
+const picks = ['spacewar', 'minesweeper', 'crusader-kings-iii', 'tennis-for-two']
+  .map((slug) => getGameBySlug(slug))
+  .filter((game): game is NonNullable<typeof game> => Boolean(game));
+
+const decadeChip = facets.decades.find((facet) => facet.decade === 1990) ?? facets.decades[0];
+
+const quickChips: Array<{ label: string; count: number; href: string; active: boolean }> = [
+  { label: t(lang, 'home.quickAll'), count: games.length, href: navHref(lang, 'allGames'), active: true },
+];
+for (const name of ['Shooter', 'Puzzle']) {
+  const facet = facets.genres.find((item) => item.value === name);
+  if (facet) {
+    quickChips.push({
+      label: facet.value,
+      count: facet.count,
+      href: `${navHref(lang, 'allGames')}?g=${encodeURIComponent(facet.value)}`,
+      active: false,
+    });
+  }
+}
+const sciFi = facets.themes.find((item) => item.value === 'Sci-Fi');
+if (sciFi) {
+  quickChips.push({
+    label: sciFi.value,
+    count: sciFi.count,
+    href: `${navHref(lang, 'allGames')}?t=${encodeURIComponent(sciFi.value)}`,
+    active: false,
+  });
+}
+quickChips.push({
+  label: decadeLabel(lang, decadeChip.decade),
+  count: decadeChip.count,
+  href: `${navHref(lang, 'allGames')}?dari=${decadeChip.decade}&sampai=${decadeChip.decade + 9}`,
+  active: false,
+});
+
+const topGenres = facets.genres.slice(0, 6);
+
+const posts = (await getCollection('baca'))
+  .filter((entry) => entry.data.lang === lang)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+const featuredPost = posts.find((entry) => entry.data.relatedGames.includes(featured.slug));
+const featuredFirst = featuredPost
+  ? [featuredPost, ...posts.filter((entry) => entry.id !== featuredPost.id)]
+  : posts;
+const homePosts = featuredFirst.slice(0, 2);
+
+const meta = [...featured.genres, ...featured.themes, featured.platforms[featured.platforms.length - 1]]
+  .filter(Boolean)
+  .join(' / ')
+  .toUpperCase();
+
+const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a game catalog across eras';
+---
+
+<PublicLayout
+  lang={lang}
+  title={title}
+  description={t(lang, 'home.heroBody')}
+  active="home"
+>
+  <div class="flex flex-col gap-9">
+    <section class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+      <div class="flex max-w-[620px] flex-col gap-4">
+        <p class="t-eyebrow text-accent-strong">{t(lang, 'home.heroEyebrow', { range })}</p>
+        <h1 class="t-display-xl hero-reveal text-text">{t(lang, 'home.heroTitle')}</h1>
+        <p class="t-subheading max-w-[560px] text-text-secondary">{t(lang, 'home.heroBody')}</p>
+      </div>
+      <div class="flex shrink-0 gap-8">
+        <div class="flex flex-col gap-0.5">
+          <span class="t-display-m text-text">{games.length}</span>
+          <span class="t-caption text-muted">{t(lang, 'home.statGames')}</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span class="t-display-m text-text">{facets.decades.length}</span>
+          <span class="t-caption text-muted">{t(lang, 'home.statDecades')}</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span class="t-display-m text-text">{facets.genres.length}</span>
+          <span class="t-caption text-muted">{t(lang, 'home.statGenres')}</span>
+        </div>
+      </div>
+    </section>
+
+    <form
+      action={navHref(lang, 'allGames')}
+      method="get"
+      class="flex flex-col gap-3 md:flex-row md:items-center"
+      role="search"
+    >
+      <div
+        class="flex h-[52px] min-w-0 flex-1 items-center gap-2.5 rounded-m border border-border bg-surface px-4 focus-within:border-accent-strong"
+      >
+        <Icon name="search" size={18} class="text-muted" />
+        <label class="sr-only" for={`home-search-${lang}`}>{t(lang, 'search.placeholder')}</label>
+        <input
+          id={`home-search-${lang}`}
+          type="search"
+          name="q"
+          placeholder={t(lang, 'home.searchPlaceholder', { count: games.length })}
+          class="t-body min-w-0 flex-1 bg-transparent text-text placeholder:text-muted"
+        />
+        <span
+          class="t-caption hidden h-[22px] items-center rounded-[5px] border border-border bg-raised px-1.5 font-semibold text-muted sm:inline-flex"
+          >{t(lang, 'topbar.shortcut')}</span
+        >
+      </div>
+      <div class="flex gap-3">
+        <button
+          type="submit"
+          class="inline-flex h-12 items-center gap-2 rounded-pill bg-accent px-6 t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover motion-safe:active:scale-[0.98]"
+        >
+          {t(lang, 'home.searchCta')}
+          <Icon name="search" size={18} />
+        </button>
+        <a
+          href={navHref(lang, 'allGames')}
+          class="inline-flex h-12 items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 t-subheading text-text transition-colors duration-[120ms] hover:bg-raised motion-safe:active:scale-[0.98]"
+        >
+          {t(lang, 'home.filterCta')}
+          <Icon name="sliders-horizontal" size={18} />
+        </a>
+      </div>
+    </form>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="t-eyebrow text-muted">{t(lang, 'home.quickLabel')}</span>
+      {
+        quickChips.map((chip) => (
+          <Chip label={chip.label} count={chip.count} href={chip.href} active={chip.active} />
+        ))
+      }    </div>
+
+    <DecadeRail lang={lang} />
+
+    <div class="border-t border-border"></div>
+
+    <section class="flex flex-col gap-4">
+      <SectionHeader
+        eyebrow={t(lang, 'home.featuredEyebrow')}
+        title={t(lang, 'home.featuredTitle')}
+        linkLabel={t(lang, 'nav.allGames')}
+        linkHref={navHref(lang, 'allGames')}
+      />
+      <FeaturedCard
+        game={featured}
+        kicker={t(lang, 'home.featuredKicker', { year: featured.year })}
+        title={featured.name}
+        description={t(lang, 'home.featuredDesc')}
+        meta={meta}
+        caption={t(lang, 'home.featuredCaption')}
+        primary={{ label: t(lang, 'home.featuredPrimary'), href: `/${lang}/katalog/${featured.slug}` }}
+        secondary={
+          featuredPost
+            ? { label: t(lang, 'home.featuredSecondary'), href: `/${lang}/baca/${featuredPost.id}` }
+            : undefined
+        }
+      />
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <SectionHeader
+        eyebrow={t(lang, 'home.picksEyebrow')}
+        title={t(lang, 'home.picksTitle')}
+        linkLabel={t(lang, 'home.picksLink')}
+        linkHref={navHref(lang, 'allGames')}
+      />
+      <div class="flex gap-5 overflow-x-auto pb-1">
+        {picks.map((game) => <GameCard game={game} lang={lang} class="w-[232px] shrink-0" />)}
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <p class="t-eyebrow text-accent-strong">{t(lang, 'home.bacaKicker')}</p>
+        <a
+          href={navHref(lang, 'read')}
+          class="t-body-sm flex items-center gap-1.5 font-semibold text-text-secondary hover:text-text"
+        >
+          {t(lang, 'home.bacaLink')}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+      {
+        homePosts.length > 0 && (
+          <div class="grid gap-4 md:grid-cols-2">
+            {homePosts.map((post) => {
+              const relatedSlug = post.data.relatedGames[0];
+              const related = getGameBySlug(relatedSlug);
+              return (
+                <EditorialCard
+                  typeLabel={`${post.data.contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${post.data.status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')}`}
+                  title={post.data.title}
+                  excerpt={post.data.description}
+                  href={`/${lang}/baca/${post.id}`}
+                  gameLabel={related?.name}
+                  metaLabel={formatDate(lang, post.data.date)}
+                />
+              );
+            })}
+          </div>
+        )
+      }
+    </section>
+
+    <section class="hidden flex-col gap-4 md:flex">
+      <SectionHeader
+        eyebrow={t(lang, 'home.genresEyebrow')}
+        title={t(lang, 'home.genresTitle')}
+        linkLabel={t(lang, 'home.genresLink')}
+        linkHref={navHref(lang, 'genres')}
+      />
+      <div class="grid gap-x-10 md:grid-cols-2">
+        {
+          topGenres.map((facet) => (
+            <a
+              href={`/${lang}/koleksi/genre/${slugifyValue(facet.value)}`}
+              class="flex items-center gap-3 border-b border-border py-3 last:border-b-0 hover:border-border-strong"
+            >
+              <span class="t-body flex-1 text-text">{facet.value}</span>
+              <span class="t-heading text-text">{facet.count}</span>
+              <span class="t-caption text-muted">{t(lang, 'home.genreHint')}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</PublicLayout>

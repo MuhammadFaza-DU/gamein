@@ -1,0 +1,88 @@
+---
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const nodes = [
+  { id: 'a1', cx: 1084, cy: 94, r: 4 },
+  { id: 'a2', cx: 1152.5, cy: 62.5, r: 2.5 },
+  { id: 'a3', cx: 1214, cy: 134, r: 4 },
+  { id: 'a4', cx: 1142.5, cy: 192.5, r: 2.5 },
+  { id: 'a5', cx: 1292.5, cy: 82.5, r: 2.5 },
+  { id: 'b1', cx: 183, cy: 523, r: 3 },
+  { id: 'b2', cx: 252.5, cy: 472.5, r: 2.5 },
+  { id: 'b3', cx: 324, cy: 564, r: 4 },
+  { id: 'b4', cx: 232.5, cy: 642.5, r: 2.5 },
+  { id: 'c1', cx: 863, cy: 763, r: 3 },
+  { id: 'c2', cx: 932.5, cy: 722.5, r: 2.5 },
+  { id: 'c3', cx: 1004, cy: 804, r: 4 },
+  { id: 'c4', cx: 902.5, cy: 882.5, r: 2.5 },
+];
+
+const links: Array<[string, string]> = [
+  ['a1', 'a2'],
+  ['a2', 'a3'],
+  ['a3', 'a4'],
+  ['a1', 'a3'],
+  ['a3', 'a5'],
+  ['a3', 'r1'],
+  ['b1', 'b2'],
+  ['b2', 'b3'],
+  ['b3', 'b4'],
+  ['b1', 'b4'],
+  ['c1', 'c2'],
+  ['c2', 'c3'],
+  ['c3', 'c4'],
+  ['c1', 'c3'],
+];
+
+const byId = new Map(nodes.map((node) => [node.id, node]));
+byId.set('r1', { id: 'r1', cx: 1183, cy: 143, r: 23 });
+---
+
+<div class:list={['pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden', className]} aria-hidden="true">
+  <svg
+    viewBox="0 0 1440 1200"
+    class="molecule-backdrop h-auto w-full min-w-[900px] opacity-[0.22]"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g stroke="var(--accent)" stroke-opacity="0.18" stroke-width="1">
+      {links.map(([from, to]) => {
+        const a = byId.get(from);
+        const b = byId.get(to);
+        if (!a || !b) return null;
+        return <line x1={a.cx} y1={a.cy} x2={b.cx} y2={b.cy} />;
+      })}
+    </g>
+    <circle cx={1160 + 23} cy={120 + 23} r={23} fill="none" stroke="var(--accent)" stroke-opacity="0.3" />
+    <g fill="var(--accent)" fill-opacity="0.3">
+      {nodes.map((node) => (
+        <circle cx={node.cx} cy={node.cy} r={node.r} />
+      ))}
+    </g>
+  </svg>
+</div>
+
+<style>
+  .molecule-backdrop {
+    display: block;
+    transform-origin: top center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .molecule-backdrop {
+      animation: molecule-drift 90s ease-in-out infinite alternate;
+    }
+
+    @keyframes molecule-drift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-24px, 18px, 0);
+      }
+    }
+  }
+</style>

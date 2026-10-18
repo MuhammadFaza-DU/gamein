@@ -1,0 +1,98 @@
+---
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import { t, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const pillars = [
+  { kicker: t(lang, 'about.pillar1Kicker'), title: t(lang, 'about.pillar1Title'), body: t(lang, 'about.pillar1Desc') },
+  { kicker: t(lang, 'about.pillar2Kicker'), title: t(lang, 'about.pillar2Title'), body: t(lang, 'about.pillar2Desc') },
+  { kicker: t(lang, 'about.pillar3Kicker'), title: t(lang, 'about.pillar3Title'), body: t(lang, 'about.pillar3Desc') },
+];
+
+const points = [
+  { title: t(lang, 'about.point1Title'), body: t(lang, 'about.point1Body') },
+  { title: t(lang, 'about.point2Title'), body: t(lang, 'about.point2Body') },
+  { title: t(lang, 'about.point3Title'), body: t(lang, 'about.point3Body') },
+];
+
+const stats = [
+  { label: t(lang, 'about.statsRecordLabel'), value: t(lang, 'about.statsRecordValue') },
+  { label: t(lang, 'about.statsFixtureLabel'), value: t(lang, 'about.statsFixtureValue') },
+  { label: t(lang, 'about.statsDecadesLabel'), value: t(lang, 'about.statsDecadesValue') },
+  { label: t(lang, 'about.statsGenresLabel'), value: t(lang, 'about.statsGenresValue') },
+  { label: t(lang, 'about.statsCoverLabel'), value: t(lang, 'about.statsCoverValue') },
+  { label: t(lang, 'about.statsLicenseLabel'), value: t(lang, 'about.statsLicenseValue') },
+];
+
+const licenseBody =
+  lang === 'id'
+    ? 'Thumbnail resmi dipakai atas keputusan pemilik proyek; lisensi per file belum diverifikasi dan aset tidak boleh dipublikasikan ulang sebelum dicek. Lisensi source code dan dataset turunan wajib diputuskan sebelum release publik.'
+    : 'Official thumbnails are used by the project owner decision; per-file licenses are not verified and the assets must not be redistributed before review. Source code and derived dataset licenses must be decided before a public release.';
+
+const statusBody =
+  lang === 'id'
+    ? 'Build saat ini memakai fixture 21 record yang tervalidasi. Dataset penuh 1.496 record bersifat read-only selama fase ini. Setiap record menyimpan daftar sumber yang dapat ditelusuri.'
+    : 'This build uses the validated 21-record fixture. The full 1,496-record dataset is read-only during this phase. Every record stores a traceable list of sources.';
+---
+
+<PublicLayout lang={lang} title={`${t(lang, 'about.title')} · GameIn`} description={t(lang, 'about.lead')} active="about">
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-4">
+      <p class="t-eyebrow text-accent-strong">{t(lang, 'about.eyebrow')}</p>
+      <h1 class="t-display-xl hero-reveal max-w-[620px] text-text">{t(lang, 'about.title')}</h1>
+      <p class="t-subheading max-w-[640px] text-text-secondary">{t(lang, 'about.lead')}</p>
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-3">
+      {
+        pillars.map((pillar) => (
+          <div class="flex flex-col gap-2.5 rounded-card border border-border bg-surface p-6">
+            <p class="t-eyebrow text-muted">{pillar.kicker}</p>
+            <h2 class="t-heading text-text">{pillar.title}</h2>
+            <p class="t-body-sm text-muted">{pillar.body}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section id="metodologi" class="flex scroll-mt-24 flex-col gap-5">
+      <p class="t-eyebrow text-muted">{t(lang, 'about.sourcesLabel')}</p>
+      <p class="t-body max-w-[720px] text-text-secondary">{t(lang, 'about.sourcesBody')}</p>
+      <div class="grid gap-4 md:grid-cols-3">
+        {
+          points.map((point) => (
+            <div class="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-5">
+              <h3 class="t-label text-text">{point.title}</h3>
+              <p class="t-caption text-muted">{point.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <dl class="grid max-w-[720px] gap-x-10 md:grid-cols-2">
+        {
+          stats.map((stat) => (
+            <div class="flex items-center justify-between gap-4 border-b border-border py-2.5">
+              <dt class="t-label text-muted">{stat.label}</dt>
+              <dd class="t-label text-text">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section id="lisensi" class="flex scroll-mt-24 flex-col gap-3 rounded-card border border-border bg-surface p-6">
+      <p class="t-eyebrow text-muted">{t(lang, 'footer.license')}</p>
+      <p class="t-body max-w-[520px] text-text-secondary">{licenseBody}</p>
+    </section>
+
+    <section id="status-data" class="flex scroll-mt-24 flex-col gap-3 rounded-card border border-border bg-surface p-6">
+      <p class="t-eyebrow text-muted">{t(lang, 'footer.dataStatus')}</p>
+      <p class="t-body max-w-[520px] text-text-secondary">{statusBody}</p>
+    </section>
+  </div>
+</PublicLayout>

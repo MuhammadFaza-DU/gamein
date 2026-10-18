@@ -1,0 +1,117 @@
+import { THEME_UNRECORDED, type Facets, type FilterState } from './catalog';
+
+export const FILTER_KEYS = {
+  q: 'q',
+  genres: 'g',
+  themes: 't',
+  platforms: 'p',
+  from: 'dari',
+  to: 'sampai',
+  sort: 'urut',
+  value: 'nilai',
+} as const;
+
+function splitValues(raw: string | null): string[] {
+  if (!raw) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of raw
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)) {
+    if (!seen.has(part)) {
+      seen.add(part);
+      out.push(part);
+    }
+  }
+  return out;
+}
+
+function intOrUndefined(raw: string | null): number | undefined {
+  if (raw === null) return undefined;
+  const value = raw.trim();
+  if (!/^-?\d+$/.test(value)) return undefined;
+  return Number.parseInt(value, 10);
+}
+
+function parseSort(raw: string | null): 'baru' | 'lama' | 'judul' {
+  return raw === 'lama' || raw === 'judul' ? raw : 'baru';
+}
+
+export function parseFilter(search: URLSearchParams): FilterState {
+  return {
+    q: (search.get(FILTER_KEYS.q) ?? '').trim(),
+    g: splitValues(search.get(FILTER_KEYS.genres)),
+    t: splitValues(search.get(FILTER_KEYS.themes)),
+    p: splitValues(search.get(FILTER_KEYS.platforms)),
+    dari: intOrUndefined(search.get(FILTER_KEYS.from)),
+    sampai: intOrUndefined(search.get(FILTER_KEYS.to)),
+    urut: parseSort(search.get(FILTER_KEYS.sort)),
+  };
+}
+
+function sorted(values: string[]): string[] {
+  return [...values].sort((a, b) => a.localeCompare(b));
+}
+
+export function serializeFilter(filter: FilterState): string {
+  const params = new URLSearchParams();
+  if (filter.q) params.set(FILTER_KEYS.q, filter.q);
+  if (filter.g.length > 0) params.set(FILTER_KEYS.genres, sorted(filter.g).join(','));
+  if (filter.t.length > 0) params.set(FILTER_KEYS.themes, sorted(filter.t).join(','));
+  if (filter.p.length > 0) params.set(FILTER_KEYS.platforms, sorted(filter.p).join(','));
+  if (filter.dari !== undefined) params.set(FILTER_KEYS.from, String(filter.dari));
+  if (filter.sampai !== undefined) params.set(FILTER_KEYS.to, String(filter.sampai));
+  if (filter.urut !== 'baru') params.set(FILTER_KEYS.sort, filter.urut);
+  return params.toString();
+}
+
+export interface RecoverResult {
+  state: FilterState;
+  /** Token yang dibuang atau dikoreksi, format `dimensi:nilai`, untuk notice pemulihan. */
+  invalid: string[];
+}
+
+/** Buang nilai filter yang tidak ada di vocabulary dataset dan koreksi rentang tahun (dapat dirender sebagai notice). */
+export function recoverFilter(
+  filter: FilterState,
+  facets: Facets,
+  yearRange?: { min: number; max: number },
+): RecoverResult {
+  const invalid: string[] = [];
+  const keepKnown = (dimension: string, values: string[], known: Set<string>): string[] =>
+    values.filter((value) => {
+      const ok = known.has(value);
+      if (!ok) invalid.push(`${dimension}:${value}`);
+      return ok;
+    });
+
+  const knownGenres = new Set(facets.genres.map((f) => f.value));
+  const knownThemes = new Set([...facets.themes.map((f) => f.value), THEME_UNRECORDED]);
+  const knownPlatforms = new Set(facets.platforms.map((f) => f.value));
+
+  let dari = filter.dari;
+  let sampai = filter.sampai;
+  if (yearRange) {
+    if (dari !== undefined && dari > yearRange.max) {
+      invalid.push(`dari:${dari}`);
+      dari = yearRange.max;
+    }
+    if (sampai !== undefined && sampai < yearRange.min) {
+      invalid.push(`sampai:${sampai}`);
+      sampai = yearRange.min;
+    }
+  }
+
+  return {
+    state: {
+      ...filter,
+      dari,
+      sampai,
+      g: keepKnown('g', filter.g, knownGenres),
+      t: keepKnown('t', filter.t, knownThemes),
+      p: keepKnown('p', filter.p, knownPlatforms),
+    },
+    invalid,
+  };
+}
