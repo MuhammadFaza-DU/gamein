@@ -1,0 +1,36 @@
+{
+ "retrievedAt": "2026-10-19",
+ "retrievalMode": "offline-snapshot",
+ "run_mode": "offline",
+ "baselineRetrievedAt": "2026-10-12",
+ "record_count": 1496,
+ "valid": true,
+ "validation": {
+  "valid": true,
+  "error_count": 0
+ },
+ "gate": {
+  "min_summary_ratio": 0.95,
+  "with_summary_ratio": 0.9987,
+  "passed": true,
+  "partial_allowed": false
+ },
+ "seconds": 0.5,
+ "coverage": {
+  "records": 1496,
+  "with_summary": 1494,
+  "with_sources": 1496,
+  "summary_lang": {
+   "en": 1490,
+   "id": 4
+  },
+  "missing_sitelink": 1,
+  "rejected_disambiguation": 2,
+  "rejected_untrusted": 2,
+  "rejected_redirect": 2
+ },
+ "input": "data/corrected/games.json",
+ "output": "data/enriched/games.json",
+ "report": "data/enriched/readiness.json",
+ "cache": ".cache/data-readiness"
+}

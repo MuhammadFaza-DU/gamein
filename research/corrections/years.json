@@ -1,0 +1,183 @@
+{
+ "_note": "Koreksi tahun/deskripsi untuk 34 record yang `description`-nya menyebut tahun berbeda dari `year`. Dua aksi: (1) align-description = `year` dipertahankan (tahun rilis pertama menurut P577) dan deskripsi diganti eksplisit; dipakai saat perbedaan tahun berasal dari rilis arcade vs port, akses awal vs rilis penuh, atau rilis regional. (2) fix-year = `year` terbukti salah (tahun di Wikipedia dan di deskripsi sepakat, sementara `year` menunjuk edisi lain); `firstRelease` dikosongkan (null) karena tanggal pastinya belum terverifikasi dari sumber yang kita pakai. Diterapkan oleh research/apply_corrections.py.",
+ "_generatedAt": "2026-10-19",
+ "_invariant": "year == int(firstRelease[:4]) bila firstRelease tidak null; description memuat tahun yang sama dengan year",
+ "corrections": {
+  "Q1130125": {
+   "action": "align-description",
+   "description": "1976 video game",
+   "evidence": "Snake: year 1976 dan firstRelease 1976-10-01 sepakat; deskripsi 1978 tidak punya sumber (tanpa artikel Wikipedia)."
+  },
+  "Q390291": {
+   "action": "align-description",
+   "description": "1984 video game",
+   "evidence": "Donkey Kong 3: arcade 1983, Famicom 1984; year 1984 = rilis Famicom (P577 1984-07-04)."
+  },
+  "Q610968": {
+   "action": "align-description",
+   "description": "1984 video game",
+   "evidence": "Mario Bros.: arcade 1983, Famicom 1984; year 1984 = P577."
+  },
+  "Q2532009": {
+   "action": "align-description",
+   "description": "1984 video game",
+   "evidence": "Wrecking Crew: arcade VS. System 1984, Famicom 1985; year 1984 = P577 1984-07-26."
+  },
+  "Q1060660": {
+   "action": "align-description",
+   "description": "1994 video game",
+   "evidence": "Virtua Fighter: arcade 1993, Sega Saturn 1994; year 1994 = P577 1994-11-22."
+  },
+  "Q1326048": {
+   "action": "align-description",
+   "description": "1995 arcade racing video game",
+   "evidence": "Daytona USA: arcade 1994, Saturn 1995; year 1995 = P577 1995-04-01."
+  },
+  "Q633461": {
+   "action": "align-description",
+   "description": "1995 association football video game",
+   "evidence": "FIFA Soccer 96: Wikipedia menyebut 1995 dan P577 1995-01-01; angka 96 hanya bagian judul seri."
+  },
+  "Q220960": {
+   "action": "align-description",
+   "description": "1996 action role-playing video game",
+   "evidence": "Diablo: P577 1996-12-31 (rilis AS); artikel menyebut 1997 untuk edisi berikutnya."
+  },
+  "Q1141140": {
+   "action": "align-description",
+   "description": "1996 action-adventure video game",
+   "evidence": "Little Big Adventure: Wikipedia menyebut 1994 (Eropa), P577 1996-07-19; katalog memakai tahun firstRelease."
+  },
+  "Q1062106": {
+   "action": "align-description",
+   "description": "1996 fighting video game",
+   "evidence": "Tekken 3: arcade 1996, PlayStation 1997; year 1996 = P577 1996-11-28."
+  },
+  "Q1073511": {
+   "action": "align-description",
+   "description": "2002 fighting video game",
+   "evidence": "Tekken 4: arcade 2001, PlayStation 2 2002; year 2002 = P577 2002-03-28."
+  },
+  "Q1052488": {
+   "action": "align-description",
+   "description": "2005 fighting video game",
+   "evidence": "Tekken 5: arcade 2004, PlayStation 2 2005; year 2005 = P577 2005-02-24."
+  },
+  "Q28418": {
+   "action": "align-description",
+   "description": "2000 real-time strategy video game",
+   "evidence": "Cossacks: European Wars: artikel menyebut rilis 28 November 2000; P577 2000-11-28; deskripsi 2001 keliru."
+  },
+  "Q1165046": {
+   "action": "align-description",
+   "description": "2000 first-person shooter video game",
+   "evidence": "Urban Terror: mod Quake III 1998, rilis standalone 2000 (P577 2000-08-05)."
+  },
+  "Q1988599": {
+   "action": "align-description",
+   "description": "2003 football simulation video game",
+   "evidence": "Pro Evolution Soccer 3: P577 2003-08-07 (Jepang); rilis Eropa 2004."
+  },
+  "Q509269": {
+   "action": "align-description",
+   "description": "2004 fantasy MMORPG",
+   "evidence": "Silkroad Online: P577 2004-12-31 (Korea); rilis internasional 2005."
+  },
+  "Q258530": {
+   "action": "align-description",
+   "description": "2005 real-time strategy video game",
+   "evidence": "Knights of Honor: Eropa 2004, Amerika Utara 2005; year 2005 = P577 2005-04-20."
+  },
+  "Q586736": {
+   "action": "fix-year",
+   "year": 2010,
+   "description": "2010 association football video game",
+   "evidence": "2010 FIFA World Cup South Africa: artikel menyebut game resmi Piala Dunia 2010 dan diumumkan Januari 2010; year 2007 tidak mungkin. Tahun diverifikasi 2010; tanggal pasti belum terverifikasi."
+  },
+  "Q944752": {
+   "action": "fix-year",
+   "year": 2004,
+   "description": "2004 action role-playing video game",
+   "evidence": "Fable: artikel menyebut 2004 dan \"shipped for the Xbox in September 2004\"; year 2007 menunjuk edisi lain. Tahun diverifikasi 2004."
+  },
+  "Q495263": {
+   "action": "align-description",
+   "description": "2008 MMORPG",
+   "evidence": "Cabal Online: rilis Korea 2005, P577 2008-03-01 untuk rilis internasional."
+  },
+  "Q822849": {
+   "action": "align-description",
+   "description": "2006 action-adventure video game",
+   "evidence": "Bully: artikel menyebut 2006 dan P577 2006-10-17; deskripsi 2007 keliru."
+  },
+  "Q390595": {
+   "action": "align-description",
+   "description": "2009 role-playing video game",
+   "evidence": "Final Fantasy XIII: rilis Jepang Desember 2009 (P577 2009-12-17); internasional 2010."
+  },
+  "Q1191816": {
+   "action": "align-description",
+   "description": "2011 professional wrestling video game",
+   "evidence": "WWE '12: artikel menyebut rilis 22 November 2011 (P577 2011-11-22); versi Jepang 2012."
+  },
+  "Q4120944": {
+   "action": "align-description",
+   "description": "2013 endless runner video game",
+   "evidence": "Temple Run 2: P577 2013-01-16; angka 2011 di deskripsi lama menunjuk prekuelnya."
+  },
+  "Q16972008": {
+   "action": "align-description",
+   "description": "2016 factory simulation game",
+   "evidence": "Factorio: akses awal 2016 (P577 2016-02-25), rilis penuh 2020."
+  },
+  "Q105731119": {
+   "action": "align-description",
+   "description": "2019 rhythm video game",
+   "evidence": "Friday Night Funkin': prototipe 2019 (P577 2019-12-25), rilis publik 2020."
+  },
+  "Q18361009": {
+   "action": "align-description",
+   "description": "2020 strategy action role-playing video game",
+   "evidence": "Mount & Blade II: Bannerlord: akses awal 2020 (P577 2020-03-30), rilis penuh 2022."
+  },
+  "Q113989188": {
+   "action": "align-description",
+   "description": "2024 monster-taming survival game",
+   "evidence": "Palworld: akses awal Januari 2024 (P577 2024-01-19), rilis penuh 2026."
+  },
+  "Q21039915": {
+   "action": "align-description",
+   "description": "2014 action-adventure survival game",
+   "evidence": "Subnautica: akses awal 2014 (P577 2014-12-16), rilis penuh 2018."
+  },
+  "Q27870279": {
+   "action": "align-description",
+   "description": "2016 free-to-play hero shooter video game",
+   "evidence": "Paladins: akses awal 2016 (P577 2016-01-01), rilis penuh 2018."
+  },
+  "Q94501": {
+   "action": "fix-year",
+   "year": 1997,
+   "description": "1997 action-adventure video game",
+   "evidence": "Grand Theft Auto: artikel menyebut rilis November/Desember 1997; year 1998 keliru. Tahun diverifikasi 1997; tanggal pasti belum terverifikasi."
+  },
+  "Q899666": {
+   "action": "fix-year",
+   "year": 2010,
+   "description": "2010 puzzle video game",
+   "evidence": "Cut the Rope: artikel menyebut 2010 (iOS, Oktober 2010); year 2011 menunjuk port lain. Tahun diverifikasi 2010."
+  },
+  "Q13427836": {
+   "action": "fix-year",
+   "year": 2014,
+   "description": "2014 racing video game",
+   "evidence": "The Crew: artikel menyebut 2014 dan rilis Desember 2014; year 2013 keliru. Tahun diverifikasi 2014."
+  },
+  "Q735613": {
+   "action": "fix-year",
+   "year": 2006,
+   "description": "2006 action-adventure video game",
+   "evidence": "The Legend of Zelda: Twilight Princess: artikel menyebut 2006 dan penundaan dari rencana November 2005; year 2005 keliru. Tahun diverifikasi 2006."
+  }
+ }
+}

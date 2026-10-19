@@ -1,0 +1,188 @@
+{
+ "_note": "Genre kurasi untuk 40 record yang tidak punya genre dari Wikidata (P136 kosong). Setiap entri wajib memakai genre kanonik dari research/clean_wikidata.py (GENRE_MAP) dan menyertakan bukti dari ringkasan Wikipedia record tersebut. Diterapkan oleh research/apply_corrections.py.",
+ "_canonicalGenres": [
+  "Action",
+  "Action-Adventure",
+  "Adventure",
+  "Educational",
+  "Fighting",
+  "Horror",
+  "MMO",
+  "Metroidvania",
+  "Party",
+  "Platformer",
+  "Puzzle",
+  "RPG",
+  "Racing",
+  "Rhythm",
+  "Shooter",
+  "Simulation",
+  "Sports",
+  "Stealth",
+  "Strategy",
+  "Visual Novel"
+ ],
+ "_generatedAt": "2026-10-19",
+ "corrections": {
+  "Q91282": {
+   "genres": ["Puzzle"],
+   "evidence": "\"Arkanoid is a 1986 block breaker video game\" — block breaker = puzzle"
+  },
+  "Q909627": {
+   "genres": ["Puzzle"],
+   "evidence": "\"Solitaire is a computer game ... based on a card game of the same name\" — card/puzzle"
+  },
+  "Q207786": {
+   "genres": ["Simulation"],
+   "evidence": "\"Tamagotchi ... is a brand of handheld digital pets\" — virtual pet simulation"
+  },
+  "Q2293778": {
+   "genres": ["Racing"],
+   "evidence": "\"Driver ... is an action driving video game\" — driving = Racing"
+  },
+  "Q569172": {
+   "genres": ["Simulation"],
+   "evidence": "\"Neopets is a free-to-play virtual pet browser game\" — virtual pet simulation"
+  },
+  "Q2029195": {
+   "genres": ["Action"],
+   "evidence": "\"Pokémon Pinball is a pinball-based Pokémon spin-off video game\" — arcade pinball = Action"
+  },
+  "Q870981": {
+   "genres": ["Fighting"],
+   "evidence": "\"Super Smash Bros. is a 1999 crossover fighting game\""
+  },
+  "Q384055": {
+   "genres": ["Simulation"],
+   "evidence": "\"Microsoft Train Simulator ... is a 2001 train simulator game\""
+  },
+  "Q1052131": {
+   "genres": ["Fighting"],
+   "evidence": "\"Super Smash Bros. Melee is a 2001 crossover fighting game\""
+  },
+  "Q700282": {
+   "genres": ["Strategy"],
+   "evidence": "\"Dinosaur King is a 2005 card-based arcade video game\" — card battle = Strategy"
+  },
+  "Q864389": {
+   "genres": ["Simulation"],
+   "evidence": "\"Nintendogs ... is a 2005 pet simulation video game\""
+  },
+  "Q1370646": {
+   "genres": ["Strategy"],
+   "evidence": "\"Chess Titans is a chess video game\" — board game = Strategy"
+  },
+  "Q840121": {
+   "genres": ["Sports"],
+   "evidence": "\"Wii Fit is a 2007 exergaming video game ... yoga, strength training, aerobics\" — fitness = Sports"
+  },
+  "Q1758399": {
+   "genres": ["Simulation"],
+   "evidence": "\"PlayStation Home was a virtual 3D social gaming platform\" — virtual world = Simulation"
+  },
+  "Q843131": {
+   "genres": ["Fighting"],
+   "evidence": "\"Super Smash Bros. Brawl is a 2008 fighting game\""
+  },
+  "Q840776": {
+   "genres": ["Strategy"],
+   "evidence": "\"Tom Clancy's EndWar is a strategy video game\""
+  },
+  "Q223341": {
+   "genres": ["MMO"],
+   "evidence": "\"League of Legends ... is a multiplayer online battle arena video game\" — MOBA dipetakan ke MMO"
+  },
+  "Q634893": {
+   "genres": ["Strategy"],
+   "evidence": "\"Command & Conquer 4 ... is a real-time strategy video game\""
+  },
+  "Q1987120": {
+   "genres": ["Action"],
+   "evidence": "\"Fruit Ninja is a video game ... player must slice fruit\" — arcade action"
+  },
+  "Q180434": {
+   "genres": ["MMO"],
+   "evidence": "\"Heroes of Newerth ... was a multiplayer online battle arena (MOBA) video game\""
+  },
+  "Q1416194": {
+   "genres": ["Action-Adventure"],
+   "evidence": "\"Magicka is an action-adventure game\""
+  },
+  "Q590836": {
+   "genres": ["Action"],
+   "evidence": "\"Temple Run is a 2011 endless runner video game\" — endless runner = Action"
+  },
+  "Q1191816": {
+   "genres": ["Sports"],
+   "evidence": "\"WWE '12 is a professional wrestling video game\" — wrestling = Sports"
+  },
+  "Q13609402": {
+   "genres": ["Simulation"],
+   "evidence": "\"Pou ... is a 2012 virtual pet mobile game\""
+  },
+  "Q9176944": {
+   "genres": ["Action"],
+   "evidence": "\"Subway Surfers is a 2012 endless runner mobile game\""
+  },
+  "Q13576160": {
+   "genres": ["Puzzle"],
+   "evidence": "\"GeoGuessr is a geography game in which players try to deduce locations\" — deduction = Puzzle"
+  },
+  "Q4120944": {
+   "genres": ["Action"],
+   "evidence": "\"Temple Run 2 is an endless runner video game\""
+  },
+  "Q1195150": {
+   "genres": ["Fighting"],
+   "evidence": "\"Super Smash Bros. for Nintendo 3DS and Wii U ... are two 2014 crossover fighting games\""
+  },
+  "Q28360116": {
+   "genres": ["MMO"],
+   "evidence": "\"Honor of Kings ... 2015 Chinese MOBA video game\""
+  },
+  "Q29564198": {
+   "genres": ["MMO"],
+   "evidence": "\"Mobile Legends: Bang Bang ... is a multiplayer online battle arena (MOBA) game\""
+  },
+  "Q20966579": {
+   "genres": ["Adventure"],
+   "evidence": "\"Pokémon Go ... is a 2016 augmented reality (AR) mobile game\" — exploration/adventure"
+  },
+  "Q23013817": {
+   "genres": ["Simulation", "RPG"],
+   "evidence": "\"Stardew Valley is a 2016 farm life simulation video game\" + \"indie farming simulation role-playing video game\""
+  },
+  "Q50822580": {
+   "genres": ["Shooter"],
+   "evidence": "\"Fortnite Battle Royale is a 2017 battle royale video game\" — battle royale shooter"
+  },
+  "Q24591290": {
+   "genres": ["Strategy"],
+   "evidence": "\"Gwent: The Witcher Card Game is a 2018 digital collectible card game\""
+  },
+  "Q63595820": {
+   "genres": ["Shooter"],
+   "evidence": "\"PUBG Mobile is a free-to-play multiplayer battle royale game\""
+  },
+  "Q54093632": {
+   "genres": ["Fighting"],
+   "evidence": "\"Super Smash Bros. Ultimate is a 2018 crossover fighting game\""
+  },
+  "Q75230763": {
+   "genres": ["MMO"],
+   "evidence": "\"League of Legends: Wild Rift ... is a free-to-play multiplayer online battle arena mobile game\""
+  },
+  "Q72716423": {
+   "genres": ["Strategy"],
+   "evidence": "\"Legends of Runeterra ... is a 2020 digital collectible card game\""
+  },
+  "Q104817349": {
+   "genres": ["Action"],
+   "evidence": "\"Naraka: Bladepoint ... is a free-to-play wuxia action battle royale game\""
+  },
+  "Q110367996": {
+   "genres": ["Puzzle"],
+   "evidence": "\"Wordle is a web-based word game ... players have six attempts to guess a five-letter word\""
+  }
+ }
+}
