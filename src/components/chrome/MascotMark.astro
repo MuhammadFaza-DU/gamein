@@ -1,31 +1,22 @@
 ---
-import raw from '../../assets/brand/mascot-head.svg?raw';
-
 export interface Props {
   size?: number;
   class?: string;
 }
 
 const { size = 34, class: className } = Astro.props;
-
-const cleaned = raw
-  .replace(/^\uFEFF/, '')
-  .replace(/<\?xml[^>]*\?>\s*/g, '')
-  .replace(/<title>[\s\S]*?<\/title>\s*/g, '')
-  .replace(/<desc>[\s\S]*?<\/desc>\s*/g, '')
-  .replace(/<svg([^>]*)>/, (_match, attrs: string) => {
-    const stripped = attrs.replace(/\s(?:width|height|style)="[^"]*"/g, '');
-    // Style inline wajib: mencegah svg duduk di baseline line-box (maskot "jatuh").
-    return `<svg${stripped} width="100%" height="100%" style="display:block;width:100%;height:100%" aria-hidden="true" focusable="false">`;
-  })
-  .trim();
 ---
 
 <span
   class:list={['mascot-mark inline-block shrink-0', className]}
   style={`width:${size}px;height:${size}px`}
-  set:html={cleaned}
-/>
+>
+  <svg
+    viewBox="0 0 1272 1237"
+    aria-hidden="true"
+    focusable="false"
+    style="display:block;width:100%;height:100%"><use href="#gamein-mascot"></use></svg>
+</span>
 
 <style>
   .mascot-mark :global(svg) {

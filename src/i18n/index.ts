@@ -39,13 +39,4 @@ export function otherLang(lang: Lang): Lang {
   return lang === 'id' ? 'en' : 'id';
 }
 
-/** Bantu pluralisasi ID/EN untuk "game/games". */
-export function gamesLabel(lang: Lang, count: number): string {
-  if (lang === 'id') return `${count} game`;
-  return count === 1 ? `${count} game` : `${count} games`;
-}
-
-/** Label dekade per locale: "1990-an" (ID) / "1990s" (EN). */
-export function decadeLabel(lang: Lang, decade: number): string {
-  return lang === 'id' ? `${decade}-an` : `${decade}s`;
-}
+export { decadeLabel, gamesLabel } from '../lib/labels';

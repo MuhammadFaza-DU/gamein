@@ -97,6 +97,19 @@
   }
 }
 
+/* Hover art kartu. Ditaruh global karena markup kartu sekarang berasal dari
+   `card-markup.ts` (dipakai server dan browser), sehingga tidak bisa memakai
+   style scoped Astro. Transform+opacity saja, sesuai kontrak Motion DESIGN.md. */
+.game-card-art {
+  transition: transform var(--duration-base) var(--ease-in);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .group:hover .game-card-art {
+    transform: scale(1.02);
+  }
+}
+
 /* Satu-satunya animasi terorkestrasi: reveal hero saat halaman dimuat (kontrak Motion DESIGN.md). */
 @media (prefers-reduced-motion: no-preference) {
   .hero-reveal {

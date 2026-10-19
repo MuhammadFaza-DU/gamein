@@ -1,4 +1,22 @@
 import raw from '../../data/fixtures/catalog-21.json';
+import { decadeOf } from './era';
+import {
+  THEME_UNRECORDED,
+  type FacetValue,
+  type Facets,
+  type FilterState,
+  type SortKey,
+} from './filter-types';
+import { matchesFilter, normalizeText, sortBy } from './filter-core';
+export {
+  EMPTY_FILTER,
+  THEME_UNRECORDED,
+  type DecadeFacet,
+  type FacetValue,
+  type Facets,
+  type FilterState,
+  type SortKey,
+} from './filter-types';
 
 export interface SourceRef {
   kind: string;
@@ -24,8 +42,7 @@ export interface Game {
   sources: SourceRef[];
 }
 
-/** Nilai khusus filter tema: record yang tidak punya tema tercatat. */
-export const THEME_UNRECORDED = 'tidak-tercatat';
+/** Nilai khusus filter tema didefinisikan di `filter-types.ts` dan di-re-export di atas. */
 
 const games: Game[] = raw as Game[];
 
@@ -38,13 +55,7 @@ export function getGameBySlug(slug: string): Game | undefined {
 }
 
 /** Normalisasi pencarian: case-insensitive dan mengabaikan diakritik. */
-export function normalizeText(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .trim();
-}
+export { normalizeText } from './filter-core';
 
 export function searchGames(list: Game[], query: string): Game[] {
   const q = normalizeText(query);
@@ -52,76 +63,12 @@ export function searchGames(list: Game[], query: string): Game[] {
   return list.filter((game) => normalizeText(game.name).includes(q));
 }
 
-export interface FilterState {
-  q: string;
-  /** Genre terpilih (OR di dalam dimensi). */
-  g: string[];
-  /** Tema terpilih; `THEME_UNRECORDED` berarti record tanpa tema. */
-  t: string[];
-  /** Platform terpilih (OR di dalam dimensi). */
-  p: string[];
-  /** Tahun minimum, inklusif. */
-  dari?: number;
-  /** Tahun maksimum, inklusif. */
-  sampai?: number;
-  /** Urutan hasil; `baru` = tahun terbaru lebih dulu. */
-  urut: 'baru' | 'lama' | 'judul';
-}
-
-export const EMPTY_FILTER: FilterState = { q: '', g: [], t: [], p: [], urut: 'baru' };
-
-export type SortKey = FilterState['urut'];
-
 export function sortGames(list: Game[], sort: SortKey): Game[] {
-  const sorted = [...list];
-  if (sort === 'judul') {
-    sorted.sort((a, b) => a.name.localeCompare(b.name));
-  } else if (sort === 'lama') {
-    sorted.sort((a, b) => a.year - b.year || a.name.localeCompare(b.name));
-  } else {
-    sorted.sort((a, b) => b.year - a.year || a.name.localeCompare(b.name));
-  }
-  return sorted;
-}
-
-function matchAny(values: string[], selected: string[]): boolean {
-  if (selected.length === 0) return true;
-  return selected.some((value) => values.includes(value));
+  return sortBy(list, sort);
 }
 
 export function filterGames(list: Game[], filter: FilterState): Game[] {
-  return searchGames(list, filter.q).filter((game) => {
-    if (!matchAny(game.genres, filter.g)) return false;
-    if (
-      filter.t.length > 0 &&
-      !filter.t.some((value) =>
-        value === THEME_UNRECORDED ? game.themes.length === 0 : game.themes.includes(value),
-      )
-    ) {
-      return false;
-    }
-    if (!matchAny(game.platforms, filter.p)) return false;
-    if (filter.dari !== undefined && game.year < filter.dari) return false;
-    if (filter.sampai !== undefined && game.year > filter.sampai) return false;
-    return true;
-  });
-}
-
-export interface FacetValue {
-  value: string;
-  count: number;
-}
-
-export interface DecadeFacet {
-  decade: number;
-  count: number;
-}
-
-export interface Facets {
-  genres: FacetValue[];
-  themes: FacetValue[];
-  platforms: FacetValue[];
-  decades: DecadeFacet[];
+  return list.filter((game) => matchesFilter(game, filter));
 }
 
 function countValues(list: Game[], pick: (game: Game) => string[]): FacetValue[] {
@@ -152,19 +99,9 @@ export function computeFacets(list: Game[]): Facets {
   };
 }
 
-export function decadeOf(year: number): number {
-  return Math.floor(year / 10) * 10;
-}
-
-export const ERA_DECADES = [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020] as const;
-
-/** Token warna era untuk art kartu; di-clamp ke rentang era yang ada. */
-export function eraTokenOf(year: number): `era-${number}` {
-  const first = ERA_DECADES[0];
-  const last = ERA_DECADES[ERA_DECADES.length - 1];
-  const clamped = Math.min(Math.max(decadeOf(year), first), last);
-  return `era-${clamped}`;
-}
+/* Logika era tinggal di modul murni `era.ts` agar renderer kartu di browser
+   tidak ikut mengimpor dataset. Re-export menjaga API lama tetap berlaku. */
+export { ERA_DECADES, decadeOf, eraTokenOf } from './era';
 
 export type NoResultCause = 'query' | 'filters';
 

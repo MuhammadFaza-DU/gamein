@@ -1,0 +1,27 @@
+---
+import raw from '../../assets/brand/mascot-head.svg?raw';
+
+/**
+ * Sprite maskot: satu `<symbol>` per halaman, dipakai lewat `<use>`.
+ * Tanpa ini, path maskot (17 KB) tersalin tiga kali di setiap halaman.
+ */
+const inner = raw
+  .replace(/^\uFEFF/, '')
+  .replace(/<\?xml[^>]*\?>\s*/g, '')
+  .replace(/<title>[\s\S]*?<\/title>\s*/g, '')
+  .replace(/<desc>[\s\S]*?<\/desc>\s*/g, '')
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .trim();
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="0"
+  height="0"
+  aria-hidden="true"
+  focusable="false"
+  style="position:absolute;width:0;height:0;overflow:hidden"
+>
+  <symbol id="gamein-mascot" viewBox="0 0 1272 1237" set:html={inner} />
+</svg>

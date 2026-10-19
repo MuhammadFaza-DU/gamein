@@ -63,6 +63,12 @@ export const id = {
     open: 'Buka',
     and: 'dan',
   },
+  pagination: {
+    label: 'Navigasi halaman',
+    previous: 'Halaman sebelumnya',
+    next: 'Halaman berikutnya',
+    pageLink: 'Halaman {page}',
+  },
   notFound: {
     title: 'Halaman tidak ditemukan',
     body: 'Alamat ini tidak ada di katalog. Kembali ke Jelajah atau cari game dari judulnya.',
@@ -179,6 +185,8 @@ export const id = {
     emptyBoth: 'Tidak ada game untuk pencarian dan filter ini. Coba kata lain atau hapus sebagian filter.',
     emptyClearFilters: 'Hapus semua filter',
     emptyClearQuery: 'Bersihkan pencarian',
+    loadFailed: 'Data katalog gagal dimuat. Kartu di halaman ini tetap bisa dibuka; muat ulang halaman untuk mencoba filter lagi.',
+    loadFailedTitle: 'Filter tidak tersedia',
     invalidNotice: 'Sebagian filter tidak dikenal dan diabaikan: {list}.',
     invalidDismiss: 'Tutup',
   },
@@ -346,6 +354,8 @@ export const id = {
     hints: '↑↓ navigasi · Enter buka · Esc tutup',
     resultCount: '{count} hasil',
     noResults: 'Tidak ada game yang cocok dengan "{query}". Coba kata lain.',
+    loading: 'Memuat indeks pencarian…',
+    loadFailed: 'Indeks pencarian gagal dimuat. Coba muat ulang halaman.',
   },
 };
 

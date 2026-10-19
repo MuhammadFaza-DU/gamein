@@ -65,6 +65,12 @@ export const en: Dict = {
     open: 'Open',
     and: 'and',
   },
+  pagination: {
+    label: 'Pagination',
+    previous: 'Previous page',
+    next: 'Next page',
+    pageLink: 'Page {page}',
+  },
   notFound: {
     title: 'Page not found',
     body: 'This address is not in the catalog. Go back to Browse or search for a game by title.',
@@ -180,6 +186,8 @@ export const en: Dict = {
     emptyBoth: 'No games match this search and filter. Try another word or remove some filters.',
     emptyClearFilters: 'Clear all filters',
     emptyClearQuery: 'Clear search',
+    loadFailed: 'Catalog data failed to load. The cards on this page still work; reload the page to try filters again.',
+    loadFailedTitle: 'Filters unavailable',
     invalidNotice: 'Some filters were not recognized and were ignored: {list}.',
     invalidDismiss: 'Dismiss',
   },
@@ -347,5 +355,7 @@ export const en: Dict = {
     hints: '↑↓ navigate · Enter open · Esc close',
     resultCount: '{count} results',
     noResults: 'No games match "{query}". Try another word.',
+    loading: 'Loading search index…',
+    loadFailed: 'Search index failed to load. Try reloading the page.',
   },
 };

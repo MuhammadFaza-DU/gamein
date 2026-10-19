@@ -2,7 +2,9 @@
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import Icon from '../ui/Icon.astro';
 import GameCard from '../cards/GameCard.astro';
+import Pagination from '../ui/Pagination.astro';
 import { getGames, sortGames } from '../../lib/catalog';
+import { paginate } from '../../lib/pagination';
 import {
   collectionValues,
   gamesForValue,
@@ -10,15 +12,16 @@ import {
   type Dimension,
 } from '../../lib/collections';
 import { gamesLabel, t, type Lang } from '../../i18n';
-import { navHref } from '../../lib/paths';
+import { collectionPageHref, navHref } from '../../lib/paths';
 
 export interface Props {
   lang: Lang;
   dimension: Dimension;
   value?: string;
+  page?: number;
 }
 
-const { lang, dimension, value } = Astro.props;
+const { lang, dimension, value, page = 1 } = Astro.props;
 
 const rawGames = getGames();
 const values = collectionValues(lang, dimension);
@@ -26,12 +29,19 @@ const selected = value ? (values.find((item) => item.id === value) ?? null) : nu
 
 const filtered = selected ? gamesForValue(rawGames, dimension, selected.value) : rawGames;
 const sorted = sortGames(filtered, 'lama');
+const current = paginate(sorted, page);
+const pageHref = (target: number) =>
+  collectionPageHref(lang, dimension, selected ? selected.id : null, target);
+
+/** Platform dengan ≤2 record tidak diberi indeks mesin pencari (thin content). */
+const noindex = dimension === 'platform' && selected !== null && selected.count <= 2;
 
 const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 const dimLabel = t(lang, `collection.dimension${capital(dimension)}`);
 const singLabel = t(lang, `collection.sing${capital(dimension)}`);
 
 const title = selected ? `${dimLabel} ${selected.label}` : dimLabel;
+const pageSuffix = current.page > 1 ? ` · ${t(lang, 'pagination.pageLink', { page: current.page })}` : '';
 
 const fill = (template: string, vars: Record<string, string | number>) =>
   Object.entries(vars).reduce((acc, [key, val]) => acc.replaceAll(`{${key}}`, String(val)), template);
@@ -77,9 +87,10 @@ const isDecadeNext = dimension === 'dekade';
 
 <PublicLayout
   lang={lang}
-  title={`${title} · GameIn`}
+  title={`${title}${pageSuffix} · GameIn`}
   description={subtitle}
   active={dimension === 'dekade' ? 'decades' : dimension === 'genre' ? 'genres' : dimension === 'tema' ? 'themes' : 'platforms'}
+  noindex={noindex}
 >
   <div class="flex flex-col gap-9">
     <div class="flex flex-col gap-6">
@@ -162,13 +173,16 @@ const isDecadeNext = dimension === 'dekade';
 
     {
       sorted.length > 0 ? (
-        <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5">
-          {sorted.map((game) => (
-            <li>
-              <GameCard game={game} lang={lang} />
-            </li>
-          ))}
-        </ul>
+        <div class="flex flex-col gap-6">
+          <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5">
+            {current.items.map((game) => (
+              <li>
+                <GameCard game={game} lang={lang} />
+              </li>
+            ))}
+          </ul>
+          <Pagination lang={lang} page={current.page} pages={current.pages} hrefFor={pageHref} />
+        </div>
       ) : (
         <div class="flex flex-col items-center gap-2.5 rounded-card border border-border bg-surface px-7 py-9 text-center">
           <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-raised">

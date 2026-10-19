@@ -16,4 +16,4 @@ export function getStaticPaths() {
 const { lang, dimensi, nilai } = Astro.params as { lang: Lang; dimensi: Dimension; nilai: string };
 ---
 
-<CollectionView lang={lang} dimension={dimensi} value={nilai} />
+<CollectionView lang={lang} dimension={dimensi} value={nilai} page={1} />

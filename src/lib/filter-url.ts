@@ -1,4 +1,4 @@
-import { THEME_UNRECORDED, type Facets, type FilterState } from './catalog';
+import { THEME_UNRECORDED, type Facets, type FilterState } from './filter-types';
 
 export const FILTER_KEYS = {
   q: 'q',

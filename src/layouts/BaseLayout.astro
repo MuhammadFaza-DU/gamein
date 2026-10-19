@@ -9,9 +9,11 @@ export interface Props {
   description: string;
   /** Halaman ID-only (mis. artikel Baca) tidak punya pasangan EN. */
   noAlternates?: boolean;
+  /** Halaman tipis (mis. platform dengan ≤2 record) tidak diindeks mesin pencari. */
+  noindex?: boolean;
 }
 
-const { lang, title, description, noAlternates = false } = Astro.props;
+const { lang, title, description, noAlternates = false, noindex = false } = Astro.props;
 
 const path = Astro.url.pathname;
 const site = Astro.site ?? new URL('http://localhost:4321');
@@ -28,6 +30,7 @@ const alternateEn = new URL(switchLangPath(path, 'en'), site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     {!noAlternates && <link rel="alternate" hreflang="id" href={alternateId} />}
     {!noAlternates && <link rel="alternate" hreflang="en" href={alternateEn} />}
     {!noAlternates && <link rel="alternate" hreflang="x-default" href={alternateId} />}

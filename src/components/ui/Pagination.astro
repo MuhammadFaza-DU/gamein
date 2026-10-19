@@ -1,0 +1,27 @@
+---
+import { paginationMarkup } from '../../lib/pagination-markup';
+import { t, type Lang } from '../../i18n';
+
+export interface Props {
+  lang: Lang;
+  page: number;
+  pages: number;
+  hrefFor: (page: number) => string;
+}
+
+const { lang, page, pages, hrefFor } = Astro.props;
+
+const markup = paginationMarkup({
+  page,
+  pages,
+  hrefFor,
+  labels: {
+    label: t(lang, 'pagination.label'),
+    previous: t(lang, 'pagination.previous'),
+    next: t(lang, 'pagination.next'),
+    pageLink: t(lang, 'pagination.pageLink'),
+  },
+});
+---
+
+<Fragment set:html={markup} />

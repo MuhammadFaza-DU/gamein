@@ -34,7 +34,7 @@ const isActive = (key: string): boolean =>
 <div class="fixed inset-0 z-50" data-drawer>
   <div class="drawer-scrim absolute inset-0 bg-overlay opacity-0" data-drawer-close></div>
   <aside
-    class="drawer-panel absolute right-0 top-0 flex h-full w-80 max-w-[85vw] translate-x-full flex-col gap-0.5 overflow-y-auto border-l border-border bg-bg px-4 pb-8 pt-6"
+    class="drawer-panel absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col gap-0.5 overflow-y-auto border-l border-border bg-bg px-4 pb-8 pt-6"
     role="dialog"
     aria-modal="true"
     aria-label={t(lang, 'topbar.openMenu')}
@@ -76,6 +76,9 @@ const isActive = (key: string): boolean =>
   }
 
   [data-drawer] .drawer-panel {
+    /* Pakai `transform`, bukan utility `translate-x-full` Tailwind v4: keduanya
+       properti berbeda (`translate` vs `transform`) sehingga utility itu tidak
+       pernah bisa dibatalkan oleh state terbuka. */
     transform: translateX(100%);
     transition: transform var(--duration-base) var(--ease-out);
   }

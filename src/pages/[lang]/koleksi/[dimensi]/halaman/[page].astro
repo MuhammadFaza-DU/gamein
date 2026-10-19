@@ -1,0 +1,24 @@
+---
+import CollectionView from '../../../../../components/eve/CollectionView.astro';
+import { getGames } from '../../../../../lib/catalog';
+import { pageCount } from '../../../../../lib/pagination';
+import { DIMENSIONS, type Dimension } from '../../../../../lib/collections';
+import type { Lang } from '../../../../../i18n';
+
+/** Halaman 2..N untuk indeks dimensi (`/koleksi/platform/`). */
+export function getStaticPaths() {
+  const total = pageCount(getGames().length);
+  const extra = Math.max(0, total - 1);
+  return ['id', 'en'].flatMap((lang) =>
+    DIMENSIONS.flatMap((dimensi) =>
+      Array.from({ length: extra }, (_, index) => ({
+        params: { lang, dimensi, page: String(index + 2) },
+      })),
+    ),
+  );
+}
+
+const { lang, dimensi, page } = Astro.params as { lang: Lang; dimensi: Dimension; page: string };
+---
+
+<CollectionView lang={lang} dimension={dimensi} page={Number.parseInt(page, 10)} />

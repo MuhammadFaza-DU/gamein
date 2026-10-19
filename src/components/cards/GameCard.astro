@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { cardImage } from '../../lib/card-image';
+import { gameCardMarkup } from '../../lib/card-markup';
 import type { Game } from '../../lib/catalog';
-import { thumbnailFor } from '../../lib/thumbnails';
 import type { Lang } from '../../i18n';
-import ProceduralCover from './ProceduralCover.astro';
 
 export interface Props {
   game: Game;
@@ -12,50 +11,8 @@ export interface Props {
 }
 
 const { game, lang, class: className } = Astro.props;
-const thumb = thumbnailFor(game.slug);
-const genre = game.genres[0];
+const image = await cardImage(game.slug);
+const markup = gameCardMarkup({ game, lang, image, className });
 ---
 
-<a
-  href={`/${lang}/katalog/${game.slug}`}
-  class:list={['group flex flex-col gap-2.5', className]}
->
-  <span class="relative block aspect-[232/150] overflow-hidden rounded-chip bg-raised">
-    {
-      thumb ? (
-        <Image
-          src={thumb}
-          alt=""
-          widths={[232, 464]}
-          sizes="(max-width: 767px) 45vw, 232px"
-          loading="lazy"
-          class="game-card-art h-full w-full object-cover"
-        />
-      ) : (
-        <ProceduralCover slug={game.slug} year={game.year} class="h-full w-full" />
-      )
-    }
-  </span>
-  <span class="flex flex-col gap-[3px]">
-    <span class="t-body truncate font-semibold text-text">{game.name}</span>
-    <span class="flex items-center gap-1.5 t-caption text-muted">
-      <span>{game.year}</span>
-      {genre && <span class="h-0.5 w-0.5 rounded-pill bg-muted" aria-hidden="true"></span>}
-      {genre && <span>{genre}</span>}
-    </span>
-  </span>
-</a>
-
-<style>
-  /* Hover art hanya di perangkat berpointer presisi dan tanpa reduced-motion;
-     transform+opacity saja, sesuai kontrak Motion DESIGN.md. */
-  .game-card-art {
-    transition: transform var(--duration-base) var(--ease-in);
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .group:hover .game-card-art {
-      transform: scale(1.02);
-    }
-  }
-</style>
+<Fragment set:html={markup} />
