@@ -1,0 +1,65 @@
+---
+import PublicLayout from '../../../layouts/PublicLayout.astro';
+import { t, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+
+const sections = [
+  { title: t(lang, 'about.licenseSummaryTitle'), body: t(lang, 'about.licenseSummaryBody') },
+  { title: t(lang, 'about.licenseDataTitle'), body: t(lang, 'about.licenseDataBody') },
+  { title: t(lang, 'about.licenseCoverTitle'), body: t(lang, 'about.licenseCoverBody') },
+  { title: t(lang, 'about.licenseTranslationTitle'), body: t(lang, 'about.licenseTranslationBody') },
+  { title: t(lang, 'about.licenseCodeTitle'), body: t(lang, 'about.licenseCodeBody') },
+];
+---
+
+<PublicLayout
+  lang={lang}
+  title={`${t(lang, 'footer.license')} · GameIn`}
+  description={t(lang, 'about.licenseLead')}
+  active="about"
+>
+  <div class="flex flex-col gap-10">
+    <header class="flex flex-col gap-4">
+      <p class="t-eyebrow text-accent-strong">{t(lang, 'about.licenseEyebrow')}</p>
+      <h1 class="t-display-xl hero-reveal max-w-[620px] text-text">
+        {t(lang, 'about.licenseTitle')}
+      </h1>
+      <p class="t-subheading max-w-[640px] text-text-secondary">{t(lang, 'about.licenseLead')}</p>
+    </header>
+
+    <section class="grid gap-4 md:grid-cols-2">
+      {
+        sections.map((section) => (
+          <div class="flex flex-col gap-2 rounded-card border border-border bg-surface p-6">
+            <h2 class="t-heading text-text">{section.title}</h2>
+            <p class="t-body-sm text-muted">{section.body}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="flex flex-col gap-3 border-t border-border pt-6">
+      <a
+        href="https://creativecommons.org/licenses/by-sa/4.0/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="t-label flex items-center gap-1.5 text-accent-strong hover:underline"
+      >
+        {t(lang, 'about.licenseSummaryLink')}
+      </a>
+      <a
+        href="https://www.wikidata.org/wiki/Wikidata:Licensing"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="t-label flex items-center gap-1.5 text-accent-strong hover:underline"
+      >
+        Wikidata CC0
+      </a>
+    </section>
+  </div>
+</PublicLayout>

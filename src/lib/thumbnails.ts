@@ -27,6 +27,26 @@ export function thumbSourceFor(slug: string): ThumbSource | undefined {
   return manifestSources[slug];
 }
 
+/**
+ * Thumbnail hasil pengumpulan otomatis (research/fetch_thumbnails.py).
+ *
+ * `import.meta.glob` dengan `eager: true` membuat Astro meng-import setiap file
+ * saat build, sehingga gambar tetap ikut saat deploy dan masih bisa dioptimasi
+ * `getImage()`. Ini alasan file disimpan di `src/assets/`, bukan `public/`:
+ * folder `public` tidak menghasilkan `ImageMetadata`.
+ */
+const collectedModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/thumbs/*.webp',
+  { eager: true },
+);
+
+const collectedThumbs: Record<string, ImageMetadata> = {};
+for (const [path, module] of Object.entries(collectedModules)) {
+  const file = path.split('/').pop() ?? '';
+  const slug = file.replace(/\.webp$/, '');
+  if (slug && module?.default) collectedThumbs[slug] = module.default;
+}
+
 import alienSwarm from '../assets/games/alien-swarm.jpg';
 import assassinsCreed from '../assets/games/assassins-creed.jpg';
 import asteroids from '../assets/games/asteroids.jpg';
@@ -75,5 +95,7 @@ export const thumbnails: Record<string, ImageMetadata> = {
 };
 
 export function thumbnailFor(slug: string): ImageMetadata | undefined {
-  return thumbnails[slug];
+  // Thumbnail hasil pengumpulan menang atas fixture lama: cakupannya lebih luas
+  // dan resolusinya sudah dinormalisasi 16:9.
+  return collectedThumbs[slug] ?? thumbnails[slug];
 }

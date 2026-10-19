@@ -1,9 +1,8 @@
-import { THEME_UNRECORDED, type Facets, type FilterState } from './filter-types';
+import { type Facets, type FilterState } from './filter-types';
 
 export const FILTER_KEYS = {
   q: 'q',
   genres: 'g',
-  themes: 't',
   platforms: 'p',
   from: 'dari',
   to: 'sampai',
@@ -42,7 +41,8 @@ export function parseFilter(search: URLSearchParams): FilterState {
   return {
     q: (search.get(FILTER_KEYS.q) ?? '').trim(),
     g: splitValues(search.get(FILTER_KEYS.genres)),
-    t: splitValues(search.get(FILTER_KEYS.themes)),
+    // Themes are no longer a URL dimension; the field stays in the record only.
+    t: [],
     p: splitValues(search.get(FILTER_KEYS.platforms)),
     dari: intOrUndefined(search.get(FILTER_KEYS.from)),
     sampai: intOrUndefined(search.get(FILTER_KEYS.to)),
@@ -58,7 +58,6 @@ export function serializeFilter(filter: FilterState): string {
   const params = new URLSearchParams();
   if (filter.q) params.set(FILTER_KEYS.q, filter.q);
   if (filter.g.length > 0) params.set(FILTER_KEYS.genres, sorted(filter.g).join(','));
-  if (filter.t.length > 0) params.set(FILTER_KEYS.themes, sorted(filter.t).join(','));
   if (filter.p.length > 0) params.set(FILTER_KEYS.platforms, sorted(filter.p).join(','));
   if (filter.dari !== undefined) params.set(FILTER_KEYS.from, String(filter.dari));
   if (filter.sampai !== undefined) params.set(FILTER_KEYS.to, String(filter.sampai));
@@ -87,7 +86,6 @@ export function recoverFilter(
     });
 
   const knownGenres = new Set(facets.genres.map((f) => f.value));
-  const knownThemes = new Set([...facets.themes.map((f) => f.value), THEME_UNRECORDED]);
   const knownPlatforms = new Set(facets.platforms.map((f) => f.value));
 
   let dari = filter.dari;
@@ -109,7 +107,7 @@ export function recoverFilter(
       dari,
       sampai,
       g: keepKnown('g', filter.g, knownGenres),
-      t: keepKnown('t', filter.t, knownThemes),
+      t: [],
       p: keepKnown('p', filter.p, knownPlatforms),
     },
     invalid,

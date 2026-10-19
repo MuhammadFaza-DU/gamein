@@ -23,7 +23,32 @@ export interface SourceRef {
   id?: string;
   url: string;
   retrievedAt?: string;
+  /** `live` when fetched during the run, `offline-snapshot` when served from cache. */
+  retrievalMode?: string;
+  license?: string;
+  lang?: string;
+  note?: string;
 }
+
+/** Provenance for one quoted Wikipedia lead section. */
+export interface SummarySource {
+  title: string;
+  url: string;
+  lang: string;
+  license: string;
+  retrievedAt: string;
+}
+
+export interface SummaryBundle {
+  text: string;
+  /** True when the quoted text was shortened, which CC BY-SA 4.0 requires disclosing. */
+  truncated: boolean;
+  source: SummarySource;
+}
+
+export type SummaryLang = 'en' | 'id';
+
+export type SummaryMap = Partial<Record<SummaryLang, SummaryBundle>>;
 
 export interface Game {
   id: string;
@@ -40,11 +65,42 @@ export interface Game {
   year: number;
   steamAppId?: number;
   sources: SourceRef[];
+  /** Wikipedia lead sections per language, when a trustworthy article exists. */
+  summaries?: SummaryMap;
 }
 
 /** Nilai khusus filter tema didefinisikan di `filter-types.ts` dan di-re-export di atas. */
 
-const games: Game[] = raw as Game[];
+const ARRAY_FIELDS = [
+  'genres',
+  'themes',
+  'platforms',
+  'developers',
+  'publishers',
+  'series',
+] as const;
+
+/**
+ * Normalise a record from the dataset into the `Game` shape.
+ *
+ * The curated fixture always writes empty arrays, but the generated dataset
+ * omits a field entirely when it has no values (298 records have no `series`).
+ * Reading such a record as `Game` would leave `undefined` where the code
+ * expects an array, so every list is filled in here once instead of guarding
+ * at each of the dozen call sites.
+ */
+function normalizeGame(record: Record<string, unknown>): Game {
+  const game = { ...record } as unknown as Game;
+  for (const field of ARRAY_FIELDS) {
+    const value = record[field];
+    game[field] = Array.isArray(value) ? (value as string[]) : [];
+  }
+  game.sources = Array.isArray(record.sources) ? (record.sources as SourceRef[]) : [];
+  game.firstRelease = (record.firstRelease as string | null | undefined) ?? null;
+  return game;
+}
+
+const games: Game[] = (raw as Record<string, unknown>[]).map(normalizeGame);
 
 export function getGames(): Game[] {
   return games;
@@ -142,7 +198,6 @@ export function visibleDetailFields(game: Game): DetailField[] {
     if (values.length > 0) rows.push({ key, values });
   };
   add('genres', game.genres);
-  add('themes', game.themes);
   add('platforms', game.platforms);
   add('developers', game.developers);
   add('publishers', game.publishers);

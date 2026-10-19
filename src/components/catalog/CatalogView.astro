@@ -5,7 +5,7 @@ import FilterBar from '../catalog/FilterBar.astro';
 import FilterPanel from '../catalog/FilterPanel.astro';
 import GameCard from '../cards/GameCard.astro';
 import Pagination from '../ui/Pagination.astro';
-import { computeFacets, getGames, sortGames, THEME_UNRECORDED } from '../../lib/catalog';
+import { computeFacets, getGames, sortGames } from '../../lib/catalog';
 import { PAGE_SIZE, paginate } from '../../lib/pagination';
 import { catalogPageHref, navHref } from '../../lib/paths';
 import { gamesLabel, t, type Lang } from '../../i18n';
@@ -43,14 +43,11 @@ const config = {
   basePath: `/${lang}/katalog/`,
   facets: {
     g: facets.genres.map((facet) => facet.value),
-    t: facets.themes.filter((facet) => facet.value !== THEME_UNRECORDED).map((facet) => facet.value),
     p: facets.platforms.map((facet) => facet.value),
     decades: facets.decades.map((facet) => facet.decade),
   },
   labels: {
-    themeUnrecorded: t(lang, 'catalog.themeUnrecorded'),
     activeGenre: t(lang, 'catalog.activeGenre'),
-    activeTheme: t(lang, 'catalog.activeTheme'),
     activePlatform: t(lang, 'catalog.activePlatform'),
     activeDecade: t(lang, 'catalog.activeDecade'),
     activeYear: t(lang, 'catalog.activeYear'),
@@ -198,7 +195,7 @@ const config = {
 
 <script>
   import { parseFilter, recoverFilter, serializeFilter } from '../../lib/filter-url';
-  import { EMPTY_FILTER, THEME_UNRECORDED, type FilterState } from '../../lib/filter-types';
+  import { EMPTY_FILTER, type FilterState } from '../../lib/filter-types';
   import { hasActiveFilters, matchesFilter, sortBy } from '../../lib/filter-core';
   import { paginate } from '../../lib/pagination';
   import { paginationMarkup } from '../../lib/pagination-markup';
@@ -260,7 +257,7 @@ const config = {
 
     const facetShim = {
       genres: cfg.facets.g.map((value) => ({ value, count: 0 })),
-      themes: cfg.facets.t.map((value) => ({ value, count: 0 })),
+      themes: [],
       platforms: cfg.facets.p.map((value) => ({ value, count: 0 })),
       decades: cfg.facets.decades.map((decade) => ({ decade, count: 0 })),
     };
@@ -361,7 +358,7 @@ const config = {
       if (index === null) return;
       const matched = index.filter((entry) =>
         matchesFilter(
-          { name: entry.n, year: entry.y, genres: entry.g, themes: entry.t, platforms: entry.p },
+          { name: entry.n, year: entry.y, genres: entry.g, themes: [], platforms: entry.p },
           state,
         ),
       );
@@ -426,7 +423,6 @@ const config = {
       activeChips.textContent = '';
       const entries: Array<{ key: string; label: string }> = [];
       for (const value of state.g) entries.push({ key: `g:${value}`, label: chipLabel('g', value) });
-      for (const value of state.t) entries.push({ key: `t:${value}`, label: chipLabel('t', value) });
       for (const value of state.p) entries.push({ key: `p:${value}`, label: chipLabel('p', value) });
       if (state.dari !== undefined || state.sampai !== undefined) {
         const isFullDecade =
@@ -458,15 +454,9 @@ const config = {
 
     const decadeOfValue = (value: number) => `${value}${cfg.lang === 'id' ? '-an' : 's'}`;
 
-    function chipLabel(kind: 'g' | 't' | 'p', value: string): string {
-      const shown = kind === 't' && value === THEME_UNRECORDED ? cfg.labels.themeUnrecorded : value;
-      const template =
-        kind === 'g'
-          ? cfg.labels.activeGenre
-          : kind === 't'
-            ? cfg.labels.activeTheme
-            : cfg.labels.activePlatform;
-      return fill(template, { value: shown });
+    function chipLabel(kind: 'g' | 'p', value: string): string {
+      const template = kind === 'g' ? cfg.labels.activeGenre : cfg.labels.activePlatform;
+      return fill(template, { value });
     }
 
     function applyFacetButtons(): void {
@@ -474,7 +464,6 @@ const config = {
         const [kind, value] = (button.dataset.facet ?? '').split(':');
         const active =
           (kind === 'g' && state.g.includes(value)) ||
-          (kind === 't' && state.t.includes(value)) ||
           (kind === 'p' && state.p.includes(value)) ||
           (kind === 'd' && state.dari === Number(value) && state.sampai === Number(value) + 9);
         button.classList.toggle('border-transparent', active);
@@ -484,7 +473,7 @@ const config = {
         button.setAttribute('aria-pressed', String(active));
       });
       document.querySelectorAll<HTMLElement>('[data-chip-count]').forEach((counter) => {
-        const kind = counter.dataset.chipCount as 'g' | 't' | 'p';
+        const kind = counter.dataset.chipCount as 'g' | 'p';
         const count = state[kind].length;
         counter.textContent = String(count);
         counter.classList.toggle('hidden', count === 0);
@@ -677,7 +666,7 @@ const config = {
     });
 
     const groupKey = (group: string) =>
-      group === 'platform' ? 'p:' : group === 'genre' ? 'g:' : group === 'theme' ? 't:' : 'd:';
+      group === 'platform' ? 'p:' : group === 'genre' ? 'g:' : 'd:';
 
     document.querySelectorAll<HTMLElement>('[data-show-all]').forEach((button) => {
       button.addEventListener('click', () => {

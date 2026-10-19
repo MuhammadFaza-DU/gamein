@@ -21,9 +21,53 @@
         "kind": "wikidata",
         "id": "Q858294",
         "url": "https://www.wikidata.org/wiki/Q858294",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Tennis for Two",
+        "url": "https://en.wikipedia.org/wiki/Tennis_for_Two",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Tennis for Two",
+        "url": "https://id.wikipedia.org/wiki/Tennis_for_Two",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Tennis for Two (also known as Computer Tennis) is a 1958 sports video game designed by the American physicist William Higinbotham at the Brookhaven National Laboratory. One of the first games developed in the early history of video games, it simulates a game of tennis. Higinbotham designed the game for display at the Brookhaven National Laboratory's annual public exhibition after learning that the government research institution's Donner Model 30 analog computer could simulate trajectories with wind resistance. He designed the game within a few hours, after which he and technician Robert V. Dvorak built it over a period of three weeks. The game was displayed on an oscilloscope and played with two custom aluminum controllers. Its visuals show a representation of a tennis court viewed from the side, and players adjust the angle of their shots with a knob on their controller and try to hit the ball over the net by pressing a button. The game was very popular during the three-day exhibition, with players lining up to see the game, especially high school students. It was shown again the following year with a larger oscilloscope screen and a more complicated design that could simulate different gravity levels. It was then dismantled and largely forgotten until the late 1970s when Higinbotham testified in court about the game during lawsuits between Magnavox and Ralph H. Baer over video game patents. Since then, it has been celebrated as one of the earliest video games, and Brookhaven has made recreations of the original device. Under some definitions Tennis for Two is considered the first video game, as while it did not include any technological innovations over prior games, it was the first computer game to be created purely as an entertainment product rather than for academic research or commercial technology promotion.",
+        "truncated": false,
+        "source": {
+          "title": "Tennis for Two",
+          "url": "https://en.wikipedia.org/wiki/Tennis_for_Two",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Tennis for Two adalah sebuah permainan video yang dibuat pada tahun 1958 yang dimainkan pada analog komputer, permainan ini menyimulasikan sebuah pertandingan tenis atau ping pong yang ditampilkan pada sebuah osiloskop. Permainan ini dibuat oleh ilmuwan fisik Amerika William Higinbotham, permainan ini adalah salah satu kemajuan yang besar pada sejarah permainan video karena merupakan salah satu permainan video pertama yang dibuat secara grafik.",
+        "truncated": false,
+        "source": {
+          "title": "Tennis for Two",
+          "url": "https://id.wikipedia.org/wiki/Tennis_for_Two",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q731466",
@@ -51,9 +95,53 @@
         "kind": "wikidata",
         "id": "Q731466",
         "url": "https://www.wikidata.org/wiki/Q731466",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "OXO (video game)",
+        "url": "https://en.wikipedia.org/wiki/OXO_%28video_game%29",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "OXO (permainan video)",
+        "url": "https://id.wikipedia.org/wiki/OXO_%28permainan_video%29",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "OXO is a video game developed by A S Douglas in 1952 which simulates a game of noughts and crosses (tic-tac-toe). It was one of the first games developed in the early history of video games. Douglas programmed the game as part of a thesis on human-computer interaction at the University of Cambridge. The program was written for the Electronic Delay Storage Automatic Calculator (EDSAC). EDSAC was one of the first stored-program computers, with memory that could be read from or written to, and had three small cathode-ray tube screens to display the state of the memory; Douglas re-purposed one screen to demonstrate portraying other information to the user, such as the state of a noughts and crosses game. After the game served its purpose, it was discarded on the original hardware but later successfully reconstructed. OXO, along with a checkers game by Christopher Strachey completed around the same time, is one of the earliest known games to display visuals on an electronic screen. Under some definitions, it thus may qualify as the first video game, though other definitions exclude it due to its lack of moving or real-time updating graphics.",
+        "truncated": false,
+        "source": {
+          "title": "OXO (video game)",
+          "url": "https://en.wikipedia.org/wiki/OXO_%28video_game%29",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "OXO adalah sebuah permainan video yang meniru permainan tic-tac-toe dan juga sebagai salah satu dari permainan video pertama yang dikembangkan dalam sejarah awal permainan video. Permainan video ini diprogram oleh seorang calon doktor matematika bernama Douglas pada tahun 1952 di Universitas Cambridge, yang bertujuan untuk menjadikannya sebagai bagian dari tesis yang berfokus pada interaksi manusia dengan komputer. OXO ditulis menggunakan salah satu komputer program tersimpan pertama, yaitu EDSAC. EDSAC mempunyai memori yang dapat dibaca atau ditulis, serta mempunyai tiga layar tabung sinar katode yang menampilkan keadaan memori. Douglas menggunakan kembali layarnya untuk memberi gambaran informasi lain kepada pemain, seperti keadaan permainan tic-tac-toe. Namun setelah tujuan programnya tercapai, permainan video tersebut dibuang dari perangkat keras aslinya, tetapi berhasil diprogram kembali. Bersama dengan permainan video dam yang diselesaikan oleh Christopher Strachey pada waktu yang sama, OXO merupakan salah satu permainan video pertama yang dikenal dalam menampilkan gambaran visual pada layar elektronik. Berdasarkan definisi, OXO dapat dianggap memenuhi syarat sebagai permainan video pertama, walaupun ada beberapa yang menyanggahnya karena kurangnya definisi pergerakan atau grafik pembaruan waktu nyata.",
+        "truncated": false,
+        "source": {
+          "title": "OXO (permainan video)",
+          "url": "https://id.wikipedia.org/wiki/OXO_%28permainan_video%29",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q782919",
@@ -87,9 +175,53 @@
         "kind": "wikidata",
         "id": "Q782919",
         "url": "https://www.wikidata.org/wiki/Q782919",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Spacewar!",
+        "url": "https://en.wikipedia.org/wiki/Spacewar%21",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Spacewar!",
+        "url": "https://id.wikipedia.org/wiki/Spacewar%21",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Spacewar! is a space combat video game developed in 1962 by Steve Russell in collaboration with Martin Graetz, Wayne Wiitanen, Bob Saunders, Steve Piner, and others. It was written for the newly installed DEC PDP-1 minicomputer at the Massachusetts Institute of Technology. It was later expanded by other students and employees of universities in the area, including by Dan Edwards and Peter Samson. It also spread to many of the few dozen installations of PDP-1s, making it the first video game to be played at multiple computer installations. The game features two spaceships, \"the needle\" and \"the wedge\", engaged in a dogfight while maneuvering in the gravity well of a star. Both ships are controlled by human players. Each ship has limited ammunition and fuel for maneuvering, and the ships remain in motion even when the player is not accelerating. Flying near the star to provide a gravity assist is a common tactic. Ships are destroyed when they collide with a torpedo, the star, or each other. At any time, the player can engage a hyperspace feature to jump to a new and random location on the screen, though in some versions each use has an increasing chance of destroying the ship instead. The game was initially controlled with console switches on the PDP-1, though Bob Saunders soon built an early gamepad to make it easier to play. Spacewar! is one of the most important and influential games in the early history of video games. It was extremely popular in the small programming community in the 1960s and the public domain code was widely ported to and recreated on other computer systems at the time, especially after computer systems with monitors became more widespread towards the end of the decade. It has also been recreated in more modern programming languages for PDP-1 emulators. It directly inspired many other video games, such as the first commercial arcade video games, Galaxy Game and Computer Space (both from 1971), and later games such as Asteroids (1979).",
+        "truncated": true,
+        "source": {
+          "title": "Spacewar!",
+          "url": "https://en.wikipedia.org/wiki/Spacewar%21",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Spacewar! adalah salah satu permainan video komputer digital pertama. Permainan Spacewar! melibatkan dua buah pesawat luar angkasa yang disebut si jarum dan si besar tembak-menembak sementara bermanuver di luar angkasa yang dipenuhi bintang. Misil yang ditembakan selalu akan lurus dan tidak terpengaruh (karena kurangnya mikroprosesor waktu itu). Setiap pesawat memiliki jumlah misil yang terbatas dan juga bahan bakar yang terbatas.",
+        "truncated": false,
+        "source": {
+          "title": "Spacewar!",
+          "url": "https://id.wikipedia.org/wiki/Spacewar%21",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q1130125",
@@ -115,7 +247,9 @@
         "kind": "wikidata",
         "id": "Q1130125",
         "url": "https://www.wikidata.org/wiki/Q1130125",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
       }
     ]
   },
@@ -156,9 +290,53 @@
         "kind": "wikidata",
         "id": "Q748890",
         "url": "https://www.wikidata.org/wiki/Q748890",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Asteroids (video game)",
+        "url": "https://en.wikipedia.org/wiki/Asteroids_%28video_game%29",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Asteroids",
+        "url": "https://id.wikipedia.org/wiki/Asteroids",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Asteroids is a 1979 multidirectional shooter video game developed and published by Atari, Inc. for arcades. It was released by Taito and Sega in Japan. The player controls a spaceship in an asteroid field which is periodically traversed by flying saucers. The object of the game is to shoot and destroy the asteroids and saucers while avoiding colliding with either or being hit by the saucers' counterfire. The game becomes more difficult as the number of asteroids increases. Asteroids was conceived and designed by Lyle Rains and Ed Logg, who decided to use hardware developed by Wendi Allen (then known as Howard Delman) that was previously used for Lunar Lander. Asteroids was based on an unfinished game titled Cosmos; its physics model, control scheme, and gameplay elements were derived from Spacewar!, Computer Space, and Space Invaders and refined through trial and error. The game is rendered on a vector display in a two-dimensional view that wraps around both screen axes. Asteroids was one of the first major hits of the golden age of arcade games; the game sold 47,840 upright cabinets and 8,725 cocktail cabinets, and proved both popular with players and influential with developers. In the 1980s, it was ported to Atari's home systems, with the Atari 2600 version selling over three million copies. The game was widely imitated, and directly influenced Defender, Gravitar, and many other video games.",
+        "truncated": false,
+        "source": {
+          "title": "Asteroids (video game)",
+          "url": "https://en.wikipedia.org/wiki/Asteroids_%28video_game%29",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Asteroids adalah permainan video arkade yang dirilis pada tahun 1979 oleh Atari Inc. Permainan ini sangat populer dan digemari pada zamannya. Asteroids mengunakaan grafik vektor dan penglihatan dua dimensi. Sang pemain mengontrol sebuah pesawat luar angkasa di tengah kumpulan asteroid dengan beberapa piring terbang. Misi dari permainan ini adalah dengan menghancurkan seluruh asteroid dan piring terbang tanpa saling bertabrakan, dan tertembak oleh misil piring terbang.",
+        "truncated": false,
+        "source": {
+          "title": "Asteroids",
+          "url": "https://id.wikipedia.org/wiki/Asteroids",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q379904",
@@ -188,9 +366,53 @@
         "kind": "wikidata",
         "id": "Q379904",
         "url": "https://www.wikidata.org/wiki/Q379904",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Colossal Cave Adventure",
+        "url": "https://en.wikipedia.org/wiki/Colossal_Cave_Adventure",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Colossal Cave Adventure",
+        "url": "https://id.wikipedia.org/wiki/Colossal_Cave_Adventure",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Colossal Cave Adventure (also known as Adventure or ADVENT) is a text-based adventure game, released in 1976 by Will Crowther for the PDP-10 mainframe computer. It was expanded upon in 1977 by Don Woods. In the game, the player explores a cave system rumored to be filled with treasure and gold. The game is composed of dozens of locations, and the player moves between these locations and interacts with objects in them by typing one- or two-word commands which are interpreted by the game's natural language input system. The program acts as a narrator, describing the player's location and the results of the player's attempted actions. It is the first well-known example of interactive fiction, as well as the first well-known adventure game, for which it was also the namesake. The original game, written in 1975 and 1976, was based on Crowther's maps and experiences caving in Mammoth Cave in Kentucky, the longest cave system in the world; further, it was intended, in part, to be accessible to non-technical players, such as his two daughters. Woods's version expanded the game in size and increased the number of fantasy elements present in it, such as a dragon and magic spells. Both versions, typically played over teleprinters connected to mainframe computers, were spread around the nascent ARPANET, the precursor to the Internet, which Crowther was involved in developing. Colossal Cave Adventure was one of the first teletype games and was massively popular in the computer community of the late 1970s, with numerous ports and modified versions being created based on Woods's source code. It directly inspired the creation of numerous games, including Zork (1977), Adventureland (1978), Mystery House (1980), Rogue (1980), and Adventure (1980), which went on to be the foundations of the interactive fiction, adventure, roguelike, and action-adventure genres. It also influenced the creation of the MUD and computer role-playing game genres.",
+        "truncated": true,
+        "source": {
+          "title": "Colossal Cave Adventure",
+          "url": "https://en.wikipedia.org/wiki/Colossal_Cave_Adventure",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Colossal Cave Adventure adalah teks permainan petualangan, dikembangkan antara 1975 dan 1977, oleh Will Crowther untuk mainframe PDP-10. Permainan diperluas pada tahun 1977, dengan bantuan dari Don Woods, dan programmer lain menciptakan variasi pada permainan dan port ke sistem lain pada tahun-tahun berikutnya. Dalam permainan, pemain mengontrol karakter melalui perintah teks sederhana untuk menjelajahi gua yang dikabarkan akan dipenuhi dengan kekayaan. Pemain mendapatkan poin yang telah ditentukan untuk mendapatkan harta dan melarikan diri dari gua hidup-hidup, dengan tujuan untuk mendapatkan jumlah poin maksimum yang ditawarkan. Konsep ini muncul dari latar belakang Crowther sebagai penggemar caving, dengan gua permainan terstruktur secara longgar di sekitar sistem Gua Mammoth di Kentucky.",
+        "truncated": false,
+        "source": {
+          "title": "Colossal Cave Adventure",
+          "url": "https://id.wikipedia.org/wiki/Colossal_Cave_Adventure",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q126194",
@@ -217,9 +439,53 @@
         "kind": "wikidata",
         "id": "Q126194",
         "url": "https://www.wikidata.org/wiki/Q126194",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Minesweeper (video game)",
+        "url": "https://en.wikipedia.org/wiki/Minesweeper_%28video_game%29",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Minesweeper",
+        "url": "https://id.wikipedia.org/wiki/Minesweeper",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Minesweeper is a logic puzzle video game genre generally played on personal computers. The game features a grid of clickable tiles, with hidden \"mines\" (depicted as naval mines in the original game) dispersed throughout the board. The objective is to clear the board without detonating any mines, using clues about the number of neighboring mines in each field. The origin of Minesweeper is unclear. According to TechRadar, the first version of the game was 1990's Microsoft Minesweeper, but Eurogamer states Mined-Out (1983) by Ian Andrew was the first Minesweeper game. Curt Johnson, the creator of Microsoft Minesweeper, acknowledges that his game's design was borrowed from another game, but denies that it was Mined-Out. Variants of Minesweeper have been made that expand on the basic concepts, such as Minesweeper X, Crossmines, Minesweeper Plus, and Minehunt. Minesweeper has been incorporated as a minigame in other games, such as RuneScape and Minecraft's 2015 April Fools update.",
+        "truncated": false,
+        "source": {
+          "title": "Minesweeper (video game)",
+          "url": "https://en.wikipedia.org/wiki/Minesweeper_%28video_game%29",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Minesweeper adalah sebuah permainan video teka-teki komputer yang dimainkan oleh satu pemain. Asal-usul dari Minesweeper masih belum terlalu jelas diketahui. Menurut beberapa sumber, versi pertama dari permainan tersebut adalah Microsoft Minesweeper (1990). Namun, beberapa sumber lainnya mengatakan bahwa Mined-Out (1983) oleh Ian Andrew, merupakan versi pertama dari Minesweeper sebenarnya. Permainan tersebut berisikan papan ubin yang dapat di buka (klik) dengan ranjau yang tersembunyi, dan tersebar secara acak di sepanjang papan ubin. Tujuan permainan tersebut yaitu untuk mengungkap, dan membuka semua ubin pada papan, serta menyisakan hanya ubin yang memiliki ranjau. Salah satu cara untuk mengetahui ubin yang memiliki ranjau yaitu dengan melihat bantuan petunjuk dari ubin yang berisikan angka, angka tersebut menunjukkan jumlah ranjau terdekat (8 ubin) di sekelilingnya. Banyak sekali variasi Minesweeper yang telah dibuat demi memperluas konsep dasarnya, seperti Minesweeper X, Crossmines, Minesweeper Plus, Minehunt dan lain-lain. Variasinya yang paling terkenal adalah versi Minesweeper (Windows), yang disertakan dalam Windows 3.1 ke atas.",
+        "truncated": false,
+        "source": {
+          "title": "Minesweeper",
+          "url": "https://id.wikipedia.org/wiki/Minesweeper",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q1043534",
@@ -262,9 +528,53 @@
         "kind": "wikidata",
         "id": "Q1043534",
         "url": "https://www.wikidata.org/wiki/Q1043534",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Galaga",
+        "url": "https://en.wikipedia.org/wiki/Galaga",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Galaga",
+        "url": "https://id.wikipedia.org/wiki/Galaga",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Galaga is a 1981 fixed shooter video game developed and published by Namco for arcades. It was released by Midway Manufacturing in North America. It is the sequel to 1979's Galaxian, and the second game in the Galaxian series. Controlling a starship, the player is tasked with destroying the Galaga forces in each stage while avoiding enemies and projectiles. \"Boss Galaga\" enemies can capture a player's ship via a tractor beam, which can be rescued by another ship to give the player a \"dual fighter\" with additional firepower. Shigeru Yokoyama led development with a small team. Initial planning took about two months to finish. Originally developed for the Namco Galaxian arcade board, it was instead shifted to a new system as suggested by Namco's Research and Development division. Inspiration for the dual fighter mechanic was taken from a film that Yokoyama had seen prior to development, in which a ship was captured using a large circular beam. The project became immensely popular around the company, with Namco's president Masaya Nakamura even taking interest. Although early location tests were unsuccessful, Galaga went on to become one of the most successful titles of the golden age of arcade video games, routinely appearing on Japanese and American arcade charts through 1987. It was acclaimed by critics for its engaging gameplay and for its improvements made over its predecessor, and is widely regarded as one of the greatest video games of all time. Several home ports were released for a multitude of platforms, including the MSX, Atari 7800, and NES, alongside releases on digital distribution platforms such as Xbox Live Arcade and appearances in many Namco compilations. It was followed by Gaplus in 1984.",
+        "truncated": false,
+        "source": {
+          "title": "Galaga",
+          "url": "https://en.wikipedia.org/wiki/Galaga",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Galaga adalah sebuah gim video tembak-menembak statis tahun 1981 yang dikembangkan dan diterbitkan oleh Namco untuk arkade. Gim ini dirilis oleh Midway Manufacturing di Amerika Utara. Galaga merupakan sekuel dari Galaxian (1979), sekaligus gim kedua dalam seri Galaxian. Pemain mengendalikan sebuah kapal luar angkasa dengan tujuan menghancurkan pasukan Galaga di setiap tahap sambil menghindari musuh dan proyektil. Musuh \"Boss Galaga\" dapat menangkap kapal pemain melalui sinar traktor, yang kemudian bisa diselamatkan oleh kapal lain sehingga pemain memperoleh \"dual fighter\" dengan kekuatan tembak tambahan. Shigeru Yokoyama memimpin pengembangan bersama tim kecil. Perencanaan awal memakan waktu sekitar dua bulan. Awalnya gim ini dikembangkan untuk perangkat arkade Namco Galaxian, tetapi kemudian dialihkan ke sistem baru atas saran divisi Penelitian dan Pengembangan Namco. Inspirasi untuk mekanik \"dual fighter\" diambil dari sebuah film yang pernah ditonton Yokoyama sebelum pengembangan, di mana sebuah kapal ditangkap menggunakan sinar melingkar besar. Proyek ini kemudian menjadi sangat populer di dalam perusahaan, bahkan presiden Namco Masaya Nakamura turut menunjukkan ketertarikannya.",
+        "truncated": false,
+        "source": {
+          "title": "Galaga",
+          "url": "https://id.wikipedia.org/wiki/Galaga",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q856904",
@@ -294,9 +604,53 @@
         "kind": "wikidata",
         "id": "Q856904",
         "url": "https://www.wikidata.org/wiki/Q856904",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "NetHack",
+        "url": "https://en.wikipedia.org/wiki/NetHack",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "NetHack",
+        "url": "https://id.wikipedia.org/wiki/NetHack",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "NetHack is a free and open-source, single-player roguelike video game developed by the NetHack Development Team (also known as the DevTeam), a group of developers who collaborate over the internet. It was first released on 28 July 1987 as a fork of Hack, and it is one of the oldest video games still in active development. In the game, the player creates a character, then descends through the Mazes of Menace, a multi-level dungeon, fighting monsters and collecting treasure, with the goal of retrieving the Amulet of Yendor and escaping with it. NetHack has been cited as an influence on later games, including Diablo. As a roguelike, NetHack features turn-based, grid-based dungeon crawling gameplay, procedurally generated levels, and permadeath. The game is known for its difficulty, and for the many ways in which items, monsters, and the environment can interact. It uses simple ASCII graphics by default, but it can also use alternative symbol sets, graphical tiles, and the curses interface. Compared with Rogue, the game that originated the genre, NetHack expanded on the original concept by introducing a wider variety of objects, vocabulary, and popular culture references.",
+        "truncated": false,
+        "source": {
+          "title": "NetHack",
+          "url": "https://en.wikipedia.org/wiki/NetHack",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "NetHack adalah sebuah gim video pemain tunggal yang aslinya dirilis pada tahun 1987 dengan grafis ASCII. Permainan tersebut adalah turunan dari permainan sebelumnya yang bernama Hack (1982), yang merupakan jiplakan dari Rogue (1980).",
+        "truncated": false,
+        "source": {
+          "title": "NetHack",
+          "url": "https://id.wikipedia.org/wiki/NetHack",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q207786",
@@ -316,9 +670,53 @@
         "kind": "wikidata",
         "id": "Q207786",
         "url": "https://www.wikidata.org/wiki/Q207786",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Tamagotchi",
+        "url": "https://en.wikipedia.org/wiki/Tamagotchi",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Tamagotchi",
+        "url": "https://id.wikipedia.org/wiki/Tamagotchi",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Tamagotchi (Japanese: たまごっち; IPA: [tamaɡotꜜtɕi], \"Egg Watch\") is a brand of handheld digital pets marketed since 1996 by Japanese toymaker Bandai, a division of Bandai Namco Holdings. Most Tamagotchi are housed in a small egg-shaped handheld video game with an interface consisting of three buttons, with the goal of raising the pet as it goes through different life stages. The original Tamagotchi, released locally in 1996 and worldwide in 1997, quickly became a major global toy fad for a period of time. Tamagotchi was brought back in 2004 and since then has received more new versions while Bandai has also expanded the franchise to other media and merchandise. As of 2025, over 98 million units have been sold worldwide. It has been a staple children's toy in Japan since its early years. According to Bandai, the name is a portmanteau combining the two Japanese words tamago (たまご), which means \"egg\", and uotchi (ウオッチ) \"watch\". After the original English spelling of watch, the name is sometimes romanized as Tamagotch without the \"i\" in Japan. Most Tamagotchi characters' names end in tchi or chi (ち) in Japanese, with few exceptions. \"Mametchi\", present since the original release, became a mascot of sorts for the series.",
+        "truncated": false,
+        "source": {
+          "title": "Tamagotchi",
+          "url": "https://en.wikipedia.org/wiki/Tamagotchi",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Tamagotchi（bahasa Jepang：Tamagotch たまごっち）adalah konsol permainan yang mudah dibawa. Ini diluncurkan oleh perusahan permainan Jepang, Bandai, pada tanggal 23 November tahun 1996 di Jepang. Tamagotchi menjadi sangat terkenal sehingga menjadi kejadian alam masyarakat sekitar tahun 1997. Asal namanya \"telur (bahasa Jepang: tamago たまご)\" dan \"jam tangan (bahasa Inggris: watch)\".",
+        "truncated": false,
+        "source": {
+          "title": "Tamagotchi",
+          "url": "https://id.wikipedia.org/wiki/Tamagotchi",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q908008",
@@ -353,9 +751,33 @@
         "kind": "wikidata",
         "id": "Q908008",
         "url": "https://www.wikidata.org/wiki/Q908008",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Caesar III",
+        "url": "https://en.wikipedia.org/wiki/Caesar_III",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Caesar III is a city-building game released on September 30, 1998, for Microsoft Windows and Mac OS, developed by Impressions Games and published by Sierra On-Line. It is the third installment of the Caesar series of games and is part of Sierra's City Building series. Players assume the role of a provincial governor to build thriving cities across the Roman Empire, in which they must ensure their citizens have their needs met, and deal with various disasters, angry gods and hostile enemies. The developers of Caesar III designed the game in response to critiques of its predecessor, introducing branching missions, a merged map for city-building and combat, and a \"walker\" mechanic for citizens of the city to affect their surroundings. Caesar III was released to positive critical reception, with praise directed at the game's visual presentation and complex design, and criticism levelled at its military features.",
+        "truncated": false,
+        "source": {
+          "title": "Caesar III",
+          "url": "https://en.wikipedia.org/wiki/Caesar_III",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q1163986",
@@ -382,9 +804,33 @@
         "kind": "wikidata",
         "id": "Q1163986",
         "url": "https://www.wikidata.org/wiki/Q1163986",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "FlightGear",
+        "url": "https://en.wikipedia.org/wiki/FlightGear",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "FlightGear Flight Simulator (often shortened to FlightGear or FGFS) is a free, open source multi-platform flight simulator developed by the FlightGear project since 1997. David Murr started this project on April 8, 1996. This project had its first release in 1997 and continued in development. It has specific builds for a variety of different operating systems including Microsoft Windows, macOS, Linux, IRIX, and Solaris. FlightGear is an atmospheric and orbital flight simulator used in aerospace research and industry. Its flight dynamics engine (JSBSim) is used in a 2015 NASA benchmark to judge new simulation code to the standards of the space industry.",
+        "truncated": false,
+        "source": {
+          "title": "FlightGear",
+          "url": "https://en.wikipedia.org/wiki/FlightGear",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q1758399",
@@ -406,9 +852,33 @@
         "kind": "wikidata",
         "id": "Q1758399",
         "url": "https://www.wikidata.org/wiki/Q1758399",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "PlayStation Home",
+        "url": "https://en.wikipedia.org/wiki/PlayStation_Home",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "PlayStation Home was a virtual 3D social gaming platform developed by Sony Computer Entertainment's London Studio for the PlayStation 3 (PS3) on the PlayStation Network (PSN). It was accessible from the PS3's XrossMediaBar (XMB). Membership was free but required a PSN account. Upon installation, users could choose how much hard disk space they wished to reserve for Home. Development of the service began in early 2005 and it launched as an open beta on 11 December 2008. Home remained as a perpetual beta until its closure on 31 March 2015. Home allowed users to create a custom avatar, which could be groomed realistically. Each avatar was given a personal apartment that users could decorate with free, bought, or won items. Users could travel throughout the Home world, which was frequently updated by Sony and its partners. Public spaces were made for display, entertainment, advertising, and networking. Home's primary forms of advertising included spaces themselves, video screens, posters, and mini-games. Home also featured many singleplayer and multiplayer mini-games, and hosted a variety of special events, some of which provided prizes to players. Users could use items won to further customise their avatar or apartments.",
+        "truncated": false,
+        "source": {
+          "title": "PlayStation Home",
+          "url": "https://en.wikipedia.org/wiki/PlayStation_Home",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q200864",
@@ -444,9 +914,53 @@
         "kind": "wikidata",
         "id": "Q200864",
         "url": "https://www.wikidata.org/wiki/Q200864",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Assassin's Creed (video game)",
+        "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_%28video_game%29",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Assassin's Creed (permainan video)",
+        "url": "https://id.wikipedia.org/wiki/Assassin%27s_Creed_%28permainan_video%29",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Assassin's Creed is a 2007 action-adventure game developed by Ubisoft Montreal and published by Ubisoft. It is the first installment in the Assassin's Creed series. The game was released for PlayStation 3 and Xbox 360 in November 2007. A Microsoft Windows version titled Assassin's Creed: Director's Cut Edition containing additional content was released in April 2008. The game's plot is set in a fictional history of real-world events, taking place primarily during the Third Crusade in the Holy Land in 1191. The player character is a modern-day man named Desmond Miles who, through a machine called the Animus, relives the genetic memories of his ancestor, Altaïr Ibn-La'Ahad. Through this plot device, details emerge about a millennia-old struggle between two factions: the Assassin Brotherhood (inspired by the real-life Order of Assassins), who fight to preserve peace and free will, and the Templar Order (inspired by the Knights Templar military order), who seek to establish peace through order and control. Both factions fight over powerful artifacts of mysterious origins known as Pieces of Eden to gain an advantage over the other. The 12th-century portion of the story follows Altaïr, an Assassin who embarks on a quest to regain his honour after botching a mission to recover one such artifact from the Templars. Altaïr is stripped of his status as Master Assassin and is given nine targets spread out across the Holy Land that he must find and assassinate for his redemption. The gameplay focuses on using Altaïr's combat, stealth, and parkour abilities to defeat enemies and explore the environment. The game features counter-based hack-and-slash combat, social stealth (the ability to use crowds of people and the environment to hide from enemies), and a large open world comprising various regions of the Holy Land, primarily the cities of Masyaf, Jerusalem, Acre, and Damascus, all of which have been accurately recreated to fit the game's time period.",
+        "truncated": true,
+        "source": {
+          "title": "Assassin's Creed (video game)",
+          "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_%28video_game%29",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Assassin's Creed adalah sebuah permainan video aksi-petualangan 2007 yang dikembangkan oleh Ubisoft Montreal dan diterbitkan oleh Ubisoft. Permainan tersebut adalah instalmen utama pertama dari seri Assassin's Creed. Permainan tersebut dirilis pertama kali dalam PlayStation 3 dan Xbox 360 pada November 2007, dan kemudian tersedia dalam Microsoft Windows pada April 2008 dengan judul Assassin's Creed: Director's Cut Edition.",
+        "truncated": false,
+        "source": {
+          "title": "Assassin's Creed (permainan video)",
+          "url": "https://id.wikipedia.org/wiki/Assassin%27s_Creed_%28permainan_video%29",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q911827",
@@ -473,9 +987,33 @@
         "kind": "wikidata",
         "id": "Q911827",
         "url": "https://www.wikidata.org/wiki/Q911827",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "SuperTux",
+        "url": "https://en.wikipedia.org/wiki/SuperTux",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "SuperTux is a free and open-source 2D side scrolling platform video game inspired by Nintendo's Super Mario Bros. series. Players control Tux, the mascot of the Linux kernel, through a variety of levels and worlds to rescue his girlfriend, Penny, from the evil Nolok. Originally developed for Linux operating systems, the game has since been ported to Windows, Mac OSX, Steam, and other platforms.",
+        "truncated": false,
+        "source": {
+          "title": "SuperTux",
+          "url": "https://en.wikipedia.org/wiki/SuperTux",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q29564198",
@@ -501,9 +1039,53 @@
         "kind": "wikidata",
         "id": "Q29564198",
         "url": "https://www.wikidata.org/wiki/Q29564198",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Mobile Legends: Bang Bang",
+        "url": "https://en.wikipedia.org/wiki/Mobile_Legends%3A_Bang_Bang",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Mobile Legends: Bang Bang",
+        "url": "https://id.wikipedia.org/wiki/Mobile_Legends%3A_Bang_Bang",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Mobile Legends: Bang Bang (MLBB), commonly referred to simply as Mobile Legends (ML), is a multiplayer online battle arena (MOBA) game developed and published by Moonton. Since its release in 2016, MLBB has been free-to-play and is monetized through purchasable character and cosmetic customization. The game is primarily played on smartphones and tablets and is available for iOS, Android and HarmonyOS. In its core modes, Classic and Ranked, the game places two teams of five players against each other in real time, with matchmaking usually taking 20 to 60 seconds (usually depends on how high your rank is) and matches lasting between 12 and 20 minutes on average. Following the classic MOBA format, players compete across three lanes, the goal to destroy the opposing base while defending their own and securing objectives to gain an advantage. Outcomes are determined by player skill, strategy, and teamwork rather than paid progression. The game also features a Brawl mode, in which teams compete on a single lane using randomly assigned heroes in shorter, fast-paced matches, typically played casually or to complete in-game tasks. Following its success, Moonton has tapped into the esports scene with the creation of several regional tournaments dubbed as Mobile Legends: Bang Bang Professional League (MPL) that serves as a qualifier for the Mobile Legends World Championships from teams worldwide. The game is particularly popular in East and Southeast Asia and was among the six titles selected for the inaugural esports medal event at the 2019 Southeast Asian Games (SEA Games). It has since continued as a featured title at the 2021, 2023 and 2025 editions. The game has also seen some popularity in Europe. In January 2026, the Esports World Cup Foundation (EWCF) announced the game as the first of the 16 \"world-class titles\" that national teams will compete in at the inaugural Esports Nations Cup 2026 (ENC). The game will also debut as a medaled event at the 2026 Asian Games.",
+        "truncated": true,
+        "source": {
+          "title": "Mobile Legends: Bang Bang",
+          "url": "https://en.wikipedia.org/wiki/Mobile_Legends%3A_Bang_Bang",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Mobile Legends: Bang Bang adalah permainan video seluler bergenre multiplayer online battle arena (MOBA) yang dikembangkan dan diterbitkan oleh Moonton, anak perusahaan dari ByteDance. Dirilis pada tahun 2016, permainan ini makin populer di seluruh dunia, terutama di wilayah Asia Tenggara, termasuk indonesia dan sejak itu telah melampaui 1 miliar kali unduhan dengan puncak pemain bulanan sebanyak 100 juta. Pada tahun 2021, \"Mobile Legends: Bang Bang\" mencapai pendapatan kotor sepanjang masa sebesar US$1 miliar dengan 44 persen pendapatannya berasal dari luar Asia, menjadikannya permainan seluler teratas dari genrenya dengan daya tarik paling global.",
+        "truncated": false,
+        "source": {
+          "title": "Mobile Legends: Bang Bang",
+          "url": "https://id.wikipedia.org/wiki/Mobile_Legends%3A_Bang_Bang",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q650023",
@@ -536,9 +1118,33 @@
         "kind": "wikidata",
         "id": "Q650023",
         "url": "https://www.wikidata.org/wiki/Q650023",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Alien Swarm",
+        "url": "https://en.wikipedia.org/wiki/Alien_Swarm",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Alien Swarm is a multiplayer top-down shooter video game developed by Valve. It is a remake of a mod for Unreal Tournament 2004, and it was developed by the original team, who were hired by Valve during the course of the development process. The original Alien Swarm was released on July 19, 2010. On April 20, 2017, an enhanced version called Alien Swarm: Reactive Drop, developed by a group of community volunteers, was released as a separate standalone game, containing numerous additional features like new co-op campaigns, a single-player mode with bots, PvP modes, support for up to eight players, Steam Workshop support, more achievements, and an expanded arsenal of weapons. Both games follow the same premise, in which each player takes the role of a space marine as part of a squad that is fighting off swarms of hostile alien parasites while attempting to accomplish various objectives. The game was well-received by most critics, and praised for its gameplay and graphics, despite some reviewers believing it to be overly generic. The setting and gameplay was noted as being heavily reminiscent of the 1986 film Aliens.",
+        "truncated": false,
+        "source": {
+          "title": "Alien Swarm",
+          "url": "https://en.wikipedia.org/wiki/Alien_Swarm",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q13576160",
@@ -562,9 +1168,53 @@
         "kind": "wikidata",
         "id": "Q13576160",
         "url": "https://www.wikidata.org/wiki/Q13576160",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "GeoGuessr",
+        "url": "https://en.wikipedia.org/wiki/GeoGuessr",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "GeoGuessr",
+        "url": "https://id.wikipedia.org/wiki/GeoGuessr",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "GeoGuessr is a geography game in which players try to deduce locations from Google Street View imagery. The game includes various modes, such as single-player and multiplayer and a tournament mode has recently been added. The game has been described as an educational tool for geography, allowing players to learn and identify various global geographical and cultural characteristics (known as ‘metas’ within the community). These metas include writing systems, architecture, driving direction, vehicle registration plates, landscapes and vegetation. More advanced players can then use clues such as bollards, chevrons, poles, Google copyright, even the sun, car antennas and many more, to narrow down their guess further. Many websites and apps have been developed in order to teach players these metas, such as Plonkit.net. Geoguessr itself also released a book in 2026, teaching players how to play better. This educational aspect of the game enhances players' understanding of different cultures and regions around the world, leading to Geoguessr receiving widespread praise for its combination of gaming and geography. Although initially seen as a novelty game, a competitive scene dedicated to precise high-level play arose, culminating in the GeoGuessr World Championship, which was first held in 2023 and has been held annually since, with increasing prize pools.",
+        "truncated": false,
+        "source": {
+          "title": "GeoGuessr",
+          "url": "https://en.wikipedia.org/wiki/GeoGuessr",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "GeoGuessr adalah sebuah gim geografi berbasis peramban dimana pemain memiliki tugas untuk menebak lokasi berdasarkan tangkapan gambar acak dari Google Street View. Permainan ini menampilkan beberapa mode gim multipemai, termasuk kompetisi pemain tunggal dan multipemain. Diluncurkan pada 2013 oleh Anton Wallén, permainan ini dipertahankan dengan basis pemain yang sedikit hingga 2020, ketika Pandemi COVID-19 dan medial sosial membawa peningkatan pesat dari pemain baru. Sejak Februari 2024, permainan ini telah mewajibkan berlangganan untuk memainkannya. Permainan ini dijabarkan sebagai sebuah alat pendidikan untuk geografi: pemain dapat belajar dan mengenali geografi global dan karakteristik budaya seperti tata cara penulisan, arsitektur, arah mengemudi, bendera, nomor identifikasi kendaraan, lansekap dan flora.",
+        "truncated": false,
+        "source": {
+          "title": "GeoGuessr",
+          "url": "https://id.wikipedia.org/wiki/GeoGuessr",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q110367996",
@@ -590,9 +1240,53 @@
         "kind": "wikidata",
         "id": "Q110367996",
         "url": "https://www.wikidata.org/wiki/Q110367996",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Wordle",
+        "url": "https://en.wikipedia.org/wiki/Wordle",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Wordle",
+        "url": "https://id.wikipedia.org/wiki/Wordle",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Wordle is a web-based word game created and developed by Welsh software engineer Josh Wardle. In the game, players have six attempts to guess a five-letter word, receiving feedback through coloured tiles that indicate correct letters and their placement. A single puzzle is released daily, with all players attempting to solve the same word. It was inspired by the game Mastermind. Originally developed as a personal project for Wardle and his partner, Wordle was publicly released in October 2021. It gained widespread popularity in late 2021 after the introduction of a shareable emoji-based results format, which led to viral discussion on social media. The game's success spurred the creation of numerous clones, adaptations in other languages, and variations with unique twists. It has been well-received, being played 4.8 billion times during 2023. The New York Times Company acquired Wordle in January 2022 for a \"low seven-figure sum\". The game remained free but underwent changes, including the removal of offensive or politically sensitive words and the introduction of account logins to track stats. Wordle was later added to the New York Times Crossword app (later The New York Times Games) and accompanied by WordleBot, which gave players analysis on their gameplay. In November 2022, Tracy Bennett became the game's first editor, refining word selection. Also in 2022, Hasbro released a physical board game based on Wordle, and in May 2026, NBC announced it was bringing Wordle as a prime time game show sometime in 2027, hosted by Savannah Guthrie.",
+        "truncated": false,
+        "source": {
+          "title": "Wordle",
+          "url": "https://en.wikipedia.org/wiki/Wordle",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Wordle adalah permainan kata berbasis web yang dikembangkan rekayasawan perangkat lunak kelahiran Wales Josh Wardle yang pernah menjadi karyawan Reddit. Dalam permainan ini, pemain mencoba menebak kata lima huruf dalam enam upaya. Umpan balik yang berupa ubin berwarna diberikan dalam setiap tebakan yang memberitahukan pemain huruf apa yang berada di posisi yang benar dan huruf apa yang berada di posisi lain dari kata jawaban. Mekanismenya hampir identik dengan acara permainan televisi Amerika Serikat bernama Lingo. Terdapat kata jawaban yang spesifik tiap harinya yang sama untuk semua orang. Josh awalnya membuat permainan ini untuk dirinya dan rekannya yang kemudian diluncurkan pada bulan Oktober 2021. Permainan ini meraih popularitas pada bulan Desember 2021 setelah Josh menambahkan kemampuan bagi pemain untuk menyalin hasil harian mereka dalam bentuk kotak emoji yang dibagikan secara luas di Twitter. Banyak klon dan variasi dari permainan ini juga dibuat seperti juga versi dalam bahasa selain bahasa Inggris. Permainan ini dibeli oleh The New York Times Company pada Januari 2022 dengan harga yang dirahasiakan sebesar tujuh angka dolar, dengan rencana awalnya tetap gratis untuk semua pemain.",
+        "truncated": false,
+        "source": {
+          "title": "Wordle",
+          "url": "https://id.wikipedia.org/wiki/Wordle",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q71701894",
@@ -631,9 +1325,33 @@
         "kind": "wikidata",
         "id": "Q71701894",
         "url": "https://www.wikidata.org/wiki/Q71701894",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Crusader Kings III",
+        "url": "https://en.wikipedia.org/wiki/Crusader_Kings_III",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Crusader Kings III is a grand strategy role-playing video game set in the Middle Ages, developed by Paradox Development Studio and published by Paradox Interactive as a sequel to Crusader Kings (2004) and Crusader Kings II (2012), featuring similar gameplay, centred around historical bloodlines and dynasties. The game was released on PC on 1 September 2020 and on the Xbox Series X/S and PlayStation 5 on 29 March 2022 in most regions. The game received favourable critical attention, and has sold over 4 million copies as of April 2025.",
+        "truncated": false,
+        "source": {
+          "title": "Crusader Kings III",
+          "url": "https://en.wikipedia.org/wiki/Crusader_Kings_III",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   },
   {
     "id": "Q104817349",
@@ -662,8 +1380,52 @@
         "kind": "wikidata",
         "id": "Q104817349",
         "url": "https://www.wikidata.org/wiki/Q104817349",
-        "retrievedAt": "2026-10-17"
+        "retrievedAt": "2026-10-12",
+        "retrievalMode": "live",
+        "license": "CC0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Naraka: Bladepoint",
+        "url": "https://en.wikipedia.org/wiki/Naraka%3A_Bladepoint",
+        "lang": "en",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "kind": "wikipedia",
+        "id": "Naraka: Bladepoint",
+        "url": "https://id.wikipedia.org/wiki/Naraka%3A_Bladepoint",
+        "lang": "id",
+        "retrievedAt": "2026-10-19",
+        "retrievalMode": "live",
+        "license": "CC BY-SA 4.0"
       }
-    ]
+    ],
+    "summaries": {
+      "en": {
+        "text": "Naraka: Bladepoint (simplified Chinese: 永劫无间; traditional Chinese: 永劫無間; pinyin: yǒngjiéwújiàn; Jyutping: wing5 gip3 mou4 gaan3) is a free-to-play wuxia action battle royale game developed by 24 Entertainment and published by NetEase Games Montreal. It is a game where up to 60 players fight each other to be the last one standing. The game incorporates martial arts-inspired melee combat and features a rock-paper-scissors combat system. There are vast arsenals of melee and ranged weapons to choose from, as well as a grappling hook that can be used for both combat and traversal. In addition, each hero has unique skills and talents, allowing for customization to suit your play style. The game was released for Windows in August 2021 and was ported to Xbox Series X/S on June 23, 2022. An Xbox One version was later released on December 22, 2022. PlayStation 5 port of the game was released on July 13, 2023, and the game was made free-to-play on that date. Naraka: Bladepoint has sold more than 6 million copies globally since its launch in August 2021.",
+        "truncated": false,
+        "source": {
+          "title": "Naraka: Bladepoint",
+          "url": "https://en.wikipedia.org/wiki/Naraka%3A_Bladepoint",
+          "lang": "en",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      },
+      "id": {
+        "text": "Naraka: Bladepoint adalah sebuah game battle royale di mana 60 pemain saling bertarung untuk menjadi yang terakhir bertahan. Game ini memadukan pertarungan jarak dekat yang terinspirasi dari seni bela diri dan menampilkan sistem pertarungan batu-gunting-kertas. Terdapat gudang senjata jarak dekat dan senjata jarak jauh yang bisa dipilih, serta Grappling Hook yang bisa digunakan untuk pertempuran dan traversal. Selain itu, setiap pahlawan memiliki skill dan bakat unik yang memungkinkan kustomisasi demi menyesuaikan gaya permainanmu.",
+        "truncated": false,
+        "source": {
+          "title": "Naraka: Bladepoint",
+          "url": "https://id.wikipedia.org/wiki/Naraka%3A_Bladepoint",
+          "lang": "id",
+          "license": "CC BY-SA 4.0",
+          "retrievedAt": "2026-10-19"
+        }
+      }
+    }
   }
 ]

@@ -8,11 +8,13 @@ import SectionHeader from '../../../components/eve/SectionHeader.astro';
 import GameCard from '../../../components/cards/GameCard.astro';
 import EditorialCard from '../../../components/cards/EditorialCard.astro';
 import ProceduralCover from '../../../components/cards/ProceduralCover.astro';
-import { decadeOf, eraTokenOf, getGameBySlug, getGames } from '../../../lib/catalog';
+import { decadeOf, eraTokenOf, getGameBySlug, getGames, type SourceRef } from '../../../lib/catalog';
 import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
 import { formatDate } from '../../../lib/format';
 import { t, type Lang } from '../../../i18n';
 import { navHref } from '../../../lib/paths';
+import { resolveSummary } from '../../../lib/summary';
+import { retrievalModeKey } from '../../../lib/provenance-label';
 
 export function getStaticPaths() {
   return ['id', 'en'].flatMap((lang) =>
@@ -44,11 +46,20 @@ const nearGames = getGames()
   )
   .slice(0, 4);
 
+const summary = resolveSummary(game.summaries, lang);
+
+/** Provenance line for one source: the label follows what actually happened. */
+function provenanceLabel(source: SourceRef): string {
+  const mode = retrievalModeKey(source);
+  if (mode === 'unknown' || !source.retrievedAt) return t(lang, 'detail.sourceUnknown');
+  const date = formatDate(lang, source.retrievedAt);
+  return t(lang, mode === 'live' ? 'detail.sourceLive' : 'detail.sourceSnapshot', { date });
+}
+
 const notRecorded = t(lang, 'detail.notRecorded');
 const metaCells = [
   { label: t(lang, 'detail.year'), value: String(game.year) },
   { label: t(lang, 'detail.genre'), value: game.genres.length > 0 ? game.genres.join(', ') : notRecorded },
-  { label: t(lang, 'detail.theme'), value: game.themes.length > 0 ? game.themes.join(', ') : notRecorded },
   {
     label: t(lang, 'detail.platform'),
     value: game.platforms.length > 0 ? game.platforms.join(', ') : notRecorded,
@@ -106,7 +117,11 @@ const pageDescription = game.description;
         <span class="t-numeral-hero absolute left-6 top-4 text-[#F3F6EF] max-md:[font-size:56px] md:left-8 md:top-6">
           {game.year}
         </span>
-        {coverCaption && <span class="absolute bottom-4 right-6 text-[12px] text-[#8E9C90]">{coverCaption}</span>}
+        {coverCaption && (
+          <span class="absolute bottom-4 right-6 hidden text-[12px] text-[#8E9C90] md:block">
+            {coverCaption}
+          </span>
+        )}
         <div class="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 md:p-8">
           <div class="flex flex-wrap items-center gap-2">
             <Badge label={eraLabel} era={eraToken} />
@@ -139,6 +154,9 @@ const pageDescription = game.description;
               )
             }
           </div>
+          {coverCaption && (
+            <span class="self-end text-[12px] text-[#8E9C90] md:hidden">{coverCaption}</span>
+          )}
         </div>
       </div>
     </section>
@@ -155,17 +173,64 @@ const pageDescription = game.description;
     </section>
 
     {
-      primaryPost && (
+      (summary || primaryPost || game.description) && (
         <section class="flex flex-col gap-3">
           <span class="t-eyebrow text-muted">{t(lang, 'detail.aboutLabel')}</span>
-          <p class="t-subheading max-w-[720px] text-text-secondary">{primaryPost.data.description}</p>
-          <a
-            href={`/${lang}/baca/${primaryPost.id}`}
-            class="t-label flex items-center gap-1.5 text-accent-strong hover:underline"
-          >
-            {t(lang, 'detail.readFullContext')}
-            <Icon name="arrow-right" size={15} />
-          </a>
+          {summary ? (
+            <>
+              <p class="t-body max-w-[720px] text-text-secondary" lang={summary.lang}>
+                {summary.bundle.text}
+              </p>
+              {summary.fallback && (
+                <p class="t-caption text-muted">{t(lang, 'detail.summaryFallback')}</p>
+              )}
+              <p class="t-caption text-muted">
+                {t(lang, 'detail.summaryAttributionPrefix')}{' '}
+                <a
+                  href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline hover:text-accent-strong"
+                >
+                  {summary.bundle.source.license}
+                </a>
+                {' — '}
+                <a
+                  href={summary.bundle.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline hover:text-accent-strong"
+                >
+                  {summary.bundle.source.title}
+                </a>
+                <span>
+                  {' · '}
+                  {t(lang, 'detail.summaryRetrieved', {
+                    date: formatDate(lang, summary.bundle.source.retrievedAt),
+                  })}
+                </span>
+              </p>
+              {summary.bundle.truncated && (
+                <p class="t-caption text-muted">{t(lang, 'detail.summaryTruncated')}</p>
+              )}
+            </>
+          ) : (
+            <p class="t-subheading max-w-[720px] text-text-secondary">{game.description}</p>
+          )}
+          {primaryPost && (
+            <div class="mt-1 flex flex-col gap-2 border-t border-border pt-3">
+              <p class="t-subheading max-w-[720px] text-text-secondary">
+                {primaryPost.data.description}
+              </p>
+              <a
+                href={`/${lang}/baca/${primaryPost.id}`}
+                class="t-label flex items-center gap-1.5 text-accent-strong hover:underline"
+              >
+                {t(lang, 'detail.readFullContext')}
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+          )}
         </section>
       )
     }
@@ -186,9 +251,11 @@ const pageDescription = game.description;
                 class="t-body-sm flex items-center gap-1.5 text-text hover:text-accent-strong"
               >
                 <Icon name="external-link" size={14} class="text-muted" />
-                {source.kind === 'wikidata' ? `Wikidata / ${source.id ?? ''}` : `${source.kind} / ${source.id ?? source.url}`}
+                {source.kind === 'wikidata'
+                  ? `Wikidata / ${source.id ?? ''}`
+                  : `${source.kind}${source.lang ? ` (${source.lang})` : ''} / ${source.id ?? source.url}`}
               </a>
-              <span class="t-caption text-muted">{t(lang, 'detail.offlineSnapshot')}</span>
+              <span class="t-caption text-muted">{provenanceLabel(source)}</span>
             </li>
           ))
         }
@@ -204,7 +271,7 @@ const pageDescription = game.description;
                 <Icon name="external-link" size={14} class="text-muted" />
                 Steam App ID {game.steamAppId}
               </a>
-              <span class="t-caption text-muted">{t(lang, 'detail.offlineSnapshot')}</span>
+              <span class="t-caption text-muted">{t(lang, 'detail.sourceUnknown')}</span>
             </li>
           )
         }

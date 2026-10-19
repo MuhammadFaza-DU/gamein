@@ -7,10 +7,9 @@ const cases: FilterState[] = [
   { ...EMPTY_FILTER, q: 'space' },
   { ...EMPTY_FILTER, q: 'tennis for two', g: ['Sports'] },
   { ...EMPTY_FILTER, g: ['Shooter', 'Puzzle'] },
-  { ...EMPTY_FILTER, t: ['Sci-Fi', 'tidak-tercatat'] },
   { ...EMPTY_FILTER, p: ['Xbox Series X and Series S', 'Microsoft Windows'] },
   { ...EMPTY_FILTER, dari: 1980, sampai: 1999 },
-  { ...EMPTY_FILTER, q: 'a,b', t: ['Historical'], dari: 1952 },
+  { ...EMPTY_FILTER, q: 'a,b', dari: 1952 },
   { ...EMPTY_FILTER, urut: 'judul' },
   { ...EMPTY_FILTER, urut: 'lama', g: ['RPG'] },
 ];
@@ -54,17 +53,18 @@ describe('recoverFilter', () => {
   const facets = computeFacets(getGames());
 
   it('membuang nilai tak dikenal dan melaporkannya', () => {
-    const result = recoverFilter({ ...EMPTY_FILTER, g: ['nonexist', 'Puzzle'], t: ['Hantu'] }, facets);
+    const result = recoverFilter({ ...EMPTY_FILTER, g: ['nonexist', 'Puzzle'] }, facets);
     expect(result.state.g).toEqual(['Puzzle']);
-    expect(result.state.t).toEqual([]);
     expect(result.invalid).toContain('g:nonexist');
-    expect(result.invalid).toContain('t:Hantu');
   });
 
-  it('mempertahankan nilai sah termasuk tidak-tercatat', () => {
-    const result = recoverFilter({ ...EMPTY_FILTER, t: ['tidak-tercatat'] }, facets);
-    expect(result.invalid).toEqual([]);
-    expect(result.state.t).toEqual(['tidak-tercatat']);
+  it('mengabaikan parameter tema lama tanpa menganggapnya filter aktif', () => {
+    // Themes are no longer a UI dimension; an old bookmarked `?t=` must not
+    // silently filter the catalog with no visible control to clear it.
+    const parsed = parseFilter(new URLSearchParams('t=Sci-Fi&g=Puzzle'));
+    expect(parsed.t).toEqual([]);
+    expect(parsed.g).toEqual(['Puzzle']);
+    expect(serializeFilter(parsed)).toBe('g=Puzzle');
   });
 
   it('mengoreksi rentang tahun di luar dataset dan melaporkannya', () => {

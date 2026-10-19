@@ -17,7 +17,7 @@ const items = [
   { key: 'about', icon: 'info', label: t(lang, 'nav.about'), href: navHref(lang, 'about') },
 ];
 
-const browseActive = ['home', 'allGames', 'decades', 'genres', 'themes', 'platforms'].includes(active ?? '');
+const browseActive = ['home', 'allGames', 'decades', 'genres', 'platforms'].includes(active ?? '');
 const isActive = (key: string): boolean => (key === 'browse' ? browseActive : active === key);
 ---
 

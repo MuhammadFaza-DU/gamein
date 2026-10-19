@@ -244,7 +244,7 @@ class NameFallbackTests(unittest.TestCase):
             {"en": {"Fate/stay night": self.FATE_SUMMARY}},
             "2026-10-19",
         )
-        self.assertEqual(records[0]["summarySource"]["title"], "Fate/Stay Night")
+        self.assertEqual(records[0]["summaries"]["en"]["source"]["title"], "Fate/Stay Night")
         self.assertEqual(stats["with_summary"], 1)
 
     def test_sitelink_title_entry_wins_over_name_fallback(self):
@@ -262,7 +262,7 @@ class NameFallbackTests(unittest.TestCase):
             },
             "2026-10-19",
         )
-        self.assertEqual(records[0]["summarySource"]["title"], "Stay Night")
+        self.assertEqual(records[0]["summaries"]["en"]["source"]["title"], "Stay Night")
 
     def test_rejected_sitelink_entry_does_not_trigger_name_fallback(self):
         # Fallback scope: only a *missing* sitelink page, not a rejected one.
@@ -277,7 +277,7 @@ class NameFallbackTests(unittest.TestCase):
             },
             "2026-10-19",
         )
-        self.assertNotIn("summary", records[0])
+        self.assertNotIn("summaries", records[0])
         self.assertEqual(stats["rejected_untrusted"], 1)
 
     def test_name_fallback_uses_the_name_as_the_lookup_title(self):
@@ -296,7 +296,7 @@ class NameFallbackTests(unittest.TestCase):
             "2026-10-19",
         )
         self.assertEqual(stats["with_summary"], 1)
-        self.assertEqual(records[0]["summarySource"]["title"], "Fate/Stay Night")
+        self.assertEqual(records[0]["summaries"]["en"]["source"]["title"], "Fate/Stay Night")
 
 
 class EnrichTests(unittest.TestCase):
@@ -308,9 +308,12 @@ class EnrichTests(unittest.TestCase):
             "2026-10-19",
         )
         record = records[0]
-        self.assertEqual(record["summary"], "Pong is a 1972 sports video game developed by Atari.")
-        self.assertEqual(record["summaryLang"], "en")
-        self.assertEqual(record["summarySource"]["license"], "CC BY-SA 4.0")
+        self.assertEqual(
+            record["summaries"]["en"]["text"],
+            "Pong is a 1972 sports video game developed by Atari.",
+        )
+        self.assertFalse(record["summaries"]["en"]["truncated"])
+        self.assertEqual(record["summaries"]["en"]["source"]["license"], "CC BY-SA 4.0")
         self.assertEqual([source["kind"] for source in record["sources"]], ["wikidata", "wikipedia"])
         self.assertEqual(stats["with_summary"], 1)
 
@@ -321,7 +324,7 @@ class EnrichTests(unittest.TestCase):
             {"en": {"Pong": summary("Pong may refer to:", disambiguation=True)}},
             "2026-10-19",
         )
-        self.assertNotIn("summary", records[0])
+        self.assertNotIn("summaries", records[0])
         self.assertEqual([s["kind"] for s in records[0]["sources"]], ["wikidata"])
         self.assertEqual(stats["rejected_disambiguation"], 1)
 
@@ -332,20 +335,26 @@ class EnrichTests(unittest.TestCase):
             {"en": {"Pong": summary("A municipality in Thailand.")}},
             "2026-10-19",
         )
-        self.assertNotIn("summary", records[0])
+        self.assertNotIn("summaries", records[0])
         self.assertEqual(stats["rejected_untrusted"], 1)
 
-    def test_falls_back_to_indonesian_article(self):
+    def test_keeps_both_languages_when_both_are_trustworthy(self):
         records, stats = enrich_records(
             [dict(RECORD)],
-            {"Q1": {"id": "Pong"}},
-            {"id": {"Pong": summary("Pong adalah permainan video tahun 1972.", lang="id", url="id-url")}},
+            {"Q1": {"en": "Pong", "id": "Pong"}},
+            {
+                "en": {"Pong": summary("Pong is a 1972 sports video game.")},
+                "id": {"Pong": summary("Pong adalah permainan video 1972.", lang="id", url="id-url")},
+            },
             "2026-10-19",
         )
-        self.assertEqual(records[0]["summaryLang"], "id")
-        self.assertEqual(records[0]["summarySource"]["url"], "id-url")
+        summaries = records[0]["summaries"]
+        self.assertEqual(sorted(summaries), ["en", "id"])
+        self.assertEqual(summaries["id"]["source"]["url"], "id-url")
+        self.assertEqual(stats["with_summary_en"], 1)
+        self.assertEqual(stats["with_summary_id"], 1)
 
-    def test_prefers_english_over_indonesian(self):
+    def test_records_a_wikipedia_source_for_every_language(self):
         records, _ = enrich_records(
             [dict(RECORD)],
             {"Q1": {"en": "Pong", "id": "Pong"}},
@@ -355,10 +364,11 @@ class EnrichTests(unittest.TestCase):
             },
             "2026-10-19",
         )
-        self.assertEqual(records[0]["summaryLang"], "en")
+        wikipedia = [s for s in records[0]["sources"] if s["kind"] == "wikipedia"]
+        self.assertEqual([s["lang"] for s in wikipedia], ["en", "id"])
 
-    def test_falls_back_to_indonesian_when_english_is_untrusted(self):
-        records, _ = enrich_records(
+    def test_indonesian_survives_when_english_is_untrusted(self):
+        records, stats = enrich_records(
             [dict(RECORD)],
             {"Q1": {"en": "Pong", "id": "Pong"}},
             {
@@ -367,7 +377,9 @@ class EnrichTests(unittest.TestCase):
             },
             "2026-10-19",
         )
-        self.assertEqual(records[0]["summaryLang"], "id")
+        self.assertEqual(sorted(records[0]["summaries"]), ["id"])
+        self.assertEqual(stats["with_summary_id"], 1)
+        self.assertEqual(stats["with_summary_en"], 0)
 
     def test_missing_sitelink_is_counted_and_keeps_wikidata_source(self):
         records, stats = enrich_records([dict(RECORD)], {}, {}, "2026-10-19")
@@ -383,13 +395,16 @@ class EnrichTests(unittest.TestCase):
         )
         self.assertEqual([r["id"] for r in records], ["Q1", "Q2"])
 
-    def test_summary_is_capped_at_sentence_boundary(self):
+    def test_summary_is_capped_at_sentence_boundary_and_flagged(self):
         long_text = ("Pong is a 1972 sports video game. " * 200).strip()
-        records, _ = enrich_records(
+        records, stats = enrich_records(
             [dict(RECORD)], {"Q1": {"en": "Pong"}}, {"en": {"Pong": summary(long_text)}}, "2026-10-19"
         )
-        self.assertLessEqual(len(records[0]["summary"]), MAX_SUMMARY_CHARS)
-        self.assertTrue(records[0]["summary"].endswith("."))
+        text = records[0]["summaries"]["en"]["text"]
+        self.assertLessEqual(len(text), MAX_SUMMARY_CHARS)
+        self.assertTrue(text.endswith("."))
+        self.assertTrue(records[0]["summaries"]["en"]["truncated"])
+        self.assertEqual(stats["truncated"], 1)
 
     def test_does_not_mutate_input_records(self):
         original = dict(RECORD)
@@ -399,7 +414,7 @@ class EnrichTests(unittest.TestCase):
             {"en": {"Pong": summary("Pong is a 1972 sports video game.")}},
             "2026-10-19",
         )
-        self.assertNotIn("summary", original)
+        self.assertNotIn("summaries", original)
         self.assertEqual(original["sources"], [])
 
     def test_wikidata_source_uses_the_baseline_date_not_the_summary_date(self):

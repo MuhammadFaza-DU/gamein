@@ -39,6 +39,23 @@ USER_AGENT = "gamein-research/1.0 (local dev; data readiness gate)"
 MAX_SUMMARY_CHARS = 2000
 LANG_PREFERENCE = ("en", "id")
 
+# A lead section that stops mid-sentence reads as a broken quote, and a handful
+# of Wikipedia leads carry editor opinion instead of encyclopedic prose.  Both
+# are refused: the reader gets the other language plus an honest notice, which
+# is better than publishing a truncated or vandalised sentence.
+SENTENCE_ENDINGS = (".", "!", "?", '"', "\u201d", "\u2019")
+VANDALISM_MARKERS = (
+    "burik",
+    "bapuk",
+    "jelek",
+    "sampah",
+    "noob",
+    "ribet",
+    "ancur",
+    "menurut saya",
+    "wtf",
+)
+
 # Single words that identify a game medium.  Matched against whole words only:
 # a substring test would let "game" match "gameplay" and "oni" match "Sonic".
 GAME_WORD_TOKENS = frozenset(
@@ -153,21 +170,70 @@ def summary_is_trustworthy(
     return False
 
 
-def _trim_summary(text: str, max_chars: int = MAX_SUMMARY_CHARS) -> str:
+def _trim_summary_with_flag(
+    text: str, max_chars: int = MAX_SUMMARY_CHARS
+) -> tuple[str, bool]:
+    """Collapse whitespace and cap the text, reporting whether it was cut.
+
+    The flag is not cosmetic: CC BY-SA 4.0 requires saying that a work was
+    changed, so every shortened summary must be able to prove it was shortened.
+    """
+
     collapsed = " ".join(str(text).split())
     if len(collapsed) <= max_chars:
-        return collapsed
+        return collapsed, False
     window = collapsed[:max_chars]
     sentence_end = window.rfind(". ")
     if sentence_end >= max_chars // 2:
         # Cutting at the last complete sentence keeps the text readable; the
         # boundary pair ends at most at max_chars, so the cap still holds.
-        return window[: sentence_end + 1].strip()
+        return window[: sentence_end + 1].strip(), True
     # No usable sentence boundary: cut at the last word and mark the cut.  The
     # ellipsis costs one character, so the base is one short of the cap.
     space = window.rfind(" ")
     base = window[:space] if space > 0 else collapsed[: max_chars - 1]
-    return base.strip() + "…"
+    return base.strip() + "…", True
+
+
+def _trim_summary(text: str, max_chars: int = MAX_SUMMARY_CHARS) -> str:
+    return _trim_summary_with_flag(text, max_chars)[0]
+
+
+def summary_looks_publishable(text: str, name: str, title: str) -> bool:
+    """True when a lead section is complete prose fit to quote.
+
+    Two failure modes are refused here rather than shown to a reader:
+
+    * The lead stops mid-sentence.  Wikipedia returns a plain-text extract that
+      can end mid-clause, and a quote that breaks off reads as a rendering bug.
+    * The lead carries editor opinion ("game ini burik", "noob").  That is not
+      encyclopedic prose and must not be republished as one.
+
+    A marker that is part of the game name or the article title is not treated
+    as vandalism: "Noob Saibot" is a Mortal Kombat character, not an insult.
+    """
+
+    stripped = str(text).strip()
+    if not stripped:
+        return False
+    if not stripped.endswith(SENTENCE_ENDINGS):
+        return False
+
+    name_lower = str(name).casefold()
+    title_lower = str(title).casefold()
+    for marker in VANDALISM_MARKERS:
+        if marker in name_lower or marker in title_lower:
+            # A game can legitimately be named with the word.
+            continue
+        for match in re.finditer(rf"\b{re.escape(marker)}\b", stripped, re.IGNORECASE):
+            # Proper nouns such as "Noob Saibot" are names, not insults: they
+            # are capitalised and followed by another capitalised word.
+            if match.group(0)[:1].isupper() and re.match(
+                r"\s+[A-Z]", stripped[match.end() : match.end() + 2]
+            ):
+                continue
+            return False
+    return True
 
 
 def _http_get_json(url: str, timeout: int = 60, retries: int = 6) -> dict[str, Any]:
@@ -354,7 +420,13 @@ def enrich_records(
     live: bool = True,
     wikidata_retrieved_at: str | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Attach ``summary`` and honest ``sources`` to every record.
+    """Attach per-language ``summaries`` and honest ``sources`` to every record.
+
+    Every language that passes the trust guard is kept, not just the first one:
+    the site renders Indonesian text on ``/id/`` and English on ``/en/``, and a
+    reader must not get English just because English happened to be checked
+    first.  Each bundle carries its own ``truncated`` flag because the
+    attribution has to state that the quoted work was shortened.
 
     ``retrieved_at`` dates the Wikipedia text fetched by this stage.
     ``wikidata_retrieved_at`` dates the metadata backbone, which usually comes
@@ -364,9 +436,13 @@ def enrich_records(
 
     stats: dict[str, Any] = {
         "with_summary": 0,
+        "with_summary_en": 0,
+        "with_summary_id": 0,
+        "truncated": 0,
         "rejected_disambiguation": 0,
         "rejected_untrusted": 0,
         "rejected_redirect": 0,
+        "rejected_quality": 0,
         "missing_sitelink": 0,
         "summary_lang": {},
     }
@@ -378,7 +454,9 @@ def enrich_records(
         if not links:
             stats["missing_sitelink"] += 1
 
-        chosen: dict[str, Any] | None = None
+        bundles: dict[str, dict[str, Any]] = {}
+        wikipedia_sources: list[dict[str, Any]] = []
+
         for lang in LANG_PREFERENCE:
             title = links.get(lang)
             if not title:
@@ -414,32 +492,47 @@ def enrich_records(
                 if redirected:
                     stats["rejected_redirect"] = stats.get("rejected_redirect", 0) + 1
                 continue
-            chosen = entry
-            break
+
+            text, truncated = _trim_summary_with_flag(entry.get("extract", ""))
+            if not summary_looks_publishable(
+                text, str(record.get("name", "")), str(entry.get("title", ""))
+            ):
+                stats["rejected_quality"] += 1
+                continue
+            bundles[lang] = {
+                "text": text,
+                "truncated": truncated,
+                "source": {
+                    "title": entry["title"],
+                    "url": entry["url"],
+                    "lang": entry["lang"],
+                    "license": WIKIPEDIA_LICENSE,
+                    "retrievedAt": retrieved_at,
+                },
+            }
+            wikipedia_sources.append(
+                wikipedia_source(
+                    entry["title"], entry["lang"], entry["url"], retrieved_at, live=live
+                )
+            )
+            lang_counts = stats["summary_lang"]
+            lang_counts[lang] = lang_counts.get(lang, 0) + 1
+            if truncated:
+                stats["truncated"] += 1
 
         sources: list[dict[str, Any]] = [
             wikidata_source(qid, wikidata_retrieved_at or retrieved_at, live=live)
         ]
-        updated = dict(record)
+        sources.extend(wikipedia_sources)
 
-        if chosen is not None:
-            updated["summary"] = _trim_summary(chosen["extract"])
-            updated["summaryLang"] = chosen["lang"]
-            updated["summarySource"] = {
-                "title": chosen["title"],
-                "url": chosen["url"],
-                "lang": chosen["lang"],
-                "license": WIKIPEDIA_LICENSE,
-                "retrievedAt": retrieved_at,
-            }
-            sources.append(
-                wikipedia_source(
-                    chosen["title"], chosen["lang"], chosen["url"], retrieved_at, live=live
-                )
-            )
+        updated = dict(record)
+        if bundles:
+            updated["summaries"] = bundles
             stats["with_summary"] += 1
-            lang_counts = stats["summary_lang"]
-            lang_counts[chosen["lang"]] = lang_counts.get(chosen["lang"], 0) + 1
+            if "en" in bundles:
+                stats["with_summary_en"] += 1
+            if "id" in bundles:
+                stats["with_summary_id"] += 1
 
         enriched.append(attach_sources(updated, sources))
 

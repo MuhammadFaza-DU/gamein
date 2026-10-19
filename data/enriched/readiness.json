@@ -15,19 +15,23 @@
   "passed": true,
   "partial_allowed": false
  },
- "seconds": 0.5,
+ "seconds": 1.0,
  "coverage": {
   "records": 1496,
   "with_summary": 1494,
+  "with_summary_en": 1490,
+  "with_summary_id": 618,
+  "truncated_summaries": 416,
   "with_sources": 1496,
   "summary_lang": {
    "en": 1490,
-   "id": 4
+   "id": 618
   },
   "missing_sitelink": 1,
   "rejected_disambiguation": 2,
-  "rejected_untrusted": 2,
-  "rejected_redirect": 2
+  "rejected_untrusted": 5,
+  "rejected_redirect": 3,
+  "rejected_quality": 13
  },
  "input": "data/corrected/games.json",
  "output": "data/enriched/games.json",

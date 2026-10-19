@@ -5,7 +5,6 @@ export type NavKey =
   | 'allGames'
   | 'decades'
   | 'genres'
-  | 'themes'
   | 'platforms'
   | 'play'
   | 'read'
@@ -15,7 +14,6 @@ const SEGMENTS: Record<Exclude<NavKey, 'home'>, string> = {
   allGames: 'katalog',
   decades: 'koleksi/dekade',
   genres: 'koleksi/genre',
-  themes: 'koleksi/tema',
   platforms: 'koleksi/platform',
   play: 'arcade',
   read: 'baca',

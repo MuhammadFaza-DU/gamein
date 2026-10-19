@@ -1,6 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { computeFacets, getGames, THEME_UNRECORDED } from '../../lib/catalog';
+import { computeFacets, getGames } from '../../lib/catalog';
 import { t, type Lang } from '../../i18n';
 
 export interface Props {
@@ -73,27 +73,6 @@ const platforms = facets.platforms;
               aria-pressed="false"
             >
               {facet.value}
-            </button>
-          ))
-        }
-      </div>
-    </section>
-
-    <section data-panel-section="theme">
-      <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="theme" aria-expanded="true">
-        <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupTheme')}</span>
-        <Icon name="chevron-down" size={14} class="text-muted" />
-      </button>
-      <div class="mt-2 flex flex-wrap gap-2" data-group-body="theme">
-        {
-          facets.themes.map((facet) => (
-            <button
-              type="button"
-              class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
-              data-facet={`t:${facet.value}`}
-              aria-pressed="false"
-            >
-              {facet.value === THEME_UNRECORDED ? t(lang, 'catalog.themeUnrecorded') : facet.value}
             </button>
           ))
         }

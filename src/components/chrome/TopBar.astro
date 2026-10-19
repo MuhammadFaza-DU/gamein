@@ -21,7 +21,7 @@ const quickLinks = [
   {
     label: t(lang, 'topbar.quickBrowse'),
     href: navHref(lang, 'allGames'),
-    isActive: ['home', 'allGames', 'decades', 'genres', 'themes', 'platforms'].includes(active ?? ''),
+    isActive: ['home', 'allGames', 'decades', 'genres', 'platforms'].includes(active ?? ''),
   },
   { label: t(lang, 'topbar.quickPlay'), href: navHref(lang, 'play'), isActive: active === 'play' },
   { label: t(lang, 'topbar.quickRead'), href: navHref(lang, 'read'), isActive: active === 'read' },

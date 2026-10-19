@@ -1,9 +1,17 @@
-import { THEME_UNRECORDED, computeFacets, getGames, sortGames, type Game } from './catalog';
-import { decadeLabel, t, type Lang } from '../i18n';
+import { computeFacets, getGames, sortGames, type Game } from './catalog';
+import { decadeLabel, type Lang } from '../i18n';
 
-export type Dimension = 'dekade' | 'genre' | 'tema' | 'platform';
+/**
+ * Collection dimensions surfaced in the UI.
+ *
+ * `themes` is deliberately absent: 1,042 of 1,496 records have no theme, and the
+ * remaining labels overlap the genre vocabulary (`Horror`, `Sports`) or are not
+ * genres at all (`Inclusive`). The field stays in the dataset so a future
+ * taxonomy can reuse it, but it is not a navigation dimension.
+ */
+export type Dimension = 'dekade' | 'genre' | 'platform';
 
-export const DIMENSIONS: Dimension[] = ['dekade', 'genre', 'tema', 'platform'];
+export const DIMENSIONS: Dimension[] = ['dekade', 'genre', 'platform'];
 
 export interface CollectionValue {
   /** Segmen URL. */
@@ -47,14 +55,6 @@ export function collectionValues(lang: Lang, dimension: Dimension): CollectionVa
       count: facet.count,
     }));
   }
-  if (dimension === 'tema') {
-    return facets.themes.map((facet) => ({
-      id: slugifyValue(facet.value),
-      label: facet.value === THEME_UNRECORDED ? t(lang, 'catalog.themeUnrecorded') : facet.value,
-      value: facet.value,
-      count: facet.count,
-    }));
-  }
   return facets.platforms.map((facet) => ({
     id: slugifyValue(facet.value),
     label: platformLabel(facet.value),
@@ -69,9 +69,6 @@ export function gamesForValue(games: Game[], dimension: Dimension, value: string
       return Math.floor(game.year / 10) * 10 === Number(value);
     }
     if (dimension === 'genre') return game.genres.includes(value);
-    if (dimension === 'tema') {
-      return value === THEME_UNRECORDED ? game.themes.length === 0 : game.themes.includes(value);
-    }
     return game.platforms.includes(value);
   });
 }
@@ -82,50 +79,16 @@ export interface NextSuggestion {
   value?: string;
 }
 
-function topValue(games: Game[], dimension: Dimension): string | null {
-  const counts = new Map<string, number>();
-  for (const game of games) {
-    const values =
-      dimension === 'genre'
-        ? game.genres
-        : dimension === 'tema'
-          ? game.themes
-          : dimension === 'platform'
-            ? game.platforms
-            : [];
-    for (const value of values) {
-      counts.set(value, (counts.get(value) ?? 0) + 1);
-    }
-  }
-  let best: string | null = null;
-  let bestCount = 0;
-  for (const [value, count] of counts) {
-    if (count > bestCount || (count === bestCount && best !== null && value.localeCompare(best) < 0)) {
-      best = value;
-      bestCount = count;
-    }
-  }
-  return best;
-}
-
-/** Saran lanjutan setelah satu nilai koleksi: dekade -> dekade berikutnya (melingkar), genre <-> tema, platform -> katalog. */
+/** Saran lanjutan setelah satu nilai koleksi: dekade -> dekade berikutnya (melingkar), genre/platform -> katalog. */
 export function nextSuggestion(
   dimension: Dimension,
   value: string,
-  filtered: Game[],
+  _filtered: Game[],
 ): NextSuggestion {
   if (dimension === 'dekade') {
     const decade = Number(value);
     const next = decade >= 2020 ? 1950 : decade + 10;
     return { kind: 'collection', dimension: 'dekade', value: String(next) };
-  }
-  if (dimension === 'genre') {
-    const theme = topValue(filtered, 'tema');
-    return theme ? { kind: 'collection', dimension: 'tema', value: theme } : { kind: 'catalog' };
-  }
-  if (dimension === 'tema') {
-    const genre = topValue(filtered, 'genre');
-    return genre ? { kind: 'collection', dimension: 'genre', value: genre } : { kind: 'catalog' };
   }
   return { kind: 'catalog' };
 }

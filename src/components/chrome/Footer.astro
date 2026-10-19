@@ -20,7 +20,6 @@ const browseLinks = [
   { label: t(lang, 'footer.catalog'), href: navHref(lang, 'allGames') },
   { label: t(lang, 'footer.decades'), href: navHref(lang, 'decades') },
   { label: t(lang, 'footer.genres'), href: navHref(lang, 'genres') },
-  { label: t(lang, 'footer.themes'), href: navHref(lang, 'themes') },
   { label: t(lang, 'footer.platforms'), href: navHref(lang, 'platforms') },
 ];
 const pillarLinks = [
@@ -30,7 +29,7 @@ const pillarLinks = [
 ];
 const sourceLinks = [
   { label: t(lang, 'footer.methodology'), href: `${navHref(lang, 'about')}#metodologi` },
-  { label: t(lang, 'footer.license'), href: `${navHref(lang, 'about')}#lisensi` },
+  { label: t(lang, 'footer.license'), href: `/${lang}/tentang/lisensi` },
   { label: t(lang, 'footer.dataStatus'), href: `${navHref(lang, 'about')}#status-data` },
 ];
 const mobileLinks = [...browseLinks, ...pillarLinks];

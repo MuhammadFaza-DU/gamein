@@ -163,7 +163,9 @@ class RunTests(unittest.TestCase):
         data = read_json(self.output)
         self.assertEqual(len(data), 1)
         self.assertTrue(data[0]["sources"])
-        self.assertEqual(data[0]["summary"], "Pong is a 1972 sports video game.")
+        self.assertEqual(
+            data[0]["summaries"]["en"]["text"], "Pong is a 1972 sports video game."
+        )
         self.assertTrue(report["valid"])
         self.assertEqual(report["record_count"], 1)
 
@@ -366,7 +368,7 @@ class RunTests(unittest.TestCase):
         )
         self.assertEqual(report["coverage"]["with_summary"], 1)
         data = read_json(self.output)
-        self.assertEqual(data[0]["summarySource"]["title"], "Pong")
+        self.assertEqual(data[0]["summaries"]["en"]["source"]["title"], "Pong")
         self.assertIn("Pong", read_json(self.cache / "summaries-en.json"))
 
     def test_injected_data_is_not_persisted_into_the_cache(self):

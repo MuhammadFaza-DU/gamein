@@ -28,7 +28,7 @@ def read_json(path: Path, default: Any = None) -> Any:
         return json.load(handle)
 
 
-def write_json_atomic(path: Path, value: Any) -> None:
+def write_json_atomic(path: Path, value: Any, *, indent: int = 1) -> None:
     """Write JSON so that readers never observe a partial file."""
 
     path = Path(path)
@@ -38,7 +38,7 @@ def write_json_atomic(path: Path, value: Any) -> None:
     )
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
-            json.dump(value, handle, ensure_ascii=False, indent=1)
+            json.dump(value, handle, ensure_ascii=False, indent=indent)
             handle.write("\n")
         os.replace(temporary, path)
     except Exception:
