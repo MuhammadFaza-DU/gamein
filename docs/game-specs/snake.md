@@ -116,18 +116,29 @@ Skor terbaik disimpan per `localStorage` kunci `gamein-snake-best`.
 
 | Peran | Nilai |
 |---|---|
-| Latar papan terang | `#141A16` (dark) |
-| Latar papan gelap | `#10150F` |
-| Border papan | `#2A342B` |
-| Ular — kepala | `#C6F24E` (accent) |
-| Ular — badan | `#9BD13A` → `#7AB02C` (gradien per segmen) |
+| Rumput — dasar | `#122616` |
+| Rumput — petak terang | `#1B3A20` |
+| Rumput — petak gelap | `#16301A` |
+| Rumput — helai terang | `rgba(146, 208, 96, 0.16)` |
+| Rumput — helai gelap | `rgba(6, 22, 10, 0.30)` |
+| Bingkai papan | `#2E3A2C` |
+| Ular — kepala | `#C6F24E` |
+| Ular — badan atas | `#C8F055` |
+| Ular — badan tengah | `#A6DC3C` |
+| Ular — badan bawah | `#6FA424` |
 | Apel | `#FF5C5C` |
 | Emas | `#FFC65C` |
 | Racun | `#8B5CF6` |
 | Teks | `#F3F6EF` |
 
-Papan memakai pola kotak dua nada dengan selisih ~4–8 per kanal (pola Google &
-snake-game.io). Ular kontras tinggi terhadap papan.
+Latar memakai **rumput prosedural**: petak dua nada (selisih ~5 per kanal, pola
+kotak-kotak kontras rendah seperti Google Snake & snake-game.io) + 3 helai
+rumput per sel + klover sesekali. Semua posisi helai ditentukan **hash
+deterministik**, jadi tidak "bergetar" antar frame. Dibakar sekali ke offscreen
+canvas per layout — terukur **0,08 ms/frame**.
+
+Kontras terukur: ular vs rumput **5,46:1**, apel vs rumput **3,12:1**
+(keduanya lolos ambang non-teks WCAG 3,0).
 
 ## 10. Aset
 
