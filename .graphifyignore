@@ -27,3 +27,6 @@ design.pen
 # Berisi bundel JS ter-minify pihak ketiga: bukan kode project, dan membuat
 # `astro check` memindai puluhan ribu baris yang tidak relevan.
 rea/
+
+# Workspace eksperimen game (juga di-exclude lewat .git/info/exclude).
+lab/

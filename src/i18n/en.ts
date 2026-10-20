@@ -4,6 +4,8 @@ export const en: Dict = {
   locale: 'en',
   skipToContent: 'Skip to content',
   nav: {
+    labelDashboard: 'DASHBOARD',
+    dashboard: 'Dashboard',
     labelBrowse: 'BROWSE',
     labelPillars: 'PILLARS',
     allGames: 'All games',

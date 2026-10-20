@@ -2,6 +2,8 @@ export const id = {
   locale: 'id',
   skipToContent: 'Lewati ke konten',
   nav: {
+    labelDashboard: 'DASBOR',
+    dashboard: 'Dashboard',
     labelBrowse: 'JELAJAH',
     labelPillars: 'PILAR',
     allGames: 'Semua game',

@@ -159,13 +159,17 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
         ))
       }    </div>
 
-    <div data-spy="decades">
+    {/* Semua section beranda bertanda `data-spy="home"` supaya penanda sidebar
+        tetap di Dashboard selama menggulir. Sebelumnya dua section bertanda
+        "allGames", sehingga menggulir beranda membuat sidebar menandai halaman
+        katalog padahal pengguna masih di beranda. */}
+    <div data-spy="home">
       <DecadeRail lang={lang} />
     </div>
 
     <div class="border-t border-border"></div>
 
-    <section class="flex flex-col gap-4" data-spy="allGames">
+    <section class="flex flex-col gap-4" data-spy="home">
       <SectionHeader
         eyebrow={t(lang, 'home.featuredEyebrow')}
         title={t(lang, 'home.featuredTitle')}
@@ -188,7 +192,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
       />
     </section>
 
-    <section class="flex flex-col gap-4" data-spy="allGames">
+    <section class="flex flex-col gap-4" data-spy="home">
       <SectionHeader
         eyebrow={t(lang, 'home.picksEyebrow')}
         title={t(lang, 'home.picksTitle')}
@@ -200,7 +204,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
       </div>
     </section>
 
-    <section class="flex flex-col gap-4" data-spy="read">
+    <section class="flex flex-col gap-4" data-spy="home">
       <div class="flex items-center justify-between gap-3">
         <p class="t-eyebrow text-accent-strong">{t(lang, 'home.bacaKicker')}</p>
         <a

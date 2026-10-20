@@ -13,6 +13,21 @@ const { lang, active } = Astro.props;
 
 const facets = computeFacets(getGames());
 
+/**
+ * Dashboard adalah beranda `/id/` itu sendiri, bukan route terpisah.
+ *
+ * Sebelumnya beranda tidak punya item nav sendiri, sehingga `active === 'home'`
+ * dipetakan ke "Semua game" dan sidebar menandai halaman katalog padahal
+ * pengguna sedang di beranda. Sekarang beranda punya itemnya sendiri di grup
+ * paling atas, dan "Semua game" hanya aktif di halaman katalog.
+ */
+const dashboardItem = {
+  key: 'home',
+  icon: 'layout-dashboard',
+  label: t(lang, 'nav.dashboard'),
+  href: navHref(lang, 'home'),
+};
+
 const browseItems = [
   {
     key: 'allGames',
@@ -32,14 +47,24 @@ const pillarItems = [
   { key: 'about', icon: 'info', label: t(lang, 'nav.about'), href: navHref(lang, 'about') },
 ];
 
-const isActive = (key: string): boolean =>
-  active === key || (key === 'allGames' && active === 'home');
+/** Aktif hanya bila cocok persis. Beranda punya item sendiri (Dashboard). */
+const isActive = (key: string): boolean => active === key;
 
-/** Kunci awal untuk scrollspy: halaman Home memulai dari "Semua game". */
-const defaultActive = active === 'home' ? 'allGames' : (active ?? '');
+/** Kunci awal untuk scrollspy: halaman Home memulai dari Dashboard. */
+const defaultActive = active ?? '';
 ---
 
 <nav class="flex h-full w-[248px] flex-col gap-0.5 px-4 pb-8 pt-6" data-default-active={defaultActive}>
+  <p class="t-eyebrow text-muted">
+    <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelDashboard')}</span>
+  </p>
+  <SidebarItem
+    icon={dashboardItem.icon}
+    label={dashboardItem.label}
+    href={dashboardItem.href}
+    active={isActive(dashboardItem.key)}
+    navKey={dashboardItem.key}
+  />
   <p class="t-eyebrow text-muted">
     <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelBrowse')}</span>
   </p>

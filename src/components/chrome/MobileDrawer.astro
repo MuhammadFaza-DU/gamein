@@ -21,6 +21,13 @@ const facets = computeFacets(getGames());
 const other = otherLang(lang);
 const otherHref = switchHref ?? switchLangPath(Astro.url.pathname, other);
 
+const dashboardItem = {
+  key: 'home',
+  icon: 'layout-dashboard',
+  label: t(lang, 'nav.dashboard'),
+  href: navHref(lang, 'home'),
+};
+
 const items = [
   { key: 'allGames', icon: 'layout-grid', label: t(lang, 'nav.allGames'), href: navHref(lang, 'allGames'), count: getGames().length },
   { key: 'decades', icon: 'clock', label: t(lang, 'nav.decades'), href: navHref(lang, 'decades'), count: facets.decades.length },
@@ -31,8 +38,8 @@ const items = [
   { key: 'about', icon: 'info', label: t(lang, 'nav.about'), href: navHref(lang, 'about') },
 ];
 
-const isActive = (key: string): boolean =>
-  active === key || (key === 'allGames' && active === 'home');
+/** Aktif hanya bila cocok persis. Beranda punya item sendiri (Dashboard). */
+const isActive = (key: string): boolean => active === key;
 ---
 
 <div class="fixed inset-0 z-50" data-drawer>
@@ -57,6 +64,16 @@ const isActive = (key: string): boolean =>
         <Icon name="close" size={16} class="text-text-secondary" />
       </button>
     </div>
+    <p class="t-eyebrow text-muted">
+      <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelDashboard')}</span>
+    </p>
+    <SidebarItem
+      icon={dashboardItem.icon}
+      label={dashboardItem.label}
+      href={dashboardItem.href}
+      active={isActive(dashboardItem.key)}
+      navKey={dashboardItem.key}
+    />
     <p class="t-eyebrow text-muted">
       <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelBrowse')}</span>
     </p>
