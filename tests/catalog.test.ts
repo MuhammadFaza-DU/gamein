@@ -7,14 +7,23 @@ import {
   eraTokenOf,
   explainNoResults,
   filterGames,
-  getGames,
   searchGames,
   sortGames,
   visibleDetailFields,
   type Game,
 } from '../src/lib/catalog';
+import fixture from '../data/fixtures/catalog-21.json';
 
-const games = getGames();
+/**
+ * Unit test di berkas ini memakai fixture 21 record, bukan `getGames()`.
+ *
+ * Angka yang diperiksa (genre, platform, dekade) adalah angka terverifikasi untuk
+ * fixture tersebut. Situs sendiri memakai dataset penuh 1.496 record, jadi
+ * memakai `getGames()` di sini akan mengikat test ke ukuran dataset dan membuat
+ * setiap penambahan data memecahkan test yang tidak ada hubungannya.
+ * Kecocokan `getGames()` dengan dataset diuji di `dataset-shape.test.ts`.
+ */
+const games = fixture as unknown as Game[];
 
 describe('normalizeText & searchGames', () => {
   it('case-insensitive dan diakritik pada data sintetis', () => {

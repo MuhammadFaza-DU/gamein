@@ -16,10 +16,19 @@ export interface Props {
 const { lang, title, description, noAlternates = false, noindex = false } = Astro.props;
 
 const path = Astro.url.pathname;
-const site = Astro.site ?? new URL('http://localhost:4321');
-const canonical = new URL(path, site).href;
-const alternateId = new URL(switchLangPath(path, 'id'), site).href;
-const alternateEn = new URL(switchLangPath(path, 'en'), site).href;
+
+/**
+ * Canonical dan hreflang hanya ditulis bila `site` terdefinisi.
+ *
+ * Sebelumnya kode ini memakai `http://localhost:4321` sebagai cadangan diam-diam,
+ * sehingga build tanpa SITE_URL menghasilkan ribuan canonical yang menunjuk ke
+ * localhost. Lebih baik tautannya tidak ada daripada salah.
+ */
+const site = Astro.site;
+const absolute = (target: string) => (site ? new URL(target, site).href : undefined);
+const canonical = absolute(path);
+const alternateId = absolute(switchLangPath(path, 'id'));
+const alternateEn = absolute(switchLangPath(path, 'en'));
 ---
 
 <!doctype html>
@@ -29,11 +38,11 @@ const alternateEn = new URL(switchLangPath(path, 'en'), site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
-    {!noAlternates && <link rel="alternate" hreflang="id" href={alternateId} />}
-    {!noAlternates && <link rel="alternate" hreflang="en" href={alternateEn} />}
-    {!noAlternates && <link rel="alternate" hreflang="x-default" href={alternateId} />}
+    {!noAlternates && alternateId && <link rel="alternate" hreflang="id" href={alternateId} />}
+    {!noAlternates && alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}
+    {!noAlternates && alternateId && <link rel="alternate" hreflang="x-default" href={alternateId} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <script is:inline>

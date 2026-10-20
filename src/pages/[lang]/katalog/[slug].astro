@@ -8,7 +8,7 @@ import SectionHeader from '../../../components/eve/SectionHeader.astro';
 import GameCard from '../../../components/cards/GameCard.astro';
 import EditorialCard from '../../../components/cards/EditorialCard.astro';
 import ProceduralCover from '../../../components/cards/ProceduralCover.astro';
-import { decadeOf, eraTokenOf, getGameBySlug, getGames, type SourceRef } from '../../../lib/catalog';
+import { decadeOf, eraTokenOf, getGameBySlug, getGames, type Game, type SourceRef } from '../../../lib/catalog';
 import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
 import { formatDate } from '../../../lib/format';
 import { t, type Lang } from '../../../i18n';
@@ -38,12 +38,30 @@ const primaryPost = posts[0] ?? null;
 const arcadeSlugs = ['snake', 'breakout', 'memory-match'];
 const arcadeHref = arcadeSlugs.includes(game.slug) ? `/${lang}/arcade/${game.slug}` : null;
 
-const nearGames = getGames()
-  .filter((item) => item.slug !== game.slug)
-  .sort(
-    (a, b) =>
-      Math.abs(a.year - game.year) - Math.abs(b.year - game.year) || a.name.localeCompare(b.name),
-  )
+/**
+ * Empat game tetangga untuk panel "Lintas dekade": satu wakil per dekade lain.
+ *
+ * Versi sebelumnya mengambil empat game dengan tahun terdekat. Dengan fixture 21
+ * record itu kebetulan menghasilkan dekade berbeda, tetapi di dataset penuh
+ * hasilnya empat game dari satu dekade yang sama (misalnya 2019 semua untuk game
+ * 2026), sehingga judul panelnya tidak lagi sesuai isi. Sekarang setiap dekade
+ * lain diwakili satu game terdekat secara tahun.
+ */
+const decadeOfYear = (year: number) => Math.floor(year / 10) * 10;
+const byDistance = (a: Game, b: Game) =>
+  Math.abs(a.year - game.year) - Math.abs(b.year - game.year) || a.name.localeCompare(b.name);
+
+const nearestPerDecade = new Map<number, Game>();
+for (const item of getGames()
+  .filter((entry) => entry.slug !== game.slug)
+  .sort(byDistance)) {
+  const bucket = decadeOfYear(item.year);
+  if (bucket === decadeOfYear(game.year) || nearestPerDecade.has(bucket)) continue;
+  nearestPerDecade.set(bucket, item);
+}
+
+const nearGames = [...nearestPerDecade.values()]
+  .sort((a, b) => Math.abs(a.year - game.year) - Math.abs(b.year - game.year))
   .slice(0, 4);
 
 const summary = resolveSummary(game.summaries, lang);

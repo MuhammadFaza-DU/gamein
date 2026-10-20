@@ -17,7 +17,20 @@ const active = facets.decades[facets.decades.length - 1];
 const activeGames = games.filter((game) => decadeOf(game.year) === active.decade).slice(0, 3);
 
 const stopHref = (decade: number) => `/${lang}/koleksi/dekade/${decade}`;
-const barHeight = (count: number) => 8 + count * 8;
+
+/**
+ * Tinggi bar diskalakan ke rentang tetap.
+ *
+ * Rumus lama `8 + count * 8` tidak dibatasi: dengan dataset penuh (541 game di
+ * dekade 2000-an) bar menjadi 4.336 px dan rail setinggi 4.386 px, sehingga
+ * halaman beranda hancur. Sekarang bar tertinggi selalu 96 px, dan rasio antar
+ * dekade tetap proporsional terhadap dekade terbesar.
+ */
+const BAR_MIN = 6;
+const BAR_MAX = 96;
+const peakCount = Math.max(...facets.decades.map((facet) => facet.count), 1);
+const barHeight = (count: number) =>
+  Math.max(BAR_MIN, Math.round((count / peakCount) * BAR_MAX));
 ---
 
 <div class="flex flex-col gap-3">

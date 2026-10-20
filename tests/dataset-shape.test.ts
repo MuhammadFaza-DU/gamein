@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeFacets, getGames, visibleDetailFields } from '../src/lib/catalog';
-import raw from '../data/fixtures/catalog-21.json';
+import raw from '../data/enriched/games.json';
 
 describe('normalisasi record', () => {
   it('setiap field daftar selalu berupa array', () => {
@@ -18,7 +18,7 @@ describe('normalisasi record', () => {
     }
   });
 
-  it('fixture tidak kehilangan record', () => {
+  it('dataset tidak kehilangan record', () => {
     expect(getGames()).toHaveLength(raw.length);
   });
 

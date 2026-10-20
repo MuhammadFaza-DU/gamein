@@ -1,4 +1,7 @@
-import raw from '../../data/fixtures/catalog-21.json';
+// Katalog memakai dataset penuh (1.496 record). Fixture 21 record tetap ada di
+// `data/fixtures/catalog-21.json` untuk unit test dan laporan fase 0, tetapi
+// bukan lagi sumber yang dipakai situs.
+import raw from '../../data/enriched/games.json';
 import { decadeOf } from './era';
 import {
   THEME_UNRECORDED,
