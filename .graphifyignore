@@ -1,0 +1,24 @@
+# Berkas yang tidak boleh masuk knowledge graph.
+#
+# Graph dipakai sebagai "project memory" untuk sesi berikutnya: arsitektur, alur
+# data, keputusan. Isi berikut bukan itu, dan kalau ikut diekstrak akan
+# mendominasi graph sekaligus membakar token LLM.
+
+# 1.495 thumbnail game. Pada percobaan pertama ini menyumbang 1.505 dari 2.601
+# node (58%) hanya dari nama berkas gambar.
+src/assets/thumbs/
+
+# Dataset besar: 4,5 MB berisi 1.496 record. Strukturnya sudah dijelaskan oleh
+# src/lib/catalog.ts dan data_contract.py, jadi tidak perlu per record.
+data/enriched/
+data/corrected/
+data/games.json
+
+# Keluaran build dan cache: bisa dibuat ulang, tidak punya nilai arsitektural.
+dist/
+.cache/
+graphify-out/
+node_modules/
+
+# Berkas .pen terenkripsi; hanya boleh diakses lewat MCP Pen.
+design.pen
