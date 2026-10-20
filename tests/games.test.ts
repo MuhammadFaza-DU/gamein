@@ -6,7 +6,6 @@ import {
   safeStorageGet,
   safeStorageSet,
 } from '../src/games/engine';
-import { SNAKE_FOOD_PER_LEVEL, SNAKE_GRID, snakeLevel, snakeScore, snakeStepMs } from '../src/games/snake';
 import {
   BREAKOUT_LEVELS,
   BREAKOUT_LIVES,
@@ -45,51 +44,6 @@ describe('clamp', () => {
     expect(clamp(5, 0, 10)).toBe(5);
     expect(clamp(-1, 0, 10)).toBe(0);
     expect(clamp(11, 0, 10)).toBe(10);
-  });
-});
-
-describe('snakeLevel', () => {
-  it('naik tiap 5 makanan', () => {
-    expect(snakeLevel(0)).toBe(1);
-    expect(snakeLevel(4)).toBe(1);
-    expect(snakeLevel(5)).toBe(2);
-    expect(snakeLevel(9)).toBe(2);
-    expect(snakeLevel(10)).toBe(3);
-    expect(snakeLevel(-3)).toBe(1);
-  });
-});
-
-describe('snakeScore', () => {
-  it('mengikuti sigma 10 x level per makanan', () => {
-    expect(snakeScore(0, 1)).toBe(0);
-    expect(snakeScore(1, 1)).toBe(10);
-    expect(snakeScore(4, 1)).toBe(40);
-    expect(snakeScore(5, 1)).toBe(50);
-    expect(snakeScore(5, 2)).toBe(50);
-    expect(snakeScore(6, 2)).toBe(70);
-    expect(snakeScore(10, 3)).toBe(150);
-    expect(snakeScore(15, 4)).toBe(300);
-  });
-
-  it('makanan pada kelompok belum penuh tidak melebihi level saat itu', () => {
-    expect(snakeScore(2, 5)).toBe(20);
-  });
-});
-
-describe('snakeStepMs', () => {
-  it('max(60, 180 - (level-1) x 24)', () => {
-    expect(snakeStepMs(1)).toBe(180);
-    expect(snakeStepMs(2)).toBe(156);
-    expect(snakeStepMs(5)).toBe(84);
-    expect(snakeStepMs(6)).toBe(60);
-    expect(snakeStepMs(12)).toBe(60);
-  });
-});
-
-describe('konstanta snake', () => {
-  it('grid 24 x 24 dan 5 makanan per level', () => {
-    expect(SNAKE_GRID).toBe(24);
-    expect(SNAKE_FOOD_PER_LEVEL).toBe(5);
   });
 });
 

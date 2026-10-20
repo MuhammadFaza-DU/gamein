@@ -16,6 +16,9 @@ export interface Props {
   exitHref: string;
   fullscreenLabel: string;
   exitFullscreenLabel: string;
+  /** Diisi hanya oleh game yang punya audio; tombol mute disembunyikan bila kosong. */
+  muteLabel?: string;
+  unmuteLabel?: string;
   class?: string;
 }
 
@@ -33,6 +36,8 @@ const {
   exitHref,
   fullscreenLabel,
   exitFullscreenLabel,
+  muteLabel,
+  unmuteLabel,
   class: className,
 } = Astro.props;
 
@@ -41,6 +46,7 @@ const controlClass =
 ---
 
 <div
+  data-game-hud
   class:list={[
     'flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-m border border-border bg-surface px-[18px] py-2',
     className,
@@ -68,6 +74,26 @@ const controlClass =
     }
   </div>
   <div class="flex flex-wrap items-center gap-2">
+    {
+      muteLabel && unmuteLabel && (
+        <button
+          type="button"
+          data-game-mute
+          aria-pressed="false"
+          aria-label={unmuteLabel}
+          class={controlClass}
+        >
+          <span class="mute-sound inline-flex items-center gap-1.5">
+            <Icon name="volume-2" size={14} />
+            <span>{muteLabel}</span>
+          </span>
+          <span class="mute-muted items-center gap-1.5">
+            <Icon name="volume-x" size={14} />
+            <span>{unmuteLabel}</span>
+          </span>
+        </button>
+      )
+    }
     <button type="button" data-game-pause aria-pressed="false" class={controlClass}>
       <Icon name="pause" size={14} />
       <span>{pauseLabel}</span>

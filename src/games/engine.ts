@@ -218,3 +218,9 @@ export interface GameController {
   destroy(): void;
   status(): GameStatus;
 }
+
+/** Kontrol audio opsional untuk game yang punya suara. */
+export interface MuteControl {
+  setMuted(muted: boolean): void;
+  isMuted(): boolean;
+}

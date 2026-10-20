@@ -194,3 +194,43 @@
   font-weight: 700;
   opacity: 1;
 }
+
+/* ---------------------------------------------------------------------------
+   Papan game bernada gelap (Snake).
+
+   Papan Snake selalu memakai rumput gelap di kedua tema, jadi chrome yang
+   duduk DI ATAS papan (overlay mulai/jeda dan tombol arah) harus memakai nilai
+   token gelap juga. Tanpa ini, di tema terang judul overlay menjadi hampir
+   hitam di atas rumput gelap dan tidak terbaca.
+--------------------------------------------------------------------------- */
+
+[data-board-surface][data-board-tone='dark'] {
+  --text: #f3f6ef;
+  --text-secondary: #c9d2c6;
+  --border: #243028;
+  --raised: #18211b;
+  --surface: #111713;
+  --overlay: #0b100dcc;
+  --accent-ink: #0b100d;
+}
+
+/* ---------------------------------------------------------------------------
+   Tombol mute game (Snake).
+
+   Satu tombol, dua label: "Bisukan" saat suara hidup, "Nyalakan suara" saat
+   mati. Yang berganti hanya atribut aria-pressed, jadi tampilannya tidak
+   bergantung pada kelas utilitas yang ditukar dari JS.
+--------------------------------------------------------------------------- */
+
+[data-game-mute] .mute-muted {
+  display: none;
+}
+
+[data-game-mute][aria-pressed='true'] .mute-sound {
+  display: none;
+}
+
+[data-game-mute][aria-pressed='true'] .mute-muted {
+  display: inline-flex;
+}
+

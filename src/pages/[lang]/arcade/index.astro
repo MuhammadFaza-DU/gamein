@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import PublicLayout from '../../../layouts/PublicLayout.astro';
 import Button from '../../../components/ui/Button.astro';
+import snakePreview from '../../../assets/arcade/snake.webp';
 import { t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -17,6 +19,7 @@ const games = [
     desc: t(lang, 'arcade.game1Desc'),
     board: t(lang, 'arcade.game1Board'),
     controls: t(lang, 'arcade.game1Controls'),
+    preview: snakePreview,
   },
   {
     index: '02',
@@ -55,59 +58,74 @@ const pageTitle = `${t(lang, 'nav.play')} · GameIn`;
               class="relative h-[160px] w-full shrink-0 overflow-hidden bg-raised sm:h-[240px] sm:w-[360px]"
               aria-hidden="true"
             >
-              <span
-                class:list={[
-                  'absolute inset-0',
-                  game.slug === 'snake'
-                    ? 'opacity-[0.16] bg-era-1970'
-                    : game.slug === 'breakout'
-                      ? 'opacity-[0.14] bg-era-1980'
-                      : 'opacity-[0.14] bg-era-1990',
-                ]}
-              />
-
-              {game.slug === 'snake' && (
-                <div class="absolute inset-0">
-                  {[48, 102, 156, 210, 264].map((x) => (
-                    <span class="absolute top-0 h-full w-px bg-era-1970 opacity-25" style={`left:${x}px`} />
-                  ))}
-                  {[60, 120, 180].map((y) => (
-                    <span class="absolute left-0 h-px w-full bg-era-1970 opacity-25" style={`top:${y}px`} />
-                  ))}
-                  <span class="absolute left-[96px] top-[120px] h-[54px] w-[54px] bg-era-1970" />
-                  <span class="absolute left-[150px] top-[120px] h-[54px] w-[54px] bg-era-1970 opacity-70" />
-                  <span class="absolute left-[258px] top-[60px] h-[18px] w-[18px] rounded-pill bg-accent" />
-                </div>
-              )}
-
-              {game.slug === 'breakout' && (
-                <div class="absolute inset-0">
-                  <div class="absolute inset-x-[36px] top-[44px] grid grid-cols-5 gap-2.5">
-                    {Array.from({ length: 15 }).map(() => (
-                      <span class="h-[20px] rounded-xs bg-era-1980 opacity-80" />
-                    ))}
-                  </div>
-                  <span class="absolute left-[190px] top-[150px] h-[18px] w-[18px] rounded-pill bg-accent" />
-                  <span class="absolute bottom-[30px] left-[130px] h-[12px] w-[100px] rounded-pill bg-text" />
-                </div>
-              )}
-
-              {game.slug === 'memory-match' && (
-                <div class="absolute inset-x-[36px] top-[60px] grid grid-cols-4 gap-3">
-                  {Array.from({ length: 8 }).map((_, cell) => (
+              {
+                game.preview ? (
+                  <Image
+                    src={game.preview}
+                    alt=""
+                    widths={[390, 720]}
+                    sizes="(max-width: 640px) 100vw, 360px"
+                    loading="lazy"
+                    class="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <>
                     <span
                       class:list={[
-                        'h-[52px] rounded-chip border',
-                        cell === 0 || cell === 5
-                          ? 'border-accent bg-accent-soft'
-                          : 'border-border bg-raised',
+                        'absolute inset-0',
+                        game.slug === 'breakout'
+                          ? 'opacity-[0.14] bg-era-1980'
+                          : 'opacity-[0.14] bg-era-1990',
                       ]}
                     />
-                  ))}
-                </div>
-              )}
 
-              <span class="t-display-l absolute left-5 top-4 text-text opacity-90">{game.index}</span>
+                    {game.slug === 'breakout' && (
+                      <div class="absolute inset-0">
+                        <div class="absolute inset-x-[36px] top-[44px] grid grid-cols-5 gap-2.5">
+                          {Array.from({ length: 15 }).map(() => (
+                            <span class="h-[20px] rounded-xs bg-era-1980 opacity-80" />
+                          ))}
+                        </div>
+                        <span class="absolute left-[190px] top-[150px] h-[18px] w-[18px] rounded-pill bg-accent" />
+                        <span class="absolute bottom-[30px] left-[130px] h-[12px] w-[100px] rounded-pill bg-text" />
+                      </div>
+                    )}
+
+                    {game.slug === 'memory-match' && (
+                      <div class="absolute inset-x-[36px] top-[60px] grid grid-cols-4 gap-3">
+                        {Array.from({ length: 8 }).map((_, cell) => (
+                          <span
+                            class:list={[
+                              'h-[52px] rounded-chip border',
+                              cell === 0 || cell === 5
+                                ? 'border-accent bg-accent-soft'
+                                : 'border-border bg-raised',
+                            ]}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )
+              }
+
+              {
+                game.preview && (
+                  <span
+                    class="absolute inset-x-0 top-0 h-[72px]"
+                    style="background: linear-gradient(to bottom, rgba(11,16,13,0.62) 0%, rgba(11,16,13,0) 100%)"
+                  />
+                )
+              }
+
+              <span
+                class:list={[
+                  't-display-l absolute left-5 top-4',
+                  game.preview ? 'text-[#F3F6EF]' : 'text-text opacity-90',
+                ]}
+              >
+                {game.index}
+              </span>
             </div>
 
             <div class="flex min-h-[236px] flex-1 flex-col justify-center gap-2.5 p-7">

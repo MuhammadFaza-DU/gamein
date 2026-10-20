@@ -88,6 +88,8 @@ const levelValue = isMemory ? '0 / 8' : '1';
     data-new-best={t(lang, 'game.newBest')}
     data-title={name}
     data-over-title={t(lang, 'game.gameOverTitle')}
+    data-mute-label={t(lang, 'game.mute')}
+    data-unmute-label={t(lang, 'game.unmute')}
     style={`--board-ar:${slug === 'breakout' ? '1.3333' : '2'}`}
     class="mx-auto flex w-full max-w-[960px] flex-col gap-5"
   >
@@ -126,6 +128,8 @@ const levelValue = isMemory ? '0 / 8' : '1';
       exitHref={`/${lang}/arcade`}
       fullscreenLabel={t(lang, 'game.fullscreen')}
       exitFullscreenLabel={t(lang, 'game.exitFullscreen')}
+      muteLabel={slug === 'snake' ? t(lang, 'game.mute') : undefined}
+      unmuteLabel={slug === 'snake' ? t(lang, 'game.unmute') : undefined}
     />
 
     <BoardFrame
@@ -134,15 +138,18 @@ const levelValue = isMemory ? '0 / 8' : '1';
       hint={t(lang, def.hint)}
       status={t(lang, 'game.statusReady')}
       note={t(lang, 'game.fullscreenNote')}
+      hug={slug === 'snake'}
+      tone={slug === 'snake' ? 'dark' : 'theme'}
     >
       {
         !isMemory && (
           <canvas
             data-board-canvas
+            data-snake-canvas={slug === 'snake' ? '' : undefined}
             width={slug === 'breakout' ? 800 : 960}
             height={slug === 'breakout' ? 600 : 480}
             aria-hidden="true"
-            class="block h-auto w-full touch-none"
+            class:list={['block touch-none', slug !== 'snake' && 'h-auto w-full']}
           />
         )
       }
@@ -278,8 +285,9 @@ const levelValue = isMemory ? '0 / 8' : '1';
     justify-content: center;
   }
 
-  /* Kanvas membesar: dibatasi lebar layar DAN tinggi tersisa (rasio via --board-ar). */
-  [data-game-root]:fullscreen [data-board-surface] canvas {
+  /* Kanvas membesar: dibatasi lebar layar DAN tinggi tersisa (rasio via --board-ar).
+     Snake dikecualikan: ukurannya dihitung renderer dari ruang nyata, bukan dari rasio tetap. */
+  [data-game-root]:fullscreen [data-board-surface] canvas:not([data-snake-canvas]) {
     width: min(100%, calc((100dvh - 190px) * var(--board-ar, 2)));
     height: auto;
     max-width: 100%;
@@ -307,10 +315,15 @@ const levelValue = isMemory ? '0 / 8' : '1';
     readStoredBest,
     saveBest,
   } from '../../../games/engine';
-  import type { GameController, GameStatus } from '../../../games/engine';
+  import type { GameController, GameStatus, MuteControl } from '../../../games/engine';
   import { createSnake } from '../../../games/snake';
   import { createBreakout } from '../../../games/breakout';
   import { createMemory } from '../../../games/memory';
+
+  function isMuteControl(value: unknown): value is MuteControl {
+    const candidate = value as Partial<MuteControl> | null;
+    return typeof candidate?.setMuted === 'function' && typeof candidate?.isMuted === 'function';
+  }
 
   const root = document.querySelector<HTMLElement>('[data-game-root]');
 
@@ -327,6 +340,8 @@ const levelValue = isMemory ? '0 / 8' : '1';
     const newBestLabel = root.dataset.newBest ?? '';
     const gameTitle = root.dataset.title ?? '';
     const overTitle = root.dataset.overTitle ?? '';
+    const muteLabel = root.dataset.muteLabel ?? '';
+    const unmuteLabel = root.dataset.unmuteLabel ?? '';
 
     const scoreEl = root.querySelector<HTMLElement>('[data-hud-score]');
     const levelEl = root.querySelector<HTMLElement>('[data-hud-level]');
@@ -342,6 +357,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
     const startButton = root.querySelector<HTMLButtonElement>('[data-game-start]');
     const resumeButton = root.querySelector<HTMLButtonElement>('[data-game-resume]');
     const pauseButton = root.querySelector<HTMLButtonElement>('[data-game-pause]');
+    const muteButton = root.querySelector<HTMLButtonElement>('[data-game-mute]');
     const restartButton = root.querySelector<HTMLButtonElement>('[data-game-restart]');
     const fullscreenButton = root.querySelector<HTMLButtonElement>('[data-game-fullscreen]');
     const surface = root.querySelector<HTMLElement>('[data-board-surface]');
@@ -376,12 +392,15 @@ const levelValue = isMemory ? '0 / 8' : '1';
         if (slug === 'memory-match') {
           grid?.querySelector<HTMLButtonElement>('[data-memory-card]:not([disabled])')?.focus();
         } else {
-          surface?.focus();
+          // `preventScroll` supaya memfokuskan papan tidak menggulir halaman.
+          // Tanpa ini, papan yang lebih tinggi dari layar membuat halaman
+          // melompat sendiri tepat saat ronde dimulai.
+          surface?.focus({ preventScroll: true });
         }
         return;
       }
-      if (status === 'paused') resumeButton?.focus();
-      else startButton?.focus();
+      if (status === 'paused') resumeButton?.focus({ preventScroll: true });
+      else startButton?.focus({ preventScroll: true });
     }
 
     const hooks = {
@@ -414,6 +433,11 @@ const levelValue = isMemory ? '0 / 8' : '1';
         pauseButton?.setAttribute('aria-pressed', next === 'paused' ? 'true' : 'false');
         pinFocus();
       },
+      onMuted(next: boolean) {
+        if (!muteButton) return;
+        muteButton.setAttribute('aria-pressed', next ? 'true' : 'false');
+        muteButton.setAttribute('aria-label', next ? unmuteLabel : muteLabel);
+      },
     };
 
     let controller: GameController | null = null;
@@ -438,6 +462,12 @@ const levelValue = isMemory ? '0 / 8' : '1';
       showOverlay(startOverlay, true);
       showOverlay(pauseOverlay, false);
     }
+
+    const mute = controller && isMuteControl(controller) ? controller : null;
+    muteButton?.addEventListener('click', () => {
+      if (!mute) return;
+      mute.setMuted(!mute.isMuted());
+    });
 
     startButton?.addEventListener('click', () => {
       newRecord = false;
