@@ -8,7 +8,8 @@
     "build": "astro build && node scripts/make-sitemap.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=gamein --branch=master"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.0",

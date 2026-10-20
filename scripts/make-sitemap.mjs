@@ -1,20 +1,49 @@
 /**
  * Membuat `sitemap.xml` dan `robots.txt` dari hasil build.
  *
- * Sumber kebenaran `noindex` adalah HTML yang benar-benar dihasilkan, bukan
- * perhitungan ulang aturan bisnisnya di sini. Kalau suatu halaman ditandai
- * noindex di komponen, halaman itu otomatis tidak masuk sitemap tanpa perlu
- * menduplikasi kondisinya.
+ * Dua hal sengaja dibaca dari HTML yang benar-benar dihasilkan, bukan dihitung
+ * ulang di sini:
+ *
+ * 1. `noindex` — kalau suatu halaman ditandai noindex di komponen, halaman itu
+ *    otomatis tidak masuk sitemap.
+ * 2. Host situs — diambil dari `<link rel="canonical">`. Sebelumnya host punya
+ *    nilai bawaan sendiri di berkas ini, dan saat domain berubah nilai itu
+ *    tertinggal sehingga sitemap menunjuk host yang salah sementara canonical
+ *    di HTML sudah benar. Sekarang hanya ada satu sumber: `astro.config.mjs`.
  *
  * Dijalankan setelah `astro build` lewat `npm run build`.
  */
 
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const DIST = 'dist';
-const SITE = (process.env.SITE_URL ?? 'https://gamein.pages.dev').replace(/\/+$/, '');
 const NOINDEX = /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i;
+
+/**
+ * Host situs diambil dari canonical halaman yang pasti ada.
+ * Mengembalikan null kalau tidak ada canonical, supaya build gagal keras
+ * daripada menghasilkan sitemap yang menunjuk host salah.
+ */
+function detectSite() {
+  for (const candidate of ['id/index.html', 'index.html', 'en/index.html']) {
+    const file = join(DIST, candidate);
+    if (!existsSync(file)) continue;
+    const match = readFileSync(file, 'utf8').match(/<link rel="canonical" href="([^"]+)"/);
+    if (match) return new URL(match[1]).origin;
+  }
+  return null;
+}
+
+const SITE = detectSite();
+
+if (!SITE) {
+  console.error(
+    'sitemap: tidak menemukan <link rel="canonical"> di dist. Periksa SITE_URL dan BaseLayout.',
+  );
+  process.exit(1);
+}
+
 
 /** Semua berkas .html di dist, diurutkan agar hasilnya deterministik. */
 function htmlFiles(dir) {
@@ -70,7 +99,7 @@ if (urls.length === 0) {
   process.exit(1);
 }
 if (/localhost|127\.0\.0\.1|0\.0\.0\.0/.test(SITE)) {
-  console.error(`sitemap: SITE_URL tidak boleh menunjuk host lokal (${SITE})`);
+  console.error(`sitemap: canonical menunjuk host lokal (${SITE}); isi SITE_URL saat build`);
   process.exit(1);
 }
 const outside = urls.filter((url) => !url.startsWith(`${SITE}/`));
