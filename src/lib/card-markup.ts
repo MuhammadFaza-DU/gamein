@@ -105,7 +105,7 @@ export function gameCardMarkup({ game, lang, image, className }: GameCardInput):
     `<a href="${escapeHtml(href)}" class="${linkClass}">` +
     `<span class="relative block aspect-[232/150] overflow-hidden rounded-chip bg-raised">${art}</span>` +
     `<span class="flex flex-col gap-[3px]">` +
-    `<span class="t-body truncate font-semibold text-text">${escapeHtml(game.name)}</span>` +
+    `<span class="t-body line-clamp-2 font-semibold text-text">${escapeHtml(game.name)}</span>` +
     `<span class="flex items-center gap-1.5 t-caption text-muted">${meta}</span>` +
     `</span>` +
     `</a>`

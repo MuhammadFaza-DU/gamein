@@ -102,10 +102,17 @@ const pageDescription = game.description;
 
 <PublicLayout lang={lang} title={`${game.name} · GameIn`} description={pageDescription} active="allGames">
   <div class="flex flex-col gap-9">
-    <nav class="t-label text-muted" aria-label="Breadcrumb">
-      <a class="hover:text-text" href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a>
+    <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label="Breadcrumb">
+      <a
+        class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
+        href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a
+      >
       <span aria-hidden="true"> / </span>
-      <a class="hover:text-text" href={navHref(lang, 'allGames')} data-catalog-back>{t(lang, 'catalog.title')}</a>
+      <a
+        class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
+        href={navHref(lang, 'allGames')}
+        data-catalog-back>{t(lang, 'catalog.title')}</a
+      >
       <span aria-hidden="true"> / </span>
       <span aria-current="page" class="text-text-secondary">{game.name}</span>
     </nav>
@@ -242,7 +249,7 @@ const pageDescription = game.description;
               </p>
               <a
                 href={`/${lang}/baca/${primaryPost.id}`}
-                class="t-label flex items-center gap-1.5 text-accent-strong hover:underline"
+                class="t-label flex min-h-[44px] items-center gap-1.5 text-accent-strong hover:underline"
               >
                 {t(lang, 'detail.readFullContext')}
                 <Icon name="arrow-right" size={15} />
@@ -266,7 +273,7 @@ const pageDescription = game.description;
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="t-body-sm flex items-center gap-1.5 text-text hover:text-accent-strong"
+                class="t-body-sm flex min-h-[44px] items-center gap-1.5 text-text hover:text-accent-strong"
               >
                 <Icon name="external-link" size={14} class="text-muted" />
                 {source.kind === 'wikidata'
@@ -284,7 +291,7 @@ const pageDescription = game.description;
                 href={`https://store.steampowered.com/app/${game.steamAppId}/`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="t-body-sm flex items-center gap-1.5 text-text hover:text-accent-strong"
+                class="t-body-sm flex min-h-[44px] items-center gap-1.5 text-text hover:text-accent-strong"
               >
                 <Icon name="external-link" size={14} class="text-muted" />
                 Steam App ID {game.steamAppId}

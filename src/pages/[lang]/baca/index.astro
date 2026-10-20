@@ -37,7 +37,7 @@ const counts = {
 };
 
 const chipBase =
-  'inline-flex items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
+  'inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
 const chipActive = 'border-transparent bg-accent font-semibold text-accent-ink';
 const chipIdle = 'border-border bg-raised font-medium text-text-secondary hover:text-text';
 
@@ -192,7 +192,7 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
       <p class="t-body-sm max-w-[640px] text-muted">{t(lang, 'baca.howBody')}</p>
       <a
         href={`${navHref(lang, 'about')}#metodologi`}
-        class="t-label mt-1 flex w-fit items-center gap-1.5 text-accent-strong hover:underline"
+        class="t-label mt-1 flex min-h-[44px] w-fit items-center gap-1.5 text-accent-strong hover:underline"
       >
         {t(lang, 'baca.howLink')}
         <Icon name="arrow-right" size={15} />

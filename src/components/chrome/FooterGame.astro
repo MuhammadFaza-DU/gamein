@@ -17,7 +17,7 @@ const { lang } = Astro.props;
     <p class="t-caption text-muted">{t(lang, 'footer.copyright')}</p>
     <a
       href={navHref(lang, 'play')}
-      class="t-label flex items-center gap-1.5 text-text-secondary hover:text-text"
+      class="t-label flex min-h-[44px] items-center gap-1.5 text-text-secondary hover:text-text"
     >
       <Icon name="arrow-left" size={13} />
       {t(lang, 'footerGame.backToArcade')}

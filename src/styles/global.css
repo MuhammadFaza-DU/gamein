@@ -72,6 +72,9 @@
     left: 16px;
     top: -120px;
     z-index: 100;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
     padding: 10px 16px;
     border-radius: var(--radius-s);
     background: var(--accent);
@@ -126,4 +129,32 @@
       transform: translateY(0);
     }
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Status aktif tombol Filter dan chip grup di katalog.
+
+   `aria-expanded` di-set oleh CatalogView saat panel dibuka/ditutup. Sebelum
+   aturan ini ada, panel terbuka tetapi tombolnya tidak berubah sama sekali,
+   sehingga terasa seperti tombol yang tidak berfungsi. Atribut aksesibilitas
+   dipakai sebagai satu-satunya sumber status visual supaya keduanya tidak bisa
+   berbeda.
+
+   Ditempatkan di CSS global, bukan <style> komponen: aturan ini perlu mengenai
+   tombol yang atributnya diubah oleh skrip di komponen lain.
+--------------------------------------------------------------------------- */
+[data-panel-toggle][aria-expanded='true'],
+[data-panel-group][aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+[data-panel-toggle][aria-expanded='true'] svg {
+  color: var(--accent-ink);
+}
+
+[data-panel-group][aria-expanded='true'] span {
+  color: var(--accent-ink);
+  opacity: 0.75;
 }

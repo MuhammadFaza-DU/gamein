@@ -1,0 +1,194 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+
+export interface Props {
+  lang: Lang;
+  /** `snake` butuh empat arah; `breakout` hanya kiri-kanan. */
+  kind: 'snake' | 'breakout';
+}
+
+const { lang, kind } = Astro.props;
+
+const arrows = [
+  { key: 'ArrowUp', area: 'up', icon: 'chevron-up', label: t(lang, 'game.controlUp') },
+  { key: 'ArrowLeft', area: 'left', icon: 'chevron-left', label: t(lang, 'game.controlLeft') },
+  { key: 'ArrowRight', area: 'right', icon: 'chevron-right', label: t(lang, 'game.controlRight') },
+  { key: 'ArrowDown', area: 'down', icon: 'chevron-down', label: t(lang, 'game.controlDown') },
+];
+---
+
+<div
+  class="touch-controls"
+  data-touch-controls={kind}
+  role="group"
+  aria-label={t(lang, 'game.touchControls')}
+>
+  {
+    kind === 'snake' ? (
+      <div class="dpad">
+        {arrows.map((arrow) => (
+          <button
+            type="button"
+            data-touch-key={arrow.key}
+            class={`touch-key dpad-key dpad-${arrow.area}`}
+            aria-label={arrow.label}
+          >
+            <Icon name={arrow.icon} size={24} />
+          </button>
+        ))}
+      </div>
+    ) : (
+      <div class="paddle-pad">
+        <button
+          type="button"
+          data-touch-key="ArrowLeft"
+          class="touch-key paddle-key"
+          aria-label={t(lang, 'game.controlLeft')}
+        >
+          <Icon name="chevron-left" size={28} />
+        </button>
+        <button
+          type="button"
+          data-touch-key="ArrowRight"
+          class="touch-key paddle-key"
+          aria-label={t(lang, 'game.controlRight')}
+        >
+          <Icon name="chevron-right" size={28} />
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  /*
+   * Kontrol sentuh hanya muncul pada perangkat sentuh.
+   *
+   * Sebelumnya game hanya menerima keyboard dan swipe/geser di kanvas, sehingga
+   * di Android terasa "tidak ada kontrol": tidak ada tombol apa pun, dan swipe
+   * mudah terbaca sebagai scroll halaman. Tombol ini menutup celah itu tanpa
+   * menghapus swipe/geser yang sudah ada.
+   *
+   * `max-width` dipakai sebagai cadangan karena sebagian peramban melaporkan
+   * pointer halus walau perangkatnya sentuh.
+   */
+  .touch-controls {
+    display: none;
+  }
+
+  @media (pointer: coarse), (max-width: 767px) {
+    .touch-controls {
+      display: block;
+    }
+  }
+
+  .touch-key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--raised);
+    color: var(--text);
+    /* Cegah gestur gulir/zoom mengambil alih saat tombol ditekan. */
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .touch-key[data-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    transform: scale(0.96);
+  }
+
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    grid-template-rows: repeat(3, 56px);
+    gap: 8px;
+    justify-content: center;
+    padding-block: 4px;
+  }
+
+  .dpad-key {
+    border-radius: 14px;
+    min-width: 64px;
+    min-height: 56px;
+  }
+
+  .dpad-up {
+    grid-area: 1 / 2;
+  }
+
+  .dpad-left {
+    grid-area: 2 / 1;
+  }
+
+  .dpad-right {
+    grid-area: 2 / 3;
+  }
+
+  .dpad-down {
+    grid-area: 3 / 2;
+  }
+
+  .paddle-pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-block: 4px;
+  }
+
+  .paddle-key {
+    border-radius: 16px;
+    min-height: 64px;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-touch-controls]');
+
+  if (root) {
+    // Breakout bergerak selama tombol ditahan, jadi butuh keydown + keyup.
+    // Snake hanya butuh satu keydown per tekanan.
+    const hold = root.dataset.touchControls === 'breakout';
+
+    const fire = (type: 'keydown' | 'keyup', key: string) => {
+      window.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true, cancelable: true }));
+    };
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-touch-key]')) {
+      const key = button.dataset.touchKey ?? '';
+      if (!key) continue;
+
+      const press = (event: PointerEvent) => {
+        event.preventDefault();
+        try {
+          button.setPointerCapture(event.pointerId);
+        } catch {
+          /* pointer sudah hilang: tidak masalah, tombol tetap bekerja */
+        }
+        button.dataset.pressed = 'true';
+        fire('keydown', key);
+      };
+
+      const release = () => {
+        if (button.dataset.pressed !== 'true') return;
+        delete button.dataset.pressed;
+        if (hold) fire('keyup', key);
+      };
+
+      button.addEventListener('pointerdown', press);
+      button.addEventListener('pointerup', release);
+      button.addEventListener('pointercancel', release);
+      button.addEventListener('pointerleave', release);
+      button.addEventListener('contextmenu', (event) => event.preventDefault());
+    }
+  }
+</script>

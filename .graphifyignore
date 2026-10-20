@@ -22,3 +22,8 @@ node_modules/
 
 # Berkas .pen terenkripsi; hanya boleh diakses lewat MCP Pen.
 design.pen
+
+# Hasil reverse engineering (di-exclude dari git lewat .git/info/exclude).
+# Berisi bundel JS ter-minify pihak ketiga: bukan kode project, dan membuat
+# `astro check` memindai puluhan ribu baris yang tidak relevan.
+rea/

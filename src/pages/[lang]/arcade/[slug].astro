@@ -4,6 +4,7 @@ import Button from '../../../components/ui/Button.astro';
 import Icon from '../../../components/ui/Icon.astro';
 import Hud from '../../../components/game/Hud.astro';
 import BoardFrame from '../../../components/game/BoardFrame.astro';
+import TouchControls from '../../../components/game/TouchControls.astro';
 import Overlay from '../../../components/game/Overlay.astro';
 import ErrorState from '../../../components/state/ErrorState.astro';
 import { t, type Lang } from '../../../i18n';
@@ -94,7 +95,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
       <div class="flex flex-col gap-1.5">
         <a
           href={`/${lang}/arcade`}
-          class="t-eyebrow text-accent-strong hover:underline"
+          class="t-eyebrow flex min-h-[44px] w-fit items-center text-accent-strong hover:underline"
         >
           {t(lang, 'arcade.crumb', { name })}
         </a>
@@ -195,6 +196,8 @@ const levelValue = isMemory ? '0 / 8' : '1';
         actionLabel={t(lang, 'game.resume')}
       />
     </BoardFrame>
+
+    {!isMemory && <TouchControls lang={lang} kind={slug === 'breakout' ? 'breakout' : 'snake'} />}
 
     <div data-game-error hidden>
       <ErrorState

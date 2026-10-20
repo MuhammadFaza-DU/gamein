@@ -81,8 +81,11 @@ const config = {
   <div class="flex flex-col gap-6">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="flex flex-col gap-3">
-        <nav class="t-caption text-muted" aria-label="Breadcrumb">
-          <a class="hover:text-text" href={navHref(lang, 'home')}>{crumbSection}</a>
+        <nav class="t-caption flex items-center gap-1 text-muted" aria-label="Breadcrumb">
+          <a
+            class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
+            href={navHref(lang, 'home')}>{crumbSection}</a
+          >
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{crumbCurrent}</span>
         </nav>
@@ -127,7 +130,7 @@ const config = {
         <span>{t(lang, 'catalog.sortLabel')}</span>
         <span class="relative flex items-center">
           <select
-            class="cursor-pointer appearance-none bg-transparent py-2 pr-5 t-body-sm font-medium text-text"
+            class="min-h-[44px] cursor-pointer appearance-none bg-transparent py-2 pr-5 t-body-sm font-medium text-text"
             data-sort
           >
             <option value="baru">{t(lang, 'catalog.sortNewest')}</option>
@@ -443,7 +446,7 @@ const config = {
         button.type = 'button';
         button.dataset.remove = entry.key;
         button.className =
-          'inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3 py-1.5 t-label text-text-secondary transition-colors duration-[120ms] hover:text-text';
+          'inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border border-border bg-raised px-3 py-1.5 t-label text-text-secondary transition-colors duration-[120ms] hover:text-text';
         button.textContent = entry.label;
         button.style.setProperty('cursor', 'pointer');
         activeChips.appendChild(button);
@@ -626,27 +629,43 @@ const config = {
         });
       });
     });
+    const panelGroups = document.querySelectorAll<HTMLElement>('[data-panel-group]');
+
+    /**
+     * Sinkronkan panel dengan atribut `aria-expanded`.
+     *
+     * Sebelumnya JS hanya mengubah `aria-expanded` tanpa ada CSS yang terikat
+     * padanya, sehingga panel terbuka tetapi tombol Filter dan chip grup tampak
+     * tidak bereaksi sama sekali. Sekarang atribut itu menjadi satu-satunya
+     * sumber status visual, jadi aksesibilitas dan tampilan tidak bisa berbeda.
+     */
+    function setPanelOpen(open: boolean, activeGroup?: string): void {
+      if (!panel) return;
+      panel.classList.toggle('hidden', !open);
+      panelToggle?.setAttribute('aria-expanded', String(open));
+      for (const chip of panelGroups) {
+        chip.setAttribute('aria-expanded', String(open && chip.dataset.panelGroup === activeGroup));
+      }
+    }
+
     document.querySelector('[data-catalog-apply]')?.addEventListener('click', () => {
-      panel?.classList.add('hidden');
-      panelToggle?.setAttribute('aria-expanded', 'false');
+      setPanelOpen(false);
     });
 
     panelToggle?.addEventListener('click', () => {
-      const open = panel?.classList.toggle('hidden') === false;
-      panelToggle.setAttribute('aria-expanded', String(open));
+      const open = panel?.classList.contains('hidden') ?? false;
+      setPanelOpen(open);
       if (open) panel?.scrollIntoView({ block: 'nearest' });
     });
     document.querySelector('[data-panel-close]')?.addEventListener('click', () => {
-      panel?.classList.add('hidden');
-      panelToggle?.setAttribute('aria-expanded', 'false');
+      setPanelOpen(false);
       panelToggle?.focus();
     });
 
-    document.querySelectorAll<HTMLElement>('[data-panel-group]').forEach((button) => {
+    panelGroups.forEach((button) => {
       button.addEventListener('click', () => {
         const group = button.dataset.panelGroup ?? '';
-        panel?.classList.remove('hidden');
-        panelToggle?.setAttribute('aria-expanded', 'true');
+        setPanelOpen(true, group);
         const body = document.querySelector<HTMLElement>(`[data-group-body="${group}"]`);
         body?.classList.remove('hidden');
         const header = document.querySelector<HTMLElement>(`[data-group-toggle="${group}"]`);

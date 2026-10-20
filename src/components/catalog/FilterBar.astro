@@ -16,7 +16,7 @@ const { lang, initialQuery } = Astro.props;
       action={Astro.url.pathname}
       method="get"
       role="search"
-      class="flex h-[52px] min-w-0 flex-1 items-center gap-2.5 rounded-m border border-border bg-surface px-4 focus-within:border-accent-strong lg:max-w-[360px]"
+      class="flex h-[52px] min-w-0 items-center gap-2.5 rounded-m border border-border bg-surface px-4 focus-within:border-accent-strong lg:flex-1 lg:max-w-[360px]"
     >
       <Icon name="search" size={18} class="text-muted" />
       <label class="sr-only" for={`catalog-search-${lang}`}>{t(lang, 'search.placeholder')}</label>
@@ -26,7 +26,7 @@ const { lang, initialQuery } = Astro.props;
         name="q"
         value={initialQuery}
         placeholder={t(lang, 'search.placeholder')}
-        class="t-body min-w-0 flex-1 bg-transparent text-text placeholder:text-muted"
+        class="t-body min-w-0 flex-1 self-stretch bg-transparent text-text placeholder:text-muted"
         data-catalog-search
       />
       <span
@@ -38,14 +38,14 @@ const { lang, initialQuery } = Astro.props;
     <div class="flex flex-wrap items-center gap-2">
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
         data-catalog-clear
       >
         {t(lang, 'catalog.chipAll')}
       </button>
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
         data-panel-group="genre"
       >
         {t(lang, 'catalog.chipGenre')}
@@ -53,7 +53,7 @@ const { lang, initialQuery } = Astro.props;
       </button>
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
         data-panel-group="platform"
       >
         {t(lang, 'catalog.chipPlatform')}
@@ -61,7 +61,7 @@ const { lang, initialQuery } = Astro.props;
       </button>
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
         data-panel-group="year"
       >
         {t(lang, 'catalog.chipYear')}

@@ -12,7 +12,7 @@ export interface Props {
 const { label, count, active = false, current = false, href, class: className } = Astro.props;
 
 const classes = [
-  'inline-flex items-center gap-1.5 rounded-pill border px-3.5 py-2 transition-colors duration-[120ms]',
+  'inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border px-3.5 py-2 transition-colors duration-[120ms]',
   active
     ? 'border-transparent bg-accent text-accent-ink'
     : 'border-border bg-raised text-text-secondary hover:text-text',

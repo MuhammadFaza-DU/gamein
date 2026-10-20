@@ -94,15 +94,15 @@ const mobileLinks = [...browseLinks, ...pillarLinks];
         <Wordmark size={20} tracking={-0.9} class="w-fit" />
         <p class="text-[11px] text-muted">{t(lang, 'footerMobile.tagline')}</p>
       </div>
-      <a class="text-[11px] text-muted" href={otherHref} aria-label={t(lang, 'topbar.switchLanguage')}
-        >{t(lang, 'topbar.localeBadge')} / {t(other, 'topbar.localeBadge')}</a
-      >
     </div>
     <div class="h-px w-full bg-border"></div>
-    <div class="flex flex-wrap gap-x-3 gap-y-1.5">
+    <div class="grid grid-cols-2 gap-x-3">
       {
         mobileLinks.map((link) => (
-          <a class="text-[11px] text-text-secondary hover:text-text" href={link.href}>
+          <a
+            class="flex min-h-[44px] items-center text-[13px] text-text-secondary hover:text-text"
+            href={link.href}
+          >
             {link.label}
           </a>
         ))

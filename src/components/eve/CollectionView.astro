@@ -66,7 +66,7 @@ const visibleValues = values.length > CHIP_LIMIT ? values.slice(0, 6) : values;
 const extraValues = values.length > CHIP_LIMIT ? values.slice(6) : [];
 
 const chipBaseClass =
-  'inline-flex items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
+  'inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
 const chipActiveClass = 'border-transparent bg-accent font-semibold text-accent-ink';
 const chipIdleClass = 'border-border bg-raised font-medium text-text-secondary hover:text-text';
 
@@ -94,12 +94,18 @@ const isDecadeNext = dimension === 'dekade';
 >
   <div class="flex flex-col gap-9">
     <div class="flex flex-col gap-6">
-      <nav class="t-label uppercase tracking-[1.1px] text-muted" aria-label="Breadcrumb">
-        <a class="hover:text-text" href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a>
+      <nav class="t-label flex flex-wrap items-center gap-1 uppercase tracking-[1.1px] text-muted" aria-label="Breadcrumb">
+        <a
+          class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
+          href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a
+        >
         <span aria-hidden="true"> / </span>
         {
           selected ? (
-            <a class="hover:text-text" href={`/${lang}/koleksi/${dimension}`}>{dimLabel}</a>
+            <a
+              class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
+              href={`/${lang}/koleksi/${dimension}`}>{dimLabel}</a
+            >
           ) : (
             <span aria-current="page">{dimLabel}</span>
           )
@@ -158,7 +164,7 @@ const isDecadeNext = dimension === 'dekade';
           extraValues.length > 0 && (
             <button
               type="button"
-              class="t-label text-accent-strong hover:underline"
+              class="t-label inline-flex min-h-[44px] items-center text-accent-strong hover:underline"
               data-collection-more
               data-label-more={t(lang, 'collection.chipMore')}
               data-label-less={t(lang, 'collection.chipLess')}
@@ -228,7 +234,7 @@ const isDecadeNext = dimension === 'dekade';
               </div>
               <a
                 href={`/${lang}/koleksi/${suggestion.dimension}/${nextEntry.id}`}
-                class="t-body-sm flex items-center gap-1.5 font-semibold text-text-secondary hover:text-text"
+                class="t-body-sm -mr-2 flex min-h-[44px] items-center gap-1.5 px-2 font-semibold text-text-secondary hover:text-text"
               >
                 {isDecadeNext
                   ? fill(t(lang, 'collection.nextDecadeLink'), { value: nextEntry.label })
@@ -248,7 +254,7 @@ const isDecadeNext = dimension === 'dekade';
               </div>
               <a
                 href={navHref(lang, 'allGames')}
-                class="t-body-sm flex items-center gap-1.5 font-semibold text-text-secondary hover:text-text"
+                class="t-body-sm -mr-2 flex min-h-[44px] items-center gap-1.5 px-2 font-semibold text-text-secondary hover:text-text"
               >
                 {t(lang, 'collection.nextCatalogLink')}
                 <Icon name="arrow-right" size={15} />

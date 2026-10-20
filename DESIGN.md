@@ -199,8 +199,9 @@ Dua belas peran di frontmatter adalah satu-satunya ukuran, berat, dan tracking y
 
 - Dua lebar kanonik: desktop 1440 dan mobile 390. Di antara keduanya layout harus reflow tanpa scroll horizontal.
 - Kolom konten maksimum 1112 di dalam shell 1440, dengan gutter 40 di desktop dan 16 di mobile.
-- Sidebar 248 di desktop. Saat lebar tidak lagi cukup untuk sidebar + kolom konten, sidebar menjadi drawer dan bottom nav muncul.
-- Top bar 72 di desktop dan 60 di mobile. Bottom nav 64 hanya di mobile.
+- Sidebar 248 di desktop. Saat lebar tidak lagi cukup untuk sidebar + kolom konten, sidebar menjadi drawer. **Tidak ada bottom nav**: navigasi mobile hanya lewat drawer, supaya footer tidak tertutup dan ruang vertikal tidak terpakai.
+- Top bar 72 di desktop dan 60 di mobile. Di mobile, top bar berisi logo, tombol cari, tombol tema, dan tombol menu (pembuka drawer).
+- Ganti bahasa di mobile ada di dalam drawer (baris tersendiri di bawah item nav), bukan di footer. Di desktop tetap di top bar dan footer.
 - Grid katalog: 5 kolom di desktop dengan gap 20 antar kartu dan 24 antar baris; 2 kolom di mobile dengan gap 12.
 - Jarak antar section di kolom utama 36.
 - Target sentuh minimum 44×44 untuk semua kontrol, termasuk tombol ikon dan item nav.

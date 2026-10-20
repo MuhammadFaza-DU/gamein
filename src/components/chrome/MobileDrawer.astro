@@ -4,17 +4,22 @@ import MascotMark from './MascotMark.astro';
 import Wordmark from './Wordmark.astro';
 import SidebarItem from './SidebarItem.astro';
 import { computeFacets, getGames } from '../../lib/catalog';
-import { t, type Lang } from '../../i18n';
-import { navHref, type NavKey } from '../../lib/paths';
+import { t, otherLang, type Lang } from '../../i18n';
+import { navHref, switchLangPath, type NavKey } from '../../lib/paths';
 
 export interface Props {
   lang: Lang;
   active?: NavKey | 'home';
+  /** Override tujuan ganti bahasa (untuk halaman yang tidak punya pasangan locale). */
+  switchHref?: string;
 }
 
-const { lang, active } = Astro.props;
+const { lang, active, switchHref } = Astro.props;
 
 const facets = computeFacets(getGames());
+
+const other = otherLang(lang);
+const otherHref = switchHref ?? switchLangPath(Astro.url.pathname, other);
 
 const items = [
   { key: 'allGames', icon: 'layout-grid', label: t(lang, 'nav.allGames'), href: navHref(lang, 'allGames'), count: getGames().length },
@@ -66,6 +71,20 @@ const isActive = (key: string): boolean =>
         />
       ))
     }
+
+    <div class="mt-4 h-px w-full bg-border"></div>
+    <a
+      href={otherHref}
+      class="mt-3 flex items-center gap-3 rounded-s px-4 py-3 text-text-secondary transition-colors duration-[120ms] hover:bg-raised hover:text-text"
+      aria-label={t(lang, 'topbar.switchLanguage')}
+      hreflang={other}
+    >
+      <Icon name="globe" size={18} class="shrink-0" />
+      <span class="t-body flex-1">{t(lang, 'topbar.switchLanguage')}</span>
+      <span class="t-label rounded-s border border-border px-2 py-0.5 text-text">
+        {t(other, 'topbar.localeBadge')}
+      </span>
+    </a>
   </aside>
 </div>
 
