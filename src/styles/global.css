@@ -45,7 +45,7 @@
   :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
   }
 
   ::selection {
@@ -157,4 +157,40 @@
 [data-panel-group][aria-expanded='true'] span {
   color: var(--accent-ink);
   opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------------------
+   State visual chip filter.
+
+   Semua state diatur dari atribut (aria-pressed / data-active), bukan dengan
+   menambah kelas utilitas di JS. Alasannya konkret: chip membawa `bg-raised`
+   dan `text-text-secondary`, dan JS dulu menambahkan `bg-accent` /
+   `text-accent-ink` di atasnya. Keduanya selector satu kelas, jadi yang menang
+   adalah yang muncul belakangan di CSS hasil build (bg-raised, text-text-secondary),
+   sehingga chip terpilih tidak berubah warna sama sekali.
+
+   Selector atribut di bawah bernilai 0,2,0 sehingga selalu mengalahkan utilitas
+   satu kelas, tanpa perlu !important.
+--------------------------------------------------------------------------- */
+
+/* Chip facet (dekade / genre / platform) yang sedang terpilih. */
+[data-facet][aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Chip dimensi (Genre / Platform / Tahun) yang punya filter aktif.
+   Dikecualikan saat panel sedang dibuka dari chip itu, karena state terbuka
+   sudah memakai latar accent penuh dan teksnya harus accent-ink. */
+[data-panel-group][data-active='true']:not([aria-expanded='true']) {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+[data-panel-group][data-active='true']:not([aria-expanded='true']) [data-chip-count] {
+  color: var(--accent-strong);
+  font-weight: 700;
+  opacity: 1;
 }

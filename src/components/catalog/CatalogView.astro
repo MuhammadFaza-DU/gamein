@@ -469,10 +469,17 @@ const config = {
           (kind === 'g' && state.g.includes(value)) ||
           (kind === 'p' && state.p.includes(value)) ||
           (kind === 'd' && state.dari === Number(value) && state.sampai === Number(value) + 9);
-        button.classList.toggle('border-transparent', active);
-        button.classList.toggle('bg-accent', active);
-        button.classList.toggle('text-accent-ink', active);
-        button.classList.toggle('font-semibold', active);
+        /*
+         * Hanya `aria-pressed` yang diubah di sini.
+         *
+         * Sebelumnya fungsi ini juga menambah kelas `bg-accent` / `text-accent-ink`
+         * sementara chip sudah membawa `bg-raised` / `text-text-secondary`.
+         * Keduanya selector satu kelas, jadi yang menang adalah yang muncul
+         * belakangan di CSS hasil build, yaitu `bg-raised`. Akibatnya chip yang
+         * dipilih tidak berubah warna sama sekali walau `aria-pressed` sudah
+         * `true`. Sekarang seluruh tampilan state diatur dari `aria-pressed` di
+         * CSS global, sehingga tidak ada dua sumber kebenaran yang bisa bentrok.
+         */
         button.setAttribute('aria-pressed', String(active));
       });
       document.querySelectorAll<HTMLElement>('[data-chip-count]').forEach((counter) => {
@@ -480,6 +487,25 @@ const config = {
         const count = state[kind].length;
         counter.textContent = String(count);
         counter.classList.toggle('hidden', count === 0);
+      });
+      applyGroupChips();
+    }
+
+    /**
+     * Tandai chip dimensi (Genre / Platform / Tahun) yang punya filter aktif.
+     *
+     * Tanpa ini chip hanya menampilkan angka tanpa menjelaskan dimensi mana yang
+     * sedang menyaring. `data-active` dibaca CSS global untuk memberi outline accent.
+     */
+    function applyGroupChips(): void {
+      const hasValue: Record<string, boolean> = {
+        genre: state.g.length > 0,
+        platform: state.p.length > 0,
+        year: state.dari != null || state.sampai != null,
+      };
+      document.querySelectorAll<HTMLElement>('[data-panel-group]').forEach((chip) => {
+        const group = chip.dataset.panelGroup ?? '';
+        chip.dataset.active = hasValue[group] ? 'true' : 'false';
       });
     }
 
