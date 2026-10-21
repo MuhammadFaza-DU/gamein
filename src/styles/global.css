@@ -196,12 +196,12 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Papan game bernada gelap (Snake).
+   Papan game bernada gelap (Snake, Breakout).
 
-   Papan Snake selalu memakai rumput gelap di kedua tema, jadi chrome yang
-   duduk DI ATAS papan (overlay mulai/jeda dan tombol arah) harus memakai nilai
-   token gelap juga. Tanpa ini, di tema terang judul overlay menjadi hampir
-   hitam di atas rumput gelap dan tidak terbaca.
+   Papan Snake selalu memakai rumput gelap dan papan Breakout selalu batu gelap,
+   di kedua tema. Jadi chrome yang duduk DI ATAS papan (overlay mulai/jeda,
+   banner level) harus memakai nilai token gelap juga. Tanpa ini, di tema terang
+   judul overlay menjadi hampir hitam di atas papan gelap dan tidak terbaca.
 --------------------------------------------------------------------------- */
 
 [data-board-surface][data-board-tone='dark'] {
@@ -215,7 +215,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Tombol mute game (Snake).
+   Tombol mute game (Snake, Breakout).
 
    Satu tombol, dua label: "Bisukan" saat suara hidup, "Nyalakan suara" saat
    mati. Yang berganti hanya atribut aria-pressed, jadi tampilannya tidak
@@ -232,5 +232,95 @@
 
 [data-game-mute][aria-pressed='true'] .mute-muted {
   display: inline-flex;
+}
+
+/* ---------------------------------------------------------------------------
+   Rail status Breakout: bar charge + chip boost.
+
+   Semua penanda status Breakout ada di satu baris di atas papan: tidak ada
+   meter yang digambar di dalam paddle, dan tidak ada apa pun di bawah papan.
+
+   Chip dibuat dari JS (controller), jadi gayanya harus global — blok <style>
+   ter-scope komponen hanya menempel pada elemen hasil render Astro, bukan pada
+   elemen yang dibuat saat runtime.
+--------------------------------------------------------------------------- */
+
+[data-charge-rail] {
+  min-height: 22px;
+}
+
+.charge-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--raised);
+}
+
+.charge-fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent-hover));
+  transition: transform 90ms linear;
+}
+
+/* Siap dilepas: denyut kecerahan, bukan glow berwarna — glow kroma tidak
+   menambah informasi apa pun di sini. */
+[data-charge-track][data-ready='1'] .charge-fill {
+  background: var(--accent);
+  animation: charge-ready 900ms ease-in-out infinite;
+}
+
+@keyframes charge-ready {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.45);
+  }
+}
+
+[data-boost-chip] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+[data-boost-chip] [data-boost-time] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* Boost yang merugikan: isi peringatan penuh. Teks memakai permukaan tema,
+   jadi kontrasnya aman di dua tema tanpa satu pun warna hard-code. */
+[data-boost-chip][data-harmful='true'] {
+  border-color: var(--warning);
+  background: var(--warning);
+  color: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .charge-fill {
+    transition: none;
+  }
+
+  [data-charge-track][data-ready='1'] .charge-fill {
+    animation: none;
+  }
 }
 

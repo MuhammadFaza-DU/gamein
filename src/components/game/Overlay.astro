@@ -10,6 +10,14 @@ export interface Props {
   kicker?: string;
   icon?: string;
   showKeys?: boolean;
+  /** Tombol yang ditampilkan bila `showKeys`; default empat panah. */
+  keys?: string[];
+  /**
+   * Papan sangat pendek di layar sempit (Breakout): sembunyikan keterangan
+   * pembuka dan paragraf pengantar di <=380px supaya tombol aksi tetap
+   * terlihat tanpa menggulir di dalam papan.
+   */
+  compact?: boolean;
   class?: string;
 }
 
@@ -22,14 +30,15 @@ const {
   kicker,
   icon,
   showKeys = false,
+  keys = ['\u2190', '\u2191', '\u2193', '\u2192'],
+  compact = false,
   class: className,
 } = Astro.props;
-
-const keys = ['\u2190', '\u2191', '\u2193', '\u2192'];
 ---
 
 <div
   data-overlay={kind}
+  data-compact={compact ? 'true' : undefined}
   data-visible="false"
   aria-hidden="true"
   class:list={['absolute inset-0 z-10 flex items-center justify-center bg-overlay p-4', className]}
@@ -45,7 +54,7 @@ const keys = ['\u2190', '\u2191', '\u2193', '\u2192'];
     >
       {title}
     </h2>
-    {body && <p class="t-body-sm max-w-[320px] text-text-secondary">{body}</p>}
+    {body && <p data-overlay-body class="t-body-sm max-w-[320px] text-text-secondary">{body}</p>}
     {
       showKeys && (
         <div class="hidden items-center gap-2 md:flex" aria-hidden="true">
@@ -75,6 +84,15 @@ const keys = ['\u2190', '\u2191', '\u2193', '\u2192'];
     transition:
       opacity var(--duration-fast) var(--ease-out),
       visibility 0s var(--duration-fast);
+    /*
+     * Jaring pengaman untuk papan yang sangat pendek (HP 320 px, tempat HUD
+     * melipat jadi empat baris dan papan hanya tersisa ~120 px). Isi overlay
+     * bisa lebih tinggi daripada papannya; tanpa ini tombol Main terpotong dan
+     * tidak bisa ditekan sama sekali. Dengan ini isinya bisa digulir, jadi
+     * tombolnya tetap terjangkau.
+     */
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   [data-overlay][data-visible='true'] {
@@ -83,5 +101,16 @@ const keys = ['\u2190', '\u2191', '\u2193', '\u2192'];
     transition:
       opacity var(--duration-base) var(--ease-in),
       visibility 0s;
+  }
+
+  /* Di layar sangat sempit, keterangan pembuka dan paragraf pengantar dilepas
+     supaya tombol aksi terlihat tanpa perlu menggulir. Hanya untuk papan yang
+     memang sangat pendek (Breakout); Snake dan Memory tetap menampilkan
+     keterangannya karena papannya lebih tinggi. */
+  @media (max-width: 380px) {
+    [data-overlay][data-compact='true'] [data-overlay-kicker],
+    [data-overlay][data-compact='true'] [data-overlay-body] {
+      display: none;
+    }
   }
 </style>

@@ -1,0 +1,47 @@
+---
+import { CHARGE } from '../../games/breakout/rules';
+
+export interface Props {
+  chargeLabel: string;
+  boostWide: string;
+  boostSlow: string;
+  boostNarrow: string;
+  class?: string;
+}
+
+const { chargeLabel, boostWide, boostSlow, boostNarrow, class: className } = Astro.props;
+---
+
+<!--
+  Rail status Breakout: satu bar charge + chip boost yang aktif, sebaris di atas
+  papan. Semua penanda status permainan ada di sini — tidak ada yang digambar di
+  dalam paddle dan tidak ada yang diletakkan di bawah papan.
+
+  Label chip dikirim lewat data-boost-<key> supaya controller tidak perlu tahu
+  bahasa: engine berisi angka, teks tetap di i18n.
+-->
+<div
+  data-charge-rail
+  data-boost-wide={boostWide}
+  data-boost-slow={boostSlow}
+  data-boost-narrow={boostNarrow}
+  class:list={['flex w-full flex-wrap items-center gap-x-3 gap-y-2', className]}
+>
+  <div class="flex min-w-[140px] flex-1 items-center gap-2.5">
+    <span class="t-eyebrow shrink-0 text-muted">{chargeLabel}</span>
+    <div
+      data-charge-track
+      data-ready="0"
+      role="progressbar"
+      aria-label={chargeLabel}
+      aria-valuemin="0"
+      aria-valuemax={CHARGE.max}
+      aria-valuenow="0"
+      class="charge-track"
+    >
+      <span data-charge-fill class="charge-fill"></span>
+    </div>
+  </div>
+
+  <div data-boost-chips class="flex flex-wrap items-center gap-1.5" aria-live="polite"></div>
+</div>

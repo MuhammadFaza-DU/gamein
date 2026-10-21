@@ -4,10 +4,11 @@ import Button from '../../../components/ui/Button.astro';
 import Icon from '../../../components/ui/Icon.astro';
 import Hud from '../../../components/game/Hud.astro';
 import BoardFrame from '../../../components/game/BoardFrame.astro';
+import ChargeRail from '../../../components/game/ChargeRail.astro';
 import TouchControls from '../../../components/game/TouchControls.astro';
 import Overlay from '../../../components/game/Overlay.astro';
 import ErrorState from '../../../components/state/ErrorState.astro';
-import { t, type Lang } from '../../../i18n';
+import { dict, t, type Lang } from '../../../i18n';
 
 type GameSlug = 'snake' | 'breakout' | 'memory-match';
 
@@ -51,7 +52,6 @@ const slug: GameSlug = rawSlug in GAME_DEFS ? rawSlug : 'snake';
 const def = GAME_DEFS[slug];
 const name = def.name;
 const sub = t(lang, def.sub);
-const isMemory = slug === 'memory-match';
 
 const pictograms = [
   'star',
@@ -72,7 +72,11 @@ const pictograms = [
   'compass',
 ];
 
+const isMemory = slug === 'memory-match';
+/** Snake dan Breakout menentukan ukuran papannya sendiri dari ruang nyata. */
+const isCanvasGame = !isMemory;
 const levelValue = isMemory ? '0 / 8' : '1';
+const levelNames = dict(lang).game.levelNames;
 ---
 
 <PublicLayout lang={lang} title={`${name} · GameIn`} description={sub} active="play" footer="game">
@@ -90,7 +94,15 @@ const levelValue = isMemory ? '0 / 8' : '1';
     data-over-title={t(lang, 'game.gameOverTitle')}
     data-mute-label={t(lang, 'game.mute')}
     data-unmute-label={t(lang, 'game.unmute')}
-    style={`--board-ar:${slug === 'breakout' ? '1.3333' : '2'}`}
+    data-won-title={t(lang, 'game.wonTitle')}
+    data-won-body={t(lang, 'game.wonBody')}
+    data-lost-body={t(lang, 'game.lostBody')}
+    data-level-template={t(lang, 'game.levelBanner')}
+    data-level-name-0={levelNames[0]}
+    data-level-name-1={levelNames[1]}
+    data-level-name-2={levelNames[2]}
+    data-level-name-3={levelNames[3]}
+    data-level-name-4={levelNames[4]}
     class="mx-auto flex w-full max-w-[960px] flex-col gap-5"
   >
     <div data-game-header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -128,9 +140,20 @@ const levelValue = isMemory ? '0 / 8' : '1';
       exitHref={`/${lang}/arcade`}
       fullscreenLabel={t(lang, 'game.fullscreen')}
       exitFullscreenLabel={t(lang, 'game.exitFullscreen')}
-      muteLabel={slug === 'snake' ? t(lang, 'game.mute') : undefined}
-      unmuteLabel={slug === 'snake' ? t(lang, 'game.unmute') : undefined}
+      muteLabel={isCanvasGame ? t(lang, 'game.mute') : undefined}
+      unmuteLabel={isCanvasGame ? t(lang, 'game.unmute') : undefined}
     />
+
+    {
+      slug === 'breakout' && (
+        <ChargeRail
+          chargeLabel={t(lang, 'game.charge')}
+          boostWide={t(lang, 'game.boostWide')}
+          boostSlow={t(lang, 'game.boostSlow')}
+          boostNarrow={t(lang, 'game.boostNarrow')}
+        />
+      )
+    }
 
     <BoardFrame
       label={t(lang, 'game.boardLabel')}
@@ -138,18 +161,18 @@ const levelValue = isMemory ? '0 / 8' : '1';
       hint={t(lang, def.hint)}
       status={t(lang, 'game.statusReady')}
       note={t(lang, 'game.fullscreenNote')}
-      hug={slug === 'snake'}
-      tone={slug === 'snake' ? 'dark' : 'theme'}
+      hug={isCanvasGame}
+      tone={isCanvasGame ? 'dark' : 'theme'}
     >
       {
-        !isMemory && (
+        isCanvasGame && (
           <canvas
             data-board-canvas
-            data-snake-canvas={slug === 'snake' ? '' : undefined}
-            width={slug === 'breakout' ? 800 : 960}
-            height={slug === 'breakout' ? 600 : 480}
+            data-self-sized
+            width="960"
+            height="640"
             aria-hidden="true"
-            class:list={['block touch-none', slug !== 'snake' && 'h-auto w-full']}
+            class="block touch-none"
           />
         )
       }
@@ -184,6 +207,14 @@ const levelValue = isMemory ? '0 / 8' : '1';
         )
       }
 
+      {
+        slug === 'breakout' && (
+          <div data-level-banner data-visible="false" aria-hidden="true" class="level-banner">
+            <span data-level-banner-text></span>
+          </div>
+        )
+      }
+
       <Overlay
         kind="start"
         action="start"
@@ -191,7 +222,9 @@ const levelValue = isMemory ? '0 / 8' : '1';
         title={name}
         body={t(lang, def.overlay)}
         actionLabel={t(lang, 'game.start')}
-        showKeys={slug === 'snake'}
+        showKeys={isCanvasGame}
+        keys={slug === 'breakout' ? ['\u2190', '\u2192'] : undefined}
+        compact={slug === 'breakout'}
       />
 
       <Overlay
@@ -204,7 +237,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
       />
     </BoardFrame>
 
-    {!isMemory && <TouchControls lang={lang} kind={slug === 'breakout' ? 'breakout' : 'snake'} />}
+    {slug === 'snake' && <TouchControls lang={lang} />}
 
     <div data-game-error hidden>
       <ErrorState
@@ -285,16 +318,54 @@ const levelValue = isMemory ? '0 / 8' : '1';
     justify-content: center;
   }
 
-  /* Kanvas membesar: dibatasi lebar layar DAN tinggi tersisa (rasio via --board-ar).
-     Snake dikecualikan: ukurannya dihitung renderer dari ruang nyata, bukan dari rasio tetap. */
-  [data-game-root]:fullscreen [data-board-surface] canvas:not([data-snake-canvas]) {
-    width: min(100%, calc((100dvh - 190px) * var(--board-ar, 2)));
-    height: auto;
-    max-width: 100%;
-  }
+  /* Kanvas TIDAK diatur rasionya di sini: Snake dan Breakout menghitung ukuran
+     papannya sendiri dari ruang nyata (renderer.layout + relayout saat
+     fullscreenchange), jadi aturan `--board-ar` yang lama sudah tidak dipakai
+     siapa pun dan dihapus. */
 
   [data-game-root]:fullscreen [data-memory-grid] {
     max-width: min(92vw, calc((100dvh - 280px) * 3.1));
+  }
+
+  /* Banner nama level Breakout: menempel di atas papan, tidak menangkap klik,
+     dan tidak menggeser apa pun karena posisinya absolut. */
+  .level-banner {
+    position: absolute;
+    inset-inline: 0;
+    top: 10px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .level-banner[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .level-banner span {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--overlay);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .level-banner {
+      transition: none;
+      transform: none;
+    }
   }
 
   /* Tombol fullscreen berganti ke keadaan keluar: ikon minimize + label exit. */
@@ -318,6 +389,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
   import type { GameController, GameStatus, MuteControl } from '../../../games/engine';
   import { createSnake } from '../../../games/snake';
   import { createBreakout } from '../../../games/breakout';
+  import { levelBannerText, resultOverlay } from '../../../games/breakout/overlay';
   import { createMemory } from '../../../games/memory';
 
   function isMuteControl(value: unknown): value is MuteControl {
@@ -340,6 +412,13 @@ const levelValue = isMemory ? '0 / 8' : '1';
     const newBestLabel = root.dataset.newBest ?? '';
     const gameTitle = root.dataset.title ?? '';
     const overTitle = root.dataset.overTitle ?? '';
+    const wonTitle = root.dataset.wonTitle ?? '';
+    const wonBody = root.dataset.wonBody ?? '';
+    const lostBody = root.dataset.lostBody ?? '';
+    const levelTemplate = root.dataset.levelTemplate ?? 'LEVEL {level}';
+    const levelNames = [0, 1, 2, 3, 4].map(
+      (index) => root.getAttribute(`data-level-name-${index}`) ?? '',
+    );
     const muteLabel = root.dataset.muteLabel ?? '';
     const unmuteLabel = root.dataset.unmuteLabel ?? '';
 
@@ -354,6 +433,9 @@ const levelValue = isMemory ? '0 / 8' : '1';
     const pauseOverlay = root.querySelector<HTMLElement>('[data-overlay="pause"]');
     const overlayTitle = startOverlay?.querySelector<HTMLElement>('[data-overlay-title]');
     const overlayKicker = startOverlay?.querySelector<HTMLElement>('[data-overlay-kicker]');
+    const overlayBody = startOverlay?.querySelector<HTMLElement>('[data-overlay-body]');
+    const bannerEl = root.querySelector<HTMLElement>('[data-level-banner]');
+    const bannerText = root.querySelector<HTMLElement>('[data-level-banner-text]');
     const startButton = root.querySelector<HTMLButtonElement>('[data-game-start]');
     const resumeButton = root.querySelector<HTMLButtonElement>('[data-game-resume]');
     const pauseButton = root.querySelector<HTMLButtonElement>('[data-game-pause]');
@@ -368,6 +450,49 @@ const levelValue = isMemory ? '0 / 8' : '1';
     let lastScore = 0;
     let newRecord = false;
     let status: GameStatus = 'ready';
+    /** Label level terakhir dari HUD, mis. "3/5". */
+    let levelLabel = '1';
+    /** Hasil ronde terakhir; menentukan judul overlay selesai. */
+    let lastResult: 'won' | 'lost' = 'lost';
+    let bannerTimer = 0;
+    const defaultBody = overlayBody?.textContent ?? '';
+
+    /**
+     * Banner nama level di atas papan. Non-blocking dan tidak menangkap klik,
+     * jadi tidak memperlambat perpindahan level seperti overlay yang harus
+     * ditutup pemain.
+     */
+    function showLevelBanner(index: number): void {
+      if (!bannerEl || !bannerText) return;
+      bannerText.textContent = levelBannerText(levelTemplate, index, levelNames);
+      bannerEl.dataset.visible = 'true';
+      bannerEl.setAttribute('aria-hidden', 'false');
+      window.clearTimeout(bannerTimer);
+      bannerTimer = window.setTimeout(() => {
+        bannerEl.dataset.visible = 'false';
+        bannerEl.setAttribute('aria-hidden', 'true');
+      }, 1600);
+    }
+
+    function overBodyText(): string {
+      if (slug !== 'breakout') return defaultBody;
+      return resultOverlay(lastResult, levelLabel, levelNames, {
+        lostTitle: overTitle,
+        wonTitle,
+        wonBody,
+        lostBody,
+      }).body;
+    }
+
+    function overTitleText(): string {
+      if (slug !== 'breakout') return overTitle;
+      return resultOverlay(lastResult, levelLabel, levelNames, {
+        lostTitle: overTitle,
+        wonTitle,
+        wonBody,
+        lostBody,
+      }).title;
+    }
 
     function renderBest(): void {
       if (!bestEl) return;
@@ -409,6 +534,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
         if (scoreEl) scoreEl.textContent = String(value);
       },
       onLevel(label: string) {
+        levelLabel = label;
         if (levelEl) levelEl.textContent = label;
       },
       onTime(seconds: number) {
@@ -426,8 +552,11 @@ const levelValue = isMemory ? '0 / 8' : '1';
           newRecord = true;
           renderBest();
         }
-        if (overlayTitle) overlayTitle.textContent = next === 'over' ? overTitle : gameTitle;
+        if (overlayTitle) {
+          overlayTitle.textContent = next === 'over' ? overTitleText() : gameTitle;
+        }
         if (overlayKicker) overlayKicker.hidden = next === 'over';
+        if (overlayBody) overlayBody.textContent = next === 'over' ? overBodyText() : defaultBody;
         showOverlay(startOverlay, next === 'ready' || next === 'over');
         showOverlay(pauseOverlay, next === 'paused');
         pauseButton?.setAttribute('aria-pressed', next === 'paused' ? 'true' : 'false');
@@ -437,6 +566,12 @@ const levelValue = isMemory ? '0 / 8' : '1';
         if (!muteButton) return;
         muteButton.setAttribute('aria-pressed', next ? 'true' : 'false');
         muteButton.setAttribute('aria-label', next ? unmuteLabel : muteLabel);
+      },
+      onResult(result: 'won' | 'lost') {
+        lastResult = result;
+      },
+      onLevelStart(index: number) {
+        showLevelBanner(index);
       },
     };
 
@@ -474,6 +609,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
       renderBest();
       if (overlayTitle) overlayTitle.textContent = gameTitle;
       if (overlayKicker) overlayKicker.hidden = false;
+      if (overlayBody) overlayBody.textContent = defaultBody;
       controller?.start();
     });
 
@@ -491,6 +627,7 @@ const levelValue = isMemory ? '0 / 8' : '1';
       renderBest();
       if (overlayTitle) overlayTitle.textContent = gameTitle;
       if (overlayKicker) overlayKicker.hidden = false;
+      if (overlayBody) overlayBody.textContent = defaultBody;
       controller?.reset();
     });
 

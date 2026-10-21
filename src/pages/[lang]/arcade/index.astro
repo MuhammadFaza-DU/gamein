@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import PublicLayout from '../../../layouts/PublicLayout.astro';
 import Button from '../../../components/ui/Button.astro';
 import snakePreview from '../../../assets/arcade/snake.webp';
+import breakoutPreview from '../../../assets/arcade/breakout.webp';
 import { t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -28,6 +29,7 @@ const games = [
     desc: t(lang, 'arcade.game2Desc'),
     board: t(lang, 'arcade.game2Board'),
     controls: t(lang, 'arcade.game2Controls'),
+    preview: breakoutPreview,
   },
   {
     index: '03',
@@ -70,41 +72,20 @@ const pageTitle = `${t(lang, 'nav.play')} · GameIn`;
                   />
                 ) : (
                   <>
-                    <span
-                      class:list={[
-                        'absolute inset-0',
-                        game.slug === 'breakout'
-                          ? 'opacity-[0.14] bg-era-1980'
-                          : 'opacity-[0.14] bg-era-1990',
-                      ]}
-                    />
+                    <span class="absolute inset-0 bg-era-1990 opacity-[0.14]" />
 
-                    {game.slug === 'breakout' && (
-                      <div class="absolute inset-0">
-                        <div class="absolute inset-x-[36px] top-[44px] grid grid-cols-5 gap-2.5">
-                          {Array.from({ length: 15 }).map(() => (
-                            <span class="h-[20px] rounded-xs bg-era-1980 opacity-80" />
-                          ))}
-                        </div>
-                        <span class="absolute left-[190px] top-[150px] h-[18px] w-[18px] rounded-pill bg-accent" />
-                        <span class="absolute bottom-[30px] left-[130px] h-[12px] w-[100px] rounded-pill bg-text" />
-                      </div>
-                    )}
-
-                    {game.slug === 'memory-match' && (
-                      <div class="absolute inset-x-[36px] top-[60px] grid grid-cols-4 gap-3">
-                        {Array.from({ length: 8 }).map((_, cell) => (
-                          <span
-                            class:list={[
-                              'h-[52px] rounded-chip border',
-                              cell === 0 || cell === 5
-                                ? 'border-accent bg-accent-soft'
-                                : 'border-border bg-raised',
-                            ]}
-                          />
-                        ))}
-                      </div>
-                    )}
+                    <div class="absolute inset-x-[36px] top-[60px] grid grid-cols-4 gap-3">
+                      {Array.from({ length: 8 }).map((_, cell) => (
+                        <span
+                          class:list={[
+                            'h-[52px] rounded-chip border',
+                            cell === 0 || cell === 5
+                              ? 'border-accent bg-accent-soft'
+                              : 'border-border bg-raised',
+                          ]}
+                        />
+                      ))}
+                    </div>
                   </>
                 )
               }

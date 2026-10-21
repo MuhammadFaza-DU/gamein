@@ -6,13 +6,6 @@ import {
   safeStorageGet,
   safeStorageSet,
 } from '../src/games/engine';
-import {
-  BREAKOUT_LEVELS,
-  BREAKOUT_LIVES,
-  breakoutBallSpeed,
-  breakoutBrickPoints,
-  breakoutClearBonus,
-} from '../src/games/breakout';
 import { MEMORY_PAIRS, memoryScore } from '../src/games/memory';
 
 describe('formatTime', () => {
@@ -44,29 +37,6 @@ describe('clamp', () => {
     expect(clamp(5, 0, 10)).toBe(5);
     expect(clamp(-1, 0, 10)).toBe(0);
     expect(clamp(11, 0, 10)).toBe(10);
-  });
-});
-
-describe('breakout', () => {
-  it('bata bernilai 1 x level', () => {
-    expect(breakoutBrickPoints(1)).toBe(1);
-    expect(breakoutBrickPoints(3)).toBe(3);
-    expect(breakoutBrickPoints(5)).toBe(5);
-  });
-
-  it('bonus level bersih 100', () => {
-    expect(breakoutClearBonus()).toBe(100);
-  });
-
-  it('bola 300 px/s, +12% per level', () => {
-    expect(breakoutBallSpeed(1)).toBe(300);
-    expect(breakoutBallSpeed(2)).toBeCloseTo(336, 5);
-    expect(breakoutBallSpeed(5)).toBeCloseTo(300 * 1.12 ** 4, 5);
-  });
-
-  it('5 level dan 3 nyawa', () => {
-    expect(BREAKOUT_LEVELS).toBe(5);
-    expect(BREAKOUT_LIVES).toBe(3);
   });
 });
 

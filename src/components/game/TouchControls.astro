@@ -4,11 +4,9 @@ import { t, type Lang } from '../../i18n';
 
 export interface Props {
   lang: Lang;
-  /** `snake` butuh empat arah; `breakout` hanya kiri-kanan. */
-  kind: 'snake' | 'breakout';
 }
 
-const { lang, kind } = Astro.props;
+const { lang } = Astro.props;
 
 const arrows = [
   { key: 'ArrowUp', area: 'up', icon: 'chevron-up', label: t(lang, 'game.controlUp') },
@@ -18,47 +16,31 @@ const arrows = [
 ];
 ---
 
+<!--
+  Tombol arah khusus Snake. Breakout tidak memakai tombol: paddle digeser
+  langsung dengan jari di papan, jadi tombol hanya akan memakan tinggi layar
+  tanpa menambah kemampuan.
+-->
 <div
   class="touch-controls"
-  data-touch-controls={kind}
+  data-touch-controls="snake"
   role="group"
   aria-label={t(lang, 'game.touchControls')}
 >
-  {
-    kind === 'snake' ? (
-      <div class="dpad">
-        {arrows.map((arrow) => (
-          <button
-            type="button"
-            data-touch-key={arrow.key}
-            class={`touch-key dpad-key dpad-${arrow.area}`}
-            aria-label={arrow.label}
-          >
-            <Icon name={arrow.icon} size={24} />
-          </button>
-        ))}
-      </div>
-    ) : (
-      <div class="paddle-pad">
+  <div class="dpad">
+    {
+      arrows.map((arrow) => (
         <button
           type="button"
-          data-touch-key="ArrowLeft"
-          class="touch-key paddle-key"
-          aria-label={t(lang, 'game.controlLeft')}
+          data-touch-key={arrow.key}
+          class={`touch-key dpad-key dpad-${arrow.area}`}
+          aria-label={arrow.label}
         >
-          <Icon name="chevron-left" size={28} />
+          <Icon name={arrow.icon} size={24} />
         </button>
-        <button
-          type="button"
-          data-touch-key="ArrowRight"
-          class="touch-key paddle-key"
-          aria-label={t(lang, 'game.controlRight')}
-        >
-          <Icon name="chevron-right" size={28} />
-        </button>
-      </div>
-    )
-  }
+      ))
+    }
+  </div>
 </div>
 
 <style>
@@ -137,30 +119,18 @@ const arrows = [
   .dpad-down {
     grid-area: 3 / 2;
   }
-
-  .paddle-pad {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    padding-block: 4px;
-  }
-
-  .paddle-key {
-    border-radius: 16px;
-    min-height: 64px;
-  }
 </style>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-touch-controls]');
 
   if (root) {
-    // Breakout bergerak selama tombol ditahan, jadi butuh keydown + keyup.
-    // Snake hanya butuh satu keydown per tekanan.
-    const hold = root.dataset.touchControls === 'breakout';
-
-    const fire = (type: 'keydown' | 'keyup', key: string) => {
-      window.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true, cancelable: true }));
+    // Snake hanya butuh satu keydown per tekanan; tidak ada tombol yang harus
+    // ditahan, jadi tidak ada keyup yang dikirim.
+    const fire = (key: string) => {
+      window.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+      );
     };
 
     for (const button of root.querySelectorAll<HTMLButtonElement>('[data-touch-key]')) {
@@ -175,13 +145,12 @@ const arrows = [
           /* pointer sudah hilang: tidak masalah, tombol tetap bekerja */
         }
         button.dataset.pressed = 'true';
-        fire('keydown', key);
+        fire(key);
       };
 
       const release = () => {
         if (button.dataset.pressed !== 'true') return;
         delete button.dataset.pressed;
-        if (hold) fire('keyup', key);
       };
 
       button.addEventListener('pointerdown', press);
