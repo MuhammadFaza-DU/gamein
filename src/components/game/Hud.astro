@@ -8,6 +8,11 @@ export interface Props {
   levelValue: string;
   timeLabel: string;
   timeValue: string;
+  /**
+   * Tampilkan kolom WAKTU. Memory mematikannya: waktunya hanya berjalan di
+   * tahap 8, dan satu angka waktu hanya boleh muncul di satu tempat (rail).
+   */
+  showTime?: boolean;
   /** Template stat tambahan dengan placeholder {count} (breakout: NYAWA {count}). */
   livesTemplate?: string;
   pauseLabel: string;
@@ -29,6 +34,7 @@ const {
   levelValue,
   timeLabel,
   timeValue,
+  showTime = true,
   livesTemplate,
   pauseLabel,
   restartLabel,
@@ -61,10 +67,14 @@ const controlClass =
       <span class="t-eyebrow text-muted">{levelLabel}</span>
       <span data-hud-level class="t-heading text-text">{levelValue}</span>
     </div>
-    <div class="flex flex-col">
-      <span class="t-eyebrow text-muted">{timeLabel}</span>
-      <span data-hud-time class="t-heading text-text">{timeValue}</span>
-    </div>
+    {
+      showTime && (
+        <div class="flex flex-col">
+          <span class="t-eyebrow text-muted">{timeLabel}</span>
+          <span data-hud-time class="t-heading text-text">{timeValue}</span>
+        </div>
+      )
+    }
     {
       livesTemplate && (
         <span data-hud-lives class="t-label font-semibold text-text" data-template={livesTemplate}>

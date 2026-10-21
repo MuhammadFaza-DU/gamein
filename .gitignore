@@ -44,3 +44,6 @@ lighthouse-reports/
 # third-party design library and thumbnails (local reference, not distributed)
 design/*.lib.pen
 design/images/
+
+# Strix pentest results (must never be committed: they contain exploit details)
+strix_runs/

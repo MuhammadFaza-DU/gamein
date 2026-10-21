@@ -54,9 +54,16 @@ export function resultOverlay(
   };
 }
 
-/** Teks banner nama level; `index` 0-based. */
+/**
+ * Teks banner nama level/tahap; `index` 0-based.
+ *
+ * Dua placeholder nomor didukung karena dua game memakai kata yang berbeda:
+ * Breakout menyebut "LEVEL", Memory menyebut "TAHAP". Mengganti keduanya
+ * membuat satu fungsi bisa dipakai dua template tanpa cabang.
+ */
 export function levelBannerText(template: string, index: number, levelNames: string[]): string {
   return template
     .replaceAll('{level}', String(index + 1))
+    .replaceAll('{stage}', String(index + 1))
     .replaceAll('{name}', levelNames[index] ?? '');
 }

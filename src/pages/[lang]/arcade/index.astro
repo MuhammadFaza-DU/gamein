@@ -4,6 +4,7 @@ import PublicLayout from '../../../layouts/PublicLayout.astro';
 import Button from '../../../components/ui/Button.astro';
 import snakePreview from '../../../assets/arcade/snake.webp';
 import breakoutPreview from '../../../assets/arcade/breakout.webp';
+import memoryPreview from '../../../assets/arcade/memory.webp';
 import { t, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -38,6 +39,7 @@ const games = [
     desc: t(lang, 'arcade.game3Desc'),
     board: t(lang, 'arcade.game3Board'),
     controls: t(lang, 'arcade.game3Controls'),
+    preview: memoryPreview,
   },
 ];
 
@@ -60,51 +62,21 @@ const pageTitle = `${t(lang, 'nav.play')} · GameIn`;
               class="relative h-[160px] w-full shrink-0 overflow-hidden bg-raised sm:h-[240px] sm:w-[360px]"
               aria-hidden="true"
             >
-              {
-                game.preview ? (
-                  <Image
-                    src={game.preview}
-                    alt=""
-                    widths={[390, 720]}
-                    sizes="(max-width: 640px) 100vw, 360px"
-                    loading="lazy"
-                    class="absolute inset-0 h-full w-full object-cover"
-                  />
-                ) : (
-                  <>
-                    <span class="absolute inset-0 bg-era-1990 opacity-[0.14]" />
-
-                    <div class="absolute inset-x-[36px] top-[60px] grid grid-cols-4 gap-3">
-                      {Array.from({ length: 8 }).map((_, cell) => (
-                        <span
-                          class:list={[
-                            'h-[52px] rounded-chip border',
-                            cell === 0 || cell === 5
-                              ? 'border-accent bg-accent-soft'
-                              : 'border-border bg-raised',
-                          ]}
-                        />
-                      ))}
-                    </div>
-                  </>
-                )
-              }
-
-              {
-                game.preview && (
-                  <span
-                    class="absolute inset-x-0 top-0 h-[72px]"
-                    style="background: linear-gradient(to bottom, rgba(11,16,13,0.62) 0%, rgba(11,16,13,0) 100%)"
-                  />
-                )
-              }
+              <Image
+                src={game.preview}
+                alt=""
+                widths={[390, 720]}
+                sizes="(max-width: 640px) 100vw, 360px"
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
 
               <span
-                class:list={[
-                  't-display-l absolute left-5 top-4',
-                  game.preview ? 'text-[#F3F6EF]' : 'text-text opacity-90',
-                ]}
-              >
+                class="absolute inset-x-0 top-0 h-[72px]"
+                style="background: linear-gradient(to bottom, rgba(11,16,13,0.62) 0%, rgba(11,16,13,0) 100%)"
+              />
+
+              <span class="t-display-l absolute left-5 top-4 text-[#F3F6EF]">
                 {game.index}
               </span>
             </div>

@@ -314,6 +314,45 @@
   color: var(--surface);
 }
 
+/* ---------------------------------------------------------------------------
+   Rail Memory: timer tahap akhir.
+
+   Bar ini hanya muncul di tahap yang bertimer (tahap 8), jadi gayanya dipisah
+   dari bar charge Breakout — kalau digabung, salah satu game akan memakai nama
+   kelas yang tidak sesuai artinya.
+--------------------------------------------------------------------------- */
+
+.timer-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--raised);
+}
+
+.timer-fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(1);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent-hover));
+  transition: transform 120ms linear;
+}
+
+/* Sisa waktu di bawah 30 detik: berubah ke warna peringatan, bukan berkedip.
+   Kedipan terus-menerus mengganggu dan tidak menambah informasi. */
+[data-memory-timer][data-low='1'] .timer-fill {
+  background: var(--warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-fill {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .charge-fill {
     transition: none;

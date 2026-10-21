@@ -1,0 +1,51 @@
+---
+import { TIMER_MS } from '../../games/memory/rules';
+
+export interface Props {
+  pairsLabel: string;
+  timeLabel: string;
+  /** Jumlah pasangan di tahap pertama, untuk nilai awal sebelum permainan mulai. */
+  initialPairs: number;
+  class?: string;
+}
+
+const { pairsLabel, timeLabel, initialPairs, class: className } = Astro.props;
+---
+
+<!--
+  Rail status Memory: kemajuan pasangan + timer tahap akhir.
+
+  Dua hal yang TIDAK dilakukan di sini, dan alasannya:
+  - Timer tidak selalu tampil. Timer hanya berjalan di tahap 8, jadi bar-nya
+    disembunyikan (`hidden`) sampai controller mengirim nilai; kalau selalu
+    tampil dengan 00:00, tujuh tahap pertama terlihat seperti bug.
+  - Kolom WAKTU di HUD tidak dipakai game ini. Satu angka waktu hanya boleh
+    muncul di satu tempat, dan tempatnya di sini karena di sinilah ia relevan.
+-->
+<div
+  data-memory-rail
+  class:list={['flex w-full flex-wrap items-center gap-x-4 gap-y-2', className]}
+>
+  <div class="flex items-center gap-2">
+    <span class="t-eyebrow shrink-0 text-muted">{pairsLabel}</span>
+    <span data-memory-pairs class="t-label font-semibold tabular-nums text-text">
+      0/{initialPairs}
+    </span>
+  </div>
+
+  <div data-memory-timer-wrap hidden class="flex min-w-[140px] flex-1 items-center gap-2.5">
+    <span class="t-eyebrow shrink-0 text-muted">{timeLabel}</span>
+    <div
+      data-memory-timer
+      data-low="0"
+      role="progressbar"
+      aria-label={timeLabel}
+      aria-valuemin="0"
+      aria-valuemax={TIMER_MS / 1000}
+      aria-valuenow={TIMER_MS / 1000}
+      class="timer-track"
+    >
+      <span data-memory-timer-fill class="timer-fill"></span>
+    </div>
+  </div>
+</div>

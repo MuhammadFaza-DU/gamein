@@ -1,10 +1,10 @@
 ---
 import PublicLayout from '../../../layouts/PublicLayout.astro';
 import Button from '../../../components/ui/Button.astro';
-import Icon from '../../../components/ui/Icon.astro';
 import Hud from '../../../components/game/Hud.astro';
 import BoardFrame from '../../../components/game/BoardFrame.astro';
 import ChargeRail from '../../../components/game/ChargeRail.astro';
+import MemoryRail from '../../../components/game/MemoryRail.astro';
 import TouchControls from '../../../components/game/TouchControls.astro';
 import Overlay from '../../../components/game/Overlay.astro';
 import ErrorState from '../../../components/state/ErrorState.astro';
@@ -53,30 +53,17 @@ const def = GAME_DEFS[slug];
 const name = def.name;
 const sub = t(lang, def.sub);
 
-const pictograms = [
-  'star',
-  'star',
-  'heart',
-  'heart',
-  'gem',
-  'gem',
-  'key',
-  'key',
-  'flag',
-  'flag',
-  'trophy',
-  'trophy',
-  'sparkles',
-  'sparkles',
-  'compass',
-  'compass',
-];
-
 const isMemory = slug === 'memory-match';
-/** Snake dan Breakout menentukan ukuran papannya sendiri dari ruang nyata. */
-const isCanvasGame = !isMemory;
-const levelValue = isMemory ? '0 / 8' : '1';
-const levelNames = dict(lang).game.levelNames;
+
+/**
+ * Semua mini-game kini menggambar papannya sendiri di kanvas: Snake (grid
+ * adaptif), Breakout (lapangan adaptif), dan Memory (grid yang bentuknya dipilih
+ * dari ruang nyata). Tidak ada lagi papan berbasis DOM.
+ */
+const levelValue = isMemory ? '1/8' : '1';
+const levelNames = isMemory ? dict(lang).game.stageNames : dict(lang).game.levelNames;
+/** Template banner: Breakout memakai LEVEL, Memory memakai TAHAP. */
+const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.levelBanner');
 ---
 
 <PublicLayout lang={lang} title={`${name} · GameIn`} description={sub} active="play" footer="game">
@@ -97,12 +84,16 @@ const levelNames = dict(lang).game.levelNames;
     data-won-title={t(lang, 'game.wonTitle')}
     data-won-body={t(lang, 'game.wonBody')}
     data-lost-body={t(lang, 'game.lostBody')}
-    data-level-template={t(lang, 'game.levelBanner')}
+    data-level-template={bannerTemplate}
+    data-memory-won-body={isMemory ? t(lang, 'game.memoryWonBody') : undefined}
     data-level-name-0={levelNames[0]}
     data-level-name-1={levelNames[1]}
     data-level-name-2={levelNames[2]}
     data-level-name-3={levelNames[3]}
     data-level-name-4={levelNames[4]}
+    data-level-name-5={levelNames[5]}
+    data-level-name-6={levelNames[6]}
+    data-level-name-7={levelNames[7]}
     class="mx-auto flex w-full max-w-[960px] flex-col gap-5"
   >
     <div data-game-header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -133,6 +124,7 @@ const levelNames = dict(lang).game.levelNames;
       levelValue={levelValue}
       timeLabel={t(lang, 'game.time')}
       timeValue="00:00"
+      showTime={!isMemory}
       livesTemplate={slug === 'breakout' ? t(lang, 'game.lives', { count: '{count}' }) : undefined}
       pauseLabel={t(lang, 'game.pause')}
       restartLabel={t(lang, 'game.restart')}
@@ -140,8 +132,8 @@ const levelNames = dict(lang).game.levelNames;
       exitHref={`/${lang}/arcade`}
       fullscreenLabel={t(lang, 'game.fullscreen')}
       exitFullscreenLabel={t(lang, 'game.exitFullscreen')}
-      muteLabel={isCanvasGame ? t(lang, 'game.mute') : undefined}
-      unmuteLabel={isCanvasGame ? t(lang, 'game.unmute') : undefined}
+      muteLabel={t(lang, 'game.mute')}
+      unmuteLabel={t(lang, 'game.unmute')}
     />
 
     {
@@ -155,60 +147,36 @@ const levelNames = dict(lang).game.levelNames;
       )
     }
 
+    {
+      isMemory && (
+        <MemoryRail
+          pairsLabel={t(lang, 'game.pairs')}
+          timeLabel={t(lang, 'game.timeLeft')}
+          initialPairs={6}
+        />
+      )
+    }
+
     <BoardFrame
       label={t(lang, 'game.boardLabel')}
       shortHint={t(lang, def.controls)}
       hint={t(lang, def.hint)}
       status={t(lang, 'game.statusReady')}
       note={t(lang, 'game.fullscreenNote')}
-      hug={isCanvasGame}
-      tone={isCanvasGame ? 'dark' : 'theme'}
+      hug
+      tone="dark"
     >
-      {
-        isCanvasGame && (
-          <canvas
-            data-board-canvas
-            data-self-sized
-            width="960"
-            height="640"
-            aria-hidden="true"
-            class="block touch-none"
-          />
-        )
-      }
+      <canvas
+        data-board-canvas
+        data-self-sized
+        width="960"
+        height="640"
+        aria-hidden="true"
+        class="block touch-none"
+      />
 
       {
-        isMemory && (
-          <div class="flex w-full items-center justify-center p-6">
-            <div data-memory-grid class="grid w-full max-w-[420px] grid-cols-4 gap-3">
-              {pictograms.map((iconName, index) => (
-                <button
-                  type="button"
-                  data-memory-card
-                  data-icon={iconName}
-                  data-state="hidden"
-                  aria-pressed="false"
-                  aria-label={`${t(lang, 'game.boardLabel')} ${index + 1}`}
-                  class="relative aspect-[96/112] rounded-chip border bg-raised"
-                >
-                  <span
-                    class="memory-back t-display-m absolute inset-0 flex items-center justify-center text-muted"
-                    aria-hidden="true"
-                  >
-                    ?
-                  </span>
-                  <span class="memory-front absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                    <Icon name={iconName} size={32} class="text-accent-strong" />
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )
-      }
-
-      {
-        slug === 'breakout' && (
+        (slug === 'breakout' || isMemory) && (
           <div data-level-banner data-visible="false" aria-hidden="true" class="level-banner">
             <span data-level-banner-text></span>
           </div>
@@ -222,8 +190,14 @@ const levelNames = dict(lang).game.levelNames;
         title={name}
         body={t(lang, def.overlay)}
         actionLabel={t(lang, 'game.start')}
-        showKeys={isCanvasGame}
-        keys={slug === 'breakout' ? ['\u2190', '\u2192'] : undefined}
+        showKeys
+        keys={
+          slug === 'breakout'
+            ? ['\u2190', '\u2192']
+            : isMemory
+              ? ['\u2190', '\u2191', '\u2193', '\u2192', '\u21b5']
+              : undefined
+        }
         compact={slug === 'breakout'}
       />
 
@@ -251,45 +225,6 @@ const levelNames = dict(lang).game.levelNames;
 </PublicLayout>
 
 <style is:global>
-  /* Kartu Memory: back = raised/border, face = accent-soft/accent (kontrak kanvas). */
-  [data-memory-card] {
-    background: var(--raised);
-    border-color: var(--border);
-    transition:
-      background-color var(--duration-fast) var(--ease-in),
-      border-color var(--duration-fast) var(--ease-in);
-  }
-
-  [data-memory-card][data-state='revealed'],
-  [data-memory-card][data-state='matched'] {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    border-width: 2px;
-  }
-
-  [data-memory-card][data-state='matched'] {
-    cursor: default;
-  }
-
-  [data-memory-card] .memory-back,
-  [data-memory-card] .memory-front {
-    transition: opacity var(--duration-fast) var(--ease-in);
-  }
-
-  [data-memory-card] .memory-front {
-    opacity: 0;
-  }
-
-  [data-memory-card][data-state='revealed'] .memory-back,
-  [data-memory-card][data-state='matched'] .memory-back {
-    opacity: 0;
-  }
-
-  [data-memory-card][data-state='revealed'] .memory-front,
-  [data-memory-card][data-state='matched'] .memory-front {
-    opacity: 1;
-  }
-
   /* Mode fullscreen: chrome hilang, board mengisi seluruh ruang (kontrak screen Fullscreen). */
   [data-game-root]:fullscreen {
     margin: 0;
@@ -322,10 +257,6 @@ const levelNames = dict(lang).game.levelNames;
      papannya sendiri dari ruang nyata (renderer.layout + relayout saat
      fullscreenchange), jadi aturan `--board-ar` yang lama sudah tidak dipakai
      siapa pun dan dihapus. */
-
-  [data-game-root]:fullscreen [data-memory-grid] {
-    max-width: min(92vw, calc((100dvh - 280px) * 3.1));
-  }
 
   /* Banner nama level Breakout: menempel di atas papan, tidak menangkap klik,
      dan tidak menggeser apa pun karena posisinya absolut. */
@@ -401,6 +332,7 @@ const levelNames = dict(lang).game.levelNames;
 
   if (root) {
     const slug = root.dataset.game ?? 'snake';
+    const isMemory = slug === 'memory-match';
     const bestKey = root.dataset.bestKey ?? '';
     const strings: Record<GameStatus, string> = {
       ready: root.dataset.statusReady ?? '',
@@ -416,8 +348,9 @@ const levelNames = dict(lang).game.levelNames;
     const wonBody = root.dataset.wonBody ?? '';
     const lostBody = root.dataset.lostBody ?? '';
     const levelTemplate = root.dataset.levelTemplate ?? 'LEVEL {level}';
-    const levelNames = [0, 1, 2, 3, 4].map(
-      (index) => root.getAttribute(`data-level-name-${index}`) ?? '',
+    const memoryWonBody = root.dataset.memoryWonBody ?? '';
+    const levelNames = Array.from({ length: 8 }, (_, index) =>
+      root.getAttribute(`data-level-name-${index}`) ?? '',
     );
     const muteLabel = root.dataset.muteLabel ?? '';
     const unmuteLabel = root.dataset.unmuteLabel ?? '';
@@ -444,7 +377,6 @@ const levelNames = dict(lang).game.levelNames;
     const fullscreenButton = root.querySelector<HTMLButtonElement>('[data-game-fullscreen]');
     const surface = root.querySelector<HTMLElement>('[data-board-surface]');
     const canvas = root.querySelector<HTMLCanvasElement>('[data-board-canvas]');
-    const grid = root.querySelector<HTMLElement>('[data-memory-grid]');
 
     let best = readStoredBest(bestKey);
     let lastScore = 0;
@@ -475,6 +407,7 @@ const levelNames = dict(lang).game.levelNames;
     }
 
     function overBodyText(): string {
+      if (isMemory) return memoryWonBody;
       if (slug !== 'breakout') return defaultBody;
       return resultOverlay(lastResult, levelLabel, levelNames, {
         lostTitle: overTitle,
@@ -485,6 +418,7 @@ const levelNames = dict(lang).game.levelNames;
     }
 
     function overTitleText(): string {
+      if (isMemory) return wonTitle;
       if (slug !== 'breakout') return overTitle;
       return resultOverlay(lastResult, levelLabel, levelNames, {
         lostTitle: overTitle,
@@ -492,6 +426,45 @@ const levelNames = dict(lang).game.levelNames;
         wonBody,
         lostBody,
       }).title;
+    }
+
+    /** Pesan singkat di atas papan (rantai, bonus, waktu habis). */
+    function showNotice(text: string, tone: 'ok' | 'warn'): void {
+      if (!bannerEl || !bannerText) return;
+      bannerText.textContent = text;
+      bannerEl.dataset.tone = tone;
+      bannerEl.dataset.visible = 'true';
+      bannerEl.setAttribute('aria-hidden', 'false');
+      window.clearTimeout(bannerTimer);
+      bannerTimer = window.setTimeout(() => {
+        bannerEl.dataset.visible = 'false';
+        bannerEl.setAttribute('aria-hidden', 'true');
+      }, 1500);
+    }
+
+    /* ---------------- Rail Memory ---------------- */
+
+    const pairsEl = root.querySelector<HTMLElement>('[data-memory-pairs]');
+    const timerWrap = root.querySelector<HTMLElement>('[data-memory-timer-wrap]');
+    const timerBar = root.querySelector<HTMLElement>('[data-memory-timer]');
+    const timerFill = root.querySelector<HTMLElement>('[data-memory-timer-fill]');
+
+    function renderPairs(found: number, total: number): void {
+      if (pairsEl) pairsEl.textContent = `${found}/${total}`;
+    }
+
+    function renderTimer(msLeft: number | null): void {
+      if (!timerWrap || !timerBar || !timerFill) return;
+      if (msLeft === null) {
+        timerWrap.hidden = true;
+        return;
+      }
+      timerWrap.hidden = false;
+      const total = Number(timerBar.getAttribute('aria-valuemax')) || 180;
+      const seconds = Math.max(0, msLeft) / 1000;
+      timerFill.style.transform = `scaleX(${Math.min(1, seconds / total)})`;
+      timerBar.setAttribute('aria-valuenow', String(Math.round(seconds)));
+      timerBar.dataset.low = msLeft < 30000 ? '1' : '0';
     }
 
     function renderBest(): void {
@@ -514,14 +487,10 @@ const levelNames = dict(lang).game.levelNames;
 
     function pinFocus(): void {
       if (status === 'playing') {
-        if (slug === 'memory-match') {
-          grid?.querySelector<HTMLButtonElement>('[data-memory-card]:not([disabled])')?.focus();
-        } else {
-          // `preventScroll` supaya memfokuskan papan tidak menggulir halaman.
-          // Tanpa ini, papan yang lebih tinggi dari layar membuat halaman
-          // melompat sendiri tepat saat ronde dimulai.
-          surface?.focus({ preventScroll: true });
-        }
+        // Semua papan kini kanvas. `preventScroll` supaya memfokuskan papan
+        // tidak menggulir halaman: papan yang lebih tinggi dari layar dulu
+        // membuat halaman melompat sendiri tepat saat ronde dimulai.
+        surface?.focus({ preventScroll: true });
         return;
       }
       if (status === 'paused') resumeButton?.focus({ preventScroll: true });
@@ -573,18 +542,30 @@ const levelNames = dict(lang).game.levelNames;
       onLevelStart(index: number) {
         showLevelBanner(index);
       },
+      onStageStart(index: number) {
+        showLevelBanner(index);
+      },
+      onNotice(text: string, tone: 'ok' | 'warn') {
+        showNotice(text, tone);
+      },
+      onPairs(found: number, total: number) {
+        renderPairs(found, total);
+      },
+      onTimer(msLeft: number | null) {
+        renderTimer(msLeft);
+      },
     };
 
     let controller: GameController | null = null;
     try {
       if (slug === 'snake' && canvas) controller = createSnake({ canvas, hooks });
       else if (slug === 'breakout' && canvas) controller = createBreakout({ canvas, hooks });
-      else if (slug === 'memory-match' && grid) controller = createMemory({ grid, hooks });
+      else if (slug === 'memory-match' && canvas) controller = createMemory({ canvas, hooks });
     } catch (error) {
       controller = null;
     }
 
-    const engineMissing = !controller && Boolean(canvas || grid);
+    const engineMissing = !controller && Boolean(canvas);
     if (engineMissing) {
       if (surface) surface.hidden = true;
       showOverlay(startOverlay, false);
