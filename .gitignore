@@ -14,8 +14,9 @@ dist/
 __pycache__/
 .parcel-cache/
 *.tsbuildinfo
-graphify-out/cache/
-graphify-out/cost.json
+
+# knowledge graph output: artefak mesin, bisa dibuat ulang dengan graphify
+graphify-out/
 
 # env & secrets
 .env
@@ -47,3 +48,10 @@ design/images/
 
 # Strix pentest results (must never be committed: they contain exploit details)
 strix_runs/
+
+# local working notes (personal session logs, not part of the product)
+AGENTS.md
+CHECKPOINT.md
+
+# personal tooling wrappers (reference the author's own gateway credentials)
+graphify-wrapper.ps1
