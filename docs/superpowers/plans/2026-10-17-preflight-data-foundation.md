@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Semua file yang dibuat atau diubah harus berada di `D:\Progamming\Project dan SourceCode\WEBB\gamein`.
+- Semua file yang dibuat atau diubah harus berada di `D:\Progamming\Project-SourceCode\WEBB\gamein`.
 - Temporary files, test working directories, verifier scratch, dan bytecode juga harus berada di dalam project, misalnya `.cache/phase0-tests/`. Jangan memakai OS temporary directory di luar project.
 - Fase ini hanya Preflight. Jangan membuat atau mengubah UI, `.pen`, database, backend, konfigurasi Netlify, repository GitHub, atau remote Git.
 - Gunakan fixture 21 record untuk validasi internal. Jangan mengganti `data/games.json` dengan subset.
