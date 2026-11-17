@@ -43,8 +43,10 @@
   --duration-base: 180ms;
   --duration-slow: 240ms;
   --duration-hero: 400ms;
-  --ease-in: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out: cubic-bezier(0.4, 0, 1, 1);
+  /* Nama mengikuti makna sebenarnya: `--ease-out` = decelerate (entrance/hover),
+     `--ease-in` = accelerate (exit). Sebelum 2026-11-17 nilainya tertukar. */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html[data-theme="light"] {

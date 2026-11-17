@@ -104,7 +104,7 @@
    `card-markup.ts` (dipakai server dan browser), sehingga tidak bisa memakai
    style scoped Astro. Transform+opacity saja, sesuai kontrak Motion DESIGN.md. */
 .game-card-art {
-  transition: transform var(--duration-base) var(--ease-in);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -116,7 +116,7 @@
 /* Satu-satunya animasi terorkestrasi: reveal hero saat halaman dimuat (kontrak Motion DESIGN.md). */
 @media (prefers-reduced-motion: no-preference) {
   .hero-reveal {
-    animation: hero-reveal var(--duration-hero) var(--ease-in) both;
+    animation: hero-reveal var(--duration-hero) var(--ease-out) both;
   }
 
   @keyframes hero-reveal {

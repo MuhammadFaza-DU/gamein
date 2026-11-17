@@ -6,6 +6,9 @@ import type { GameState } from './game';
  * (3,12:1) sudah diukur terhadap latar ini.
  */
 const C = {
+  // impeccable-disable design-system-color: palet papan game punya kontras terukur
+  // (5,46:1 dan 3,12:1, lihat komentar di atas) dan identitas visual sendiri yang
+  // sengaja tetap gelap di kedua tema, bukan bagian dari palet UI sistem.
   border: '#2E3A2C',
   grassDeep: '#122616',
   grassLight: '#1B3A20',

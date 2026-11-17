@@ -204,6 +204,34 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
       </div>
     </section>
 
+    {/* Shortcut dua pilar lain untuk mobile: pilar Main dan Baca sebelumnya hanya
+        bisa diakses lewat drawer/hamburger, sehingga hampir tak terlihat di HP. */}
+    <section class="flex flex-col gap-3 md:hidden" data-spy="home" aria-label={t(lang, 'nav.labelPillars')}>
+      <p class="t-eyebrow text-muted">{t(lang, 'home.pillarEyebrow')}</p>
+      <div class="grid grid-cols-2 gap-3">
+        <a
+          href={navHref(lang, 'play')}
+          class="flex min-h-[44px] flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors duration-[120ms] hover:border-border-strong"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-pill bg-raised">
+            <Icon name="gamepad-2" size={18} class="text-accent-strong" />
+          </span>
+          <span class="t-heading text-text">{t(lang, 'nav.play')}</span>
+          <span class="t-body-sm text-muted">{t(lang, 'home.pillarPlayDesc')}</span>
+        </a>
+        <a
+          href={navHref(lang, 'read')}
+          class="flex min-h-[44px] flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors duration-[120ms] hover:border-border-strong"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-pill bg-raised">
+            <Icon name="book-open" size={18} class="text-accent-strong" />
+          </span>
+          <span class="t-heading text-text">{t(lang, 'nav.read')}</span>
+          <span class="t-body-sm text-muted">{t(lang, 'home.pillarReadDesc')}</span>
+        </a>
+      </div>
+    </section>
+
     <section class="flex flex-col gap-4" data-spy="home">
       <div class="flex items-center justify-between gap-3">
         <p class="t-eyebrow text-accent-strong">{t(lang, 'home.bacaKicker')}</p>

@@ -1,0 +1,55 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { navHref, type NavKey } from '../../lib/paths';
+
+export interface Props {
+  lang: Lang;
+  active?: NavKey | 'home';
+}
+
+const { lang, active } = Astro.props;
+
+const items: Array<{ key: NavKey; icon: string; label: string; href: string }> = [
+  { key: 'allGames', icon: 'layout-grid', label: t(lang, 'topbar.quickBrowse'), href: navHref(lang, 'allGames') },
+  { key: 'play', icon: 'gamepad-2', label: t(lang, 'nav.play'), href: navHref(lang, 'play') },
+  { key: 'read', icon: 'book-open', label: t(lang, 'nav.read'), href: navHref(lang, 'read') },
+  { key: 'about', icon: 'info', label: t(lang, 'nav.about'), href: navHref(lang, 'about') },
+];
+
+/* "Jelajah" dianggap aktif juga di halaman koleksi (dekade/genre/platform). */
+const isActive = (key: NavKey): boolean =>
+  key === 'allGames'
+    ? ['allGames', 'decades', 'genres', 'platforms'].includes(active ?? '')
+    : active === key;
+---
+
+<!-- Spacer: nav fixed menutupi konten terbawah di mobile; spacer memberi ruang
+     scroll tanpa menyentuh padding footer. -->
+<div class="h-[calc(64px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true"></div>
+
+<nav
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] md:hidden"
+  aria-label={t(lang, 'nav.labelPillars')}
+>
+  <div class="flex h-16 items-stretch justify-around">
+    {
+      items.map((item) => {
+        const on = isActive(item.key);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'flex min-w-[44px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5',
+              on ? 'text-accent-strong' : 'text-text-secondary hover:text-text',
+            ]}
+            aria-current={on ? 'page' : undefined}
+          >
+            <Icon name={item.icon} size={20} />
+            <span class:list={['t-caption', on ? 'font-semibold' : 'font-medium']}>{item.label}</span>
+          </a>
+        );
+      })
+    }
+  </div>
+</nav>

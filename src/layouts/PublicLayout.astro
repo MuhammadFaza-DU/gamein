@@ -7,6 +7,7 @@ import Sidebar from '../components/chrome/Sidebar.astro';
 import Footer from '../components/chrome/Footer.astro';
 import FooterGame from '../components/chrome/FooterGame.astro';
 import MobileDrawer from '../components/chrome/MobileDrawer.astro';
+import BottomNav from '../components/chrome/BottomNav.astro';
 import SearchOverlay from '../components/search/SearchOverlay.astro';
 import type { Lang } from '../i18n';
 import type { NavKey } from '../lib/paths';
@@ -57,6 +58,7 @@ const {
       {footer === 'game' ? <FooterGame lang={lang} /> : <Footer lang={lang} switchHref={localeSwitchHref} />}
     </div>
     <MobileDrawer lang={lang} active={active} switchHref={localeSwitchHref} />
+    <BottomNav lang={lang} active={active} />
     <SearchOverlay lang={lang} />
   </div>
 </BaseLayout>

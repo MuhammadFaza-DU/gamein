@@ -113,14 +113,14 @@ const isActive = (key: string): boolean => active === key;
   [data-drawer] .drawer-panel {
     /* Pakai `transform`, bukan utility `translate-x-full` Tailwind v4: keduanya
        properti berbeda (`translate` vs `transform`) sehingga utility itu tidak
-       pernah bisa dibatalkan oleh state terbuka. */
+       pernah bisa dibatalkan oleh state terbuka. Keluar pakai ease-in (exit). */
     transform: translateX(100%);
-    transition: transform var(--duration-base) var(--ease-out);
+    transition: transform var(--duration-base) var(--ease-in);
   }
 
   [data-drawer] .drawer-scrim {
     opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-out);
+    transition: opacity var(--duration-base) var(--ease-in);
   }
 
   [data-drawer].is-open {
@@ -129,11 +129,11 @@ const isActive = (key: string): boolean => active === key;
 
   [data-drawer].is-open .drawer-panel {
     transform: translateX(0);
-    transition: transform var(--duration-slow) var(--ease-in);
+    transition: transform var(--duration-slow) var(--ease-out);
   }
 
   [data-drawer].is-open .drawer-scrim {
     opacity: 1;
-    transition: opacity var(--duration-slow) var(--ease-in);
+    transition: opacity var(--duration-slow) var(--ease-out);
   }
 </style>

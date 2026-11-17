@@ -52,10 +52,17 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
         <h1 class="t-display-xl hero-reveal text-text">{t(lang, 'baca.title')}</h1>
         <p class="t-body max-w-[560px] text-text-secondary">{t(lang, 'baca.sub')}</p>
       </div>
-      <div class="flex shrink-0 flex-col items-end gap-0.5">
-        <span class="t-display-l text-text">{published.length}</span>
-        <span class="t-eyebrow text-muted">{t(lang, 'baca.publishedLabel')}</span>
-      </div>
+      {/* Counter besar hanya saat ada yang terbit. Nol yang dominan di atas
+          konten memberi kesan situs kosong; status draf sudah dijelaskan di
+          draftNotice di bawah chip. */}
+      {
+        published.length > 0 && (
+          <div class="flex shrink-0 flex-col items-end gap-0.5">
+            <span class="t-display-l text-text">{published.length}</span>
+            <span class="t-eyebrow text-muted">{t(lang, 'baca.publishedLabel')}</span>
+          </div>
+        )
+      }
     </div>
 
     {
