@@ -1,202 +1,166 @@
-<div align="center">
+<p align="center">
+  <img src="src/assets/brand/mascot-head.svg" alt="GameIn mascot" width="88">
+</p>
 
-<img src="src/assets/brand/mascot-head.svg" alt="GameIn" width="120" height="117" />
+<h1 align="center">GameIn</h1>
 
-# GameIn
+<p align="center">
+  <strong>Explore 1,496 games across eight decades.</strong><br>
+  Pick a decade, follow a recommendation into another era, or take a break with a round of Snake.
+</p>
 
-**Katalog game lintas era. Jelajah, mainkan, lalu baca konteksnya.**
+<p align="center">
+  <a href="https://gamein-8cq.pages.dev/en/"><strong>Explore the decades</strong></a> ·
+  <a href="https://gamein-8cq.pages.dev/en/katalog/">Browse the catalog</a> ·
+  <a href="https://gamein-8cq.pages.dev/en/arcade/">Play in your browser</a> ·
+  <a href="https://gamein-8cq.pages.dev/id/">Bahasa Indonesia</a>
+</p>
 
-[![Live](https://img.shields.io/badge/live-gamein--8cq.pages.dev-C6F24E?style=flat-square)](https://gamein-8cq.pages.dev)
-[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![License](https://img.shields.io/badge/license-MIT-3B2F23?style=flat-square)](LICENSE)
+[![GameIn’s decade explorer with the 1950s selected and Tennis for Two on an oscilloscope](docs/images/decades.webp)](https://gamein-8cq.pages.dev/en/)
 
-[**Buka situs**](https://gamein-8cq.pages.dev) · [Katalog](https://gamein-8cq.pages.dev/id/katalog/) · [Arcade](https://gamein-8cq.pages.dev/id/arcade/) · [Metodologi](https://gamein-8cq.pages.dev/id/tentang/#metodologi)
+## Where to start
 
-</div>
+**What did tennis look like on an oscilloscope?** Start with
+[Tennis for Two](https://gamein-8cq.pages.dev/en/katalog/tennis-for-two/),
+released in 1958. Then jump to the [1990s](https://gamein-8cq.pages.dev/en/?era=1990)
+and open the collection of 227 games from that decade.
 
----
+Filter by year, genre, theme, or platform. Switch between English and
+Indonesian without losing your filters. Each game page brings together
+the available facts, a summary with its source when available, and
+recommendations that can take you into another era.
 
-## Tentang
+The [Read section](https://gamein-8cq.pages.dev/id/baca/) links back to games
+in the catalog. Its six Indonesian articles are drafts, accessible by direct
+link and marked `noindex`. No reviews have been published yet.
 
-GameIn adalah katalog game web statis dengan **1.496 record** yang bisa dijelajahi lewat
-dekade, genre, dan platform. Katalog adalah porosnya; dua lapisan lain menempel padanya:
-**Main** (tiga mini-game orisinal) dan **Baca** (artikel yang selalu menaut kembali ke
-record katalog).
+## Play a round
 
-Situs berjalan tanpa akun, database, atau backend. Dengan data saat ini, Astro membangun
-5.003 halaman. Berkas pengalihan dari `/` ke `/id/` melengkapi hasilnya menjadi
-5.004 berkas HTML. Sitemap mencantumkan 4.744 URL. Enam draf Baca tetap bisa dibuka
-lewat tautan langsung dan memakai `noindex` sampai selesai ditinjau.
+All three games run in the browser without an account. Each has a small
+twist on a familiar rule.
 
-### Tiga pilar
+| Game | What changes as you play |
+| --- | --- |
+| [Snake](https://gamein-8cq.pages.dev/en/arcade/snake/) | Choose between three pieces of food while avoiding poison and bombs. Rotate your phone and the board adapts without restarting the round. |
+| [Breakout](https://gamein-8cq.pages.dev/en/arcade/breakout/) | Each broken brick builds charge. Fill the meter to drive the ball through bricks. Five levels mix three brick strengths and four power-ups, including one with a downside. |
+| [Memory Match](https://gamein-8cq.pages.dev/en/arcade/memory-match/) | A mismatch leaves a trace of both symbols that fades over seven seconds. Use it to find pairs as the board grows from 12 to 48 cards across eight stages. |
 
-| Pilar | Isi |
-|---|---|
-| **Jelajah** | Delapan dekade interaktif, 1.496 game, pencarian dan filter menurut tahun, dekade, genre, tema, dan platform, 918 halaman koleksi per bahasa, serta detail dan rekomendasi lintas era |
-| **Main** | Snake, Breakout, Memory Match — semuanya digambar di kanvas, tanpa aset gambar, tanpa backend |
-| **Baca** | Enam draf artikel bahasa Indonesia yang dapat dibaca dan ditautkan ke katalog. Belum ada ulasan terbit. |
+[![GameIn’s Play page with the Snake, Breakout, and Memory Match boards and their controls](docs/images/arcade.webp)](https://gamein-8cq.pages.dev/en/arcade/)
 
-## Mini-game
+The games draw their boards, effects, and 24 botanical card illustrations
+with Canvas 2D and synthesize sound with Web Audio. The gameplay uses no
+image or audio files. The previews above come from the rendered games.
 
-Ketiganya orisinal, dibangun dari nol dengan Canvas 2D dan Web Audio. Nol file gambar,
-nol file audio.
+## Run locally
 
-| Game | Mekanik tanda tangan | Isi |
-|---|---|---|
-| **Snake** | Grid adaptif yang ditukar saat rotasi tanpa mengulang ronde | Tiga makanan sekaligus, racun dan bom memotong badan, audio sintesis |
-| **Breakout** | **Charge & Break** — tiap bata hancur menambah charge; saat penuh, bola menjadi tembus | 5 level, 3 tingkat kekerasan berkode warna, 4 boost (satu merugikan) |
-| **Memory** | **Jejak Ingatan** — kartu salah menyimpan bayangan simbol yang memudar dalam 7 detik | 8 tahap (12–48 kartu), 24 ilustrasi botani digambar lewat path canvas |
+Use **Node.js 26.15.0 or newer**. The project was tested with Node.js 26.15.0
+and npm 11.21.3. Run these commands from the repository root:
 
-## Stack
-
-| Bagian | Teknologi |
-|---|---|
-| Framework | Astro 7, keluaran statis |
-| Styling | Tailwind CSS 4 + token CSS sendiri |
-| Bahasa | TypeScript strict |
-| Font | Bricolage Grotesque + Hanken Grotesk (self-hosted via Fontsource) |
-| Ikon | Lucide via `astro-icon` |
-| Pengujian | Vitest 5 dan Python `unittest` |
-| Hosting | Cloudflare Pages |
-
-## Menjalankan secara lokal
-
-Gunakan **Node.js 26.15.0 atau lebih baru**. Versi yang diuji adalah Node.js 26.15.0
-dan npm 11.21.3. `engines.node` menetapkan batas minimum proyek. Gunakan `npm ci`
-agar paket yang dipasang sesuai dengan `package-lock.json`.
-
-```bash
+```sh
 npm ci
-npm run dev        # http://localhost:4321
+npm run dev
 ```
 
-Perintah lain:
+Open [localhost:4321/en/](http://localhost:4321/en/) for English or
+[localhost:4321/id/](http://localhost:4321/id/) for Indonesian.
+No environment variables are required. `SITE_URL` defaults to the production
+origin and controls canonical URLs, language alternates, and the sitemap.
+`.env.example` covers optional tooling.
 
-```bash
-npm run check      # astro check: tipe + diagnostik
-npm test           # tes situs dan ketiga mini-game
-python -m unittest discover -s research/tests -t .  # 159 tes data
-npm run build      # build 5.003 halaman + sitemap + robots.txt
-npm run preview    # pratinjau hasil build
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run check` | Check Astro templates and TypeScript diagnostics. |
+| `npm test` | Run the site and game tests with Vitest. |
+| `python -m unittest discover -s research/tests -t .` | Run the Python data pipeline tests. |
+| `npm run build` | Generate static pages, the sitemap, and `robots.txt`. |
+| `npm run preview` | Serve the completed build locally. |
 
-Tidak ada variabel lingkungan yang wajib diisi. `SITE_URL`
-opsional dan sudah punya nilai bawaan ke domain produksi (dipakai untuk canonical,
-hreflang, dan sitemap). `.env.example` hanya contoh untuk tooling tambahan.
+## How it works
 
-### Pemeliharaan paket
+Astro 7 builds the bilingual site from local catalog data. Search, filters,
+and the arcade run in the browser. There is no application server, user
+database, or sign-in flow. With the current dataset, Astro generates 5,003
+pages. The redirect from `/` to `/id/` brings the total to 5,004 HTML files.
+The sitemap includes 4,744 URLs.
 
-`package.json` membatasi dua kelompok dependensi melalui `overrides`:
+The game engines separate rules from input and drawing. Tests can exercise
+movement, collisions, scoring, and card matching without a browser. The
+controllers connect those rules to the canvas, controls, sound, and language
+settings.
 
-- `@astrojs/check` memakai `@astrojs/language-server` 2.17.3 dan `@astrojs/astro2tsx`
-  0.1.5. Kombinasi 2.17.5 dan 0.1.6 gagal menjalankan `convertToTsx` di lingkungan uji.
-- `svgo` 4.1.0 memakai `css-select` 7.0.0, `css-what` 8.1.0, dan `domutils` 4.1.2.
-  Versi ini mengatasi temuan audit pada pemrosesan SVG. `css-select` dan `css-what`
-  melampaui rentang versi yang diminta langsung oleh SVGO.
+| Directory | Contents |
+| --- | --- |
+| [`src/games/`](src/games/) | Snake, Breakout, and Memory Match engines, renderers, audio, and controllers |
+| [`src/lib/`](src/lib/) | Catalog queries, filters, thumbnails, and content helpers |
+| [`src/pages/`](src/pages/) · [`src/i18n/`](src/i18n/) | Page routes, JSON indexes, and English and Indonesian strings |
+| [`src/components/`](src/components/) · [`src/layouts/`](src/layouts/) · [`src/styles/`](src/styles/) | Reusable UI, layouts, Tailwind CSS 4, and design tokens |
+| [`src/assets/`](src/assets/) | Mascot, game artwork, catalog thumbnails, and arcade previews |
+| [`data/`](data/) · [`research/`](research/) | Baseline, corrected, and enriched records, collection scripts, validation, and Python tests |
+| [`scripts/`](scripts/) · [`tests/`](tests/) | Build utilities, sitemap generation, and Vitest tests |
+| [`design/`](design/) · [`docs/`](docs/) | Brand assets, design references, game specifications, and project notes |
 
-Saat memperbarui paket induk, uji kembali kebutuhan setiap batasan. Periksa
-`npm audit`, `npm ls --all`, tipe, tes, build, dan tampilan ikon setelah instalasi bersih.
+See the [product requirements](PRD.md) and [design guide](DESIGN.md)
+for the product scope and interface conventions.
 
-### Publikasi
+<details>
+<summary><strong>Dependency overrides and maintenance</strong></summary>
 
-`npm run preview` menampilkan hasil build secara lokal. **`npm run deploy` membangun
-ulang dan mengunggah hasilnya ke produksi** di Cloudflare Pages (`gamein`, branch
-`master`). Perintah ini memerlukan [Wrangler](https://developers.cloudflare.com/pages/get-started/direct-upload/)
-yang tersedia di PATH dan akses ke proyek. Instalasi paket GameIn tidak memasang
-Wrangler. Periksa target dan pengaturan deployment sebelum menerbitkan perubahan.
+The project uses strict TypeScript and Vitest 5. Two sets of overrides in
+[`package.json`](package.json) are worth checking when upgrading:
 
-## Struktur
+- `@astrojs/check` uses `@astrojs/language-server` 2.17.3 and
+  `@astrojs/astro2tsx` 0.1.5. Versions 2.17.5 and 0.1.6 together failed
+  during `convertToTsx` in the test environment.
+- `svgo` 4.1.0 uses `css-select` 7.0.0, `css-what` 8.1.0, and `domutils`
+  4.1.2 to address SVG processing audit findings. The pinned `css-select`
+  and `css-what` versions exceed SVGO’s declared ranges.
 
-```
-src/
-├── assets/
-│   ├── arcade/          thumbnail kartu Arcade (hasil render dari game asli)
-│   ├── brand/           logo maskot
-│   ├── games/           artwork game
-│   └── thumbs/          1.495 thumbnail katalog
-├── components/          UI, kartu, dan chrome game (Hud, BoardFrame, Overlay, rail)
-├── games/               mesin mini-game, murni dan bisa diuji tanpa DOM
-│   ├── snake/           rules, game, render, audio, index
-│   ├── breakout/        rules, game, render, audio, overlay, index
-│   └── memory/          rules, engine, render, symbols, audio, index
-├── i18n/                kamus id + en
-├── layouts/             kerangka halaman publik
-├── lib/                 katalog, filter, thumbnail, konten
-├── pages/               rute halaman dan indeks JSON
-└── styles/              token + global
+After a clean install, check `npm audit`, `npm ls --all`, types, tests,
+the full build, and rendered icons before removing an override.
 
-data/                    dataset game (baseline, corrected, enriched)
-design/                  manifest desain, brand, referensi game
-docs/                    spesifikasi game dan riwayat rencana kerja
-PRD.md                   tujuan produk dan kriteria penerimaan
-DESIGN.md                pedoman tampilan dan interaksi
-research/                pipeline pengumpulan data + test Python
-scripts/                 generator sitemap dan alat bantu build
-tests/                   test Vitest
-```
+</details>
 
-Mesin game sengaja dipisah dari controller DOM: `rules` dan `game` adalah fungsi murni
-yang diuji tanpa browser, sedangkan `index` menyambungkannya ke kanvas, input, dan i18n.
+<details>
+<summary><strong>Production deployment</strong></summary>
 
-## Data & lisensi
+**`npm run deploy` rebuilds and publishes `dist/` to Cloudflare Pages.**
+Use `npm run preview` for local review. Publishing requires access to the
+`gamein` project and [Wrangler](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+on your `PATH`. The project does not install Wrangler. Confirm the project,
+the `master` production branch, and deployment settings before publishing.
 
-**Lisensi kode tidak mencakup data, ringkasan, atau gambar.**
+</details>
 
-### Kode
+## Data, attribution, and coverage
 
-MIT — lihat [LICENSE](LICENSE). Berlaku untuk kode sumber di `src/`, `scripts/`,
-`tests/`, dan `research/`.
+The [catalog methodology](https://gamein-8cq.pages.dev/en/tentang/#metodologi)
+explains how records are collected and checked. The current dataset includes
+619 summaries in Indonesian and 1,490 in English. When a summary is missing
+in the selected language, GameIn labels and displays the other language
+if available. It does not machine-translate summaries.
 
-### Teks ringkasan game
+- **Code:** the [MIT license](LICENSE) covers source code in `src/`,
+  `scripts/`, `tests/`, and `research/`. It does not cover catalog data,
+  summaries, or third-party images.
+- **Summaries:** some are adapted from Wikipedia under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  The corresponding game pages link to the original articles and credit
+  their sources.
+- **Artwork:** game images belong to their respective owners and identify
+  catalog entries. The [collection script](research/fetch_thumbnails.py)
+  checks Steam, Wikimedia Commons, Wikipedia, and image search. The asset
+  directory contains 1,495 thumbnails. The catalog displays 1,491 images
+  and uses procedural patterns for five missing or uncertain matches.
+  The [manifest](design/thumbnail-manifest.json) covers 21 samples.
+  Source and license verification is incomplete. Rights holders can
+  [request removal](https://github.com/MuhammadFaza-DU/gamein/issues/new).
+- **Interface:** Astro and Tailwind CSS use the MIT license. Lucide icons
+  are provided through `astro-icon` under the Lucide ISC license.
+  [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and
+  [Hanken Grotesk](https://github.com/HankenDesignCo/HankenGrotesk) are
+  self-hosted through Fontsource under the SIL Open Font License 1.1.
 
-Sebagian ringkasan diturunkan dari artikel **Wikipedia**, yang berlisensi
-**[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**. Setiap record yang
-memakai sumber ini mencantumkan atribusi dan tautan ke artikel aslinya di halaman detail
-game. Jika ringkasan dalam bahasa halaman belum tersedia, situs menampilkan bahasa
-lain yang tersedia dengan label. Tidak ada terjemahan mesin.
+**Testing limits:** browser checks cover Chromium. Safari, Firefox, touch
+on a physical phone, and listening tests for all three games remain open.
 
-### Thumbnail dan artwork
-
-[Skrip pengumpulan](research/fetch_thumbnails.py) mencoba Steam, Wikimedia Commons,
-Wikipedia, lalu pencarian gambar.
-Hak cipta tetap milik pemiliknya masing-masing. Thumbnail disertakan untuk identifikasi
-dan tidak dilisensikan ulang di bawah MIT. `design/thumbnail-manifest.json` memuat
-21 entri sampel. Verifikasi sumber dan lisensi seluruh gambar katalog belum lengkap.
-Katalog menampilkan 1.491 gambar. Lima entri memakai motif prosedural karena
-gambar belum tersedia atau kecocokannya belum pasti.
-
-Jika Anda pemegang hak dan ingin sebuah gambar dihapus, buka issue.
-
-### Data game
-
-Dataset di `data/` disusun dari sumber publik. Struktur dan aturan validasinya ada di
-`research/`.
-
-## Metodologi
-
-Bagian [Metodologi](https://gamein-8cq.pages.dev/id/tentang/#metodologi) di halaman Tentang
-menjelaskan cara data dikumpulkan, apa yang diverifikasi, dan apa yang masih belum.
-
-## Batas pengujian dan cakupan data
-
-- Kualitas suara ketiga mini-game belum diverifikasi dengan mendengarkan langsung.
-- Pengujian browser dilakukan di Chromium. Safari dan Firefox belum diuji.
-- Simulasi ukuran layar dan input belum mencakup sentuhan langsung di HP fisik.
-- Data saat ini memuat 619 ringkasan Indonesia dan 1.490 ringkasan Inggris.
-
-## Lisensi pihak ketiga
-
-- [Astro](https://astro.build) — MIT
-- [Tailwind CSS](https://tailwindcss.com) — MIT
-- [Lucide](https://lucide.dev) — ISC
-- [Bricolage Grotesque](https://github.com/ateliertriay/bricolage),
-  [Hanken Grotesk](https://github.com/hankendesign/hanken-grotesk) — SIL Open Font License 1.1
-
----
-
-<div align="center">
-
-Dibuat oleh [MuhammadFaza-DU](https://github.com/MuhammadFaza-DU)
-
-</div>
+Built by [Muhammad Faza](https://github.com/MuhammadFaza-DU).
