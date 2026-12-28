@@ -1,5 +1,6 @@
 import {
   createLoop,
+  gameViewportHeight,
   isEditableTarget,
   safeStorageGet,
   safeStorageSet,
@@ -11,6 +12,7 @@ import {
 import { createAudio } from './audio';
 import { createEngine, type Card, type MemoryEvent, type Phase } from './engine';
 import { createRenderer } from './render';
+import { describeCard } from './position';
 import { STAGES, SYMBOLS, TIMED_STAGE, TIMER_MS, multiplierFor } from './rules';
 
 const MUTE_KEY = 'gamein.memory.muted';
@@ -32,6 +34,7 @@ export interface MemoryHooks extends GameHooks {
 }
 
 export interface MemoryController extends GameController, MuteControl {
+  restartStage(): void;
   relayout(): void;
 }
 
@@ -92,9 +95,21 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
   let destroyed = false;
   let resultReported = false;
   let cursor = 0;
+  const live=column.querySelector<HTMLElement>('[data-card-position]');
+  const symbols:Record<string,string>=JSON.parse(live?.dataset.symbols ?? '{}');
+  let lastPosition='';
 
   function drawNow(): void {
-    renderer.draw(game.state);
+    const s=game.state;
+    renderer.draw(s,cursor);
+    if(!live || !['playing','locked'].includes(s.phase) || !s.cards[cursor]) return;
+    const card=s.cards[cursor];
+    const key=`${s.stage}:${s.cols}:${cursor}:${card.faceUp}:${card.matched}`;
+    if(key===lastPosition)return;
+    lastPosition=key;
+    const {row,col,state,symbol}=describeCard(s,cursor);
+    live.textContent=(live.dataset.cardPosition ?? '').replace('{row}',String(row)).replace('{col}',String(col))
+      .replace('{state}',live.dataset[state] ?? '').replace('{symbol}',symbols[symbol] ?? '');
   }
 
   function emitStatus(): void {
@@ -159,10 +174,10 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
     const foot = document.querySelector('[data-board-foot]');
     if (foot) below += foot.getBoundingClientRect().height + 12;
 
-    return { width, height: window.innerHeight - boardTop - below };
+    return { width, height: gameViewportHeight() - boardTop - below };
   }
 
-  function relayout(assumeScrolled: boolean = window.scrollY > 0): void {
+  function relayout(assumeScrolled = true): void {
     if (destroyed) return;
 
     const size = availableSize(assumeScrolled);
@@ -173,7 +188,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
 
     // Bentuk grid dipilih ulang dari ruang nyata. Saat ronde belum berjalan,
     // papan dibangun ulang supaya kartu tidak tampil kecil di balik overlay.
-    if (s.phase === 'idle' || s.phase === 'won') {
+    if (s.phase === 'idle') {
       game.buildStage(s.stage || 0, 12345);
       s.phase = 'idle';
       s.cards.forEach((card) => {
@@ -262,7 +277,9 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
   function tryFlip(index: number): void {
     if (!game.canFlip(index)) return;
     audio.sfx.flip();
+    const firstEvent=game.state.events.length;
     game.flip(index);
+    handleEvents(game.state.events.slice(firstEvent));
   }
 
   function onPointerDown(event: PointerEvent): void {
@@ -270,7 +287,10 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
     const phase = game.state.phase;
     if (phase === 'idle' || phase === 'won' || phase === 'paused') return;
     const index = cardAt(event.clientX, event.clientY);
-    if (index >= 0) tryFlip(index);
+    if (index >= 0) {
+      cursor=index;
+      tryFlip(index);
+    }
   }
 
   function moveCursor(dx: number, dy: number): void {
@@ -284,7 +304,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
   }
 
   function onKeyDown(event: KeyboardEvent): void {
-    if (isEditableTarget(event.target)) return;
+    if (isEditableTarget(event.target) || event.ctrlKey || event.altKey || event.metaKey) return;
     const key = event.key;
     const phase = game.state.phase;
 
@@ -363,6 +383,8 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
     for (const event of events) {
       switch (event.type) {
         case 'stageStart':
+          cursor=0;
+          lastPosition='';
           // Tahap baru berarti bentuk grid baru: hitung ulang di frame yang sama
           // supaya tidak ada satu frame yang menggambar papan baru dengan
           // geometri lama (kartu meleset dan terpotong).
@@ -377,7 +399,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
           burstOn(event.a, color, 9, 1);
           burstOn(event.b, color, 9, 1);
           if (event.mult >= 2) {
-            hooks.onNotice?.(`Rantai ×${event.mult.toFixed(1)} · +${event.gain}`, 'ok');
+            hooks.onNotice?.((column.dataset.streak ?? '').replace('{multi}',event.mult.toFixed(1)).replace('{gain}',String(event.gain)), 'ok');
           }
           break;
         }
@@ -392,9 +414,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
           audio.sfx.stageClear();
           renderer.clearParticles();
           hooks.onNotice?.(
-            event.perfect
-              ? `Sempurna · bonus ${event.bonus}`
-              : `Tahap bersih · bonus ${event.bonus}`,
+            (column.dataset[event.perfect?'perfect':'clear'] ?? '').replace('{bonus}',String(event.bonus)),
             'ok',
           );
           break;
@@ -402,7 +422,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
         case 'timeout':
           audio.sfx.timeout();
           renderer.clearParticles();
-          hooks.onNotice?.('Waktu habis · papan diulang', 'warn');
+          hooks.onNotice?.(column.dataset.timeout ?? '', 'warn');
           break;
 
         case 'won':
@@ -442,7 +462,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
     }
 
     renderer.updateParticles(dtSeconds);
-    renderer.draw(s);
+    drawNow();
     emitStats();
     emitStatus();
 
@@ -493,6 +513,8 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
     }
     loop.stop();
     game.restartStage();
+    cursor=0;
+    lastPosition='';
     renderer.clearParticles();
     resetEmitCache();
     relayout();
@@ -540,13 +562,14 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
 
   // Muat pertama: halaman belum digulir, jadi papan dihitung untuk posisi
   // sekarang supaya tombol Main di overlay terlihat tanpa perlu menggulir.
-  relayout(false);
+  relayout();
   hooks.onMuted?.(muted);
   if (typeof document !== 'undefined' && document.fonts) {
     void document.fonts.ready.then(() => relayout());
   }
 
   return {
+    restartStage,
     start() {
       startRound();
     },

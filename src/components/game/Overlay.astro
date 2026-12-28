@@ -74,11 +74,13 @@ const {
       <Icon name="play" size={18} />
       <span>{actionLabel}</span>
     </button>
+    <slot />
   </div>
 </div>
 
 <style>
   [data-overlay] {
+    align-items:safe center;
     opacity: 0;
     visibility: hidden;
     transition:
@@ -108,8 +110,7 @@ const {
      memang sangat pendek (Breakout); Snake dan Memory tetap menampilkan
      keterangannya karena papannya lebih tinggi. */
   @media (max-width: 380px) {
-    [data-overlay][data-compact='true'] [data-overlay-kicker],
-    [data-overlay][data-compact='true'] [data-overlay-body] {
+    [data-overlay][data-compact='true'] [data-overlay-kicker] {
       display: none;
     }
   }

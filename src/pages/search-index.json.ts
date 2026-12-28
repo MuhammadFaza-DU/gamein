@@ -4,16 +4,16 @@ import { getGames } from '../lib/catalog';
 /**
  * Indeks pencarian untuk overlay Ctrl+K.
  *
- * Diambil sekali per sesi dari browser, bukan ditanam di setiap halaman:
- * pada 1.496 record isinya ±117 KB, dan sebelumnya blok yang sama disalin
- * ke semua halaman hasil build.
+ * Diambil saat pencarian dibuka, terpisah dari gambar katalog.
  */
 export const GET: APIRoute = () => {
   const games = getGames().map((game) => ({
     s: game.slug,
     n: game.name,
     y: game.year,
-    g: game.genres.join(', '),
+    g: game.genres,
+    t: game.themes,
+    p: game.platforms,
   }));
 
   return new Response(JSON.stringify({ games }), {

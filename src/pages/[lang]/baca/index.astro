@@ -66,7 +66,7 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
     </div>
 
     {
-      lang === 'id' && posts.length > 0 && (
+      counts.review > 0 && counts.artikel > 0 && (
         <div class="flex flex-wrap items-center gap-2" data-baca-chips>
           <button type="button" class:list={[chipBase, chipActive]} data-baca-filter="all" aria-pressed="true">
             {t(lang, 'baca.chipAll')}

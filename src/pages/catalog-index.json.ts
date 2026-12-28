@@ -17,6 +17,7 @@ export const GET: APIRoute = async () => {
         n: game.name,
         y: game.year,
         g: game.genres,
+        t: game.themes,
         p: game.platforms,
         ...(image ? { i: image.src, w: image.width, h: image.height } : {}),
       };

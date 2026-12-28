@@ -25,13 +25,10 @@ const config = {
 };
 ---
 
-<div class="fixed inset-0 z-[60] hidden" data-search-overlay>
+<dialog class="fixed inset-0 h-dvh w-full max-h-none max-w-none bg-transparent text-text" aria-label={t(lang,'search.placeholder')} data-search-overlay>
   <div class="absolute inset-0 bg-overlay" data-search-close></div>
   <div
     class="relative mx-auto mt-[10vh] w-[min(640px,92vw)] overflow-hidden rounded-card border border-border bg-surface"
-    role="dialog"
-    aria-modal="true"
-    aria-label={t(lang, 'topbar.openSearch')}
   >
     <div class="flex h-[56px] items-center gap-2.5 border-b border-border px-4">
       <Icon name="search" size={18} class="text-muted" />
@@ -44,7 +41,7 @@ const config = {
         class="t-subheading min-w-0 flex-1 bg-transparent text-text placeholder:text-muted"
         data-search-input
       />
-      <span class="t-caption rounded-[5px] border border-border bg-raised px-1.5 py-1 font-semibold text-muted">{t(lang, 'search.esc')}</span>
+      <button type="button" data-dismiss aria-label={t(lang,'catalog.closeSearch')} class="h-11 w-11">×</button>
     </div>
     <div class="max-h-[52vh] overflow-y-auto p-3" data-search-results></div>
     <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5">
@@ -52,12 +49,13 @@ const config = {
       <span class="t-caption text-muted" data-search-count></span>
     </div>
   </div>
-</div>
+</dialog>
 
 <script type="application/json" id="search-index" set:html={JSON.stringify(config)} />
 
 <script>
-  const overlay = document.querySelector<HTMLElement>('[data-search-overlay]');
+  import { matchesQuery } from '../../lib/filter-core';
+  const overlay = document.querySelector<HTMLDialogElement>('[data-search-overlay]');
   const configEl = document.getElementById('search-index');
 
   if (overlay && configEl) {
@@ -83,7 +81,7 @@ const config = {
     const catalogSearch = () => document.querySelector<HTMLElement>('[data-catalog-search]');
     let lastFocus: Element | null = null;
 
-    type Entry = { s: string; n: string; y: number; g: string };
+    type Entry = { s: string; n: string; y: number; g: string[]; t: string[]; p: string[] };
     let index: Entry[] | null = null;
     let loading = false;
     let failed = false;
@@ -128,8 +126,11 @@ const config = {
       }
 
       const q = normalize(query);
-      const matches = q ? index.filter((game) => normalize(game.n).includes(q)).slice(0, 8) : [];
-      countEl.textContent = fill(cfg.labels.resultCount, { count: matches.length });
+      const all = q ? index.filter(game => matchesQuery({
+        name:game.n, year:game.y, genres:game.g, themes:game.t, platforms:game.p
+      },q)) : [];
+      const matches = all.slice(0,8);
+      countEl.textContent = fill(cfg.labels.resultCount, { count: all.length, shown: matches.length });
 
       if (matches.length === 0) {
         if (q) statusLine(fill(cfg.labels.noResults, { query }));
@@ -150,8 +151,8 @@ const config = {
         title.className = 't-body truncate text-text';
         title.textContent = game.n;
         const meta = document.createElement('span');
-        meta.className = 't-caption shrink-0 text-muted';
-        meta.textContent = [String(game.y), game.g].filter(Boolean).join(' / ');
+        meta.className = 't-caption text-muted';
+        meta.textContent = [String(game.y), game.g[0]].filter(Boolean).join(' / ');
         link.append(title, meta);
         resultsEl.appendChild(link);
       }
@@ -170,8 +171,11 @@ const config = {
     }
 
     function openOverlay() {
+      if (root.open) { input?.focus(); return; }
+      if (document.querySelector('[data-drawer].is-open,dialog[open]')) return;
+      document.dispatchEvent(new Event('gamein:pause'));
       lastFocus = document.activeElement;
-      root.classList.remove('hidden');
+      root.showModal();
       if (input) input.value = '';
       render('');
       input?.focus();
@@ -179,7 +183,7 @@ const config = {
     }
 
     function closeOverlay() {
-      root.classList.add('hidden');
+      root.close();
       if (lastFocus instanceof HTMLElement) lastFocus.focus();
     }
 
@@ -190,12 +194,17 @@ const config = {
       });
     });
     overlay.querySelector('[data-search-close]')?.addEventListener('click', closeOverlay);
+    overlay.querySelector('[data-dismiss]')?.addEventListener('click', closeOverlay);
 
     input?.addEventListener('input', () => {
       render(input.value);
       void ensureIndex().then(() => render(input?.value ?? ''));
     });
     input?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing && input.value.trim()) {
+        event.preventDefault();
+        location.assign(`${cfg.catalogHref}?q=${encodeURIComponent(input.value.trim())}`);
+      }
       if (event.key === 'Escape') {
         event.preventDefault();
         closeOverlay();
@@ -225,7 +234,7 @@ const config = {
         event.preventDefault();
         openOverlay();
       }
-      if (event.key === 'Escape' && !overlay.classList.contains('hidden')) closeOverlay();
+      if (event.key === 'Escape' && overlay.open) closeOverlay();
     });
   }
 </script>

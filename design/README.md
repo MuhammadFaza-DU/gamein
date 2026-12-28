@@ -29,7 +29,7 @@ termasuk navigasi bawah di ponsel. Implementasi berada di `src/`.
 
 - Pemilik proyek memilih thumbnail resmi untuk katalog dan menerima risiko lisensi yang belum diverifikasi. `thumbnail-manifest.json` memuat 21 entri sampel. Periksa sumber dan izin penggunaan per gambar sebelum menambah atau mendistribusikan aset.
 - `src/lib/thumbnails.ts` mendahulukan gambar di `src/assets/thumbs/`, lalu gambar sampel di `src/assets/games/` bila tersedia.
-- Jika keduanya tidak tersedia, kartu memakai sampul prosedural. Pada build saat ini, 1.495 dari 1.496 entri memiliki thumbnail.
+- Dari 1.495 berkas thumbnail, katalog menampilkan 1.491. Empat gambar yang meragukan dan satu entri tanpa gambar memakai sampul prosedural. Atribusi di manifest sampel hanya berlaku jika gambar sampel itu yang ditampilkan.
 - `design/images/` hanya referensi lokal dan di-gitignore. Jangan distribusikan ulang sebelum lisensi dan atribusi diverifikasi.
 - Screenshot lama dari Wikipedia/Wikimedia dapat berstatus non-free. Cek lisensi per file sebelum deploy publik.
 - Jangan memakai aset dari repo game referensi. Hanya mekanik dan struktur kode yang boleh diadaptasi.

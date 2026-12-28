@@ -27,8 +27,18 @@ function matchAny(values: string[], selected: string[]): boolean {
   return selected.some((value) => values.includes(value));
 }
 
+export function matchesQuery(game: FilterableGame, query: string): boolean {
+  const q = normalizeText(query);
+  if (!q || normalizeText(game.name).includes(q) || String(game.year) === q) return true;
+  const era = /^(\d{3}0)(?:-?an|s)$/.exec(q);
+  // The catalogue starts in 1952. A search for its opening decade has no exact year.
+  if (era || q === '1950') return Math.floor(game.year / 10) * 10 === Number(era?.[1] ?? q);
+  return [game.genres, game.themes, game.platforms].some(values =>
+    values.some(value => normalizeText(value) === q));
+}
+
 export function matchesFilter(game: FilterableGame, filter: FilterState): boolean {
-  if (filter.q && !normalizeText(game.name).includes(normalizeText(filter.q))) return false;
+  if (filter.q && !matchesQuery(game, filter.q)) return false;
   if (!matchAny(game.genres, filter.g)) return false;
   if (
     filter.t.length > 0 &&

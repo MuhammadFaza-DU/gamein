@@ -8588,7 +8588,7 @@
   "series": [
    "Doom"
   ],
-  "firstRelease": "1993-01-01",
+  "firstRelease": "1993-12-10",
   "year": 1993,
   "themes": [
    "Sci-Fi"
@@ -8624,7 +8624,7 @@
     "kind": "wikidata",
     "id": "Q189784",
     "url": "https://www.wikidata.org/wiki/Q189784",
-    "retrievedAt": "2026-10-12",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC0"
    },
@@ -21513,14 +21513,14 @@
   "steamAppId": 2983250,
   "summaries": {
    "en": {
-    "text": "Air is a Japanese visual novel developed by Key, a brand of Visual Arts. It was released on September 8, 2000, for Windows as an adult game. Key later released versions of Air without the erotic content, and the game was ported to the Dreamcast, PlayStation 2, PlayStation Portable, PlayStation Vita and Nintendo Switch. The story follows the life of Yukito Kunisaki, a traveling showman searching for the \"girl in the sky\". He arrives in a quiet, seaside town where he meets three girls, one of whom is the key to the end of his journey. The gameplay in Air follows a branching plot line which offers pre-determined scenarios with courses of interaction, and focuses on the appeal of the three female main characters by the player character. The game is divided into three segments—Dream, Summer, and Air—which serve as different phases in the overall story. The title of the game reflects the prominent themes of the air, skies, and use of wings throughout gameplay. The game ranked as the best-selling PC game sold in Japan for the time of its release, and charted in the national top 50 several more times afterwards. Air has sold over 300,000 units across several platforms. Following the game's release, Air made several transitions into other media. A manga by Yukimaru Katsura was serialized in Kadokawa Shoten's Comptiq, and later published into two volumes. Comic anthologies and art books were also published, as were audio dramas and several albums of music. Kyoto Animation produced a 13-episode anime television series and a two-episode anime mini-series in 2005, and Toei Animation produced an anime film in 2005. The anime adaptations are licensed by Funimation who released them in North America.",
+    "text": "Air (stylized \"AIR\") is a Japanese visual novel developed by Key, a brand of Visual Arts. It was released on September 8, 2000, for Windows as an adult game. Key later released versions of Air without the erotic content, and the game was ported to the Dreamcast, PlayStation 2, PlayStation Portable, PlayStation Vita and Nintendo Switch. The story follows the life of Yukito Kunisaki, a traveling showman searching for the \"girl in the sky\". He arrives in a quiet, seaside town where he meets three girls, one of whom is the key to the end of his journey. The gameplay in Air follows a branching plot line which offers pre-determined scenarios with courses of interaction, and focuses on the appeal of the three female main characters by the player character. The game is divided into three segments—Dream, Summer, and Air—which serve as different phases in the overall story. The title of the game reflects the prominent themes of the air, skies, and use of wings throughout gameplay. The game ranked as the best-selling PC game sold in Japan for the time of its release, and charted in the national top 50 several more times afterwards. Air has sold over 300,000 units across several platforms. Following the game's release, Air made several transitions into other media. A manga by Yukimaru Katsura was serialized in Kadokawa Shoten's Comptiq, and later published into two volumes. Comic anthologies and art books were also published, as were audio dramas and several albums of music. Kyoto Animation produced a 13-episode anime television series and a two-episode anime mini-series in 2005, and Toei Animation produced an anime film in 2005. The anime adaptations are licensed by Funimation who released them in North America.",
     "truncated": false,
     "source": {
      "title": "Air (video game)",
      "url": "https://en.wikipedia.org/wiki/Air_%28video_game%29",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -21549,7 +21549,7 @@
     "id": "Air (video game)",
     "url": "https://en.wikipedia.org/wiki/Air_%28video_game%29",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -33809,7 +33809,7 @@
   "series": [
    "Fate"
   ],
-  "firstRelease": "2004-01-01",
+  "firstRelease": "2004-01-30",
   "year": 2004,
   "themes": [
    "Fantasy"
@@ -33844,7 +33844,7 @@
     "kind": "wikidata",
     "id": "Q857823",
     "url": "https://www.wikidata.org/wiki/Q857823",
-    "retrievedAt": "2026-10-12",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC0"
    },
@@ -42453,14 +42453,14 @@
   "steamAppId": 39500,
   "summaries": {
    "en": {
-    "text": "Gothic 3 is a 2006 action role-playing game for Windows developed by Piranha Bytes. It is the sequel to Gothic II and the third game in the Gothic franchise. Players control the Nameless Hero, who sails to a new continent overrun with orcs who have enslaved the human kingdom. It received mixed reviews from critics for its unfinished state at launch. After Piranha Bytes and publisher JoWooD parted ways, bug fixes continued through community patches. JoWooD released a standalone expansion, titled Gothic 3: Forsaken Gods, in November 2008. Ports of Gothic 3 for PlayStation 4, PlayStation 5, Xbox One, Xbox Series X/S and Nintendo Switch 2 are scheduled to be released in November 2026, under the title Gothic 3 Classic.",
+    "text": "Gothic 3 is a 2006 action role-playing game for Windows developed by Piranha Bytes. It is the sequel to Gothic II and the third game in the Gothic franchise. Players control the Nameless Hero, who sails to a new continent overrun with orcs who have enslaved the human kingdom. It received mixed reviews from critics for its unfinished state at launch. After Piranha Bytes and publisher JoWooD parted ways, bug fixes continued through community patches. JoWooD released a standalone expansion, titled Gothic 3: Forsaken Gods, in 2008. Ports of Gothic 3 for PlayStation 4, PlayStation 5, Xbox One and Xbox Series X/S were released in 2026, under the title Gothic 3 Classic. A port for Nintendo Switch 2 is announced for early 2027.",
     "truncated": false,
     "source": {
      "title": "Gothic 3",
      "url": "https://en.wikipedia.org/wiki/Gothic_3",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -42478,7 +42478,7 @@
     "id": "Gothic 3",
     "url": "https://en.wikipedia.org/wiki/Gothic_3",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -64630,14 +64630,14 @@
   "steamAppId": 207490,
   "summaries": {
    "en": {
-    "text": "Rayman Origins is a 2011 platform game developed and published by Ubisoft. It is the fourth main installment in the Rayman series and the first main installment following Rayman 3: Hoodlum Havoc (2003). The game was released for the PlayStation 3, Xbox 360, and Wii platforms worldwide, with PlayStation Vita, Nintendo 3DS, and Microsoft Windows versions being released the following year. The OS X version of the game was released on December 12, 2013, by Feral Interactive. The story follows Rayman, his friend Globox, and two Teensies as they fight Darktoons and other evil creatures that have infected the Glade of Dreams after they unleashed said evil by complete accident. Rayman Origins has received critical acclaim, being highly praised for its graphical style, level design, and sense of humor. Despite its critical reception, the game experienced sluggish sales at the beginning of its release, but sold well in the end and contributed to the company's earnings. A mobile game based on Origins, titled Rayman Jungle Run, was developed by Pastagames and released for iOS, Android, and for Windows Phone 8 on May 29, 2013. A sequel, Rayman Legends, was released for Microsoft Windows, PlayStation 3, PlayStation Vita, Wii U and Xbox 360 in 2013 to similar critical acclaim. A remastered version of the game for current-gen consoles, Rayman Origins: Enhanced Edition, is scheduled to be released on Nintendo Switch 2, PlayStation 5, Windows, and Xbox Series X/S on December 3, 2026, and will be included with all versions of Rayman Legends Retold.",
+    "text": "Rayman Origins is a 2011 platform game developed and published by Ubisoft. It is the fourth main installment in the Rayman series and the first main installment following Rayman 3: Hoodlum Havoc (2003). The game was released for the PlayStation 3, Xbox 360, and Wii platforms worldwide, with PlayStation Vita, Nintendo 3DS, and Microsoft Windows versions being released the following year. The OS X version of the game was released on December 12, 2013, by Feral Interactive. The story follows Rayman, his friend Globox, and two Teensies as they fight Darktoons and other evil creatures that have infected the Glade of Dreams after they unleashed said evil by complete accident. Rayman Origins has received critical acclaim, being highly praised for its graphical style, level design, and sense of humor. Despite its critical reception, the game experienced sluggish sales at the beginning of its release, but sold well in the end and contributed to the company's earnings. A mobile game based on Origins, titled Rayman Jungle Run, was developed by Pastagames and released for iOS, Android, and for Windows Phone 8 on May 29, 2013. A sequel, Rayman Legends, was released for Microsoft Windows, PlayStation 3, PlayStation Vita, Wii U and Xbox 360 in 2013 to similar critical acclaim. A remastered version of the game for current-gen consoles, Rayman Origins: Enhanced Edition, was released on Nintendo Switch 2, PlayStation 5, Windows, and Xbox Series X/S on December 3, 2026, and is included with all versions of Rayman Legends Retold.",
     "truncated": false,
     "source": {
      "title": "Rayman Origins",
      "url": "https://en.wikipedia.org/wiki/Rayman_Origins",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -64666,7 +64666,7 @@
     "id": "Rayman Origins",
     "url": "https://en.wikipedia.org/wiki/Rayman_Origins",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -67939,14 +67939,14 @@
   "steamAppId": 219150,
   "summaries": {
    "en": {
-    "text": "Hotline Miami is a 2012 top-down shooter game developed by Dennaton Games and published by Devolver Digital. Set in Miami in 1989, the game follows an unnamed silent protagonist—dubbed Jacket by fans—as he commits massacres against the local Russian mafia. In each level, the player must defeat every enemy through any means necessary, with wearable animal masks providing the player with unique abilities. The plot follows Jacket as he slowly loses his grip on reality and is interrogated for his actions. It advocates a pacifist message by making the player feel regret for their in-game actions. The game was developed over the course of nine months as the first commercial release of Dennaton Games, a duo composed of developers Jonatan Söderström and Dennis Wedin. Söderström programmed the game and wrote the narrative, while Wedin designed the graphics. Several artists contributed to the soundtrack, which combines many music genres, including electronic, techno, vaporwave, and synthwave. Hotline Miami was released in October 2012 for Windows, followed by versions for OS X, Linux, PlayStation 3, and PlayStation Vita in 2013, and a PlayStation 4 port in 2014. Hotline Miami has been frequently considered one of the greatest video games, as well as one of the most influential indie games. Initial reviews highlighted its gameplay, soundtrack, and atmosphere, though some criticized its controls. The themes and storytelling were also praised. It was nominated for several awards and sold 1.5 million copies by May 2015. The game inspired multiple developers and contributed to a rise in indie game releases throughout the 2010s; it also contributed to the success of its publisher and the popularity of the synthwave music genre. A sequel, Hotline Miami 2: Wrong Number, was released in March 2015. The series went on to spawn a franchise, with two compilations of both games on platforms such as the Nintendo Switch, a comic book spinoff, and several fan games.",
+    "text": "Hotline Miami is a 2012 top-down shooter game developed by Dennaton Games and published by Devolver Digital. Set in Miami in 1989, the game follows an unnamed silent protagonist—dubbed Jacket by fans—as he commits massacres against the local Russian mafia. In each level, the player must defeat every enemy through any means necessary, with wearable animal masks giving the player unique abilities. The plot follows Jacket as he slowly loses his grip on reality and is interrogated for his killings; the game advocates a pacifist message by making the player feel regret for their in-game actions. The game was developed over the course of nine months as the first commercial release of Dennaton Games, a duo composed of developers Jonatan Söderström and Dennis Wedin. Söderström programmed the game and wrote the narrative, while Wedin designed the graphics. The game's soundtrack features several artists and a variety of music genres, including electronic, techno, vaporwave, and synthwave. Hotline Miami was released in October 2012 for Windows, followed by versions for OS X, Linux, PlayStation 3, and PlayStation Vita in 2013, and a PlayStation 4 port in 2014. Hotline Miami has been frequently considered one of the greatest video games, as well as one of the most influential indie games. Initial reviews highlighted its gameplay, soundtrack, and atmosphere, though some criticized its controls. The themes and storytelling were also praised. It was nominated for several awards and sold 1.5 million copies by May 2015. The game inspired multiple developers and contributed to a rise in indie game releases throughout the 2010s; it also contributed to the success of its publisher and the popularity of the synthwave music genre. A sequel, Hotline Miami 2: Wrong Number, was released in March 2015. The series went on to spawn a franchise, with two compilations of both games on platforms such as the Nintendo Switch, a comic book spinoff, and several fan games.",
     "truncated": false,
     "source": {
      "title": "Hotline Miami",
      "url": "https://en.wikipedia.org/wiki/Hotline_Miami",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -67975,7 +67975,7 @@
     "id": "Hotline Miami",
     "url": "https://en.wikipedia.org/wiki/Hotline_Miami",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -70641,14 +70641,14 @@
   "steamAppId": 284160,
   "summaries": {
    "en": {
-    "text": "BeamNG.drive is a sandbox vehicle simulation video game developed and published by Bremen-based video game developer BeamNG GmbH for Windows, Linux, and an upcoming release for PlayStation 5. The game features soft-body physics to simulate realistic handling and damage to vehicles. Initially released as a tech demo on August 3, 2013, along with paid access to an alpha, it was later made available on Steam Early Access for Windows on May 29, 2015. The game is scheduled to be released on the PlayStation 5 on October 19, 2026. BeamNG also develops a fork of the game designed for education as well as industrial and academic research entitled BeamNG.tech.",
+    "text": "BeamNG.drive is a sandbox vehicle simulation video game developed and published by Bremen-based video game developer BeamNG GmbH for Windows, Linux, and PlayStation 5. The game features soft-body physics to simulate realistic handling and damage to vehicles. Initially released as a tech demo on August 3, 2013, along with paid access to an alpha, it was later made available on Steam Early Access for Windows on May 29, 2015. The game was released for the PlayStation 5 on October 19, 2026. BeamNG also develops a fork of the game designed for education as well as industrial and academic research entitled BeamNG.tech.",
     "truncated": false,
     "source": {
      "title": "BeamNG.drive",
      "url": "https://en.wikipedia.org/wiki/BeamNG.drive",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -70666,7 +70666,7 @@
     "id": "BeamNG.drive",
     "url": "https://en.wikipedia.org/wiki/BeamNG.drive",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -73334,14 +73334,14 @@
   "steamAppId": 242550,
   "summaries": {
    "en": {
-    "text": "Rayman Legends is a 2013 platform game developed by Ubisoft Montpellier and published by Ubisoft. It is the fifth main title in the Rayman series and the direct sequel to the 2011 game Rayman Origins. The game was released for Microsoft Windows, PlayStation 3, Xbox 360, Wii U, and PlayStation Vita platforms in August and September 2013. PlayStation 4 and Xbox One versions were released on February 18, 2014, with a Stadia version released in November 2021. A Nintendo Switch port, titled Rayman Legends Definitive Edition, was released in North America, Europe and Australia on September 12, 2017. Rayman Legends was announced at E3 2012 for Wii U and was planned for release during the console's launch window. However, the game was delayed to February 2013 in order to put the finishing touches to the game, and due to the financial failure of ZombiU, the release was delayed again by six months and the game was made multi-platform. Rayman Legends received critical acclaim upon release. Critics praised the game's visuals, level design, controls, soundtrack, overall gameplay, and the large amount of content. The game experienced slow sales on release but sold over a million copies by 2014. A remake, Rayman Legends Retold, is scheduled to be released on December 3, 2026.",
+    "text": "Rayman Legends is a 2013 platform game developed by Ubisoft Montpellier and published by Ubisoft. It is the fifth main title in the Rayman series and the direct sequel to the 2011 game Rayman Origins. The game was released for Microsoft Windows, PlayStation 3, Xbox 360, Wii U, and PlayStation Vita platforms in August and September 2013. PlayStation 4 and Xbox One versions were released on February 18, 2014, with a Stadia version released in November 2021. A Nintendo Switch port, titled Rayman Legends Definitive Edition, was released in North America, Europe and Australia on September 12, 2017. Rayman Legends was announced at E3 2012 for Wii U and was planned for release during the console's launch window. However, the game was delayed to February 2013 in order to put the finishing touches to the game, and due to the financial failure of ZombiU, the release was delayed again by six months and the game was made multi-platform. Rayman Legends received critical acclaim upon release. Critics praised the game's visuals, level design, controls, soundtrack, overall gameplay, and the large amount of content. The game experienced slow sales on release but sold over a million copies by 2014. A remake, Rayman Legends Retold, released on December 3, 2026.",
     "truncated": false,
     "source": {
      "title": "Rayman Legends",
      "url": "https://en.wikipedia.org/wiki/Rayman_Legends",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -73359,7 +73359,7 @@
     "id": "Rayman Legends",
     "url": "https://en.wikipedia.org/wiki/Rayman_Legends",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -86388,14 +86388,14 @@
   "slug": "gran-turismo-sport",
   "summaries": {
    "en": {
-    "text": "Gran Turismo Sport is a 2017 sim racing video game developed by Polyphony Digital and published by Sony Interactive Entertainment for the PlayStation 4. It is the twelfth game in the Gran Turismo series. One of Gran Turismo Sport's main focuses is competitive online racing, supported by the international governing body of motorsport, the Fédération Internationale de l'Automobile (FIA), and serving as the platform for the FIA-Certified Gran Turismo Championships. The game launched with 168 cars and 29 tracks; post-launch game updates have brought the count to 338 cars and 82 track configurations as of July 2021. The free updates also added a more traditional single-player campaign mode to the game. The game sold 12.977 million, making it the second highest selling game in the franchise. Gran Turismo Sport was followed by Gran Turismo 7, which was released on March 4, 2022. The game's online services were permanently discontinued on January 31, 2024, with all DLCs delisted on the PlayStation Store on December 1, 2023.",
+    "text": "Gran Turismo Sport is a 2017 sim racing video game developed by Polyphony Digital and published by Sony Interactive Entertainment for the PlayStation 4. It is the twelfth game in the Gran Turismo series. One of Gran Turismo Sport's main focuses is competitive online racing, supported by the international governing body of motorsport, the Fédération Internationale del Automobile (FIA), and serving as the platform for the FIA-Certified Gran Turismo Championships. The game launched with 168 cars and 29 tracks; post-launch game updates have brought the count to 338 cars and 82 track configurations as of July 2021. The free updates also added a more traditional single-player campaign mode to the game. The game sold 12.977 million, making it the second highest selling game in the franchise. Gran Turismo Sport was followed by Gran Turismo 7, which was released on March 4, 2022. The game's online services were permanently discontinued on January 31, 2024, with all DLCs delisted on the PlayStation Store on December 1, 2023.",
     "truncated": false,
     "source": {
      "title": "Gran Turismo Sport",
      "url": "https://en.wikipedia.org/wiki/Gran_Turismo_Sport",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -86424,7 +86424,7 @@
     "id": "Gran Turismo Sport",
     "url": "https://en.wikipedia.org/wiki/Gran_Turismo_Sport",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -87695,14 +87695,14 @@
   "steamAppId": 418370,
   "summaries": {
    "en": {
-    "text": "Resident Evil 7: Biohazard is a 2017 survival horror game developed and published by Capcom. A main installment in the Resident Evil series, it puts the player in control of Ethan Winters as he searches for his long-missing wife in a derelict Louisiana plantation occupied by an infected family, solving puzzles and fighting enemies. Resident Evil 7 diverges from the more action-oriented Resident Evil 5 and Resident Evil 6, returning to the franchise's survival horror roots, emphasizing exploration. It is the first main Resident Evil game to use a first-person view. Resident Evil 7 is the first full-length game to use Capcom's in-house RE Engine. The development was led by Koshi Nakanishi, director of Resident Evil: Revelations. A year prior to its announcement at E3 2016, it was presented as a virtual reality demo called Kitchen. The team took inspiration from the films The Texas Chain Saw Massacre (1974), The Evil Dead (1981), and Saw (2004), scaling back the game to one location, and used a first-person perspective to immerse players. Two downloadable content scenarios were released, Not a Hero and End of Zoe. Resident Evil 7 was released in January 2017 for PlayStation 4, Windows, Xbox One, followed by a cloud version for the Nintendo Switch in May 2018 in Japan and December 2022 worldwide. Versions for the PlayStation 5 and Xbox Series X/S released in June 2022, with iOS, iPadOS and macOS versions following in July 2024, and a Nintendo Switch 2 version releasing in February 2026. It also supports the PlayStation VR headset. The game received generally favorable reviews and was considered a return to form for the series; critics praised Capcom's new RE Engine, gameplay, puzzles, atmosphere, and virtual reality option, but the boss battles, limited enemy variety, and the slower pace of the final chapter drew some criticism. As of June 30, 2025, the game has sold 15.4 million units, making it the 2nd best-selling game in the franchise.",
+    "text": "Resident Evil 7: Biohazard is a 2017 survival horror game developed and published by Capcom. A main installment in the Resident Evil series, it puts the player in control of Ethan Winters as he searches for his missing wife in a derelict Louisiana plantation occupied by an infected family. Resident Evil 7 diverges from the more action-oriented Resident Evil 5 and Resident Evil 6, returning to the franchise's survival horror roots, emphasizing exploration. It is the first main Resident Evil game to use a first-person view. Resident Evil 7 is the first full-length game to use Capcom's in-house RE Engine. The development was led by Koshi Nakanishi, director of Resident Evil: Revelations. A year prior to its announcement at E3 2016, it was presented as a virtual reality demo called Kitchen. The team took inspiration from the films The Texas Chain Saw Massacre (1974), The Evil Dead (1981), and Saw (2004), scaling back the game to one location, and used a first-person perspective to immerse players. Two downloadable content scenarios were released, Not a Hero and End of Zoe. Resident Evil 7 was released in January 2017 for PlayStation 4, Windows, Xbox One, followed by a cloud version for the Nintendo Switch in May 2018 in Japan and December 2022 worldwide. Versions for the PlayStation 5 and Xbox Series X/S released in June 2022, with iOS, iPadOS and macOS versions following in July 2024, and a Nintendo Switch 2 version releasing in February 2026. It also supports the PlayStation VR headset. The game received generally favorable reviews and was considered a return to form for the series; critics praised Capcom's new RE Engine, gameplay, puzzles, atmosphere, and virtual reality option, but the boss battles, limited enemy variety, and the slower pace of the final chapter drew some criticism. As of October 27, 2026, the game has sold 18.87 million units, making it the 2nd best-selling game in the franchise. It was nominated for several end-of-year accolades.",
     "truncated": true,
     "source": {
      "title": "Resident Evil 7: Biohazard",
      "url": "https://en.wikipedia.org/wiki/Resident_Evil_7%3A_Biohazard",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -87731,7 +87731,7 @@
     "id": "Resident Evil 7: Biohazard",
     "url": "https://en.wikipedia.org/wiki/Resident_Evil_7%3A_Biohazard",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -91481,14 +91481,14 @@
   "steamAppId": 502500,
   "summaries": {
    "en": {
-    "text": "Ace Combat 7: Skies Unknown is a 2019 combat flight simulation game developed by Bandai Namco Studios and published by Bandai Namco Entertainment. It is the eighth mainline installment in the Ace Combat series, and the first mainline installment since Ace Combat 6: Fires of Liberation (2007). Ace Combat 7's story marks the series' return to its traditional setting of Strangereal, and follows the exploits of \"Trigger\", a fighter pilot who is assigned to a penal squadron following an accusation of murder, in the midst of a war between the countries of Osea and Erusea. The relative success of Ace Combat Infinity (2014) indicated that commercial and fan interest in the Ace Combat series remained strong after several years without a mainline installment. Development of Ace Combat 7 began shortly after, around 2015. It is the first game in the series to be built on Unreal Engine 4. Ace Combat 7 features a virtual reality mode with a set of missions developed for the PlayStation VR headset, an online multiplayer mode, and several downloadable content packs offering new missions and content. Ace Combat 7 released on PlayStation 4 and Xbox One in January 2019, Windows in February 2019, and Nintendo Switch in July 2024, making it the first mainline title in the series to release on a Nintendo home console. It received generally positive reviews from critics and became the highest-selling entry in the series, with over seven million units sold across all platforms by January 2026. A sequel, Ace Combat 8: Wings of Theve, was released on October 2, 2026.",
+    "text": "Ace Combat 7: Skies Unknown is a 2019 combat flight simulation game developed by Bandai Namco Studios and published by Bandai Namco Entertainment. It is the eighth mainline installment in the Ace Combat series, and the first mainline installment since Ace Combat 6: Fires of Liberation (2007). Ace Combat 7's story marks the series' return to its traditional setting of Strangereal, and follows the exploits of \"Trigger\", a fighter pilot who is assigned to a penal squadron following an accusation of murder, in the midst of a war between the countries of Osea and Erusea. The relative success of Ace Combat Infinity (2014) indicated that commercial and fan interest in the Ace Combat series remained strong after several years without a mainline installment. Development of Ace Combat 7 began shortly after, around 2015. It is the first game in the series to be built on Unreal Engine 4. Ace Combat 7 features a virtual reality mode with a set of missions developed for the PlayStation VR headset, an online multiplayer mode, and several downloadable content packs offering new missions and content. Ace Combat 7 released on PlayStation 4 and Xbox One in January 2019, Windows in February 2019, and Nintendo Switch in July 2024, making it the first mainline title in the series to release on a Nintendo home console. It received generally positive reviews from critics for its gameplay and visuals, while the story and uneven difficulty received mixed reception. The game went onto becoming the highest-selling entry in the series, with over 7 million units sold across all platforms by January 2026. A sequel, Ace Combat 8: Wings of Theve, was released on October 2, 2026.",
     "truncated": false,
     "source": {
      "title": "Ace Combat 7: Skies Unknown",
      "url": "https://en.wikipedia.org/wiki/Ace_Combat_7%3A_Skies_Unknown",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -91517,7 +91517,7 @@
     "id": "Ace Combat 7: Skies Unknown",
     "url": "https://en.wikipedia.org/wiki/Ace_Combat_7%3A_Skies_Unknown",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -92558,14 +92558,14 @@
   "slug": "friday-night-funkin",
   "summaries": {
    "en": {
-    "text": "Friday Night Funkin' is an upcoming rhythm video game developed by The Funkin' Crew Inc. It revolves around the player character, Boyfriend, who must defeat a variety of opponents in singing and rapping contests in order to continue dating his love interest, Girlfriend. Gameplay involves hitting notes with timed inputs while avoiding running out of health for the duration of the song. There are currently ten levels, alongside selected songs featuring more difficult remixes. The game is also open-source. Friday Night Funkin' was initially created by Cameron \"ninjamuffin99\" Taylor, David \"PhantomArcade\" Brown, Isaac \"Kawai Sprite\" Garcia, and the pseudonymous evilsk8r for the Ludum Dare 47 game jam, released on itch.io on October 5, 2020. An expanded demo was released on both itch.io and Newgrounds on November 1, 2020, with updates semi-continually released in the following years. The demo was also released for iOS and Android on July 15, 2025. A full version backed by Kickstarter, titled Friday Night Funkin': The Full Ass Game, is in development.",
+    "text": "Friday Night Funkin' is an upcoming rhythm video game developed by the Funkin' Crew Inc. It revolves around the player character, Boyfriend, who must defeat a variety of opponents in singing and rapping contests in order to continue dating his love interest, Girlfriend. Gameplay involves hitting notes with timed inputs while avoiding running out of health for the duration of the song. There are currently ten levels, alongside selected songs featuring remixes of harder difficulty and the ability for play as different characters. Friday Night Funkin' was initially created by Cameron \"ninjamuffin99\" Taylor, David \"PhantomArcade\" Brown, Isaac \"Kawai Sprite\" Garcia, and the pseudonymous evilsk8r for the Ludum Dare 47 game jam, released on itch.io on October 5, 2020. An expanded demo was released on both itch.io and Newgrounds on November 1, 2020, with updates semi-continually released in the following years. The demo was also released for iOS and Android on July 15, 2025. A full version backed by Kickstarter, titled Friday Night Funkin': The Full Ass Game, is in development. Friday Night Funkin' has been praised for its gameplay inspired by classic rhythm games and aesthetic influenced by Flash games, as well as driving users back to Newgrounds and having an active modding community thanks to its open-source release.",
     "truncated": false,
     "source": {
      "title": "Friday Night Funkin'",
      "url": "https://en.wikipedia.org/wiki/Friday_Night_Funkin%27",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -92594,7 +92594,7 @@
     "id": "Friday Night Funkin'",
     "url": "https://en.wikipedia.org/wiki/Friday_Night_Funkin%27",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -95542,14 +95542,14 @@
   "steamAppId": 1150690,
   "summaries": {
    "en": {
-    "text": "Omori (stylized in all caps) is a 2020 role-playing video game developed and published by indie studio Omocat. The player controls a reclusive hikikomori teenage boy named Sunny and his dream world alter ego Omori. Gameplay is split into two settings: Sunny's activities in Faraway Town and Omori's exploration of a surreal dream world. How Sunny and Omori interact depends on choices made by the player, resulting in one of several endings, in which Sunny either overcomes or suppresses his fears and repressed memories. The game's turn-based battle system includes unconventional status effects based on characters' emotions. Prominently portraying concepts such as anxiety, depression, psychological trauma, self-harm, and suicide, the game features strong psychological horror elements. Omori is based on the director's webcomic series Omoriboy. After a successful Kickstarter campaign, the game was delayed numerous times and experienced several development difficulties. It was released as a demo on April 9, 2018, on the platform itch.io exclusively for Kickstarter backers, before being officially released for macOS and Windows in December 2020, six years after its initial funding. It saw a release on Nintendo Switch, Xbox One, Xbox Series X/S and PlayStation 4 with added content in June 2022. Critics praised the game's art direction, soundtrack, narrative elements, and depiction of anxiety and depression, being favorably compared to games like EarthBound (1994) and Yume Nikki (2004). Omori was nominated for several awards, winning DreamHack's \"Daringly Dramatic\" category in 2021. The game has sold over 1 million copies as of December 2022. A manga adaptation was released in June 2024.",
+    "text": "Omori (stylized in all caps) is a 2020 role-playing video game developed and published by indie studio Omocat. The player controls a reclusive hikikomori boy named Sunny and his dream world alter ego Omori. Gameplay is split into two settings: Sunny's activities in Faraway Town and Omori's exploration of a surreal dream world. How Sunny and Omori interact depends on choices made by the player, resulting in one of several endings, in which Sunny either overcomes or suppresses his fears and repressed memories. The game's turn-based battle system includes unconventional status effects based on characters' emotions. Prominently portraying concepts such as anxiety, depression, psychological trauma, self-harm, and suicide, the game features strong psychological horror elements. Omori is based on the director's webcomic series Omoriboy. After a successful Kickstarter campaign, the game was delayed numerous times and experienced several development difficulties. It was released as a demo on April 9, 2018, on the platform itch.io exclusively for Kickstarter backers, before being officially released for macOS and Windows in December 2020, six years after its initial funding. It saw a release on Nintendo Switch, Xbox One, Xbox Series X/S and PlayStation 4 with added content in June 2022. Critics praised the game's art direction, soundtrack, narrative elements, and depiction of anxiety and depression, being favorably compared to games like EarthBound (1994) and Yume Nikki (2004). Omori was nominated for several awards, winning DreamHack's \"Daringly Dramatic\" category in 2021. The game has sold over 1 million copies as of December 2022. A manga adaptation began serialization in June 2024.",
     "truncated": false,
     "source": {
      "title": "Omori (video game)",
      "url": "https://en.wikipedia.org/wiki/Omori_%28video_game%29",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -95578,7 +95578,7 @@
     "id": "Omori (video game)",
     "url": "https://en.wikipedia.org/wiki/Omori_%28video_game%29",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -98156,14 +98156,14 @@
   "slug": "gran-turismo-7",
   "summaries": {
    "en": {
-    "text": "Gran Turismo 7 is a 2022 sim racing video game developed by Polyphony Digital and published by Sony Interactive Entertainment. It is the eighth main installment and the thirteenth overall in the Gran Turismo series, following Gran Turismo Sport (2017). The game was released for the PlayStation 4 and PlayStation 5. Gran Turismo 7 features virtual reality (VR) support with PlayStation VR2 through a free in-game update. Gran Turismo 7 received generally positive reviews from critics, with praise for its graphics and gameplay. However, player reception was more negative, with criticism of its use of microtransactions and focus on grinding. The game was subject to intense review bombing on Metacritic, receiving the lowest Metascore for a Sony-published title.",
+    "text": "Gran Turismo 7 is a 2022 sim racing video game developed by Polyphony Digital and published by Sony Interactive Entertainment. It is the eighth main installment and the thirteenth overall in the Gran Turismo series, following Gran Turismo Sport (2017). The game was released for the PlayStation 4 and PlayStation 5. Gran Turismo 7 features virtual reality (VR) support with PlayStation VR2 through a free in-game update. Gran Turismo 7 received generally positive reviews from critics, with praise for its graphics and gameplay. However, player reception was more negative at the initial release, with criticism of its use of microtransactions and focus on grinding. The game was subject to intense review bombing on Metacritic, receiving the lowest Metascore for a Sony-published title. On March 25, 2022, Kazunori Yamauchi issued an update via the official PlayStation Blog, apologizing for the controversy and compensating players who owned the game prior to the announcement.",
     "truncated": false,
     "source": {
      "title": "Gran Turismo 7",
      "url": "https://en.wikipedia.org/wiki/Gran_Turismo_7",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -98192,7 +98192,7 @@
     "id": "Gran Turismo 7",
     "url": "https://en.wikipedia.org/wiki/Gran_Turismo_7",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -98942,14 +98942,14 @@
   "steamAppId": 2840770,
   "summaries": {
    "en": {
-    "text": "Avatar: Frontiers of Pandora is a 2023 action-adventure game developed by Massive Entertainment and published by Ubisoft. The game is part of the Avatar franchise, and was released for PlayStation 5, Windows, and Xbox Series X/S on December 7, 2023. It received mixed reviews from critics. Ubisoft supported the game with several downloadable content (DLC) packs including The Sky Breaker in July 2024, Secrets of the Spires in November 2024, and Avatar: From the Ashes in December 19, 2025.",
+    "text": "Avatar: Frontiers of Pandora is a 2023 action-adventure game developed by Massive Entertainment and published by Ubisoft. The game is part of the Avatar franchise, and was released for PlayStation 5, Windows, and Xbox Series X/S on December 7, 2023. It received mixed reviews from critics. Ubisoft supported the game with several downloadable content (DLC) packs including The Sky Breaker in July 2024, Secrets of the Spires in November 2024, and Avatar: From the Ashes on December 19, 2025.",
     "truncated": false,
     "source": {
      "title": "Avatar: Frontiers of Pandora",
      "url": "https://en.wikipedia.org/wiki/Avatar%3A_Frontiers_of_Pandora",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -98978,7 +98978,7 @@
     "id": "Avatar: Frontiers of Pandora",
     "url": "https://en.wikipedia.org/wiki/Avatar%3A_Frontiers_of_Pandora",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -99641,14 +99641,14 @@
   "steamAppId": 990080,
   "summaries": {
    "en": {
-    "text": "Hogwarts Legacy is a 2023 action role-playing video game developed by Avalanche Software and published by Warner Bros. Games under its Portkey Games label. It is part of the Wizarding World franchise, taking place a century before the Harry Potter novels. Players control a student enrolled at the magical Hogwarts School of Witchcraft and Wizardry who attends classes, learns spells, and explores Hogwarts Castle and its surroundings. With the assistance of fellow students and professors, the protagonist embarks on a journey to uncover an ancient secret hidden within the wizarding world. Following Warner Bros.' acquisition of Avalanche Software in 2017, Hogwarts Legacy became the studio's first project unrelated to Disney Interactive Studios since 2005. Officially announced in 2020, the game cost an estimated $150 million to produce. The storyline was designed to take place in a period largely untouched by established Wizarding World characters, offering players the opportunity to immerse themselves in their own distinct universe. Avalanche emphasised the importance of having the game resemble the Harry Potter novels, while also expanding beyond known locations to enrich the experience. Hogwarts Legacy was highly anticipated, according to several publications. It attracted controversy over Harry Potter creator J. K. Rowling's views on transgender people and accusations of antisemitic tropes, leading to calls for a boycott. The early-access period of Hogwarts Legacy resulted in record-breaking viewership on streaming platform Twitch, making it the most-watched single-player game on the platform. Following some delays, it was released on 10 February 2023 for PlayStation 5, Windows, and Xbox Series X/S, on 5 May 2023 for PlayStation 4 and Xbox One, and on 14 November 2023 for Nintendo Switch. A Nintendo Switch 2 version was released on 5 June 2025.",
+    "text": "Hogwarts Legacy is a 2023 action role-playing video game developed by Avalanche Software and published by Warner Bros. Games under its Portkey Games label. It is part of the Wizarding World franchise, taking place a century before the Harry Potter novels. Players control a student enrolled at the magical Hogwarts School of Witchcraft and Wizardry who attends classes, learns spells, and explores Hogwarts Castle and its surroundings. With the assistance of fellow students and professors, the protagonist embarks on a journey to uncover an ancient secret hidden within the wizarding world. Following Warner Bros.' acquisition of Avalanche Software in 2017, Hogwarts Legacy became the studio's first project unrelated to Disney Interactive Studios since 2005. Officially announced in 2020, the game cost an estimated $150 million to produce. The storyline was designed to take place in a period largely untouched by established Wizarding World characters, offering players the opportunity to immerse themselves in their own distinct universe. Avalanche emphasised the importance of having the game resemble the Harry Potter novels, while also expanding beyond known locations to enrich the experience. Hogwarts Legacy was highly anticipated, according to several publications. It attracted controversy over Harry Potter creator J. K. Rowling's views on transgender people and accusations of antisemitic tropes, leading to calls for a boycott. The early-access period of Hogwarts Legacy resulted in record-breaking viewership on streaming platform Twitch, making it the most-watched single-player game on the platform. Following some delays, it was released on 10 February 2023 for PlayStation 5, Windows, and Xbox Series X/S, on 5 May 2023 for PlayStation 4 and Xbox One, on 14 November 2023 for Nintendo Switch, and on 5 June 2025 for Nintendo Switch 2.",
     "truncated": true,
     "source": {
      "title": "Hogwarts Legacy",
      "url": "https://en.wikipedia.org/wiki/Hogwarts_Legacy",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -99677,7 +99677,7 @@
     "id": "Hogwarts Legacy",
     "url": "https://en.wikipedia.org/wiki/Hogwarts_Legacy",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -100481,14 +100481,14 @@
   "slug": "astro-bot",
   "summaries": {
    "en": {
-    "text": "Astro Bot is a 2024 platform game developed by Team Asobi and published by Sony Interactive Entertainment for the PlayStation 5 in celebration of PlayStation's 30th anniversary. It is the fifth game in the Astro Bot series, following Astro's Playroom (2020), and Team Asobi's first game since its separation from Japan Studio. As Astro, the player embarks on a quest to save lost robots, retrieve parts for the PlayStation 5 mothership, and defeat the alien Space Bully Nebulax. Much like the previous title Astro's Playroom, Astro Bot uses DualSense controller features including adaptive triggers and haptic feedback. Astro Bot became the highest-rated game of 2024 on Metacritic. Critics praised the gameplay, level design, and content, with some comparing the game to Nintendo franchises, particularly the Super Mario series. Astro Bot won multiple awards including Game of the Year at the Game Awards 2024, the 21st British Academy Games Awards, and the 28th Annual D.I.C.E. Awards.",
+    "text": "Astro Bot is a 2024 platform game developed by Team Asobi and published by Sony Interactive Entertainment for the PlayStation 5 in celebration of PlayStation's 30th anniversary. It is the fifth game in the Astro Bot series, following Astro's Playroom (2020), and Team Asobi's first game since its separation from Japan Studio. As Astro, the player embarks on a quest to save lost robots, retrieve parts for the PlayStation 5 mothership, and defeat the alien Space Bully Nebulax. Astro Bot uses DualSense controller features including adaptive triggers and haptic feedback. Astro Bot became the highest-rated game of 2024 on Metacritic. Critics praised the gameplay, level design, and content, with some comparing the game to Nintendo franchises, particularly the Super Mario series. Astro Bot won multiple awards including Game of the Year at the Game Awards 2024, the 21st British Academy Games Awards, and the 28th Annual D.I.C.E. Awards.",
     "truncated": false,
     "source": {
      "title": "Astro Bot",
      "url": "https://en.wikipedia.org/wiki/Astro_Bot",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -100517,7 +100517,7 @@
     "id": "Astro Bot",
     "url": "https://en.wikipedia.org/wiki/Astro_Bot",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -100871,14 +100871,14 @@
   "steamAppId": 553850,
   "summaries": {
    "en": {
-    "text": "Helldivers 2 is a 2024 cooperative multiplayer third-person shooter video game developed by Arrowhead Game Studios and published by Sony Interactive Entertainment. The sequel to Helldivers (2015), the game is set in the 22nd century and follows the Helldiver Corps of Super Earth, a division of shock troops dispatched to combat various threats to humanity and to spread managed democracy. Helldivers 2 was released on 8 February 2024 for PlayStation 5 and Windows, and on 26 August 2025 for the Xbox Series X/S. The game was a critical and commercial success, having sold over 20 million copies and grossed over $700 million in revenue. Considered among the best video games of 2024, it was nominated for and won a number of awards.",
+    "text": "Helldivers 2 is a 2024 cooperative multiplayer third-person shooter video game developed by Arrowhead Game Studios and published by Sony Interactive Entertainment. The sequel to Helldivers (2015), the game is set in the 22nd century and follows the Helldiver Corps of Super Earth, a division of shock troops dispatched to combat various threats to humanity and to spread managed democracy. Helldivers 2 was released on 8 February 2024 for PlayStation 5 and Windows and then on Xbox Series X/S on 26 August 2025. The game was a critical and commercial success, having sold over 23 million copies and grossed in excess of $785 million in revenue. Considered among the best video games of 2024, it was nominated for and won a number of awards.",
     "truncated": false,
     "source": {
      "title": "Helldivers 2",
      "url": "https://en.wikipedia.org/wiki/Helldivers_2",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -100896,7 +100896,7 @@
     "id": "Helldivers 2",
     "url": "https://en.wikipedia.org/wiki/Helldivers_2",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -101008,14 +101008,14 @@
   "steamAppId": 2767030,
   "summaries": {
    "en": {
-    "text": "Marvel Rivals is a free-to-play hero shooter video game developed and published by NetEase Games in collaboration with Marvel Games. The game was released for PlayStation 5, Windows, and Xbox Series X/S on December 6, 2024, with a PlayStation 4 version released on September 12, 2025 and a Nintendo Switch 2 version currently in development. The game is free-to-play with a current lineup of 53 playable characters from Marvel Comics, and features cross-play across all supported platforms. As of September 2026, ten seasons of playable storylines have been released to the game, based on the comic book series and events \"Blood Hunt\", \"Hellfire Gala\", \"King in Black\", The Immortal Iron Fist, Mr. & Mrs. X, Deadpool, and \"Devil's Reign\". Marvel Comics has released two digital ongoing series based on the game: Marvel Rivals Infinity Comic (2024) and Marvel Rivals: Unleashed Infinity Comic (2025). Characters from the game have also been featured in other Marvel comic series.",
-    "truncated": false,
+    "text": "Marvel Rivals is a 2024 hero shooter video game developed and published by NetEase Games in collaboration with Marvel Games. The game's story follows a hostile meeting between Doctor Doom and his 2099 counterpart, which causes the Timestream Entanglement that pits characters from across the Marvel multiverse against one another. Marvel Rivals is a third-person shooter in which two teams of six players compete in objective-based modes on maps with destructible environments. As of November 2026, its roster includes 56 playable characters from Marvel Comics, each assigned to one of three roles (Vanguard, Duelist, or Strategist). Through the game's Team-up system, a hero can gain an additional ability associated with another hero. The game supports crossplay across all platforms and has added limited-time player versus environment modes, beginning with Marvel Zombies. Development was led by producer Weicong Wu and creative director Guangyun Chen at NetEase's studio in Guangzhou, while Marvel Games held a supervisory role to keep the game consistent with the Marvel brand. The game was announced in March 2024. Its closed alpha test drew criticism after a non-disparagement clause in contracts given to content creators was made public, and NetEase apologized and revised the contract. In February 2025, NetEase laid off its Seattle-based design team. As of November 2026, eleven seasons have been released. The game earns revenue from cosmetic items and battle passes. The game was released for PlayStation 5, Windows, and Xbox Series X/S on December 6, 2024, with a PlayStation 4 version released on September 12, 2025, and a Nintendo Switch 2 version currently in development. Marvel Rivals received generally favorable reviews for its console versions and mixed reviews for its PC version. The game reached 10 million players within 72 hours of release and over 50 million by June 2026.",
+    "truncated": true,
     "source": {
      "title": "Marvel Rivals",
      "url": "https://en.wikipedia.org/wiki/Marvel_Rivals",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -101044,7 +101044,7 @@
     "id": "Marvel Rivals",
     "url": "https://en.wikipedia.org/wiki/Marvel_Rivals",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -101226,14 +101226,14 @@
   "steamAppId": 526870,
   "summaries": {
    "en": {
-    "text": "Satisfactory is a factory simulation game by Coffee Stain Studios for Windows, Xbox, and PlayStation. The player (referred to as \"pioneer\") is dropped onto an alien planet with a handful of tools and must use the planet's natural resources to construct increasingly complex factories. The initial goal is to construct a space elevator, through which the Pioneer begins supplying the megacorp the player works for (FICSIT Inc.) with increasingly numerous and complex components for their unknown, but stated to be prudent, purposes. These exports unlock access to new technology that in turn unlocks a new tier of manufacturing and refinement machines to support the production of the next phase of parts to be delivered to FICSIT. Satisfactory was made available for early access on 19 March 2019. By January 2024, the game had sold 5.5 million copies. The full version of the game was released on 10 September 2024 for PC, and was released on PlayStation 5 and Xbox Series X/S on 4 November 2025. On 29 September 2026, Coffee Stain Studios announced they are in development to release their first paid DLC titled Core Values during a live Broadcast of indie game developers called Big Break. No release date has been announced as of yet.",
+    "text": "Satisfactory is a factory simulation game by Coffee Stain Studios for Windows, Xbox Series X/S, and PlayStation 5. The player (referred to as \"pioneer\") is dropped onto an alien planet with a handful of tools and must use the planet's natural resources to construct increasingly complex factories. The initial goal is to construct a space elevator, through which the Pioneer begins supplying the megacorp the player works for (FICSIT Inc.) with increasingly numerous and complex components for their unknown, but stated to be prudent, purposes. These exports unlock access to new technology that in turn unlocks a new tier of manufacturing and refinement machines to support the production of the next phase of parts to be delivered to FICSIT. Satisfactory was made available for early access on 19 March 2019. By January 2024, the game had sold 5.5 million copies. The full version of the game was released on 10 September 2024 for PC, and was released on PlayStation 5 and Xbox Series X/S on 4 November 2025. On 29 September 2026, Coffee Stain Studios announced they are in development to release their first paid DLC titled Core Values during a live Broadcast of indie game developers called Big Break. No release date has been announced as of yet.",
     "truncated": false,
     "source": {
      "title": "Satisfactory",
      "url": "https://en.wikipedia.org/wiki/Satisfactory",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -101251,7 +101251,7 @@
     "id": "Satisfactory",
     "url": "https://en.wikipedia.org/wiki/Satisfactory",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -101285,14 +101285,14 @@
   "steamAppId": 2124490,
   "summaries": {
    "en": {
-    "text": "Silent Hill 2 is a 2024 survival horror game developed by Bloober Team and published by Konami Digital Entertainment. It is a remake of the 2001 video game Silent Hill 2, originally developed by Team Silent, a group within Konami Computer Entertainment Tokyo (KCET). It is the first major installment in the Silent Hill series since Silent Hill: Downpour (2012). Like the original game, it follows James Sunderland, a widower, who returns to the eponymous town in Maine upon receiving a letter from his deceased wife, Mary, who claims to be waiting there for him. The remake of Silent Hill 2 was officially announced in October 2022, following months of speculation and leaks. It was led by Bloober Team creative director Mateusz Lenart and produced by Motoi Okamoto from Konami. Masahiro Ito and Akira Yamaoka, who served as creature designer and composer for the original game, respectively, took an active part in development. According to Maciej Głomb, Ito provided concept art for locations and monsters while Yamaoka returned as a composer. Silent Hill 2 was released for PlayStation 5 and Windows on October 8, 2024, and later released on Xbox Series X/S on November 21, 2025. The game has received generally positive reviews from critics, who praised its story, graphics, atmospheric setting, performances and faithfulness to the source material. It had sold over 2.5 million units by October 2025, and earned several awards, including nominations at the British Academy Games Awards, the Golden Joystick Awards, and the Game Awards.",
+    "text": "Silent Hill 2 is a 2024 survival horror game developed by Bloober Team and published by Konami Digital Entertainment. It is a remake of the 2001 video game Silent Hill 2, originally developed by Team Silent, a group within Konami Computer Entertainment Tokyo (KCET). It is the first major installment in the Silent Hill series since Silent Hill: Downpour (2012). Like the original game, it follows James Sunderland, a widower, who returns to the eponymous town in Maine upon receiving a letter from his deceased wife, Mary, who claims to be waiting there for him. The remake of Silent Hill 2 was officially announced in October 2022, following months of speculation and leaks. It was led by Bloober Team creative director Mateusz Lenart and produced by Motoi Okamoto from Konami. Masahiro Ito and Akira Yamaoka, who served as creature designer and composer for the original game, respectively, took an active part in development. According to Maciej Głomb, Ito provided concept art for locations and monsters while Yamaoka returned as a composer. Silent Hill 2 was released for PlayStation 5 and Windows on October 8, 2024, and later released on Xbox Series X/S on November 21, 2025. The game has received generally positive reviews from critics, who praised its story, graphics, atmospheric setting, performances and faithfulness to the source material. It had sold over 6 million units by April 2026, and earned several awards, including nominations at the British Academy Games Awards, the Golden Joystick Awards, and the Game Awards.",
     "truncated": false,
     "source": {
      "title": "Silent Hill 2 (2024 video game)",
      "url": "https://en.wikipedia.org/wiki/Silent_Hill_2_%282024_video_game%29",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -101310,7 +101310,7 @@
     "id": "Silent Hill 2 (2024 video game)",
     "url": "https://en.wikipedia.org/wiki/Silent_Hill_2_%282024_video_game%29",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -101348,14 +101348,14 @@
   "steamAppId": 315210,
   "summaries": {
    "en": {
-    "text": "Suicide Squad: Kill the Justice League is a 2024 action-adventure shooter game developed by Rocksteady Studios and published by Warner Bros. Games. Based on the DC Comics team, the Suicide Squad, it is a spin-off of the Batman: Arkham series and a follow-up to Batman: Arkham Knight (2015). Set five years after the events of Arkham Knight, the game's storyline follows the titular supervillain team, who are assembled by Amanda Waller and sent to Metropolis to stop the alien invader Brainiac and kill the members of the Justice League who have been brainwashed by him. The game is presented from a third-person perspective, and its open world design allows players, either individually or cooperatively, to freely roam Metropolis. The game was announced in August 2020 and was scheduled to release in 2022, but was delayed multiple times. It had an early access period for owners of the deluxe edition that began on January 29, 2024, before releasing worldwide on February 2 for the PlayStation 5, Windows, and Xbox Series X/S. The game received mixed reviews from critics, who praised its narrative and gameplay, but criticized its repetition and live service elements. Kill the Justice League failed to meet the sales expectations of Warner Bros. Games. Rocksteady ended support for the game in January 2025 following the final post-launch story update.",
+    "text": "Suicide Squad: Kill the Justice League is a 2024 action-adventure shooter game developed by Rocksteady Studios and published by Warner Bros. Games. Based on the DC Comics team the Suicide Squad, it is a spin-off of the Batman: Arkham series and a follow-up to Batman: Arkham Knight (2015). Set five years after the events of Arkham Knight, the game's storyline follows the titular supervillain team, who are assembled by Amanda Waller and sent to Metropolis to stop the alien invader Brainiac and kill the members of the Justice League who have been brainwashed by him. The game is presented from a third-person perspective, and its open world design allows players, either individually or cooperatively, to freely roam Metropolis. The game was announced in August 2020 and was scheduled to release in 2022, but was delayed multiple times. It had an early access period for owners of the deluxe edition that began on January 29, 2024, before releasing worldwide on February 2 for the PlayStation 5, Windows, and Xbox Series X/S. The game received mixed reviews from critics, who praised its narrative and gameplay, but criticized its repetition and live service elements. Kill the Justice League failed to meet the sales expectations of Warner Bros. Games. Rocksteady ended support for the game in January 2025 following the final post-launch story update.",
     "truncated": false,
     "source": {
      "title": "Suicide Squad: Kill the Justice League",
      "url": "https://en.wikipedia.org/wiki/Suicide_Squad%3A_Kill_the_Justice_League",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -101373,7 +101373,7 @@
     "id": "Suicide Squad: Kill the Justice League",
     "url": "https://en.wikipedia.org/wiki/Suicide_Squad%3A_Kill_the_Justice_League",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -101489,14 +101489,14 @@
   "steamAppId": 1304930,
   "summaries": {
    "en": {
-    "text": "The Outlast Trials is a 2024 psychological survival horror video game developed and published by Red Barrels. It serves as a prequel to both Outlast (2013) and Outlast 2 (2017) and revolves around test subjects who are involuntarily recruited in a mysterious Cold War experiment. First announced in October 2019, the first-person game was originally scheduled for release in August 2021, but was delayed due to the COVID-19 pandemic. A closed beta was available from October 28 to November 1, 2022, until it was finally released via early access for Microsoft Windows on May 18, 2023, and fully launched for Windows, PlayStation 4, PlayStation 5, Xbox One, and Xbox Series X/S on March 5, 2024. The Outlast Trials received generally positive reviews from critics.",
+    "text": "The Outlast Trials is a 2024 psychological survival horror video game developed and published by Red Barrels. It serves as a prequel to both Outlast (2013) and Outlast 2 (2017) and revolves around test subjects who are involuntarily recruited in a mysterious Cold War experiment. First announced in October 2019, the first-person game was originally scheduled for release in August 2021, but was delayed due to the COVID-19 pandemic. A closed beta was available from October 28 to November 1, 2022, until it was finally released via early access for Microsoft Windows on May 18, 2023, and fully launched for Windows, PlayStation 4, PlayStation 5, Xbox One, and Xbox Series X/S on March 5, 2024. It was released for Nintendo Switch 2 on October 27, 2026. The Outlast Trials received generally positive reviews from critics.",
     "truncated": false,
     "source": {
      "title": "The Outlast Trials",
      "url": "https://en.wikipedia.org/wiki/The_Outlast_Trials",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -101514,7 +101514,7 @@
     "id": "The Outlast Trials",
     "url": "https://en.wikipedia.org/wiki/The_Outlast_Trials",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -101631,14 +101631,14 @@
   "steamAppId": 4162040,
   "summaries": {
    "en": {
-    "text": "Zenless Zone Zero is a free-to-play action role-playing game developed and published by miHoYo. It was released outside mainland China by HoYoverse. Zenless Zone Zero was released on Windows, iOS, Android and PlayStation 5 on July 4, 2024. A port for Xbox Series X/S was released on June 6, 2025. It received generally positive reviews from critics, with praise of its gameplay, soundtrack, animation and characters.",
+    "text": "Zenless Zone Zero is a free-to-play action role-playing game developed and published by miHoYo. It was released outside mainland China by HoYoverse. The game is set in the post-apocalyptic city-state of New Eridu, and it centers on disaster zones called Hollows filled with a corrupting energy that can turn living beings into monsters. The player plays as Belle or Wise (also known collectively as Phaethon), two siblings who own a video store as a front for their secret, illegal side hustle as Proxies, guides hired to navigate people safely through the Hollows, all while investigating a catastrophic disaster from eleven years prior to the game's events tied in some way to their missing former teacher. Zenless Zone Zero was released on Windows, iOS, Android and PlayStation 5 on July 4, 2024. A port for Xbox Series X/S was released on June 6, 2025. It received generally positive reviews from critics, with praise of its gameplay, soundtrack, animation and characters.",
     "truncated": false,
     "source": {
      "title": "Zenless Zone Zero",
      "url": "https://en.wikipedia.org/wiki/Zenless_Zone_Zero",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -101667,7 +101667,7 @@
     "id": "Zenless Zone Zero",
     "url": "https://en.wikipedia.org/wiki/Zenless_Zone_Zero",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -101713,14 +101713,14 @@
   "steamAppId": 3159330,
   "summaries": {
    "en": {
-    "text": "Assassin's Creed Shadows is a 2025 action role-playing game developed by Ubisoft Quebec and published by Ubisoft. It is the fourteenth main installment in the Assassin's Creed series and the successor to Assassin's Creed Mirage (2023). Set in 16th-century Japan towards the end of the Sengoku period, the game focuses on the millennia-old struggle between the Assassin Brotherhood, who fight for peace and liberty, and the Templar Order, who desire peace through control, from the perspective of two protagonists: Fujibayashi Naoe, a kunoichi (a female shinobi), and Yasuke, an African samurai inspired by the historical figure of the same name. The two characters have different gameplay styles, allowing quests to be approached in multiple ways. Shadows was released for macOS, PlayStation 5, Windows, and Xbox Series X/S on March 20, 2025, with a version for Nintendo Switch 2 released on December 2, 2025, and a version for iPadOS to be released at a later date. Upon release, the game received generally positive reviews from critics.",
-    "truncated": false,
+    "text": "Assassin's Creed Shadows is a 2025 action role-playing game developed by Ubisoft Quebec and published by Ubisoft. It is the fourteenth main installment in the Assassin's Creed series and the successor to Assassin's Creed Mirage (2023). Set in 16th-century Japan towards the end of the Sengoku period, the game focuses on the millennia-old struggle between the Assassin Brotherhood, who fight for peace and liberty, and the Templar Order, who desire peace through control, from the perspective of two protagonists: Fujibayashi Naoe, a kunoichi (a female shinobi), and Yasuke, an African samurai inspired by the historical figure of the same name. Initially starting out as adversaries, the two protagonists join forces to investigate and dismantle a shadow group that is destabilizing Japan, while uncovering mysteries related to both the Assassins and Templars. Development of Shadows began in 2020, following the release of Assassin's Creed Valhalla. The game was first revealed in September 2022, under the working title Assassin's Creed: Codename Red, followed by an official announcement in May 2024, which included a cinematic trailer and the first details about its story and gameplay. Continuing to build upon the role-playing elements of previous installments, Shadows features a large open world based on Japan's Kansai region, where players can focus on either advancing the main narrative or completing a variety of side activities. Emphasis is placed on each playable character's unique strengths and weaknesses, with players having the option to switch between Naoe and Yasuke at will and significantly alter the way they approach missions. Following its initial announcement, Shadows garnered criticism online due to the decision to feature a fictionalized version of Yasuke as one of the game's main characters. This led to a wave of backlash and controversy that lasted until the game's launch.",
+    "truncated": true,
     "source": {
      "title": "Assassin's Creed Shadows",
      "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Shadows",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -101738,7 +101738,7 @@
     "id": "Assassin's Creed Shadows",
     "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Shadows",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -101857,14 +101857,14 @@
   "steamAppId": 3606480,
   "summaries": {
    "en": {
-    "text": "Call of Duty: Black Ops 7 is a 2025 first-person shooter video game co-developed by Treyarch and Raven Software and published by Activision. It is the twenty-second main installment of the Call of Duty series and is the eighth entry in the Black Ops sub-series, following Call of Duty: Black Ops 6 (2024). Set in 2035, Black Ops 7's story—playable in co-op or single-player—follows a JSOC unit led by David Mason as they investigate the apparent return of deceased terrorist Raul Menendez. As with previous Call of Duty titles, the game also includes a multiplayer component and the cooperative round-based Zombies mode. Development on Black Ops 7 took place concurrently with the production of Black Ops 6, with both games being green-lit at the same time. Marketing for the title began in June 2025 with the release of a cinematic trailer during the 2025 Xbox Games Showcase event; a full reveal debuted on August 19, at Gamescom. Black Ops 7 was released on November 14, 2025, for PlayStation 4, PlayStation 5, Windows, Xbox One, and Xbox Series X/S. It received mixed reviews from critics and a negative response from players, with the game being the subject of review bombing on Metacritic. The title ranked as the fifth best-selling game in the United States for 2025, the lowest end-of-year ranking for a Call of Duty release since 2008.",
+    "text": "Call of Duty: Black Ops 7 is a 2025 first-person shooter video game co-developed by Treyarch and Raven Software and published by Activision. It is the twenty-second main installment of the Call of Duty series and is the eighth entry in the Black Ops sub-series, following Call of Duty: Black Ops 6 (2024). Set in 2035, Black Ops 7's story—playable in co-op or single-player—follows a JSOC unit led by David Mason as they investigate the apparent return of deceased terrorist Raul Menendez. As with previous Call of Duty titles, the game also includes a multiplayer component and the cooperative round-based Zombies mode. Development on Black Ops 7 took place concurrently with the production of Black Ops 6, with both games being green-lit at the same time. Marketing for the title began in June 2025 with the release of a cinematic trailer during the 2025 Xbox Games Showcase event; a full reveal debuted on August 19, at Gamescom. Black Ops 7 was released on November 14, 2025, for PlayStation 4, PlayStation 5, Windows, Xbox One, and Xbox Series X/S, to mixed reviews from critics and a negative response from players, with the game being the subject of review bombing on Metacritic. It ranked as the fifth best-selling video game in the United States for 2025, the lowest end-of-year ranking for a Call of Duty release since 2008.",
     "truncated": false,
     "source": {
      "title": "Call of Duty: Black Ops 7",
      "url": "https://en.wikipedia.org/wiki/Call_of_Duty%3A_Black_Ops_7",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -101882,7 +101882,7 @@
     "id": "Call of Duty: Black Ops 7",
     "url": "https://en.wikipedia.org/wiki/Call_of_Duty%3A_Black_Ops_7",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -101915,14 +101915,14 @@
   "steamAppId": 1903340,
   "summaries": {
    "en": {
-    "text": "Clair Obscur: Expedition 33 is a 2025 role-playing video game developed by French studio Sandfall Interactive and published by Kepler Interactive. Set in a dark fantasy Belle Époque-inspired universe, the game follows the members of Expedition 33 as they set out to destroy the Paintress, a mysterious entity causing the yearly \"Gommage\", which results in those at or above an ever-decreasing age being erased from existence. In Expedition 33, the player controls a party of characters from a third-person perspective, exploring areas and engaging in combat. Its turn-based mechanics feature real-time aspects such as quick time events and timed actions in combat. The project originated in 2019 as Guillaume Broche, a Ubisoft employee who left the company in 2020 during the COVID-19 pandemic to form Sandfall Interactive with friends and contacts, began steadily establishing a core team of 30 developers that came to be supported by various production partners. Inspired by Japanese RPGs that shaped their youth, such as the Final Fantasy and Persona series, the developers at Sandfall sought to create a high-fidelity turn-based role-playing game, a genre they felt AAA studios had neglected. Development began with Unreal Engine 4 and later switched to Unreal Engine 5, providing rendering improvements. Clair Obscur: Expedition 33 was released for PlayStation 5, Windows and Xbox Series X/S on 24 April 2025, and was available day one on Xbox Game Pass. The game received universal acclaim from critics for its narrative and themes, art direction, game direction, original soundtrack, gameplay, and performances. As of 24 April 2026, it has sold over 8 million units. Clair Obscur: Expedition 33 received numerous accolades, and topped various publications' lists of best games of 2025. It became the most awarded title in The Game Awards history, winning nine of the record thirteen nominations it received at The Game Awards 2025, including the paramount Game of the Year recognition.",
+    "text": "Clair Obscur: Expedition 33 is a 2025 role-playing video game developed by Sandfall Interactive and published by Kepler Interactive. Set in a dark fantasy Belle Époque-inspired universe, the game follows the members of Expedition 33 as they set out to eradicate the Paintress, a colossal otherworldly entity causing the yearly \"Gommage\" in their civilization, which results in humans at or above an ever-decreasing age being erased from existence. In Expedition 33, one controls a party of characters from a third-person perspective, exploring areas and taking on enemies. Its turn-based combat mechanics feature real-time inputs from the player such as quick time events and timed defensive actions. The project originated in 2019 with Guillaume Broche, a Ubisoft employee, as a personal endeavor. He would subsequently leave the company in 2020 during the COVID-19 pandemic to form Sandfall Interactive with friends and contacts, steadily establishing a core team of around 30 to 40 developers, supported by a crew of 8 part-time freelance gameplay combat animators. The project would also involve traditional specialized contractors at the relevant stages of production, including motion-capture actors, voice actors, game testers and translators. Inspired by the JRPGs that shaped their youth, the team at Sandfall sought to create a high-fidelity turn-based role-playing game, the kind of which Broche felt AAA studios had neglected. Development began with Unreal Engine 4 and later switched to Unreal Engine 5, providing rendering improvements. Representing the French studio's debut game, Clair Obscur: Expedition 33 was released for PlayStation 5, Windows and Xbox Series X/S on 24 April 2025, and was available day one on Xbox Game Pass. It received universal acclaim from critics for its game direction, narrative, art direction, combat mechanics, original soundtrack, and character performances.",
     "truncated": true,
     "source": {
      "title": "Clair Obscur: Expedition 33",
      "url": "https://en.wikipedia.org/wiki/Clair_Obscur%3A_Expedition_33",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -101951,7 +101951,7 @@
     "id": "Clair Obscur: Expedition 33",
     "url": "https://en.wikipedia.org/wiki/Clair_Obscur%3A_Expedition_33",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -101991,14 +101991,14 @@
   "slug": "donkey-kong-bananza",
   "summaries": {
    "en": {
-    "text": "Donkey Kong Bananza is a 2025 platform game developed by Nintendo EPD for the Nintendo Switch 2. The player controls the gorilla Donkey Kong, who ventures to the planetary core with the teenage Pauline. Similar to EPD's Super Mario Odyssey (2017), the player explores sandbox-like levels while completing objectives, battling enemies, and collecting objects. Bananza is distinguished by its destructible environments; the player can destroy most terrain to create paths and find items. They upgrade Donkey Kong's abilities by collecting banana-shaped diamonds and obtaining power-up transformations. EPD began working on Donkey Kong Bananza following Super Mario Odyssey's completion, following a request from the manager Yoshiaki Koizumi. It was the first internally-developed Donkey Kong game since Donkey Kong Jungle Beat (2004), and Koizumi and Donkey Kong's creator Shigeru Miyamoto provided input. EPD wanted to honor Donkey Kong's past while establishing a new direction. They made greater use of the voxel technology that allowed players to manipulate terrain in some Odyssey levels, with large, destructible worlds emphasizing Donkey Kong's strength. The development began on the original Nintendo Switch, but shifted to the Switch 2 due to technical constraints. Nintendo released Donkey Kong Bananza on July 17, 2025, following a marketing campaign that included Nintendo Direct presentations, demo exhibitions, and live service game events. It was the first original Donkey Kong game since Donkey Kong Country: Tropical Freeze (2014) and the first 3D platformer since Donkey Kong 64 (1999). Bananza received acclaim; critics considered it the Switch 2's killer app and praised its visuals, gameplay, level design, and story, but criticized the camera and frame rate. It has sold 4.78 million copies, making it the third best-selling Switch 2 game. It was one of the highest-rated games of 2025 and was nominated for numerous accolades, including Game of the Year.",
+    "text": "Donkey Kong Bananza is a 2025 platform game developed by Nintendo EPD for the Nintendo Switch 2. The player controls the gorilla Donkey Kong, who ventures to the planetary core with the teenage Pauline. Similar to EPD's Super Mario Odyssey (2017), the player explores sandbox-like levels while completing objectives, battling enemies, and collecting objects. Bananza is distinguished by its destructible environments; the player can destroy most terrain to create paths and find items. They upgrade Donkey Kong's abilities by collecting banana-shaped diamonds and obtaining power-up transformations. EPD began working on Donkey Kong Bananza following Super Mario Odyssey's completion, following a request from the manager Yoshiaki Koizumi. It was the first internally-developed Donkey Kong game since Donkey Kong Jungle Beat (2004), and Koizumi and Donkey Kong's creator Shigeru Miyamoto provided input. EPD wanted to honor Donkey Kong's past while establishing a new direction. They made greater use of the voxel technology that allowed players to manipulate terrain in some Odyssey levels, with large, destructible worlds emphasizing Donkey Kong's strength. The development began on the original Nintendo Switch, but shifted to the Switch 2 due to technical constraints. Nintendo released Donkey Kong Bananza on July 17, 2025, following a marketing campaign that included Nintendo Direct presentations, demo exhibitions, and live service game events. It was the first original Donkey Kong game since Donkey Kong Country: Tropical Freeze (2014) and the first 3D platformer since Donkey Kong 64 (1999). Bananza received acclaim; critics considered it the Switch 2's killer app and praised its visuals, gameplay, level design, and story, but criticized the camera and frame rate. It has sold 5.05 million copies, making it the third-bestselling Switch 2 game. It was one of the highest-rated games of 2025 and was nominated for numerous accolades, including Game of the Year.",
     "truncated": false,
     "source": {
      "title": "Donkey Kong Bananza",
      "url": "https://en.wikipedia.org/wiki/Donkey_Kong_Bananza",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -102016,7 +102016,7 @@
     "id": "Donkey Kong Bananza",
     "url": "https://en.wikipedia.org/wiki/Donkey_Kong_Bananza",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -102056,6 +102056,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Ghost of Yōtei adalah sebuah permainan laga-petualangan tahun 2025 yang dikembangkan oleh Sucker Punch Productions dan dipublikasikan oleh Sony Interactive Entertainment. Permainan tersebut adalah sekuel yang berdiri sendiri dari permainan tahun 2020 Ghost of Tsushima. Berlatar belakang tahun 1603 di Ezo, Jepang, ceritanya berkisah tentang Atsu, seorang tentara bayaran yang berniat balas dendam terhadap \"Yōtei Six\" karena pembantaian keluarganya pada enam belas tahun sebelumnya. Ghost of Yōtei diirlis untuk PlayStation 5 pada 2 Oktober 2025. Permainan tersebut umumnya menerima ulasan positif dan terjual lebih dari 3.3 juta salinan pada November 2025. Permainan tersebut memenangkan \"Adventure Game of the Year\" di Annual D.I.C.E. Awards ke-29.",
+    "truncated": false,
+    "source": {
+     "title": "Ghost of Yōtei",
+     "url": "https://id.wikipedia.org/wiki/Ghost_of_Y%C5%8Dtei",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-28"
+    }
    }
   },
   "sources": [
@@ -102073,6 +102084,15 @@
     "url": "https://en.wikipedia.org/wiki/Ghost_of_Y%C5%8Dtei",
     "lang": "en",
     "retrievedAt": "2026-10-19",
+    "retrievalMode": "live",
+    "license": "CC BY-SA 4.0"
+   },
+   {
+    "kind": "wikipedia",
+    "id": "Ghost of Yōtei",
+    "url": "https://id.wikipedia.org/wiki/Ghost_of_Y%C5%8Dtei",
+    "lang": "id",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -102114,14 +102134,14 @@
   "steamAppId": 1030300,
   "summaries": {
    "en": {
-    "text": "Hollow Knight: Silksong is a 2025 Metroidvania game developed and published by Australian independent developer Team Cherry. The sequel to Hollow Knight (2017), the story follows Hallownest's former princess-protector, Hornet—a major secondary character in Hollow Knight—after she is captured and transported to the unfamiliar land of Pharloom. Gameplay sees the player navigating through the large, interconnected areas of this kingdom, where they must battle enemies, traverse platforming challenges, and complete quests using various skills, tools, and movement mechanics. Originally planned as downloadable content making Hornet playable in Hollow Knight, funded as a stretch goal during the game's 2014 Kickstarter campaign, the project grew in scope over time, prompting Team Cherry to announce in February 2019 that it would instead become a full standalone sequel. Following a delay past a 2023 release window, Silksong was released on 4 September 2025 for Linux, macOS, Nintendo Switch, Nintendo Switch 2, PlayStation 4, PlayStation 5, Windows, Xbox One, and Xbox Series X/S. It will be supported with free expansions, with the first scheduled for 2026. Silksong received acclaim for its graphics, soundtrack, story, world design, and gameplay, though opinions on its high difficulty were mixed. The game has been nominated for numerous accolades, including multiple for [[List of Game of the Year awards |game of the year]]. It had sold over seven million copies by December 2025.",
+    "text": "Hollow Knight: Silksong is a 2025 Metroidvania game developed and published by Australian independent developer Team Cherry. The sequel to Hollow Knight (2017), the story follows Hallownest's former princess-protector, Hornet—a major secondary character in Hollow Knight—after she is captured and transported to the unfamiliar land of Pharloom. Gameplay sees the player navigating through the interconnected areas of this kingdom, where they must battle enemies, traverse platforming challenges, and complete quests using various skills, tools, and movement mechanics. It was originally planned as downloadable content (DLC) for Hollow Knight, part of a stretch goal to make Hornet playable from the game's 2014 Kickstarter campaign. The project grew in scope over time, prompting Team Cherry to announce in February 2019 that it would instead become a standalone sequel. Following publicized plans to launch by June 2023, Silksong was released on 4 September 2025 for Linux, macOS, Nintendo Switch, Nintendo Switch 2, PlayStation 4, PlayStation 5, Windows, Xbox One, and Xbox Series X/S. During the seven years between announcement and release, Team Cherry's limited press communication led to heavy speculation over the game's release, and online communities developed a culture around this uncertainty. Silksong received critical acclaim for its graphics, soundtrack, story, world design, and gameplay, though opinions on its high difficulty were mixed. The game has been nominated for numerous accolades, including multiple for game of the year. It had sold over seven million copies by December 2025. Free DLC expansions are planned. Sea of Sorrow released on 11 December 2026 to generally positive reviews. Steelslayer is set to be released in 2027.",
     "truncated": false,
     "source": {
      "title": "Hollow Knight: Silksong",
      "url": "https://en.wikipedia.org/wiki/Hollow_Knight%3A_Silksong",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -102150,7 +102170,7 @@
     "id": "Hollow Knight: Silksong",
     "url": "https://en.wikipedia.org/wiki/Hollow_Knight%3A_Silksong",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -102312,14 +102332,14 @@
   "slug": "mario-kart-world",
   "summaries": {
    "en": {
-    "text": "Mario Kart World is a 2025 kart racing game developed by Nintendo EPD and published by Nintendo for the Nintendo Switch 2. As in previous Mario Kart games, players control Mario series characters as they race against opponents. World introduces an open-world design and mode, off-roading techniques, an elimination rally mode, and unlockable costumes for the playable characters. Races support up to 24 players, twice as many as the previous instalment, Mario Kart 8 Deluxe. EPD began developing Mario Kart World for the Nintendo Switch in 2017, shortly before the release of Mario Kart 8 Deluxe. Feeling they had already perfected the core racing gameplay, the team introduced open-world elements; the title Mario Kart World was chosen over Mario Kart 9 to signify the new approach. Development moved to the Switch 2 in 2020 due to hardware limitations. The soundtrack, composed by a team led by Atsuko Asahi, features over 200 tracks, including rearrangements of themes from across the Mario franchise. Nintendo released Mario Kart World on June 5, 2025, as a launch game for the Switch 2. It is the best-selling Nintendo Switch 2 game at 15.3 million copies and received positive reviews, with praise for its gameplay and innovations, but criticism for a number of design choices.",
+    "text": "Mario Kart World is a 2025 kart racing game developed and published by Nintendo for the Nintendo Switch 2. As in previous Mario Kart games, players control Mario characters as they race against opponents. World introduces an open-world design and mode, off-roading techniques, an elimination rally mode, and unlockable costumes for the playable characters. Races support up to 24 players, twice as many as the previous installment, Mario Kart 8 Deluxe (2017). EPD began developing Mario Kart World for the Nintendo Switch in 2017, shortly before the release of Mario Kart 8 Deluxe. Feeling they had already perfected the core racing gameplay, the team introduced open-world elements; the title Mario Kart World was chosen over Mario Kart 9 to signify the new approach. Development moved to the Switch 2 in 2020 due to hardware limitations. The soundtrack, composed by a team led by Atsuko Asahi, features over 200 tracks, including rearrangements of themes from across the Mario franchise. Nintendo released Mario Kart World on June 5, 2025, as a launch game for the Switch 2. It is the best-selling Switch 2 game, having sold 16.48 million copies as of September 30, 2026. It received positive reviews, with praise for its gameplay and innovations but criticism for some design choices.",
     "truncated": false,
     "source": {
      "title": "Mario Kart World",
      "url": "https://en.wikipedia.org/wiki/Mario_Kart_World",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -102337,7 +102357,7 @@
     "id": "Mario Kart World",
     "url": "https://en.wikipedia.org/wiki/Mario_Kart_World",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -102371,14 +102391,14 @@
   "slug": "pok-mon-legends-z-a",
   "summaries": {
    "en": {
-    "text": "Pokémon Legends: Z-A is a 2025 action role-playing game developed by Game Freak and published by Nintendo and The Pokémon Company for the Nintendo Switch and Nintendo Switch 2. Part of the ninth generation of Pokémon video games, it is a sequel to the sixth-generation titles Pokémon X and Y (2013) and the second entry in the Pokémon Legends sub-series, following Pokémon Legends: Arceus (2022). The game takes place entirely in the Kalos region's Lumiose City, five years after the events of X and Y. Pokémon Legends: Z-A was announced in February 2024 as an exclusive to the original Switch console, before it was later announced that it would also receive an enhanced port for the Switch 2. It was released on 16 October 2025, to generally positive reviews. Critics praised the battle system, but found the city setting to be visually restricting. Paid downloadable content, Pokémon Legends: Z-A – Mega Dimension, was announced on 12 September 2025, and was released on 10 December 2025.",
+    "text": "Pokémon Legends: Z-A is a 2025 action role-playing game developed by Game Freak and published by Nintendo and The Pokémon Company for the Nintendo Switch and Nintendo Switch 2. Part of the ninth generation of Pokémon video games, it is a sequel to the sixth-generation titles Pokémon X and Y (2013) and the second entry in the Pokémon Legends sub-series, following Pokémon Legends: Arceus (2022). The game takes place entirely in the Kalos region's Lumiose City, five years after the events of X and Y. Pokémon Legends: Z-A was announced in February 2024 as an exclusive to the original Switch console, before it was later announced that it would also receive an enhanced port for the Switch 2. It was released on October 16, 2025, to generally positive reviews. Critics praised the battle system, but found the city setting to be visually restricting. Paid downloadable content, Pokémon Legends: Z-A – Mega Dimension, was announced on September 12, 2025, and was released on December 10, 2025. It has sold 13 million copies as of June 2026.",
     "truncated": false,
     "source": {
      "title": "Pokémon Legends: Z-A",
      "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends%3A_Z-A",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -102407,7 +102427,7 @@
     "id": "Pokémon Legends: Z-A",
     "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends%3A_Z-A",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -102450,14 +102470,14 @@
   "steamAppId": 2947440,
   "summaries": {
    "en": {
-    "text": "Silent Hill f is a 2025 survival horror game developed by NeoBards Entertainment and published by Konami Digital Entertainment. It is a standalone spin-off of the Silent Hill franchise. Set during the 1960s in the fictional Japanese town of Ebisugaoka, it follows high school student Hinako Shimizu as she navigates the town after it is consumed by fog, while solving puzzles and fighting grotesque monsters to survive. Silent Hill f was released for PlayStation 5, Windows, and Xbox Series X/S on September 25, 2025, following an early access released two days prior for customers who pre-ordered the Deluxe Edition. It received generally positive reviews and sold over 1 million copies in the first day after launch, making it the fastest-selling entry of the series. As of April 2026, Silent Hill f has since sold over 2 million units, 6 months after its release.",
+    "text": "Silent Hill f is a 2025 survival horror game developed by NeoBards Entertainment and published by Konami. It is a standalone spin-off of the Silent Hill franchise. Set during the 1960s in the fictional Japanese town of Ebisugaoka, it follows high school student Hinako Shimizu as she navigates the town after it is consumed by fog, while solving puzzles and fighting grotesque monsters to survive. Silent Hill f was released for PlayStation 5, Windows, and Xbox Series X/S on September 25, 2025, following an early access released two days prior for customers who pre-ordered the Deluxe Edition. It received generally positive reviews and sold over 1 million copies in the first day after launch, making it the fastest-selling entry of the series. As of April 2026, Silent Hill f has since sold over 2 million units, 6 months after its release.",
     "truncated": false,
     "source": {
      "title": "Silent Hill f",
      "url": "https://en.wikipedia.org/wiki/Silent_Hill_f",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
@@ -102486,7 +102506,7 @@
     "id": "Silent Hill f",
     "url": "https://en.wikipedia.org/wiki/Silent_Hill_f",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -102530,14 +102550,14 @@
   "steamAppId": 3768760,
   "summaries": {
    "en": {
-    "text": "007 First Light is a 2026 action-adventure video game developed and published by IO Interactive. Based on the James Bond franchise, it tells an original narrative inspired by the novels and short stories by Ian Fleming, and the film series starring the character. The game depicts James Bond's origin story, as he embarks on his journey to earn his 00 status. Following the critical and commercial failure of 007 Legends (2012), publisher Activision had its non-exclusive licence to produce James Bond video games revoked, resulting in an extended hiatus of video games adaptations. IO Interactive announced the development of a James Bond game in November 2020. The game entered full production at IO Interactive following the completion of Hitman 3 (2021), and was fully revealed in June 2025. 007 First Light was released for PlayStation 5, Windows, and Xbox Series X/S on 27 May 2026, with a Nintendo Switch 2 version releasing on 18 March 2027. The game received overwhelmingly positive reviews from critics, with praise given to the gameplay, combat, writing, and Patrick Gibson's performance as Bond. It had sold 4 million units by August 2026.",
+    "text": "007 First Light is a 2026 action-adventure video game developed and published by IO Interactive. Based on the James Bond franchise, it tells an original narrative inspired by the novels and short stories by Ian Fleming, and the film series starring the character. The game depicts James Bond's origin story, as he embarks on his journey to earn his 00 status. Following the critical and commercial failure of 007 Legends (2012), publisher Activision had its non-exclusive licence to produce James Bond video games revoked, resulting in an extended hiatus of video game adaptations. IO Interactive announced the development of a James Bond game in November 2020. The game entered full production at IO Interactive following the completion of Hitman 3 (2021), and was fully revealed in June 2025. 007 First Light was released for PlayStation 5, Windows, and Xbox Series X/S on 27 May 2026, with a Nintendo Switch 2 version releasing on 18 March 2027. The game received generally positive reviews from critics, with praise for the gameplay, combat, writing, and Patrick Gibson's performance as Bond. It sold over 5 million units by December 2026 and was nominated for multiple awards, receiving 4 nominations at The Game Awards 2026, including Game of The Year and Best Performance for Gibson. A sequel is in development.",
     "truncated": false,
     "source": {
      "title": "007 First Light",
      "url": "https://en.wikipedia.org/wiki/007_First_Light",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -102555,7 +102575,7 @@
     "id": "007 First Light",
     "url": "https://en.wikipedia.org/wiki/007_First_Light",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -102586,14 +102606,14 @@
   "steamAppId": 3321460,
   "summaries": {
    "en": {
-    "text": "Crimson Desert is a 2026 action-adventure game developed and published by Pearl Abyss. Originally planned as a prequel to Black Desert Online, the game evolved into a standalone title during development. It was released for macOS, PlayStation 5, Windows, and Xbox Series X/S on March 19, 2026, with a Nintendo Switch 2 version planned for release in early 2027. It received generally positive reviews and sold three million copies within the first week of release.",
+    "text": "Crimson Desert is a 2026 action-adventure game developed and published by Pearl Abyss. Originally planned as a prequel to Black Desert Online, the game evolved into a standalone title during development. It was released for macOS, PlayStation 5, Windows, and Xbox Series X/S on March 19, 2026, with a Nintendo Switch 2 version planned for release in the first half of 2027. It received generally positive reviews and sold three million copies within the first week of release.",
     "truncated": false,
     "source": {
      "title": "Crimson Desert",
      "url": "https://en.wikipedia.org/wiki/Crimson_Desert",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -102611,7 +102631,7 @@
     "id": "Crimson Desert",
     "url": "https://en.wikipedia.org/wiki/Crimson_Desert",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -102649,14 +102669,14 @@
   "steamAppId": 2483190,
   "summaries": {
    "en": {
-    "text": "Forza Horizon 6 is a 2026 racing game developed by Playground Games and published by Xbox Game Studios. It is the sixth Forza Horizon title, following Forza Horizon 5, and the fourteenth main instalment in the Forza franchise. Set in a fictionalised representation of Japan, it features a stylised version of Tokyo as the game world's main city. It was released for Windows and Xbox Series X/S on 19 May 2026, and will be released for PlayStation 5 on 26 January 2027.",
+    "text": "Forza Horizon 6 is a 2026 open world racing game developed by Playground Games and published by Xbox Game Studios. It is the sixth Forza Horizon title, following Forza Horizon 5, and the fourteenth main instalment in the Forza franchise. Set in a fictionalised representation of Japan, it features a stylised version of Tokyo as the game world's main city. It was released for Windows and Xbox Series X/S on 19 May 2026, and will be released for PlayStation 5 on 26 January 2027.",
     "truncated": false,
     "source": {
      "title": "Forza Horizon 6",
      "url": "https://en.wikipedia.org/wiki/Forza_Horizon_6",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -102674,7 +102694,7 @@
     "id": "Forza Horizon 6",
     "url": "https://en.wikipedia.org/wiki/Forza_Horizon_6",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
@@ -102707,25 +102727,25 @@
   "slug": "grand-theft-auto-vi",
   "summaries": {
    "en": {
-    "text": "Grand Theft Auto VI is an upcoming action-adventure game developed and published by Rockstar Games. It is due to be the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth game overall. Set within the fictional US state of Leonida, based on Florida, the story follows the criminal duo of Jason Duval and Lucia Caminos. Players will be able to freely roam Leonida's open world, which features the Miami-inspired Vice City. Early development began after Red Dead Redemption 2's release in 2018, following years of preliminary work, and principal production began in 2020. Rockstar's worldwide development teams more than doubled since Red Dead Redemption 2. Miami and its surrounding areas were extensively researched for the game's world, which parodies 2020s American culture. The protagonists' dynamic is inspired by Bonnie and Clyde, and the non-player characters were written to ensure players experience different areas of Vice City. Following years of speculation and anticipation, Rockstar confirmed in February 2022 that the game was in development. That September, footage from unfinished versions was leaked in what journalists described as one of the biggest leaks in the history of the video game industry. Grand Theft Auto VI was formally revealed in December 2023. Following two delays and further leaks, it is scheduled to be released on 19 November 2026 for the PlayStation 5 and Xbox Series X/S.",
-    "truncated": false,
+    "text": "Grand Theft Auto VI is a 2026 action-adventure game developed and published by Rockstar Games. It is the eighth main entry in the Grand Theft Auto series, following 2013's Grand Theft Auto V, and the sixteenth entry overall. Set in the fictional US state of Leonida, based on Florida, the story follows Jason Duval (Dylan Rourke) and Lucia Caminos (Manni L. Perez) as they lead a life of crime to secure a better future for themselves and their son, Tomás. After a botched score, they uncover a state-wide criminal conspiracy and are forced to flee police persecution as fugitives. The game's open world allows players to roam freely around Leonida and its Miami-inspired Vice City or choose to follow the main storyline. The protagonists' dynamic is inspired by Bonnie and Clyde, and the story was written to ensure players experience different areas of Leonida. Preliminary work began in 2014 after the release of Grand Theft Auto V, with principal production commencing following the 2018 launch of Red Dead Redemption 2. After doubling their global development teams, Rockstar extensively researched Miami and its surrounding areas for the game's world, which parodies Floridian and 2020s American culture. After years of speculation and anticipation, Rockstar confirmed in February 2022 that the game was in development. That September, footage from unfinished versions was leaked in what journalists described as one of the biggest leaks in the history of the video game industry. Grand Theft Auto VI was formally revealed on 5 December 2023. After two delays, further leaks, and an extensive marketing campaign, it was released on 19 November 2026 for the PlayStation 5 and Xbox Series X/S.",
+    "truncated": true,
     "source": {
      "title": "Grand Theft Auto VI",
      "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
      "lang": "en",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    },
    "id": {
-    "text": "Grand Theft Auto VI adalah permainan aksi petualangan yang akan datang dan sedang dikembangkan oleh Rockstar Games. Permainan ini nantinya akan menjadi seri utama Grand Theft Auto yang kedelapan, setelah Grand Theft Auto V (2013), dan yang keenam belas secara keseluruhan. Berlatar belakang dunia terbuka negara bagian fiksi Leonida (berdasarkan Florida) dan kota Vice City yang terinspirasi dari Miami, kisahnya diperkirakan mengikuti duo kriminal Lucia dan pasangan prianya. Grand Theft Auto VI juga digambarkan sebagai permainan video AAAAA pertama di dunia, menandai peningkatan skala produksi dibandingkan standar industri AAA. Setelah spekulasi dan kebocoran selama bertahun-tahun, Rockstar mengonfirmasi pada Februari 2022 bahwa permainan ini sedang dalam pengembangan. Rekaman dari versi yang belum selesai dibocorkan secara daring pada bulan September, dan para jurnalis menjelaskannya sebagai salah satu kebocoran terbesar dalam sejarah industri permainan video. Permainan ini secara resmi diungkap pada bulan Desember 2023 dengan merilis Trailer 1 yang dijadwalkan rilis pada musim gugur 2025, lalu ditunda pada bulan Mei 2026 dengan merilis Trailer 2 beberapa hari setelahnya, kemudian pada bulan November 2025 permainan ini ditunda lagi hingga 6 bulan kedepan. Sejak 18 Juni 2026, Grand Theft Auto VI dapat dipesan lebih awal pada 25 Juni 2026 di toko digital (Playstation dan Xbox) dan toko retail terpilih serta dijadwalkan rilis pada tanggal 19 November 2026 untuk PlayStation 5 dan Xbox Series X/S. Untuk versi Windows akan diriis sekitar bulan Februari 2027.",
-    "truncated": false,
+    "text": "Grand Theft Auto VI adalah permainan laga petualangan yang dikembangkan dan diterbitkan oleh Rockstar Games. Permainan ini merupakan judul utama kedelapan dalam seri Grand Theft Auto setelah Grand Theft Auto V (2013), sekaligus judul keenam belas dalam keseluruhan seri. Ceritanya mengikuti sepasang penjahat, Jason Duval (Dylan Rourke) dan Lucia Caminos (Manni L. Perez), di Leonida, negara bagian fiktif di Amerika Serikat yang terinspirasi dari Florida. Pemain dapat menjelajahi dunia terbuka Leonida dengan bebas, termasuk Vice City, kota yang terinspirasi dari Miami. Rockstar mulai menggarap permainan ini pada 2014, setelah judul sebelumnya terbit. Produksi utama dimulai setelah peluncuran Red Dead Redemption 2 pada 2018. Sejak peluncuran itu, jumlah anggota tim pengembangan Rockstar di seluruh dunia bertambah hingga lebih dari dua kali lipat. Tim melakukan riset mendalam di Miami dan sekitarnya untuk membangun dunia permainan yang memarodikan budaya Amerika Serikat pada 2020-an. Hubungan kedua tokoh utamanya terinspirasi dari kisah Bonnie dan Clyde, sedangkan tokoh bukan pemain (NPC) dirancang agar pemain dapat mengenal berbagai kawasan Vice City. Setelah bertahun-tahun muncul spekulasi di kalangan penggemar yang menantikan permainan ini, Rockstar akhirnya mengonfirmasi pada Februari 2022 bahwa pengembangannya sedang berjalan. Pada September tahun itu, rekaman dari sejumlah versi yang masih dalam pengerjaan bocor. Rockstar resmi memperkenalkan Grand Theft Auto VI pada Desember 2023. Jadwal rilisnya sempat mundur dua kali, dan materi permainan kembali bocor. Setelah kampanye pemasaran besar-besaran, permainan ini terbit pada 19 November 2026 untuk PlayStation 5 dan Xbox Series X dan Series S.",
+    "truncated": true,
     "source": {
      "title": "Grand Theft Auto VI",
      "url": "https://id.wikipedia.org/wiki/Grand_Theft_Auto_VI",
      "lang": "id",
      "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-10-19"
+     "retrievedAt": "2026-12-28"
     }
    }
   },
@@ -102743,7 +102763,7 @@
     "id": "Grand Theft Auto VI",
     "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI",
     "lang": "en",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    },
@@ -102752,7 +102772,7 @@
     "id": "Grand Theft Auto VI",
     "url": "https://id.wikipedia.org/wiki/Grand_Theft_Auto_VI",
     "lang": "id",
-    "retrievedAt": "2026-10-19",
+    "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }

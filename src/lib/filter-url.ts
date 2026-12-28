@@ -3,6 +3,7 @@ import { type Facets, type FilterState } from './filter-types';
 export const FILTER_KEYS = {
   q: 'q',
   genres: 'g',
+  themes: 't',
   platforms: 'p',
   from: 'dari',
   to: 'sampai',
@@ -15,7 +16,7 @@ function splitValues(raw: string | null): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const part of raw
-    .split(',')
+    .split(/,(?!\s+Micro Edition(?:,|$))/)
     .map((s) => s.trim())
     .filter(Boolean)) {
     if (!seen.has(part)) {
@@ -41,9 +42,8 @@ export function parseFilter(search: URLSearchParams): FilterState {
   return {
     q: (search.get(FILTER_KEYS.q) ?? '').trim(),
     g: splitValues(search.get(FILTER_KEYS.genres)),
-    // Themes are no longer a URL dimension; the field stays in the record only.
-    t: [],
-    p: splitValues(search.get(FILTER_KEYS.platforms)),
+    t: splitValues(search.getAll(FILTER_KEYS.themes).join(',')),
+    p: splitValues(search.getAll(FILTER_KEYS.platforms).join(',')),
     dari: intOrUndefined(search.get(FILTER_KEYS.from)),
     sampai: intOrUndefined(search.get(FILTER_KEYS.to)),
     urut: parseSort(search.get(FILTER_KEYS.sort)),
@@ -58,7 +58,8 @@ export function serializeFilter(filter: FilterState): string {
   const params = new URLSearchParams();
   if (filter.q) params.set(FILTER_KEYS.q, filter.q);
   if (filter.g.length > 0) params.set(FILTER_KEYS.genres, sorted(filter.g).join(','));
-  if (filter.p.length > 0) params.set(FILTER_KEYS.platforms, sorted(filter.p).join(','));
+  for (const value of sorted(filter.t)) params.append(FILTER_KEYS.themes, value);
+  for (const value of sorted(filter.p)) params.append(FILTER_KEYS.platforms, value);
   if (filter.dari !== undefined) params.set(FILTER_KEYS.from, String(filter.dari));
   if (filter.sampai !== undefined) params.set(FILTER_KEYS.to, String(filter.sampai));
   if (filter.urut !== 'baru') params.set(FILTER_KEYS.sort, filter.urut);
@@ -90,12 +91,17 @@ export function recoverFilter(
 
   let dari = filter.dari;
   let sampai = filter.sampai;
+  if (dari !== undefined && sampai !== undefined && dari > sampai) {
+    invalid.push(`dari:${dari}, sampai:${sampai}`);
+    [dari, sampai] = [sampai, dari];
+  }
   if (yearRange) {
     if (dari !== undefined && dari > yearRange.max) {
       invalid.push(`dari:${dari}`);
       dari = yearRange.max;
     }
-    if (sampai !== undefined && sampai < yearRange.min) {
+    const exactYear = dari===sampai && filter.q===String(sampai);
+    if (!exactYear && sampai !== undefined && sampai < yearRange.min) {
       invalid.push(`sampai:${sampai}`);
       sampai = yearRange.min;
     }
@@ -107,7 +113,7 @@ export function recoverFilter(
       dari,
       sampai,
       g: keepKnown('g', filter.g, knownGenres),
-      t: [],
+      t: keepKnown('t', filter.t, new Set(facets.themes.map(f => f.value))),
       p: keepKnown('p', filter.p, knownPlatforms),
     },
     invalid,

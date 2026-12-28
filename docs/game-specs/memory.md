@@ -195,6 +195,12 @@ digambar **tepi tipis** supaya kartu tidak "hilang".
 
 ## Kontrol
 
+Garis ganda menandai kartu terpilih. Wilayah status mengumumkan baris, kolom,
+dan keadaan kartu. Nama simbol hanya disebut untuk kartu terbuka atau berpasangan.
+Enter pada tombol menjalankan tombol itu. Ulang tahap mengembalikan skor awal
+tahap. Untuk menghapus progres sesi, buka Jeda, pilih Mulai dari tahap pertama,
+lalu konfirmasikan. Pencarian dan menu menjeda sesi sampai pemain melanjutkan.
+
 | Input | Aksi |
 |---|---|
 | Klik / sentuh | buka kartu |

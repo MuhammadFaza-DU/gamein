@@ -1,6 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { computeFacets, getGames } from '../../lib/catalog';
+import { computeFacets, getGames, THEME_UNRECORDED } from '../../lib/catalog';
 import { t, type Lang } from '../../i18n';
 
 export interface Props {
@@ -18,7 +18,7 @@ const PLATFORM_LIMIT = 8;
 const platforms = facets.platforms;
 ---
 
-<div class="hidden rounded-card border border-border bg-surface p-5" data-filter-panel>
+<dialog class="m-auto rounded-card border border-border bg-surface text-text" aria-label={t(lang,'catalog.filterCta')} data-filter-panel>
   <div class="flex items-center justify-between gap-3">
     <h2 class="t-heading text-text">{t(lang, 'catalog.filterCta')}</h2>
     <div class="flex items-center gap-3">
@@ -36,7 +36,7 @@ const platforms = facets.platforms;
     </div>
   </div>
 
-  <div class="mt-5 grid gap-6 lg:grid-cols-2">
+  <div class="grid gap-4 overflow-y-auto overscroll-contain py-2 lg:grid-cols-2" data-options>
     <section data-panel-section="decade">
       <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="decade" aria-expanded="true">
         <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupDecade')}</span>
@@ -79,12 +79,28 @@ const platforms = facets.platforms;
       </div>
     </section>
 
+    <section data-panel-section="theme">
+      <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="theme" aria-expanded="true">
+        <span class="t-eyebrow text-muted">{t(lang,'catalog.panelGroupTheme')}</span>
+        <Icon name="chevron-down" size={14} class="text-muted" />
+      </button>
+      <div class="mt-2 flex flex-wrap gap-2" data-group-body="theme">
+        {facets.themes.map(({value}) => (
+          <button type="button" class="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary hover:text-text"
+            data-facet={`t:${value}`} aria-pressed="false">
+            {value === THEME_UNRECORDED ? t(lang,'detail.notRecorded') : value}
+          </button>
+        ))}
+      </div>
+    </section>
     <section data-panel-section="platform">
       <button type="button" class="flex w-full items-center justify-between py-1" data-group-toggle="platform" aria-expanded="true">
         <span class="t-eyebrow text-muted">{t(lang, 'catalog.panelGroupPlatform')}</span>
         <Icon name="chevron-down" size={14} class="text-muted" />
       </button>
       <div class="mt-2 flex flex-wrap items-center gap-2" data-group-body="platform">
+        <input type="search" class="min-h-11 w-full rounded-s border border-border bg-bg px-3" data-platform-search placeholder={t(lang,'catalog.findPlatform')} aria-label={t(lang,'catalog.findPlatform')} />
+        <span role="status" class="hidden" data-no-platform>{t(lang,'catalog.none')}</span>
         {
           platforms.map((facet, index) => (
             <button
@@ -154,26 +170,36 @@ const platforms = facets.platforms;
     </section>
   </div>
 
-  <div class="mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-border pt-5">
-    <button
-      type="button"
-      class="inline-flex h-12 items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 t-subheading text-text transition-colors duration-[120ms] hover:bg-raised"
-      data-catalog-reset
-    >
-      {t(lang, 'common.clearAll')}
-    </button>
+  <div class="flex justify-end border-t border-border pt-3">
     <button
       type="button"
       class="inline-flex h-12 items-center gap-2 rounded-pill bg-accent px-6 t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover"
       data-catalog-apply
     >
-      {t(lang, 'common.apply')}
+      {t(lang, 'catalog.view')} <span aria-live="polite" data-total></span>
       <Icon name="check" size={18} />
     </button>
   </div>
-</div>
+</dialog>
 
 <style>
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    width: min(58rem, 96vw);
+    max-width: 96vw;
+    max-height: 91dvh;
+    padding: clamp(12px, 2vw, 24px);
+    gap: 10px;
+  }
+  [data-options] { align-items:start; grid-auto-rows:max-content;padding-inline:5px }
+  [data-group-toggle][aria-expanded=true] svg {transform:rotate(180deg)}
+  [data-catalog-reset],[data-show-all] {min-height:44px}
+  [data-group-toggle] { min-height:44px }
+  [data-facet] { max-width:100%; overflow-wrap:anywhere }
+  [data-platform-search] {order:-2}
+  [data-facet][aria-pressed=true]::before {content:'✓'}
+  @media(max-width:600px) { [data-catalog-apply] {width:100%;justify-content:center} }
   .range-input {
     position: absolute;
     inset: 0;

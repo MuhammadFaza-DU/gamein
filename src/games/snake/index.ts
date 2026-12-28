@@ -1,5 +1,6 @@
 import {
   createLoop,
+  gameViewportHeight,
   isEditableTarget,
   safeStorageGet,
   safeStorageSet,
@@ -20,6 +21,7 @@ const SWIPE_MIN = 24;
 const PREFERRED_TOP = 60;
 
 export interface SnakeHooks extends GameHooks {
+  onEnd?: (reason:'wall'|'self'|'won')=>void;
   onMuted?: (muted: boolean) => void;
 }
 
@@ -110,12 +112,14 @@ export function createSnake({ canvas, hooks = {} }: SnakeOptions): SnakeControll
     }
 
     if (event.type === 'die') {
+      hooks.onEnd?.(event.reason ?? 'wall');
       const head = game.state.cells[0];
       if (head) renderer.burstAtCell(head.x, head.y, '#FF5C5C', 18);
       audio.sfx.die();
       return;
     }
 
+    hooks.onEnd?.('won');
     audio.sfx.win();
   }
 
@@ -182,12 +186,12 @@ export function createSnake({ canvas, hooks = {} }: SnakeOptions): SnakeControll
       touch && getComputedStyle(touch).display !== 'none' ? touch.getBoundingClientRect().height : 0;
     below += touchHeight > 0 ? touchHeight + 20 : 0;
 
-    const foldRoom = window.innerHeight - top - below;
+    const foldRoom = gameViewportHeight() - top - below;
     // Di layar lebar papan tidak dipaksa muat satu layar; kalau dipaksa, papan
     // jadi jauh lebih kecil daripada lebar kolom yang tersedia.
     const room = portrait ? foldRoom : Math.max(foldRoom, window.innerHeight * 0.6);
 
-    return { width, height: Math.max(220, room) };
+    return { width, height: Math.max(180, room) };
   }
 
   function relayout(force = false): void {
@@ -250,12 +254,12 @@ export function createSnake({ canvas, hooks = {} }: SnakeOptions): SnakeControll
     const boardBottom = host.getBoundingClientRect().bottom;
     const fitsNow =
       rect.top >= headerHeight - 1 &&
-      boardBottom + footHeight + touchHeight + 24 <= window.innerHeight;
+      boardBottom + footHeight + touchHeight + 24 <= gameViewportHeight();
     if (fitsNow) return;
 
     window.scrollTo({
-      top: Math.max(0, window.scrollY + rect.top - headerHeight),
-      behavior: 'auto',
+      top: Math.max(0, window.scrollY + rect.top - headerHeight, window.scrollY + touch.getBoundingClientRect().bottom - gameViewportHeight() + 8),
+      behavior: 'instant',
     });
     relayout();
   }
@@ -273,12 +277,13 @@ export function createSnake({ canvas, hooks = {} }: SnakeOptions): SnakeControll
   /* ---------------- Input ---------------- */
 
   function handleDir(name: DirName): void {
+    if(game.state.phase==='idle') column.querySelector<HTMLButtonElement>('[data-game-start]')?.click();
     if (game.state.phase !== 'playing') return;
     if (game.turn(name)) audio.sfx.turn();
   }
 
   function onKeyDown(event: KeyboardEvent): void {
-    if (isEditableTarget(event.target)) return;
+    if (isEditableTarget(event.target) || event.ctrlKey || event.altKey || event.metaKey) return;
 
     const dir = KEY_TO_DIR[event.key];
     if (dir) {

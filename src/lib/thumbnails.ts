@@ -24,7 +24,9 @@ for (const record of (manifest as { records: ManifestRecord[] }).records) {
 }
 
 export function thumbSourceFor(slug: string): ThumbSource | undefined {
-  return manifestSources[slug];
+  // The sample manifest has no provenance for the separately collected WebPs.
+  return thumbnails[slug] && thumbnailFor(slug) === thumbnails[slug]
+    ? manifestSources[slug] : undefined;
 }
 
 /**
@@ -95,6 +97,8 @@ export const thumbnails: Record<string, ImageMetadata> = {
 };
 
 export function thumbnailFor(slug: string): ImageMetadata | undefined {
+  // Shared artwork in the imported set does not identify these editions reliably.
+  if (['freecol','grand-theft-auto-online','angry-birds-star-wars','fortnite-battle-royale'].includes(slug)) return undefined;
   // Thumbnail hasil pengumpulan menang atas fixture lama: cakupannya lebih luas
   // dan resolusinya sudah dinormalisasi 16:9.
   return collectedThumbs[slug] ?? thumbnails[slug];

@@ -1,6 +1,7 @@
 ---
 import PublicLayout from '../../../layouts/PublicLayout.astro';
 import { t, type Lang } from '../../../i18n';
+import { computeFacets, getGames } from '../../../lib/catalog';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
@@ -20,24 +21,19 @@ const points = [
   { title: t(lang, 'about.point3Title'), body: t(lang, 'about.point3Body') },
 ];
 
+const games = getGames();
+const facets = computeFacets(games);
 const stats = [
-  { label: t(lang, 'about.statsRecordLabel'), value: t(lang, 'about.statsRecordValue') },
-  { label: t(lang, 'about.statsFixtureLabel'), value: t(lang, 'about.statsFixtureValue') },
-  { label: t(lang, 'about.statsDecadesLabel'), value: t(lang, 'about.statsDecadesValue') },
-  { label: t(lang, 'about.statsGenresLabel'), value: t(lang, 'about.statsGenresValue') },
+  { label: t(lang, 'about.statsRecordLabel'), value: games.length.toLocaleString(lang) },
+  { label: t(lang, 'about.statsDecadesLabel'), value: facets.decades.length },
+  { label: t(lang, 'about.statsGenresLabel'), value: facets.genres.length },
+  { label: t(lang, 'nav.platforms'), value: facets.platforms.length },
   { label: t(lang, 'about.statsCoverLabel'), value: t(lang, 'about.statsCoverValue') },
   { label: t(lang, 'about.statsLicenseLabel'), value: t(lang, 'about.statsLicenseValue') },
 ];
 
-const licenseBody =
-  lang === 'id'
-    ? 'Thumbnail resmi dipakai atas keputusan pemilik proyek; lisensi per file belum diverifikasi dan aset tidak boleh dipublikasikan ulang sebelum dicek. Lisensi source code dan dataset turunan wajib diputuskan sebelum release publik.'
-    : 'Official thumbnails are used by the project owner decision; per-file licenses are not verified and the assets must not be redistributed before review. Source code and derived dataset licenses must be decided before a public release.';
-
-const statusBody =
-  lang === 'id'
-    ? 'Build saat ini memakai fixture 21 record yang tervalidasi. Dataset penuh 1.496 record bersifat read-only selama fase ini. Setiap record menyimpan daftar sumber yang dapat ditelusuri.'
-    : 'This build uses the validated 21-record fixture. The full 1,496-record dataset is read-only during this phase. Every record stores a traceable list of sources.';
+const licenseBody = t(lang,'about.licenseCoverBody');
+const statusBody = t(lang,'about.statusBody');
 ---
 
 <PublicLayout lang={lang} title={`${t(lang, 'about.title')} · GameIn`} description={t(lang, 'about.lead')} active="about">

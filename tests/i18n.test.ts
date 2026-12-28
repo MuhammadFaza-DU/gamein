@@ -63,6 +63,6 @@ describe('i18n dictionaries', () => {
     expect(t('id', 'nav.allGames')).toBe('Semua game');
     expect(t('en', 'nav.allGames')).toBe('All games');
     expect(t('id', 'search.searchInCatalog', { query: 'space' })).toBe('Cari space di katalog');
-    expect(t('en', 'search.resultCount', { count: 3 })).toBe('3 results');
+    expect(t('en', 'search.resultCount', { shown: 8, count: 67 })).toBe('8 of 67 results');
   });
 });

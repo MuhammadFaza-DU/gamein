@@ -54,7 +54,7 @@ const isActive = (key: string): boolean => active === key;
 const defaultActive = active ?? '';
 ---
 
-<nav class="flex h-full w-[248px] flex-col gap-0.5 px-4 pb-8 pt-6" data-default-active={defaultActive}>
+<nav class="flex w-full flex-col gap-0.5 px-3 pb-8 pt-6" data-default-active={defaultActive}>
   <p class="t-eyebrow text-muted">
     <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelDashboard')}</span>
   </p>

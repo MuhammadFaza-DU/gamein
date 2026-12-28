@@ -1,5 +1,6 @@
 import {
   createLoop,
+  gameViewportHeight,
   isEditableTarget,
   safeStorageGet,
   safeStorageSet,
@@ -351,7 +352,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
     const foot = document.querySelector('[data-board-foot]');
     if (foot) below += foot.getBoundingClientRect().height + 12;
 
-    const room = window.innerHeight - boardTop - below;
+    const room = gameViewportHeight() - boardTop - below;
 
     return { width, height: room };
   }
@@ -363,7 +364,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
    * keadaan halaman sekarang, jadi pemanggil yang tidak peduli (resize, rotasi,
    * fullscreen) tetap benar tanpa harus memikirkannya.
    */
-  function relayout(assumeScrolled: boolean = window.scrollY > 0): void {
+  function relayout(assumeScrolled = true): void {
     if (destroyed) return;
 
     const size = availableSize(assumeScrolled);
@@ -456,7 +457,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
   }
 
   function onKeyDown(event: KeyboardEvent): void {
-    if (isEditableTarget(event.target)) return;
+    if (isEditableTarget(event.target) || event.ctrlKey || event.altKey || event.metaKey) return;
 
     const key = event.key;
     if (key === 'ArrowLeft' || key === 'a' || key === 'A') {
@@ -479,7 +480,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
     }
     if (key === 'r' || key === 'R') {
       event.preventDefault();
-      resetRound();
+      column.querySelector<HTMLButtonElement>('[data-game-restart]')?.click();
       return;
     }
     if (key === 'm' || key === 'M') {
@@ -566,7 +567,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
 
   // Muat pertama: halaman belum digulir, jadi lapangan dihitung untuk posisi
   // sekarang supaya tombol Main di overlay terlihat tanpa perlu menggulir.
-  relayout(false);
+  relayout();
   hooks.onMuted?.(muted);
   if (typeof document !== 'undefined' && document.fonts) {
     void document.fonts.ready.then(() => relayout());

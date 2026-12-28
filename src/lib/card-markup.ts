@@ -90,6 +90,8 @@ export function gameCardMarkup({ game, lang, image, className }: GameCardInput):
   const href = `/${lang}/katalog/${game.slug}`;
   const linkClass = ['group flex flex-col gap-2.5', className].filter(Boolean).join(' ');
   const genre = game.genres[0];
+  const edition = /-q(37115|35407)$/.test(game.slug) ? 'Game Gear / Master System'
+    : /-q(37123|35627)$/.test(game.slug) ? 'Sega Genesis' : '';
 
   const art = image
     ? `<img src="${escapeHtml(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async" class="game-card-art h-full w-full object-cover">`
@@ -105,8 +107,9 @@ export function gameCardMarkup({ game, lang, image, className }: GameCardInput):
     `<a href="${escapeHtml(href)}" class="${linkClass}">` +
     `<span class="relative block aspect-[232/150] overflow-hidden rounded-chip bg-raised">${art}</span>` +
     `<span class="flex flex-col gap-[3px]">` +
-    `<span class="t-body line-clamp-2 font-semibold text-text">${escapeHtml(game.name)}</span>` +
-    `<span class="flex items-center gap-1.5 t-caption text-muted">${meta}</span>` +
+    `<span class="t-body font-semibold text-text">${escapeHtml(game.name)}</span>` +
+    (edition ? `<span class="t-caption text-text-secondary">${edition}</span>` : '') +
+    `<span class="flex flex-wrap items-center gap-1.5 t-caption text-muted">${meta}</span>` +
     `</span>` +
     `</a>`
   );

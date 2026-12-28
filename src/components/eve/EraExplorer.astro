@@ -1,0 +1,123 @@
+---
+import { scenes } from '../../lib/scenes';
+import { thumbnailFor } from '../../lib/thumbnails';
+import { t, decadeLabel, gamesLabel, type Lang } from '../../i18n';
+const {lang} = Astro.props as {lang:Lang};
+---
+<section data-explorer data-spy="home">
+  <h1 class="t-display-m">{t(lang,'home.heroTitle')}</h1>
+  <nav aria-label={t(lang,'nav.decades')} class="rail">
+    {scenes.map(({decade},i)=>
+      <a data-era={decade} href={`/${lang}/koleksi/dekade/${decade}/`} aria-current={i===0?'true':undefined}>
+        {decadeLabel(lang,decade)}
+      </a>)}
+  </nav>
+  <div class="scenes" aria-live="polite" aria-atomic="true">
+    {scenes.map(({game,count,decade},i)=>{
+      const image=thumbnailFor(game.slug)!;
+      return <article aria-hidden={i!==0?'true':'false'} inert={i!==0} style={`--tint:var(--era-${decade},var(--accent))`}>
+        <figure>
+          <img src={image.src} width={image.width} height={image.height} alt="" fetchpriority={i===0?'high':'low'} />
+        </figure>
+        <div class="story">
+          <span class="year">{game.year}</span>
+          <h2 class="t-display-l">{game.name}</h2>
+          <p class="t-subheading text-text-secondary">{t(lang,`home.era${decade}`)}</p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a class="explore bg-accent text-accent-ink hover:bg-accent-hover" href={`/${lang}/katalog/?dari=${decade}&sampai=${decade+9}`}>
+              {t(lang,'home.explore',{games:gamesLabel(lang,count)})} <span aria-hidden="true">→</span>
+            </a>
+            <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={`/${lang}/katalog/${game.slug}/`}>{t(lang,'home.featuredPrimary')}</a>
+          </div>
+        </div>
+      </article>
+    })}
+  </div>
+</section>
+<style>
+  .rail {display:flex; overflow:auto; padding:4px; margin:12px -4px; scrollbar-width:none}
+  .rail a {flex:1 0 max-content; min-height:48px; padding:10px 12px; border-bottom:2px solid var(--border-strong); text-align:center; color:var(--text-secondary);font-weight:600}
+  .rail a:is([aria-current],:hover) {border-color:var(--accent-strong); color:var(--accent-strong); background:var(--raised)}
+  .rail a[aria-current] {font-weight:800;box-shadow:inset 0 -2px var(--accent-strong)}
+  .scenes {display:grid;isolation:isolate}
+  article {grid-area:1/1;display:grid;align-content:start;min-width:0;gap:14px}
+  article[aria-hidden=true] {opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
+  figure {display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;min-width:0;border-radius:20px;background:color-mix(in srgb,var(--tint) 13%,var(--surface));height:clamp(140px,25svh,300px)}
+  figure::before {content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--tint),transparent 70%);opacity:.24;z-index:-1}
+  img {position:absolute;width:96%;height:94%;object-fit:contain;transform:translate(var(--x,0),var(--y,0))}
+  .story {display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+  .year {font-weight:800;font-size:clamp(2.25rem,6vw,6rem);letter-spacing:-.055em;line-height:1;color:var(--accent-strong);font-variant-numeric:tabular-nums}
+  .explore {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-weight:700;border-radius:12px;padding:10px 16px}
+  @media(min-width:1024px) {
+    article {grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;align-content:stretch;gap:clamp(24px,3vw,52px)}
+    figure {height:100%;min-height:380px}
+    .story {padding:20px 0;gap:18px}
+  }
+  @media(max-width:600px) {
+    h1 {font-size:1.25rem;line-height:1.2}
+    h2 {font-size:1.65rem;line-height:1.1}
+    .rail {margin-block:6px}
+    .story p {font-size:1rem;line-height:1.35}
+    .story>div {font-size:.875rem}
+    .explore {padding:8px 10px}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    article {transition:opacity 340ms ease-out,transform 420ms cubic-bezier(.2,.75,.25,1),visibility 0s}
+    article[aria-hidden=true] {transition:opacity 180ms ease-out,transform 340ms ease-out,visibility 0s 180ms}
+    img {transition:transform 200ms ease-out}
+    .rail a {transition:color 140ms,background-color 140ms,border-color 140ms}
+    .scenes {animation:era-in 460ms cubic-bezier(.2,.75,.25,1) both}
+  }
+  @keyframes era-in {from {opacity:0;transform:translateY(24px) scale(.98)}}
+</style>
+<script>
+  const explorer=document.querySelector<HTMLElement>('[data-explorer]');
+  if (explorer) {
+    const tabs=Array.from(explorer.querySelectorAll<HTMLAnchorElement>('[data-era]'));
+    const panels=explorer.querySelectorAll('article');
+    const motion=matchMedia('(prefers-reduced-motion:no-preference) and (pointer:fine)');
+    function select(index:number,save=true) {
+      tabs.forEach((tab,i)=>{
+        if (i===index) tab.setAttribute('aria-current','true');
+        else tab.removeAttribute('aria-current');
+        panels[i].inert=i!==index;
+        panels[i].setAttribute('aria-hidden',String(i!==index));
+      });
+      const tab=tabs[index], rail=tab.parentElement!;
+      const dx=tab.getBoundingClientRect().left-rail.getBoundingClientRect().left;
+      if(dx<0 || dx+tab.offsetWidth>rail.clientWidth) rail.scrollLeft+=dx-(rail.clientWidth-tab.offsetWidth)/2;
+      if(save) {
+        const url=new URL(location.href);
+        url.searchParams.set('era',tab.dataset.era!);
+        history.replaceState(history.state,'',url);
+        document.dispatchEvent(new Event('gamein:url'));
+      }
+    }
+    const selected=tabs.findIndex(tab=>tab.dataset.era===new URLSearchParams(location.search).get('era'));
+    if(selected>=0) select(selected,false);
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener('click',event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        select(i);
+      });
+      tab.addEventListener('keydown',event=>{
+        const next=({ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1,' ':i} as Record<string,number>)[event.key];
+        if(typeof next!=='number')return;
+        event.preventDefault();
+        const target=(next+tabs.length)%tabs.length;
+        tabs[target].focus({preventScroll:true});
+        select(target);
+      });
+    });
+    explorer.querySelectorAll('figure').forEach(figure=>{
+      figure.addEventListener('pointermove',event=>{
+        if (!motion.matches || event.pointerType!=='mouse') return;
+        const rect=figure.getBoundingClientRect();
+        figure.style.setProperty('--x',`${((event.clientX-rect.left)/rect.width-.5)*12}px`);
+        figure.style.setProperty('--y',`${((event.clientY-rect.top)/rect.height-.5)*8}px`);
+      });
+      figure.addEventListener('pointerleave',()=>{figure.style.removeProperty('--x');figure.style.removeProperty('--y')});
+    });
+  }
+</script>

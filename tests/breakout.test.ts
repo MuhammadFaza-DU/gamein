@@ -269,6 +269,9 @@ describe('selesai level', () => {
     e.update(0.016);
 
     expect(e.state.phase).toBe('levelclear');
+    expect(e.pause()).toBe(true);
+    expect(e.resume()).toBe(true);
+    expect(e.state.phase).toBe('levelclear');
     expect(e.state.score).toBeGreaterThanOrEqual(SCORE.levelClear * 1);
 
     drainLevelClear(e);

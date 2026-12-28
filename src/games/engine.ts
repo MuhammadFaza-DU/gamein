@@ -71,11 +71,14 @@ export function prefersReducedMotion(): boolean {
 
 /** True bila target event adalah kontrol ketik (jangan bajak tombol game). */
 export function isEditableTarget(target: EventTarget | null): boolean {
-  if (typeof HTMLElement === 'undefined') return false;
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.isContentEditable) return true;
-  const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  const el = target as HTMLElement | null;
+  return Boolean(el?.isContentEditable || el?.closest?.('dialog,[role="dialog"]') ||
+    ['INPUT','TEXTAREA','SELECT','BUTTON','SUMMARY','A'].includes(el?.tagName ?? ''));
+}
+
+export function gameViewportHeight(): number {
+  const nav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  return innerHeight - (document.fullscreenElement ? 0 : nav?.offsetHeight ?? 0);
 }
 
 export interface LoopHandle {

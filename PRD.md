@@ -95,8 +95,8 @@ Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang ka
 
 #### Flow utama: menemukan game
 
-1. Pengunjung membuka beranda atau langsung membuka katalog.
-2. Pengunjung mencari judul atau memilih filter dekade, genre, platform, dan rentang tahun.
+1. Pengunjung memilih salah satu dari delapan dekade di beranda atau langsung membuka katalog. Pilihan era tersimpan di URL saat pengunjung kembali dari detail.
+2. Pengunjung mencari judul atau memilih filter dekade, genre, tema, platform, dan rentang tahun. Direktori genre dan platform dapat dicari.
 3. Hasil diperbarui tanpa reload dan filter tercermin di URL.
 4. Pengunjung membuka halaman detail.
 5. Detail menampilkan metadata, deskripsi dengan provenance, cover atau placeholder jujur, dan tautan ke tulisan atau mini-game yang benar-benar tersedia.
@@ -127,8 +127,8 @@ Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang ka
 
 **US-A2**: Sebagai penjelajah, saya ingin menyaring katalog berdasarkan metadata yang tersedia.
 
-- Filter yang tersedia: dekade, genre, platform, dan rentang tahun.
-- Target awal juga mencakup filter tema dengan pilihan `tidak tercatat` untuk game tanpa data tema. Filter ini belum tersedia di panel katalog.
+- Filter yang tersedia: dekade, genre, tema, platform, dan rentang tahun. Filter tema mencakup pilihan `Tidak tercatat`.
+- Pencarian global menampilkan maksimal delapan game dan jumlah hasil. Enter dari kolom membuka hasil lengkap. Urutan, halaman, dan filter dipertahankan saat berganti bahasa.
 - Kombinasi filter dapat dibagikan melalui URL.
 - URL dapat dimuat ulang dan menghasilkan keadaan filter yang sama.
 - Nilai filter yang tidak lagi tersedia ditangani sebagai keadaan invalid yang dapat dipulihkan, bukan error diam-diam.
@@ -139,7 +139,8 @@ Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang ka
 - Detail menampilkan nama, tahun, genre, tema bila tersedia, platform bila tersedia, developer bila tersedia, publisher bila tersedia, series bila tersedia, deskripsi, provenance, dan status cover.
 - Field kosong tidak ditampilkan sebagai fakta yang dibuat-buat.
 - Link ke Baca atau Main hanya muncul bila konten tersebut benar-benar tersedia.
-- Navigasi kembali mempertahankan query katalog bila pengguna datang dari hasil filter.
+- Tombol Kembali di browser memulihkan pencarian. Tautan katalog di atas judul selalu membuka katalog dalam bahasa halaman.
+- Tampilkan maksimal empat rekomendasi dari dekade berbeda, masing-masing dengan kesamaan seri, genre, platform, atau tema. Lewati era yang tidak memiliki kecocokan.
 
 #### B. Beranda dan hubungan konten
 
@@ -264,7 +265,7 @@ Target aksesibilitas dan performa pada bagian 1 memerlukan pengukuran tersendiri
 
 ### 4.2 Data Contract
 
-`src/lib/catalog.ts` membaca 1.496 entri dari `data/enriched/games.json` dan menormalkan daftar serta tanggal yang kosong. `data/games.json` adalah data awal. Semua entri aktif memiliki `sources`. Cakupan ringkasan di `summaries` adalah 618 dalam bahasa Indonesia dan 1.490 dalam bahasa Inggris.
+`src/lib/catalog.ts` membaca 1.496 entri dari `data/enriched/games.json` dan menormalkan daftar serta tanggal yang kosong. `data/games.json` adalah data awal. Semua entri aktif memiliki `sources`. Cakupan ringkasan di `summaries` adalah 619 dalam bahasa Indonesia dan 1.490 dalam bahasa Inggris.
 
 Contoh struktur inti (sebagian field bersifat opsional):
 
@@ -318,7 +319,7 @@ Metadata dan aset harus dipisahkan secara konseptual:
 
 ### 4.4 Asset Pipeline
 
-`research/fetch_thumbnails.py` mengumpulkan gambar. `src/lib/thumbnails.ts` memilih WebP dari `src/assets/thumbs/` lebih dahulu, lalu gambar sampel dari `src/assets/games/`. Indeks katalog hasil build mencantumkan gambar untuk 1.495 dari 1.496 game. Entri `m-u-g-e-n` memakai sampul prosedural.
+`research/fetch_thumbnails.py` mengumpulkan gambar. `src/lib/thumbnails.ts` memilih WebP dari `src/assets/thumbs/` lebih dahulu, lalu gambar sampel dari `src/assets/games/`. Indeks katalog mencantumkan gambar untuk 1.491 dari 1.496 game. M.U.G.E.N dan empat entri dengan gambar yang belum bisa dibedakan dari edisi lain memakai sampul prosedural.
 
 Pemilik proyek menyetujui pemakaian thumbnail dengan risiko lisensi yang belum terverifikasi. `design/thumbnail-manifest.json` memuat 21 entri sampel. Laporan `research/reports/thumbnail-sources.json` hanya memuat statistik untuk 24 percobaan. Keduanya belum membuktikan hak penggunaan seluruh aset.
 

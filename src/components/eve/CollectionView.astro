@@ -61,9 +61,8 @@ if (selected && dimension === 'dekade') {
   subtitle = fill(t(lang, 'collection.subAll'), { count: countText, dimension: singLabel });
 }
 
-const CHIP_LIMIT = 8;
-const visibleValues = values.length > CHIP_LIMIT ? values.slice(0, 6) : values;
-const extraValues = values.length > CHIP_LIMIT ? values.slice(6) : [];
+const directory = !selected && page === 1;
+const findLabel=t(lang,dimension==='genre'?'catalog.findGenre':'catalog.findPlatform');
 
 const chipBaseClass =
   'inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
@@ -123,67 +122,33 @@ const isDecadeNext = dimension === 'dekade';
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2" data-collection-chips>
-        <a
-          href={`/${lang}/koleksi/${dimension}`}
-          class:list={[chipBaseClass, !selected ? chipActiveClass : chipIdleClass]}
-          aria-current={!selected ? 'page' : undefined}
-        >
-          {t(lang, 'collection.chipAll')}
-        </a>
-        {
-          visibleValues.map((item) => {
-            const isActive = selected?.id === item.id;
-            return (
-              <a
-                href={`/${lang}/koleksi/${dimension}/${item.id}`}
-                class:list={[chipBaseClass, isActive ? chipActiveClass : chipIdleClass]}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            );
-          })
-        }
-        {
-          extraValues.map((item) => {
-            const isActive = selected?.id === item.id;
-            return (
-              <a
-                href={`/${lang}/koleksi/${dimension}/${item.id}`}
-                class:list={[chipBaseClass, isActive ? chipActiveClass : chipIdleClass, 'hidden']}
-                data-collection-extra
-                aria-current={isActive ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            );
-          })
-        }
-        {
-          extraValues.length > 0 && (
-            <button
-              type="button"
-              class="t-label inline-flex min-h-[44px] items-center text-accent-strong hover:underline"
-              data-collection-more
-              data-label-more={t(lang, 'collection.chipMore')}
-              data-label-less={t(lang, 'collection.chipLess')}
-              aria-expanded="false"
-            >
-              {t(lang, 'collection.chipMore')}
-            </button>
-          )
-        }
-      </div>
+      {directory ? <>
+        {dimension!=='dekade' && <input data-directory type="search" aria-label={findLabel} placeholder={findLabel}
+          class="min-h-12 w-full rounded-m border border-border-strong bg-surface px-4 text-base" />}
+        <p role="status" data-directory-empty hidden>{t(lang,'catalog.none')}</p>
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-collection-chips>
+          {values.map(item=>
+            <a data-value={item.label} href={`/${lang}/koleksi/${dimension}/${item.id}/`}
+              class="flex flex-col gap-2 rounded-m border border-border bg-surface p-4 hover:border-accent-strong">
+              <span class="flex items-center justify-between gap-3"><strong>{item.label}</strong>
+                <span class="text-accent-strong">{item.count} →</span>
+              </span>
+              {dimension==='dekade' && <span class="text-text-secondary">{t(lang,`home.era${item.value}`)}</span>}
+            </a>)}
+        </div>
+      </> : <div class="flex flex-wrap gap-2">
+        {selected && <span class:list={[chipBaseClass,chipActiveClass]}>{selected.label}</span>}
+        <a class:list={[chipBaseClass,chipIdleClass]} href={`/${lang}/koleksi/${dimension}/`}>← {dimLabel}</a>
+      </div>}
     </div>
 
     {
-      sorted.length > 0 ? (
+      directory ? <a data-directory-all class="text-accent-strong underline" href={navHref(lang,'allGames')}>{t(lang,'nav.allGames')} →</a> : sorted.length > 0 ? (
         <div class="flex flex-col gap-6">
           <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5">
             {current.items.map((game) => (
               <li>
-                <GameCard game={game} lang={lang} />
+                <GameCard game={dimension==='genre' && selected ? {...game,genres:[selected.value]} : game} lang={lang} />
               </li>
             ))}
           </ul>
@@ -234,7 +199,7 @@ const isDecadeNext = dimension === 'dekade';
               </div>
               <a
                 href={`/${lang}/koleksi/${suggestion.dimension}/${nextEntry.id}`}
-                class="t-body-sm -mr-2 flex min-h-[44px] items-center gap-1.5 px-2 font-semibold text-text-secondary hover:text-text"
+                class="t-body-sm flex min-h-[44px] items-center gap-1.5 pl-2 font-semibold text-text-secondary hover:text-text"
               >
                 {isDecadeNext
                   ? fill(t(lang, 'collection.nextDecadeLink'), { value: nextEntry.label })
@@ -254,7 +219,7 @@ const isDecadeNext = dimension === 'dekade';
               </div>
               <a
                 href={navHref(lang, 'allGames')}
-                class="t-body-sm -mr-2 flex min-h-[44px] items-center gap-1.5 px-2 font-semibold text-text-secondary hover:text-text"
+                class="t-body-sm flex min-h-[44px] items-center gap-1.5 pl-2 font-semibold text-text-secondary hover:text-text"
               >
                 {t(lang, 'collection.nextCatalogLink')}
                 <Icon name="arrow-right" size={15} />
@@ -268,16 +233,20 @@ const isDecadeNext = dimension === 'dekade';
 </PublicLayout>
 
 <script>
-  const moreButton = document.querySelector<HTMLButtonElement>('[data-collection-more]');
-  moreButton?.addEventListener('click', () => {
-    const expanded = moreButton.dataset.expanded === 'true';
-    document.querySelectorAll<HTMLElement>('[data-collection-extra]').forEach((chip) => {
-      chip.classList.toggle('hidden', expanded);
-    });
-    moreButton.dataset.expanded = String(!expanded);
-    moreButton.setAttribute('aria-expanded', String(!expanded));
-    moreButton.textContent = expanded
-      ? (moreButton.dataset.labelMore ?? '')
-      : (moreButton.dataset.labelLess ?? '');
-  });
+  import { normalizeText } from '../../lib/filter-core';
+  const field=document.querySelector<HTMLInputElement>('[data-directory]');
+  if(field){
+    const filter=()=>{
+      let count=0;
+      const query=normalizeText(field.value);
+      document.querySelectorAll<HTMLElement>('[data-collection-chips] [data-value]').forEach(link=>{
+        const match=normalizeText(link.dataset.value!).includes(query);
+        link.classList.toggle('hidden',!match);
+        if(match) count++;
+      });
+      document.querySelector('[data-directory-empty]')?.toggleAttribute('hidden',count>0);
+    };
+    field.addEventListener('input',filter);
+    window.addEventListener('pageshow',filter);
+  }
 </script>

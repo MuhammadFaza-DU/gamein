@@ -26,6 +26,26 @@ import {
   strSeed,
 } from '../src/games/memory/rules';
 import { SYMBOL_IDS, hasSymbol } from '../src/games/memory/symbols';
+import { describeCard } from '../src/games/memory/position';
+
+it('announces position, revealing symbols only on exposed cards',()=>{
+  const engine=setup();
+  const index=engine.state.cols+1;
+  const card=engine.state.cards[index];
+  expect(describeCard(engine.state,index)).toEqual({row:2,col:2,state:'hidden',symbol:''});
+  advance(engine,3000);
+  engine.flip(index);
+  expect(describeCard(engine.state,index)).toEqual({row:2,col:2,state:'open',symbol:card.sym});
+});
+
+it('restart stage preserves all points from earlier boards',()=>{
+  const g=setup();
+  g.state.score=1900;
+  g.buildStage(1,120);
+  g.state.score+=200;
+  g.restartStage();
+  expect([g.state.score,g.state.stage]).toEqual([1900,1]);
+});
 
 /** Majukan mesin sampai durasi terpenuhi. */
 function advance(engine: MemoryEngine, ms: number, step = 16): void {
@@ -249,6 +269,13 @@ describe('selesai tahap & naik tahap', () => {
     advance(engine, TIMING.matchHold + 60);
 
     expect(s.pairsFound).toBe(6);
+    expect(s.phase).toBe('stageclear');
+    expect(engine.pause()).toBe(true);
+    const pausedAt = s.time;
+    advance(engine, 3000);
+    expect(s.time).toBe(pausedAt);
+    expect(s.stage).toBe(0);
+    expect(engine.resume()).toBe(true);
     expect(s.phase).toBe('stageclear');
     expect(s.score).toBeGreaterThanOrEqual(1000 + 1200);
 

@@ -26,13 +26,14 @@ record katalog).
 
 Situs berjalan tanpa akun, database, atau backend. Dengan data saat ini, Astro membangun
 5.003 halaman. Berkas pengalihan dari `/` ke `/id/` melengkapi hasilnya menjadi
-5.004 berkas HTML. Sitemap mencantumkan 4.750 URL.
+5.004 berkas HTML. Sitemap mencantumkan 4.744 URL. Enam draf Baca tetap bisa dibuka
+lewat tautan langsung dan memakai `noindex` sampai selesai ditinjau.
 
 ### Tiga pilar
 
 | Pilar | Isi |
 |---|---|
-| **Jelajah** | Katalog 1.496 game, filter dekade/genre/platform, pencarian, 918 halaman koleksi per bahasa, detail per game |
+| **Jelajah** | Delapan dekade interaktif, 1.496 game, pencarian dan filter menurut tahun, dekade, genre, tema, dan platform, 918 halaman koleksi per bahasa, serta detail dan rekomendasi lintas era |
 | **Main** | Snake, Breakout, Memory Match — semuanya digambar di kanvas, tanpa aset gambar, tanpa backend |
 | **Baca** | Enam draf artikel bahasa Indonesia yang dapat dibaca dan ditautkan ke katalog. Belum ada ulasan terbit. |
 
@@ -74,7 +75,7 @@ Perintah lain:
 
 ```bash
 npm run check      # astro check: tipe + diagnostik
-npm test           # 202 test Vitest
+npm test           # tes situs dan ketiga mini-game
 python -m unittest discover -s research/tests -t .  # 159 tes data
 npm run build      # build 5.003 halaman + sitemap + robots.txt
 npm run preview    # pratinjau hasil build
@@ -162,6 +163,8 @@ Wikipedia, lalu pencarian gambar.
 Hak cipta tetap milik pemiliknya masing-masing. Thumbnail disertakan untuk identifikasi
 dan tidak dilisensikan ulang di bawah MIT. `design/thumbnail-manifest.json` memuat
 21 entri sampel. Verifikasi sumber dan lisensi seluruh gambar katalog belum lengkap.
+Katalog menampilkan 1.491 gambar. Lima entri memakai motif prosedural karena
+gambar belum tersedia atau kecocokannya belum pasti.
 
 Jika Anda pemegang hak dan ingin sebuah gambar dihapus, buka issue.
 
@@ -180,7 +183,7 @@ menjelaskan cara data dikumpulkan, apa yang diverifikasi, dan apa yang masih bel
 - Kualitas suara ketiga mini-game belum diverifikasi dengan mendengarkan langsung.
 - Pengujian browser dilakukan di Chromium. Safari dan Firefox belum diuji.
 - Simulasi ukuran layar dan input belum mencakup sentuhan langsung di HP fisik.
-- Data saat ini memuat 618 ringkasan Indonesia dan 1.490 ringkasan Inggris.
+- Data saat ini memuat 619 ringkasan Indonesia dan 1.490 ringkasan Inggris.
 
 ## Lisensi pihak ketiga
 

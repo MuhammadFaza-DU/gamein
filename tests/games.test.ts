@@ -1,4 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { isEditableTarget } from '../src/games/engine';
+
+it('game shortcuts leave focused controls alone',()=>{
+  for(const tagName of ['BUTTON','A','INPUT','TEXTAREA','SELECT','SUMMARY']){
+    expect(isEditableTarget({tagName} as unknown as EventTarget)).toBe(true);
+  }
+  expect(isEditableTarget({tagName:'DIV'} as unknown as EventTarget)).toBe(false);
+});
 import {
   clamp,
   formatTime,

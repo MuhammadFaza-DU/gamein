@@ -1,5 +1,6 @@
 ---
 import PublicLayout from '../../../layouts/PublicLayout.astro';
+import { SYMBOLS } from '../../../games/memory/rules';
 import Button from '../../../components/ui/Button.astro';
 import Hud from '../../../components/game/Hud.astro';
 import BoardFrame from '../../../components/game/BoardFrame.astro';
@@ -70,11 +71,25 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
   <div
     data-game-root
     data-game={slug}
+    data-phase="ready"
+    data-again={t(lang,'game.again')}
+    data-start={t(lang,'game.start')}
+    data-reset-confirm={t(lang,'game.resetConfirm')}
+    data-fs-error={t(lang,'game.fsError')}
+    data-storage-error={t(lang,'game.storageError')}
+    data-round-score={t(lang,'game.roundScore')}
+    data-wall={t(lang,'game.wall')}
+    data-self={t(lang,'game.self')}
+    data-streak={t(lang,'game.streak')}
+    data-perfect={t(lang,'game.perfect')}
+    data-clear={t(lang,'game.clear')}
+    data-timeout={t(lang,'game.timeout')}
     data-best-key={def.bestKey}
     data-status-ready={t(lang, 'game.statusReady')}
     data-status-playing={t(lang, 'game.statusPlaying')}
     data-status-paused={t(lang, 'game.statusPaused')}
     data-status-over={t(lang, 'game.statusOver')}
+    data-status-error={t(lang, 'game.errorTitle')}
     data-best-label={t(lang, 'game.best', { score: '{score}' })}
     data-new-best={t(lang, 'game.newBest')}
     data-title={name}
@@ -127,7 +142,7 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       showTime={!isMemory}
       livesTemplate={slug === 'breakout' ? t(lang, 'game.lives', { count: '{count}' }) : undefined}
       pauseLabel={t(lang, 'game.pause')}
-      restartLabel={t(lang, 'game.restart')}
+      restartLabel={t(lang, isMemory?'game.retryStage':'game.restart')}
       exitLabel={t(lang, 'game.exit')}
       exitHref={`/${lang}/arcade`}
       fullscreenLabel={t(lang, 'game.fullscreen')}
@@ -208,11 +223,20 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
         title={t(lang, 'game.pausedTitle')}
         body={t(lang, 'game.pausedBody')}
         actionLabel={t(lang, 'game.resume')}
-      />
+      >
+        {isMemory && <button data-full-reset type="button" class="min-h-11 self-center underline">{t(lang,'game.resetAll')}</button>}
+      </Overlay>
     </BoardFrame>
 
     {slug === 'snake' && <TouchControls lang={lang} />}
 
+    {isMemory && <>
+      <span class="sr-only" role="status" data-card-position={t(lang,'game.position')}
+        data-hidden={t(lang,'game.hidden')} data-open={t(lang,'game.open')} data-matched={t(lang,'game.matched')}
+        data-symbols={JSON.stringify(Object.fromEntries(SYMBOLS.map(({id},i)=>[id,t(lang,'game.symbolNames').split(',')[i]])))} />
+    </>}
+    <p data-game-warning role="alert" hidden></p>
+    <p data-no-engine>{t(lang,'game.scriptError')}</p>
     <div data-game-error hidden>
       <ErrorState
         title={t(lang, 'game.errorTitle')}
@@ -498,6 +522,10 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     }
 
     const hooks = {
+      onEnd(reason:'wall'|'self'|'won') {
+        lastResult=reason==='won'?'won':'lost';
+        snakeReason=reason==='won'?wonTitle:root!.dataset[reason] ?? '';
+      },
       onScore(value: number) {
         lastScore = value;
         if (scoreEl) scoreEl.textContent = String(value);
@@ -514,10 +542,13 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       },
       onStatus(next: GameStatus) {
         status = next;
+        root!.dataset.phase=next;
+        const action=startButton?.querySelector('span');
+        if(action) action.textContent=(next==='over'?root!.dataset.again:root!.dataset.start) ?? '';
         announce(statusEl, strings[next]);
         if (next === 'over' && lastScore > best) {
           best = lastScore;
-          saveBest(bestKey, best);
+          if(!saveBest(bestKey, best)) warn(root!.dataset.storageError);
           newRecord = true;
           renderBest();
         }
@@ -525,7 +556,9 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
           overlayTitle.textContent = next === 'over' ? overTitleText() : gameTitle;
         }
         if (overlayKicker) overlayKicker.hidden = next === 'over';
-        if (overlayBody) overlayBody.textContent = next === 'over' ? overBodyText() : defaultBody;
+        if (overlayBody) overlayBody.textContent = next === 'over'
+          ? `${slug==='snake'?snakeReason:overBodyText()} ${root!.dataset.roundScore?.replace('{score}',String(lastScore))}`
+          : defaultBody;
         showOverlay(startOverlay, next === 'ready' || next === 'over');
         showOverlay(pauseOverlay, next === 'paused');
         pauseButton?.setAttribute('aria-pressed', next === 'paused' ? 'true' : 'false');
@@ -556,6 +589,11 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       },
     };
 
+    let snakeReason='';
+    const warning=root.querySelector<HTMLElement>('[data-game-warning]');
+    function warn(message?:string){
+      if(warning && message){warning.textContent=message;warning.hidden=false;}
+    }
     let controller: GameController | null = null;
     try {
       if (slug === 'snake' && canvas) controller = createSnake({ canvas, hooks });
@@ -565,14 +603,17 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       controller = null;
     }
 
-    const engineMissing = !controller && Boolean(canvas);
+    root.querySelector('[data-no-engine]')?.remove();
+    const engineMissing = !controller;
     if (engineMissing) {
-      if (surface) surface.hidden = true;
+      if (surface) surface.style.display='none';
+      root.querySelectorAll<HTMLButtonElement>('button').forEach(button=>button.disabled=true);
       showOverlay(startOverlay, false);
       showOverlay(pauseOverlay, false);
       const errorEl = root.querySelector<HTMLElement>('[data-game-error]');
       if (errorEl) errorEl.hidden = false;
-      announce(statusEl, strings.over);
+      root.dataset.phase = 'error';
+      announce(statusEl, root.dataset.statusError ?? '');
     } else {
       renderBest();
       showOverlay(startOverlay, true);
@@ -603,20 +644,38 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       else if (current === 'paused') controller.resume();
     });
 
-    restartButton?.addEventListener('click', () => {
+    function pauseForDialog(){
+      if(controller?.status()==='playing') controller.pause();
+    }
+    document.addEventListener('gamein:pause',pauseForDialog);
+    window.addEventListener('pagehide',pauseForDialog);
+    function resetSession(){
+      if(controller && ['playing','paused'].includes(controller.status())){
+        pauseForDialog();
+        if(!window.confirm(root!.dataset.resetConfirm)) return;
+      }
       newRecord = false;
       renderBest();
       if (overlayTitle) overlayTitle.textContent = gameTitle;
       if (overlayKicker) overlayKicker.hidden = false;
       if (overlayBody) overlayBody.textContent = defaultBody;
       controller?.reset();
+    }
+    root.querySelector('[data-full-reset]')?.addEventListener('click',resetSession);
+    restartButton?.addEventListener('click',()=>{
+      if(isMemory && controller && 'restartStage' in controller && typeof controller.restartStage==='function'){
+        controller.restartStage();
+        surface?.focus({preventScroll:true});
+      } else resetSession();
     });
 
-    fullscreenButton?.addEventListener('click', () => {
-      if (document.fullscreenElement) {
-        void document.exitFullscreen();
-      } else {
-        void root.requestFullscreen().catch(() => {});
+    fullscreenButton?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await root.requestFullscreen();
+      } catch {
+        pauseForDialog();
+        warn(root.dataset.fsError);
       }
     });
 
@@ -627,7 +686,8 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     });
 
     document.addEventListener('keydown', (event) => {
-      if (!controller || isEditableTarget(event.target)) return;
+      if (!controller || event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+      if (isEditableTarget(event.target) && event.target !== resumeButton) return;
       if (event.key === 'p' || event.key === 'P') {
         const current = controller.status();
         if (current === 'playing') controller.pause();

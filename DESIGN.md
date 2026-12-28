@@ -199,7 +199,9 @@ Dua belas peran di frontmatter adalah satu-satunya ukuran, berat, dan tracking y
 
 - Dua lebar kanonik: desktop 1440 dan mobile 390. Di antara keduanya layout harus reflow tanpa scroll horizontal.
 - Kolom konten maksimum 1112 di dalam shell 1440, dengan gutter 40 di desktop dan 16 di mobile.
-- Sidebar selebar 248 px tampil mulai breakpoint `md`. Di layar yang lebih kecil, menu bawah menyediakan akses cepat ke Jelajah, Main, Baca, dan Tentang. Menu samping memuat navigasi lengkap dan pilihan bahasa.
+- Sidebar selebar 224 px tampil mulai breakpoint `md`. Di layar yang lebih kecil, menu bawah menyediakan akses cepat ke Jelajah, Main, Baca, dan Tentang. Menu samping memuat navigasi lengkap dan pilihan bahasa.
+- Beranda menempatkan delapan dekade di atas gambar, tahun, judul, pertanyaan, dan tautan jelajah. Mulai 1024 px, gambar dan teks berdampingan. Era hanya berpindah atas pilihan pengunjung.
+- Detail memisahkan gambar dari judul dan lencana. Biarkan judul membungkus di kartu dan detail. Tampilkan satu tahun di area pembuka, termasuk ketika memakai sampul prosedural.
 - Sisakan ruang 64 px ditambah area aman perangkat di bawah konten agar menu bawah tidak menutupi footer. Pada halaman koleksi, tandai Jelajah sebagai menu aktif.
 - Top bar 72 di desktop dan 60 di mobile. Di mobile, top bar berisi logo, tombol cari, tombol tema, dan tombol menu (pembuka drawer).
 - Ganti bahasa di mobile ada di dalam drawer (baris tersendiri di bawah item nav), bukan di footer. Di desktop tetap di top bar dan footer.
@@ -245,11 +247,11 @@ Dialog, sheet, dan overlay game memakai `overlay` sebagai scrim, bukan shadow.
 
 **Field/Search**: tinggi 52, radius `m`, latar `surface` dengan border `border`, placeholder `body-sm`, dan hint shortcut. Fokus memakai ring accent.
 
-**Nav/SidebarItem, Nav/SidebarItemActive**: baris 38 dengan ikon 17, label, dan count opsional. Yang aktif memakai marker accent 3px, latar `raised`, ikon `accent-strong`, label `text`. Struktur delapan baris tetap di semua layar; hanya marker yang berpindah.
+**Nav/SidebarItem, Nav/SidebarItemActive**: baris minimum 44 px dengan ikon 17, label, dan jumlah opsional. Yang aktif memakai marker accent 3px, latar `raised`, ikon `accent-strong`, label `text`.
 
 **Chrome/TopBar**: 72 di desktop, 60 di mobile. Berisi brand lockup (maskot + wordmark dua warna), pencarian, nav pilar, toggle tema, dan badge bahasa.
 
-**Chrome/Sidebar**: lebar 248 px dengan grup DASBOR, JELAJAH, dan PILAR. Dashboard membuka beranda.
+**Chrome/Sidebar**: lebar 224 px dengan tautan Beranda, koleksi, dan pilar situs.
 
 **Chrome/Footer, Chrome/FooterMobile, Chrome/FooterGame**: footer penuh untuk halaman publik, footer ringkas untuk mobile, dan footer mini untuk shell game.
 
@@ -288,25 +290,26 @@ Keluar selalu lebih cepat dari masuk: pakai satu tingkat durasi di bawahnya, kec
 | Button/ThemeToggle | toggle | `transform: translateX` pada thumb | base | Tanpa bounce; ikon berganti bersamaan |
 | Mobile/NavDrawer | buka | `transform: translateX`, scrim `opacity` | slow | Masuk dari tepi, scrim menyertai |
 | Mobile/NavDrawer | tutup | `transform: translateX`, scrim `opacity` | base | Keluar lebih cepat dari masuk |
-| Mobile/FilterSheet | buka | `transform: translateY`, scrim `opacity` | slow | Naik dari bawah |
-| Mobile/FilterSheet | tutup | `transform: translateY`, scrim `opacity` | base | Turun, lebih cepat dari masuk |
+| Filter | buka dan tutup | dialog, fokus langsung | seketika | Pilihan bergulir di antara judul dan tombol hasil |
 | Game/OverlayStart, Game/OverlayPause | tampil | `opacity` | base | Tidak menggeser papan permainan |
 | Game/OverlayStart, Game/OverlayPause | sembunyi | `opacity` | fast | Permainan langsung bisa dimainkan |
 | Card/Game art | hover | `transform: scale(1.02)` pada art saja | base | Menandai kartu bisa dibuka; meta tidak ikut |
-| Component/DecadeRail stop | hover | `opacity` | fast | Rail berisi 8 item, jangan diberi transform |
+| Era | pilih | `opacity`, `translateY` | 340 dan 420 ms | Gambar mengikuti kursor maksimal 6 px horizontal dan 4 px vertikal |
+| Beranda dan detail | masuk | `opacity`, `transform` | 460 dan 380 ms | Navigasi halaman memakai transisi pudar bila didukung |
+| Tema | ganti | warna latar, teks, garis | 240–260 ms | Perubahan dapat dibalik |
 | Field/Search | fokus | `border-color`, ring `opacity` | fast | Fokus wajib terlihat jelas |
 | State/Loading | muncul | `opacity` | base | Tidak berkedip |
-| Hero (H1 dan art) | page load | `transform: translateY(12px)`, `opacity` | hero | Satu-satunya animasi terorkestrasi |
+| Judul halaman | masuk | `transform: translateY(12px)`, `opacity` | hero | Tetap dapat digunakan selama gerakan |
 
 ### Aturan
 
-- Hanya `transform` dan `opacity` yang dianimasikan. Jangan menganimasikan lebar, tinggi, atau posisi layout.
+- Animasikan posisi visual, opasitas, dan warna tanpa mengubah ukuran atau posisi elemen dalam tata letak.
 - Satu momen terorkestrasi per halaman saat dimuat, yaitu hero. Sisanya feedback.
 - Perubahan fokus keyboard terjadi seketika tanpa transisi, supaya responsif.
 - Jangan menganimasikan aksi frekuensi tinggi: hover di setiap baris nav, scroll, atau ketikan.
 - Tanpa bounce, elastic, atau loop tanpa akhir. Tidak ada elemen yang berdenyut terus-menerus.
-- Jangan memberi lift atau shadow pada kartu saat hover; sistem ini tidak memakai drop shadow.
-- `prefers-reduced-motion: reduce` mematikan semua `transform` dan mempertahankan perubahan `opacity` tanpa durasi.
+- Saat hover dengan tetikus, kartu bergambar naik 4 px dalam 160 ms tanpa bayangan.
+- `prefers-reduced-motion: reduce` meniadakan gerak masuk, efek kursor, dan transisi. Pilihan tetap ditandai saat gerak mati.
 
 ## Do's and Don'ts
 

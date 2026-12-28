@@ -61,7 +61,7 @@ export interface MemoryRenderer {
   cardPos(i: number): { x: number; y: number };
   cardCenter(i: number): { x: number; y: number } | null;
   hitTest(x: number, y: number): number;
-  draw(state: MemoryState): void;
+  draw(state: MemoryState, cursor?: number): void;
   burstAt(x: number, y: number, color: string, count?: number, spread?: number): void;
   updateParticles(dt: number): void;
   clearParticles(): void;
@@ -755,7 +755,7 @@ export function createRenderer(canvas: HTMLCanvasElement): MemoryRenderer {
    * Mencampur keduanya membuat animasi balik dan jejak ingatan salah hitung,
    * dan ikut membeku saat jeda — yang justru diinginkan.
    */
-  function draw(state: MemoryState): void {
+  function draw(state: MemoryState, cursor = -1): void {
     if (!table) buildTable();
     if (!table) return;
 
@@ -774,6 +774,16 @@ export function createRenderer(canvas: HTMLCanvasElement): MemoryRenderer {
     }
 
     drawParticles();
+    if ((state.phase==='playing'||state.phase==='locked') && state.cards[cursor]) {
+      const {x,y}=cardPos(cursor);
+      roundRect(ctx,x+2,y+2,cardW-4,cardH-4,7);
+      ctx.lineWidth=6;
+      ctx.strokeStyle='#142111';
+      ctx.stroke();
+      ctx.lineWidth=3;
+      ctx.strokeStyle='#dbff72';
+      ctx.stroke();
+    }
     ctx.restore();
   }
 

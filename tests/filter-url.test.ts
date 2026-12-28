@@ -5,6 +5,7 @@ import { parseFilter, recoverFilter, serializeFilter } from '../src/lib/filter-u
 const cases: FilterState[] = [
   { ...EMPTY_FILTER },
   { ...EMPTY_FILTER, q: 'space' },
+  { ...EMPTY_FILTER, t: ['Sci-Fi'], p: ['Java Platform, Micro Edition', 'Windows'] },
   { ...EMPTY_FILTER, q: 'tennis for two', g: ['Sports'] },
   { ...EMPTY_FILTER, g: ['Shooter', 'Puzzle'] },
   { ...EMPTY_FILTER, p: ['Xbox Series X and Series S', 'Microsoft Windows'] },
@@ -58,13 +59,12 @@ describe('recoverFilter', () => {
     expect(result.invalid).toContain('g:nonexist');
   });
 
-  it('mengabaikan parameter tema lama tanpa menganggapnya filter aktif', () => {
-    // Themes are no longer a UI dimension; an old bookmarked `?t=` must not
-    // silently filter the catalog with no visible control to clear it.
+  it('memulihkan pintasan tema dan rentang terbalik', () => {
     const parsed = parseFilter(new URLSearchParams('t=Sci-Fi&g=Puzzle'));
-    expect(parsed.t).toEqual([]);
+    expect(recoverFilter(parsed, facets).state.t).toEqual(['Sci-Fi']);
     expect(parsed.g).toEqual(['Puzzle']);
-    expect(serializeFilter(parsed)).toBe('g=Puzzle');
+    expect(serializeFilter(parsed)).toBe('g=Puzzle&t=Sci-Fi');
+    expect(recoverFilter({...parsed, dari: 2000, sampai: 1990},facets).state).toMatchObject({dari:1990,sampai:2000});
   });
 
   it('mengoreksi rentang tahun di luar dataset dan melaporkannya', () => {
@@ -84,4 +84,8 @@ describe('recoverFilter', () => {
     expect(clean.state.sampai).toBe(1999);
     expect(clean.invalid).toEqual([]);
   });
+});
+it('keeps an exact empty year distinct from the opening decade',()=>{
+  const input=parseFilter(new URLSearchParams('q=1950&dari=1950&sampai=1950'));
+  expect(recoverFilter(input,computeFacets(getGames()),{min:1952,max:2026}).state).toEqual(input);
 });

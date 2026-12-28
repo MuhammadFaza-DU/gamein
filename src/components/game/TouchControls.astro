@@ -119,6 +119,11 @@ const arrows = [
   .dpad-down {
     grid-area: 3 / 2;
   }
+  @media(max-height:850px) {
+    .dpad {grid-template-rows:repeat(2,46px);gap:5px}
+    .dpad-down {grid-area:2 / 2}
+    .dpad-key {min-height:46px}
+  }
 </style>
 
 <script>
@@ -154,6 +159,7 @@ const arrows = [
       };
 
       button.addEventListener('pointerdown', press);
+      button.addEventListener('click', event=>{ if(event.detail===0)fire(key); });
       button.addEventListener('pointerup', release);
       button.addEventListener('pointercancel', release);
       button.addEventListener('pointerleave', release);

@@ -413,7 +413,7 @@ export function createEngine(): MemoryEngine {
 
   function update(dtMs: number): MemoryEvent[] {
     state.events.length = 0;
-    if (state.phase === 'idle' || state.phase === 'won') return state.events;
+    if (state.phase === 'idle' || state.phase === 'won' || state.phase === 'paused') return state.events;
 
     const dt = Math.min(120, Math.max(0, dtMs));
     state.time += dt;
@@ -441,12 +441,12 @@ export function createEngine(): MemoryEngine {
   }
 
   /**
-   * Jeda dari fase playing/locked. Disimpan `pausedFrom` supaya resume
+   * Jeda dari fase playing, locked, atau stageclear. Disimpan `pausedFrom` supaya resume
    * mengembalikan fase yang benar — bukan selalu playing, karena papan bisa
    * sedang terkunci saat pemain menekan jeda.
    */
   function pause(): boolean {
-    if (state.phase !== 'playing' && state.phase !== 'locked') return false;
+    if (state.phase !== 'playing' && state.phase !== 'locked' && state.phase !== 'stageclear') return false;
     state.pausedFrom = state.phase;
     state.phase = 'paused';
     return true;

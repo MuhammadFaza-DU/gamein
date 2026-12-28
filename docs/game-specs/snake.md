@@ -50,6 +50,10 @@ Plafon 70 (bukan 52) supaya tetap bisa dikendalikan di layar sentuh.
 
 ## 4. Input
 
+Tombol Mulai menggerakkan ular ke kanan. Tombol arah juga dapat memulai ronde.
+Papan dan tombol arah menyisakan ruang untuk menu bawah. Pencarian dan menu
+menjeda permainan. Setelah tabrakan, pemain melihat penyebab dan skor ronde.
+
 | Parameter | Neon Serpent | snake-game.io | **GameIn** |
 |---|---|---|---|
 | Buffer | **3 langkah** | 1 (`queuedDir`) | **2 langkah** |

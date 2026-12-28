@@ -28,7 +28,7 @@ const pageHref = (target: number) => catalogPageHref(lang, target);
 
 const [crumbSection, crumbCurrent] = t(lang, 'catalog.breadcrumb').split(' / ');
 
-const baseTitle = lang === 'id' ? 'Katalog game' : 'Game catalog';
+const baseTitle = t(lang, 'catalog.title');
 const pageSuffix = t(lang, 'pagination.pageLink', { page: current.page });
 const pageTitle = current.page > 1 ? `${baseTitle} · ${pageSuffix}` : baseTitle;
 
@@ -43,6 +43,7 @@ const config = {
   basePath: `/${lang}/katalog/`,
   facets: {
     g: facets.genres.map((facet) => facet.value),
+    t: facets.themes.map((facet) => facet.value),
     p: facets.platforms.map((facet) => facet.value),
     decades: facets.decades.map((facet) => facet.decade),
   },
@@ -52,6 +53,7 @@ const config = {
     activeDecade: t(lang, 'catalog.activeDecade'),
     activeYear: t(lang, 'catalog.activeYear'),
     result: t(lang, 'catalog.result'),
+    loading: t(lang,'search.loading'),
     range: t(lang, 'catalog.range'),
     invalidNotice: t(lang, 'catalog.invalidNotice'),
     emptyTitle: t(lang, 'catalog.emptyTitle'),
@@ -78,6 +80,12 @@ const config = {
   description={t(lang, 'catalog.subtitle', { count: games.length, min: minYear, max: maxYear })}
   active="allGames"
 >
+  <script is:inline>
+    if (location.search) document.documentElement.dataset.queryPending = '';
+  </script>
+  <p data-query-status role="status" class="text-muted">
+    {t(lang,'search.loading')} <a href="" class="underline">{t(lang,'catalog.retry')}</a>
+  </p>
   <div class="flex flex-col gap-6">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="flex flex-col gap-3">
@@ -94,7 +102,7 @@ const config = {
           {t(lang, 'catalog.subtitle', { count: games.length, min: minYear, max: maxYear })}
         </p>
       </div>
-      <div class="flex shrink-0 flex-col items-end gap-0.5">
+      <div class="hidden shrink-0 flex-col items-end gap-0.5 md:flex">
         <span class="t-display-l text-text" data-catalog-count>{games.length}</span>
         <span class="t-eyebrow text-muted">{t(lang, 'catalog.countLabel')}</span>
       </div>
@@ -102,6 +110,10 @@ const config = {
 
     <FilterBar lang={lang} initialQuery="" />
     <FilterPanel lang={lang} />
+    <div data-era-choice hidden>
+      <button type="button" class="min-h-11 underline" data-year-only>{t(lang,'catalog.yearChoice',{year:1950})}</button>
+      <button type="button" class="min-h-11 px-2 underline" data-decade-only>{t(lang,'catalog.eraChoice',{year:1950})}</button>
+    </div>
 
     <div class="hidden flex-wrap items-center gap-2" data-active-row>
       <span class="t-eyebrow text-muted">{t(lang, 'catalog.activeLabel')}</span>
@@ -123,7 +135,7 @@ const config = {
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="t-body-sm text-text-secondary" data-result aria-live="polite">
+      <p class="t-body-sm text-text-secondary" data-result tabindex="-1" aria-live="polite">
         {t(lang, 'catalog.result', { games: gamesLabel(lang, games.length) })}
       </p>
       <label class="flex min-h-11 items-center gap-2 t-body-sm text-text-secondary">
@@ -144,7 +156,7 @@ const config = {
 
     <ul
       class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5"
-      data-catalog-grid
+      data-catalog-grid aria-busy="false"
     >
       {
         current.items.map((game) => (
@@ -165,6 +177,7 @@ const config = {
       </span>
       <h2 class="t-heading mt-1 text-text" data-empty-title>{t(lang, 'catalog.emptyTitle')}</h2>
       <p class="t-body-sm max-w-[360px] text-muted" data-empty-body></p>
+      <button class="hidden min-h-11 underline" type="button" data-retry>{t(lang,'catalog.retry')}</button>
       <div class="mt-2 flex flex-wrap items-center justify-center gap-2.5">
         <button
           type="button"
@@ -185,7 +198,7 @@ const config = {
 
     <div class="flex flex-col gap-3 border-t border-border pt-4">
       <p class="t-body-sm text-text-secondary" data-catalog-range>
-        {t(lang, 'catalog.range', { n: games.length, games: gamesLabel(lang, games.length) })}
+        {t(lang, 'catalog.range', { span: `${(current.page-1)*PAGE_SIZE+1}–${(current.page-1)*PAGE_SIZE+current.items.length}`, games: gamesLabel(lang, games.length) })}
       </p>
       <div data-catalog-pagination>
         <Pagination lang={lang} page={current.page} pages={current.pages} hrefFor={pageHref} />
@@ -238,7 +251,9 @@ const config = {
     const grid = document.querySelector<HTMLElement>('[data-catalog-grid]');
     const searchInput = document.querySelector<HTMLInputElement>('[data-catalog-search]');
     const searchForm = searchInput?.closest('form');
-    const panel = document.querySelector<HTMLElement>('[data-filter-panel]');
+    const panel = document.querySelector<HTMLDialogElement>('[data-filter-panel]');
+    const retry = document.querySelector<HTMLButtonElement>('[data-retry]');
+    const totalLabel = panel?.querySelector<HTMLElement>('[data-total]');
     const panelToggle = document.querySelector<HTMLButtonElement>('[data-panel-toggle]');
     const activeRow = document.querySelector<HTMLElement>('[data-active-row]');
     const activeChips = document.querySelector<HTMLElement>('[data-active-chips]');
@@ -260,7 +275,7 @@ const config = {
 
     const facetShim = {
       genres: cfg.facets.g.map((value) => ({ value, count: 0 })),
-      themes: [],
+      themes: cfg.facets.t.map(value => ({ value, count: 0 })),
       platforms: cfg.facets.p.map((value) => ({ value, count: 0 })),
       decades: cfg.facets.decades.map((decade) => ({ decade, count: 0 })),
     };
@@ -277,7 +292,6 @@ const config = {
 
     let index: Entry[] | null = null;
     let pending: Promise<void> | null = null;
-    let loadFailed = false;
 
     const fill = (template: string, vars: Record<string, string | number>) =>
       Object.entries(vars).reduce((acc, [key, value]) => acc.replaceAll(`{${key}}`, String(value)), template);
@@ -291,9 +305,10 @@ const config = {
           const response = await fetch(cfg.indexUrl, { credentials: 'same-origin' });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           const data = (await response.json()) as { games?: Entry[] };
-          index = Array.isArray(data.games) ? data.games : [];
+          if (!Array.isArray(data.games) || !data.games.length || !data.games.every(e => Array.isArray(e.t))) throw Error('index');
+          index = data.games;
         } catch (error) {
-          loadFailed = true;
+          index = null;
         } finally {
           pending = null;
         }
@@ -303,7 +318,8 @@ const config = {
     }
 
     function entryGame(entry: Entry) {
-      return { slug: entry.s, name: entry.n, year: entry.y, genres: entry.g };
+      const genres = [...entry.g].sort((a,b)=>Number(state.g.includes(b))-Number(state.g.includes(a)));
+      return { slug: entry.s, name: entry.n, year: entry.y, genres };
     }
 
     function renderCards(items: Entry[]): void {
@@ -323,7 +339,7 @@ const config = {
     }
 
     function paginationHtml(pageValue: number, pages: number): string {
-      const filtered = hasActiveFilters(state) || state.q.length > 0;
+      const filtered = Boolean(serializeFilter(state));
       return paginationMarkup({
         page: pageValue,
         pages,
@@ -344,9 +360,8 @@ const config = {
     }
 
     function syncUrl(): void {
-      if (loadFailed) return;
       const hash = window.location.hash;
-      const filtered = hasActiveFilters(state) || state.q.length > 0;
+      const filtered = Boolean(serializeFilter(state));
       if (!filtered) {
         window.history.replaceState(null, '', `${catalogPageHref(cfg.lang, page)}${hash}`);
         return;
@@ -361,7 +376,7 @@ const config = {
       if (index === null) return;
       const matched = index.filter((entry) =>
         matchesFilter(
-          { name: entry.n, year: entry.y, genres: entry.g, themes: [], platforms: entry.p },
+          { name: entry.n, year: entry.y, genres: entry.g, themes: entry.t, platforms: entry.p },
           state,
         ),
       );
@@ -378,8 +393,12 @@ const config = {
       const total = result.total;
       const gamesText = gamesLabel(cfg.lang, total);
       if (resultEl) resultEl.textContent = fill(cfg.labels.result, { games: gamesText });
-      if (rangeEl) rangeEl.textContent = fill(cfg.labels.range, { n: total, games: gamesText });
+      const start = (page-1)*cfg.perPage;
+      if (rangeEl) rangeEl.textContent = fill(cfg.labels.range, { span: total ? `${start+1}–${start+result.items.length}` : '0', games: gamesText });
+      if (totalLabel) totalLabel.textContent = `(${total})`;
+      retry?.classList.add('hidden');
       if (countEl) countEl.textContent = String(total);
+      document.querySelector('[data-era-choice]')?.toggleAttribute('hidden',state.q.trim()!=='1950');
       if (paginationEl) paginationEl.innerHTML = paginationHtml(result.page, result.pages);
 
       if (searchInput && document.activeElement !== searchInput) searchInput.value = state.q;
@@ -410,15 +429,11 @@ const config = {
 
       renderActive();
       applyFacetButtons();
+      platforms();
       applyRange();
       syncUrl();
 
-      try {
-        const url = `${window.location.pathname}${window.location.search}`;
-        sessionStorage.setItem('gamein.lastCatalog', url);
-      } catch (error) {
-        /* storage opsional */
-      }
+      document.dispatchEvent(new Event('gamein:url'));
     }
 
     function renderActive(): void {
@@ -426,6 +441,10 @@ const config = {
       activeChips.textContent = '';
       const entries: Array<{ key: string; label: string }> = [];
       for (const value of state.g) entries.push({ key: `g:${value}`, label: chipLabel('g', value) });
+      for (const value of state.t) {
+        const chip = panel?.querySelector<HTMLElement>(`[data-facet="t:${CSS.escape(value)}"]`);
+        entries.push({ key:`t:${value}`, label:chip?.textContent?.trim() || value });
+      }
       for (const value of state.p) entries.push({ key: `p:${value}`, label: chipLabel('p', value) });
       if (state.dari !== undefined || state.sampai !== undefined) {
         const isFullDecade =
@@ -447,7 +466,7 @@ const config = {
         button.dataset.remove = entry.key;
         button.className =
           'inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border border-border bg-raised px-3 py-1.5 t-label text-text-secondary transition-colors duration-[120ms] hover:text-text';
-        button.textContent = entry.label;
+        button.textContent = `${entry.label} ×`;
         button.style.setProperty('cursor', 'pointer');
         activeChips.appendChild(button);
       }
@@ -467,6 +486,7 @@ const config = {
         const [kind, value] = (button.dataset.facet ?? '').split(':');
         const active =
           (kind === 'g' && state.g.includes(value)) ||
+          (kind === 't' && state.t.includes(value)) ||
           (kind === 'p' && state.p.includes(value)) ||
           (kind === 'd' && state.dari === Number(value) && state.sampai === Number(value) + 9);
         /*
@@ -512,8 +532,8 @@ const config = {
     function applyRange(): void {
       if (!rangeMin || !rangeMax) return;
       const span = cfg.maxYear - cfg.minYear || 1;
-      const minValue = state.dari ?? cfg.minYear;
-      const maxValue = state.sampai ?? cfg.maxYear;
+      const minValue = Math.max(cfg.minYear, state.dari ?? cfg.minYear);
+      const maxValue = Math.max(cfg.minYear, Math.min(cfg.maxYear, state.sampai ?? cfg.maxYear));
       rangeMin.value = String(minValue);
       rangeMax.value = String(maxValue);
       if (rangeMinLabel) rangeMinLabel.textContent = String(minValue);
@@ -528,6 +548,13 @@ const config = {
 
     /** Setiap perubahan filter mengembalikan pengguna ke halaman 1 hasil filter. */
     function update(mutate: () => void): void {
+      mutate();
+      page = 1;
+      refresh();
+    }
+
+    function refresh(): void {
+      if (index) { applyState(); return; }
       setBusy(true);
       void ensureIndex().then(() => {
         if (index === null) {
@@ -535,23 +562,32 @@ const config = {
           showLoadFailure();
           return;
         }
-        mutate();
-        page = 1;
         applyState();
         setBusy(false);
       });
     }
 
-    /** Grid ditandai sibuk selama index diambil; konten statis tetap terlihat. */
     function setBusy(busy: boolean): void {
       if (!grid) return;
+      document.documentElement.removeAttribute('data-query-pending');
       grid.setAttribute('aria-busy', String(busy));
-      grid.classList.toggle('opacity-60', busy);
+      grid.toggleAttribute('data-unavailable', busy || !index);
+      paginationEl?.toggleAttribute('hidden',busy || !index);
+      if (busy) {
+        if (resultEl) resultEl.textContent=cfg.labels.loading;
+        if (rangeEl) rangeEl.textContent='';
+        if (countEl) countEl.textContent='…';
+        emptyEl?.classList.remove('flex');
+        emptyEl?.classList.add('hidden');
+      }
       if (resultEl) resultEl.dataset.busy = String(busy);
     }
 
     function showLoadFailure(): void {
       if (!emptyEl) return;
+      if (resultEl) resultEl.textContent=cfg.labels.loadFailedTitle;
+      if (totalLabel) totalLabel.textContent='!';
+      retry?.classList.remove('hidden');
       if (emptyTitle) emptyTitle.textContent = cfg.labels.loadFailedTitle;
       if (emptyBody) emptyBody.textContent = cfg.labels.loadFailed;
       emptyEl.classList.remove('hidden');
@@ -561,6 +597,7 @@ const config = {
         button.classList.remove('flex');
       });
     }
+    retry?.addEventListener('click', () => { resultEl?.focus(); refresh(); });
 
     function setFacet(kind: 'g' | 't' | 'p', value: string): void {
       const list = state[kind];
@@ -590,18 +627,33 @@ const config = {
     });
 
     let debounce: number | undefined;
+    document.querySelector('[data-year-only]')?.addEventListener('click',()=>update(()=>{
+      state={...state,dari:1950,sampai:1950};
+    }));
+    document.querySelector('[data-decade-only]')?.addEventListener('click',()=>update(()=>{
+      state={...state,dari:undefined,sampai:undefined};
+    }));
+    function updateQuery(q: string) {
+      // The exact-year choice belongs only to the ambiguous 1950 search.
+      if (state.q.trim() === '1950' && q.trim() !== '1950' &&
+          state.dari === 1950 && state.sampai === 1950) {
+        state = { ...state, dari: undefined, sampai: undefined };
+      }
+      state = { ...state, q };
+    }
     searchInput?.addEventListener('input', () => {
       window.clearTimeout(debounce);
       debounce = window.setTimeout(() => {
         update(() => {
-          state = { ...state, q: searchInput.value };
+          updateQuery(searchInput.value);
         });
       }, 150);
     });
     searchForm?.addEventListener('submit', (event) => {
       event.preventDefault();
+      window.clearTimeout(debounce);
       update(() => {
-        state = { ...state, q: searchInput?.value ?? '' };
+        updateQuery(searchInput?.value ?? '');
       });
     });
 
@@ -647,7 +699,7 @@ const config = {
       button.addEventListener('click', () => {
         update(() => {
           if (button.dataset.emptyAction === 'query') {
-            state = { ...state, q: '' };
+            updateQuery('');
             if (searchInput) searchInput.value = '';
           } else {
             clearFilters();
@@ -667,25 +719,38 @@ const config = {
      */
     function setPanelOpen(open: boolean, activeGroup?: string): void {
       if (!panel) return;
-      panel.classList.toggle('hidden', !open);
+      if (open && !panel.open) {
+        panel.showModal();
+        const area = panel.querySelector<HTMLElement>('[data-options]');
+        if (area) area.scrollTop = 0;
+        panel.querySelectorAll<HTMLElement>('[data-group-toggle]').forEach(toggle=>{
+          const key = toggle.dataset.groupToggle;
+          const visible = activeGroup ? key === activeGroup : key !== 'year' || innerWidth >= 768;
+          toggle.setAttribute('aria-expanded',String(visible));
+          panel.querySelector(`[data-group-body="${key}"]`)?.classList.toggle('hidden',!visible);
+        });
+      } else if (!open) panel.close();
       panelToggle?.setAttribute('aria-expanded', String(open));
       for (const chip of panelGroups) {
         chip.setAttribute('aria-expanded', String(open && chip.dataset.panelGroup === activeGroup));
       }
     }
 
+    panel?.addEventListener('cancel',()=>setPanelOpen(false));
+    function focusResults() {
+      resultEl?.focus({preventScroll:true});
+      resultEl?.scrollIntoView({block:'start',behavior:'instant'});
+    }
     document.querySelector('[data-catalog-apply]')?.addEventListener('click', () => {
       setPanelOpen(false);
+      focusResults();
     });
 
     panelToggle?.addEventListener('click', () => {
-      const open = panel?.classList.contains('hidden') ?? false;
-      setPanelOpen(open);
-      if (open) panel?.scrollIntoView({ block: 'nearest' });
+      setPanelOpen(!panel?.open);
     });
     document.querySelector('[data-panel-close]')?.addEventListener('click', () => {
       setPanelOpen(false);
-      panelToggle?.focus();
     });
 
     panelGroups.forEach((button) => {
@@ -696,8 +761,8 @@ const config = {
         body?.classList.remove('hidden');
         const header = document.querySelector<HTMLElement>(`[data-group-toggle="${group}"]`);
         header?.setAttribute('aria-expanded', 'true');
-        panel?.scrollIntoView({ block: 'nearest' });
-        body?.querySelector<HTMLElement>('button')?.focus();
+        header?.scrollIntoView({block:'start',behavior:'instant'});
+        body?.querySelector<HTMLElement>('button,input')?.focus({preventScroll:true});
       });
     });
 
@@ -710,19 +775,30 @@ const config = {
       });
     });
 
-    const groupKey = (group: string) =>
-      group === 'platform' ? 'p:' : group === 'genre' ? 'g:' : 'd:';
-
-    document.querySelectorAll<HTMLElement>('[data-show-all]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const group = button.dataset.showAll ?? '';
-        document.querySelectorAll<HTMLElement>(`[data-facet^="${groupKey(group)}"]`).forEach((chip) => {
-          if (chip.dataset.platformExtra === 'true') chip.classList.toggle('hidden');
-        });
-        const showingAll = button.dataset.expanded === 'true';
-        button.dataset.expanded = String(!showingAll);
-        button.textContent = showingAll ? cfg.labels.panelShowAll : cfg.labels.panelShowLess;
+    const platform = panel?.querySelector<HTMLInputElement>('[data-platform-search]');
+    const more = panel?.querySelector<HTMLButtonElement>('[data-show-all]');
+    function platforms() {
+      const q = platform?.value.trim().toLowerCase() ?? '';
+      const expanded = more?.getAttribute('aria-expanded') === 'true';
+      let found = 0;
+      panel?.querySelectorAll<HTMLElement>('[data-facet^="p:"]').forEach(chip=>{
+        const value=chip.dataset.facet!.slice(2);
+        const show = q ? value.toLowerCase().includes(q) : expanded || !chip.dataset.platformExtra || state.p.includes(value);
+        chip.style.order=state.p.includes(value)?'-1':'0';
+        chip.classList.toggle('hidden',!show);
+        if(show) found++;
       });
+      panel?.querySelector('[data-no-platform]')?.classList.toggle('hidden',found>0);
+      if(more) {
+        more.classList.toggle('hidden',!!q);
+        more.textContent=expanded ? cfg.labels.panelShowLess : cfg.labels.panelShowAll;
+      }
+    }
+    platform?.addEventListener('input',platforms);
+    more?.addEventListener('click',()=>{
+      more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'));
+      platforms();
+      platform?.focus();
     });
 
     function clampRange(changed: 'min' | 'max'): void {
@@ -752,34 +828,26 @@ const config = {
       }
     });
 
-    /* Pagination tanpa reload selama filter aktif; tanpa filter biarkan link
-       statis bekerja supaya perilaku tanpa JS tetap sama. */
+    window.addEventListener('popstate',()=>{
+      const params = new URLSearchParams(location.search);
+      state = recoverFilter(parseFilter(params),facetShim,{min:cfg.minYear,max:cfg.maxYear}).state;
+      page = Number(params.get('page')) || 1;
+      refresh();
+    });
     paginationEl?.addEventListener('click', (event) => {
       const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
       if (!link) return;
-      const filtered = hasActiveFilters(state) || state.q.length > 0;
-      if (!filtered) return;
+      if (!serializeFilter(state) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      history.pushState(null,'',link.href);
       const target = Number.parseInt(new URL(link.href).searchParams.get('page') ?? '1', 10);
       page = Number.isFinite(target) && target > 0 ? target : 1;
       applyState();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      /* innerHTML pagination diganti saat render, jadi elemen yang difokus hilang.
-         Fokuskan halaman aktif yang baru supaya pengguna keyboard tidak jatuh ke body. */
-      paginationEl
-        ?.querySelector<HTMLElement>('[aria-current="page"]')
-        ?.focus({ preventScroll: true });
+      focusResults();
     });
 
-    /* Muat index lebih awal supaya filter pertama tidak menunggu jaringan.
-       applyState() wajib dipanggil setelah index siap: tanpa itu semua deep
-       link (?q=, ?g=, ?dari=) tidak pernah diterapkan ke grid. */
-    void ensureIndex().then(() => {
-      if (index === null) {
-        showLoadFailure();
-        return;
-      }
-      applyState();
-    });
+    if(searchInput) searchInput.value=state.q;
+    if(params.size) refresh();
+    else if(totalLabel && countEl) totalLabel.textContent=`(${countEl.textContent})`;
   }
 </script>

@@ -11,7 +11,7 @@ Sumber angka: `rea/breakout-neon-drift/FINDINGS.md`, `rea/breakout-breakwall/FIN
 | Mekanik tanda tangan | **Charge & Break** |
 | Level | **5**, kurva perkenalan → puncak |
 | Boost | **4**, satu di antaranya merugikan |
-| Nyawa | 3, habis = ulang level (skor tetap) |
+| Nyawa | 3. Saat nyawa habis, ronde berakhir. Main lagi dimulai di level 1 dengan skor 0. |
 | Gaya visual | Batu + lumut, aksen lime GameIn |
 | Audio | Sintesis Web Audio, nol file |
 
@@ -173,6 +173,10 @@ per (HP, ukuran, varian). Terukur **0,192 ms/frame** untuk `update + draw`
 Bola diberi **cincin gelap** supaya tetap terpisah dari brick seterang apa pun.
 
 ## Kontrol
+
+Papan memakai ukuran bermain sejak layar pembuka. Ketuk papan atau tekan
+Spasi untuk meluncurkan bola. Pencarian dan menu menjeda sesi, termasuk
+saat berganti level. Memulai ulang sesi aktif memerlukan konfirmasi.
 
 | Input | Aksi |
 |---|---|

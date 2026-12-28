@@ -8,7 +8,8 @@ import SectionHeader from '../../../components/eve/SectionHeader.astro';
 import GameCard from '../../../components/cards/GameCard.astro';
 import EditorialCard from '../../../components/cards/EditorialCard.astro';
 import ProceduralCover from '../../../components/cards/ProceduralCover.astro';
-import { decadeOf, eraTokenOf, getGameBySlug, getGames, type Game, type SourceRef } from '../../../lib/catalog';
+import { decadeOf, eraTokenOf, getGameBySlug, getGames, type SourceRef } from '../../../lib/catalog';
+import { recommendations } from '../../../lib/recommendations';
 import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
 import { formatDate } from '../../../lib/format';
 import { t, type Lang } from '../../../i18n';
@@ -28,7 +29,7 @@ const game = getGameBySlug(rawSlug) ?? getGames()[0];
 const thumb = thumbnailFor(game.slug);
 const thumbSource = thumbSourceFor(game.slug);
 const eraToken = eraTokenOf(game.year) as `era-${number}`;
-const eraLabel = `${decadeOf(game.year)}s`;
+const eraLabel = `${decadeOf(game.year)}${lang==='id'?'-an':'s'}`;
 
 const posts = (await getCollection('baca')).filter(
   (entry) => entry.data.relatedGames.includes(game.slug) && entry.data.lang === lang,
@@ -38,33 +39,15 @@ const primaryPost = posts[0] ?? null;
 const arcadeSlugs = ['snake', 'breakout', 'memory-match'];
 const arcadeHref = arcadeSlugs.includes(game.slug) ? `/${lang}/arcade/${game.slug}` : null;
 
-/**
- * Empat game tetangga untuk panel "Lintas dekade": satu wakil per dekade lain.
- *
- * Versi sebelumnya mengambil empat game dengan tahun terdekat. Dengan fixture 21
- * record itu kebetulan menghasilkan dekade berbeda, tetapi di dataset penuh
- * hasilnya empat game dari satu dekade yang sama (misalnya 2019 semua untuk game
- * 2026), sehingga judul panelnya tidak lagi sesuai isi. Sekarang setiap dekade
- * lain diwakili satu game terdekat secara tahun.
- */
-const decadeOfYear = (year: number) => Math.floor(year / 10) * 10;
-const byDistance = (a: Game, b: Game) =>
-  Math.abs(a.year - game.year) - Math.abs(b.year - game.year) || a.name.localeCompare(b.name);
-
-const nearestPerDecade = new Map<number, Game>();
-for (const item of getGames()
-  .filter((entry) => entry.slug !== game.slug)
-  .sort(byDistance)) {
-  const bucket = decadeOfYear(item.year);
-  if (bucket === decadeOfYear(game.year) || nearestPerDecade.has(bucket)) continue;
-  nearestPerDecade.set(bucket, item);
-}
-
-const nearGames = [...nearestPerDecade.values()]
-  .sort((a, b) => Math.abs(a.year - game.year) - Math.abs(b.year - game.year))
-  .slice(0, 4);
+const nearGames = recommendations(game,getGames());
 
 const summary = resolveSummary(game.summaries, lang);
+const historical = summary && (summary.lang === 'id'
+  ? /\bakan (dirilis|datang|mendatang|diluncurkan|menghadirkan)|direncanakan dirilis|Silksong akan mengikuti/i.test(summary.bundle.text)
+  : /\bis (an upcoming|scheduled for release)|the upcoming .{1,40}2026/i.test(summary.bundle.text));
+const early = ['hytale','palworld','project-zomboid','forza-horizon-6'].includes(game.slug);
+const recordedDate = game.firstRelease?.endsWith('-01-01') || ['snake','gran-turismo-sport'].includes(game.slug)
+  ? String(game.year) : game.firstRelease ? formatDate(lang,game.firstRelease) : null;
 
 /** Provenance line for one source: the label follows what actually happened. */
 function provenanceLabel(source: SourceRef): string {
@@ -87,17 +70,18 @@ const metaCells = [
 const factRows = [
   { label: t(lang, 'detail.factDeveloper'), value: game.developers.length > 0 ? game.developers.join(', ') : notRecorded },
   { label: t(lang, 'detail.factPublisher'), value: game.publishers.length > 0 ? game.publishers.join(', ') : notRecorded },
-  { label: t(lang, 'detail.factFirstRelease'), value: game.firstRelease ? formatDate(lang, game.firstRelease) : notRecorded },
+  { label: t(lang, early?'detail.early':'detail.factFirstRelease'), value: recordedDate },
+  ...(game.slug==='forza-horizon-6' ? [{label:t(lang,'detail.standard'),value:formatDate(lang,'2026-05-19')}] : []),
   { label: t(lang, 'detail.factSeries'), value: game.series.length > 0 ? game.series.join(', ') : notRecorded },
   { label: t(lang, 'detail.factCover'), value: thumb ? t(lang, 'detail.coverOfficial') : t(lang, 'detail.coverProcedural') },
   { label: t(lang, 'detail.factRecordId'), value: game.id },
-];
+].filter(row=>row.value && row.value!==notRecorded);
 
-const coverCaption = thumbSource
+const coverCaption = !thumb ? null : thumbSource
   ? t(lang, 'detail.coverCaption', { name: game.name, source: thumbSource.source })
-  : null;
+  : t(lang, 'detail.coverUnverified');
 
-const pageDescription = game.description;
+const pageDescription = [game.name,game.year,...game.genres,...game.platforms.slice(0,3)].join(' · ');
 ---
 
 <PublicLayout lang={lang} title={`${game.name} · GameIn`} description={pageDescription} active="allGames">
@@ -117,8 +101,9 @@ const pageDescription = game.description;
       <span aria-current="page" class="text-text-secondary">{game.name}</span>
     </nav>
 
-    <section class="relative overflow-hidden rounded-card-featured border border-border bg-surface">
-      <div class="relative h-[420px] md:h-[480px]">
+    <section class="detail-lead grid items-center gap-5 lg:grid-cols-2 lg:gap-9">
+      <figure class="min-w-0">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-surface">
         {
           thumb ? (
             <Image
@@ -128,33 +113,22 @@ const pageDescription = game.description;
               sizes="(max-width: 1112px) 100vw, 1112px"
               loading="eager"
               fetchpriority="high"
-              class="absolute inset-0 h-full w-full object-cover"
+              class="absolute inset-0 h-full w-full object-contain"
             />
           ) : (
             <ProceduralCover slug={game.slug} year={game.year} class="absolute inset-0 h-full w-full" />
           )
         }
-        <div
-          class="absolute inset-0"
-          style="background: linear-gradient(to top, rgba(11, 16, 13, 0.94) 0%, rgba(11, 16, 13, 0.66) 45%, rgba(11, 16, 13, 0.18) 100%)"
-        >
         </div>
-        <span class="t-numeral-hero absolute left-6 top-4 text-[#F3F6EF] max-md:[font-size:56px] md:left-8 md:top-6">
-          {game.year}
-        </span>
-        {coverCaption && (
-          <span class="absolute bottom-4 right-6 hidden text-[12px] text-[#8E9C90] md:block">
-            {coverCaption}
-          </span>
-        )}
-        <div class="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 md:p-8">
+        {coverCaption && <figcaption class="mt-2 t-caption text-text-secondary">{coverCaption}</figcaption>}
+      </figure>
+        <div class="min-w-0 flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <Badge label={eraLabel} era={eraToken} />
-            <Badge label={t(lang, 'detail.statusVerified')} icon="badge-check" />
+            {thumb && <span class="t-display-m text-accent-strong">{game.year}</span>}
+            <a class="inline-flex min-h-11 items-center" href={`/${lang}/koleksi/dekade/${decadeOf(game.year)}/`}><Badge label={eraLabel} era={eraToken} /></a>
           </div>
-          <h1 class="t-display-xl hero-reveal text-[#F3F6EF]">{game.name}</h1>
-          <p class="t-subheading max-w-[620px] text-[#C9D2C6]">{game.description}</p>
-          <p class="text-[12px] text-[#8E9C90]">{t(lang, 'detail.sourceNote')}</p>
+          <h1 class="t-display-l text-text">{game.name}</h1>
+          <p class="t-subheading text-text-secondary">{[game.developers[0],...game.genres].filter(Boolean).join(' · ')}</p>
           <div class="mt-1 flex flex-wrap items-center gap-2.5">
             {
               primaryPost && (
@@ -162,7 +136,7 @@ const pageDescription = game.description;
                   href={`/${lang}/baca/${primaryPost.id}`}
                   class="inline-flex items-center gap-2 rounded-pill bg-accent px-6 py-[14px] t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover motion-safe:active:scale-[0.98]"
                 >
-                  {t(lang, 'detail.readContext')}
+                  {primaryPost.data.status === 'draf' ? t(lang,'detail.readDraft') : t(lang, 'detail.readContext')}
                   <Icon name="book-open" size={18} />
                 </a>
               )
@@ -171,7 +145,7 @@ const pageDescription = game.description;
               arcadeHref && (
                 <a
                   href={arcadeHref}
-                  class="inline-flex items-center gap-2 rounded-pill border-[1.5px] border-white/40 px-6 py-[12.5px] t-subheading text-[#F3F6EF] transition-colors duration-[120ms] hover:bg-white/10 motion-safe:active:scale-[0.98]"
+                  class="inline-flex items-center gap-2 rounded-pill border border-border-strong px-6 py-3 t-subheading text-text hover:bg-raised"
                 >
                   {t(lang, 'detail.openArcade')}
                   <Icon name="gamepad-2" size={18} />
@@ -179,11 +153,7 @@ const pageDescription = game.description;
               )
             }
           </div>
-          {coverCaption && (
-            <span class="self-end text-[12px] text-[#8E9C90] md:hidden">{coverCaption}</span>
-          )}
         </div>
-      </div>
     </section>
 
     <section class="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-border pb-6 md:grid-cols-4" aria-label={t(lang, 'detail.factsTitle')}>
@@ -198,18 +168,19 @@ const pageDescription = game.description;
     </section>
 
     {
-      (summary || primaryPost || game.description) && (
+      (summary || game.description) && (
         <section class="flex flex-col gap-3">
           <span class="t-eyebrow text-muted">{t(lang, 'detail.aboutLabel')}</span>
           {summary ? (
             <>
+              {historical && <p class="t-body-sm text-accent-strong">{t(lang,'detail.historic')}</p>}
               <p class="t-body max-w-[720px] text-text-secondary" lang={summary.lang}>
                 {summary.bundle.text}
               </p>
               {summary.fallback && (
                 <p class="t-caption text-muted">{t(lang, 'detail.summaryFallback')}</p>
               )}
-              <p class="t-caption text-muted">
+              <p class="source-links t-caption text-muted">
                 {t(lang, 'detail.summaryAttributionPrefix')}{' '}
                 <a
                   href="https://creativecommons.org/licenses/by-sa/4.0/"
@@ -241,20 +212,6 @@ const pageDescription = game.description;
             </>
           ) : (
             <p class="t-subheading max-w-[720px] text-text-secondary">{game.description}</p>
-          )}
-          {primaryPost && (
-            <div class="mt-1 flex flex-col gap-2 border-t border-border pt-3">
-              <p class="t-subheading max-w-[720px] text-text-secondary">
-                {primaryPost.data.description}
-              </p>
-              <a
-                href={`/${lang}/baca/${primaryPost.id}`}
-                class="t-label flex min-h-[44px] items-center gap-1.5 text-accent-strong hover:underline"
-              >
-                {t(lang, 'detail.readFullContext')}
-                <Icon name="arrow-right" size={15} />
-              </a>
-            </div>
           )}
         </section>
       )
@@ -318,11 +275,11 @@ const pageDescription = game.description;
     </section>
 
     {
-      posts.length > 0 && (
+      posts.length > 1 && (
         <section class="flex flex-col gap-4">
           <h2 class="t-eyebrow text-muted">{t(lang, 'detail.relatedTitle')}</h2>
           <div class="grid gap-4 md:grid-cols-2">
-            {posts.map((post) => (
+            {posts.slice(1).map((post) => (
               <EditorialCard
                 typeLabel={`${post.data.contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${post.data.status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')}`}
                 title={post.data.title}
@@ -345,20 +302,11 @@ const pageDescription = game.description;
         linkHref={navHref(lang, 'allGames')}
       />
       <div class="flex gap-5 overflow-x-auto px-2 pb-2 pt-1">
-        {nearGames.map((near) => <GameCard game={near} lang={lang} class="w-[232px] shrink-0" />)}
+        {nearGames.map(({game:near,reason}) => <div class="w-[216px] shrink-0">
+          <GameCard game={near} lang={lang} />
+          {reason && <p class="mt-2 t-caption text-accent-strong">{t(lang,'detail.shared',{reason})}</p>}
+        </div>)}
       </div>
     </section>
   </div>
 </PublicLayout>
-
-<script>
-  const backLink = document.querySelector<HTMLAnchorElement>('[data-catalog-back]');
-  if (backLink) {
-    try {
-      const saved = sessionStorage.getItem('gamein.lastCatalog');
-      if (saved) backLink.setAttribute('href', saved);
-    } catch (error) {
-      /* tanpa storage: tetap ke katalog default */
-    }
-  }
-</script>

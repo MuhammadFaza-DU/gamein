@@ -82,7 +82,7 @@ const mobileLinks = [...browseLinks, ...pillarLinks];
     <p class="text-[12px]">
       <span class="font-semibold text-text-secondary">{currentName}</span>
       <span class="text-muted"> / </span>
-      <a class="text-muted hover:text-text" href={otherHref} aria-label={t(lang, 'topbar.switchLanguage')}
+      <a class="text-muted hover:text-text" data-language href={otherHref} aria-label={t(lang, 'topbar.switchLanguage')}
         >{otherName}</a
       >
     </p>

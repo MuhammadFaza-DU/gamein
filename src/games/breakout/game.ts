@@ -946,7 +946,7 @@ export function createEngine(): BreakoutEngine {
   }
 
   function pause(): boolean {
-    if (state.phase === 'playing' || state.phase === 'ready') {
+    if (state.phase === 'playing' || state.phase === 'ready' || state.phase === 'levelclear') {
       state.pausedFrom = state.phase;
       state.phase = 'paused';
       return true;

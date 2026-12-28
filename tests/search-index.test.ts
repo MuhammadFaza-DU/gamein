@@ -1,11 +1,12 @@
-import fs from 'node:fs';
+import { GET } from '../src/pages/search-index.json';
+import { getGames } from '../src/lib/catalog';
 import { describe, expect, it } from 'vitest';
 
 describe('search index payload', () => {
-  it('entri hanya memuat field pencarian', () => {
-    const games = JSON.parse(fs.readFileSync('data/fixtures/catalog-21.json', 'utf8'));
-    const shape = Object.keys({ s: '', n: '', y: 0, g: '' });
-    const entry = { s: games[0].slug, n: games[0].name, y: games[0].year, g: games[0].genres.join(', ') };
-    expect(Object.keys(entry)).toEqual(shape);
+  it('menerbitkan semua atribut pencarian sesuai katalog', async () => {
+    const response = await GET({} as Parameters<typeof GET>[0]);
+    expect((await response.json()).games).toEqual(getGames().map(game=>({
+      s:game.slug, n:game.name, y:game.year, g:game.genres, t:game.themes, p:game.platforms
+    })));
   });
 });
