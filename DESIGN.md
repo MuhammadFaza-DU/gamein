@@ -133,7 +133,7 @@ spacing:
 
 GameIn adalah katalog game web lintas era dengan tiga pilar: Jelajah sebagai poros, Main sebagai lapisan rekreasi singkat, dan Baca sebagai lapisan konteks. Arah visualnya dark-first dengan satu accent lime, display grotesque untuk judul dan angka, humanist sans untuk isi, serta warna era yang mengkodekan dekade tiap record. Katalog adalah permukaan utama; Main dan Baca adalah lapisan di atasnya, bukan produk terpisah.
 
-**Status kontrak:** `Approved canvas: design.pen, approved by user in chat` (2026-10-18). Dokumen ini disetujui user sebagai kontrak implementasi Front End; canvas `design.pen` adalah sumber visual dan copy. Stack FE: Astro + Tailwind v4 + TypeScript (vanilla islands).
+**Status kontrak:** Kanvas `design.pen` dan pedoman implementasi ini disetujui pada 18 Oktober 2026. Pedoman ini juga mencatat perubahan berikutnya, termasuk navigasi bawah yang kembali digunakan pada 17 November 2026. Lihat [README](README.md) untuk versi paket dan cara menjalankan situs.
 
 ## Colors
 
@@ -199,10 +199,11 @@ Dua belas peran di frontmatter adalah satu-satunya ukuran, berat, dan tracking y
 
 - Dua lebar kanonik: desktop 1440 dan mobile 390. Di antara keduanya layout harus reflow tanpa scroll horizontal.
 - Kolom konten maksimum 1112 di dalam shell 1440, dengan gutter 40 di desktop dan 16 di mobile.
-- Sidebar 248 di desktop. Saat lebar tidak lagi cukup untuk sidebar + kolom konten, sidebar menjadi drawer. **Tidak ada bottom nav**: navigasi mobile hanya lewat drawer, supaya footer tidak tertutup dan ruang vertikal tidak terpakai.
+- Sidebar selebar 248 px tampil mulai breakpoint `md`. Di layar yang lebih kecil, menu bawah menyediakan akses cepat ke Jelajah, Main, Baca, dan Tentang. Menu samping memuat navigasi lengkap dan pilihan bahasa.
+- Sisakan ruang 64 px ditambah area aman perangkat di bawah konten agar menu bawah tidak menutupi footer. Pada halaman koleksi, tandai Jelajah sebagai menu aktif.
 - Top bar 72 di desktop dan 60 di mobile. Di mobile, top bar berisi logo, tombol cari, tombol tema, dan tombol menu (pembuka drawer).
 - Ganti bahasa di mobile ada di dalam drawer (baris tersendiri di bawah item nav), bukan di footer. Di desktop tetap di top bar dan footer.
-- Grid katalog: 5 kolom di desktop dengan gap 20 antar kartu dan 24 antar baris; 2 kolom di mobile dengan gap 12.
+- Grid katalog: 2 kolom di ponsel, 3 mulai `md`, 4 mulai `lg`, dan 5 mulai `xl`. Jarak antarkolom dan antarbaris masing-masing 12 dan 20 px di ponsel, lalu 20 dan 24 px mulai `md`.
 - Jarak antar section di kolom utama 36.
 - Target sentuh minimum 44×44 untuk semua kontrol, termasuk tombol ikon dan item nav.
 - Screen publik selalu punya top bar dan footer. Search overlay dan mode fullscreen sengaja tanpa chrome.
@@ -248,7 +249,7 @@ Dialog, sheet, dan overlay game memakai `overlay` sebagai scrim, bukan shadow.
 
 **Chrome/TopBar**: 72 di desktop, 60 di mobile. Berisi brand lockup (maskot + wordmark dua warna), pencarian, nav pilar, toggle tema, dan badge bahasa.
 
-**Chrome/Sidebar**: 248 dengan dua grup berlabel JELAJAH dan PILAR.
+**Chrome/Sidebar**: lebar 248 px dengan grup DASBOR, JELAJAH, dan PILAR. Dashboard membuka beranda.
 
 **Chrome/Footer, Chrome/FooterMobile, Chrome/FooterGame**: footer penuh untuk halaman publik, footer ringkas untuk mobile, dan footer mini untuk shell game.
 
@@ -311,8 +312,8 @@ Keluar selalu lebih cepat dari masuk: pakai satu tingkat durasi di bawahnya, kec
 
 **Do**
 
-- Ambil setiap judul, tahun, genre, dan angka dari `data/fixtures/catalog-21.json`. Kalau sebuah nilai tidak ada di record, jangan tampilkan.
-- Pertahankan struktur nav yang sama di semua layar. Hanya marker aktif yang berpindah antar halaman.
+- Ambil judul, tahun, genre, dan jumlah dari katalog aktif melalui `src/lib/catalog.ts`. Sumbernya `data/enriched/games.json`. Sampel `data/fixtures/catalog-21.json` dipakai untuk pengujian. Tampilkan hanya nilai yang tersedia.
+- Pertahankan tujuan tautan saat berpindah antara sidebar, menu samping, dan menu bawah.
 - Uji setiap komponen di light dan dark sebelum dianggap selesai.
 - Sediakan state kosong, loading, dan error sebelum layar dinyatakan selesai.
 - Sertakan atribusi untuk thumbnail dan aset pihak ketiga sebelum rilis publik.
@@ -320,7 +321,7 @@ Keluar selalu lebih cepat dari masuk: pakai satu tingkat durasi di bawahnya, kec
 
 **Don't**
 
-- Jangan membuat statistik, testimoni, nama game, atau angka yang tidak ada di fixture.
+- Jangan mengarang statistik, testimoni, nama game, atau angka.
 - Jangan memakai em dash.
 - Jangan memakai gradient biru-ungu, glow, atau orb sebagai latar.
 - Jangan menambah badge dekoratif seperti BETA, NEW, atau AI Powered.

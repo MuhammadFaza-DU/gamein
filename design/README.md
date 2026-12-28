@@ -1,7 +1,8 @@
 # GameIn Design System
 
-Canvas: `design.pen`  
-Status: menunggu approval user. Belum ada kode Front End.
+Kanvas awal `../design.pen` disetujui pada 18 Oktober 2026.
+Lihat [pedoman desain aktif](../DESIGN.md) untuk perubahan setelah persetujuan,
+termasuk navigasi bawah di ponsel. Implementasi berada di `src/`.
 
 ## Peta canvas
 
@@ -26,8 +27,9 @@ Status: menunggu approval user. Belum ada kode Front End.
 
 ## Aturan aset
 
-- Thumbnail resmi dipakai di seluruh katalog setelah user memilih kualitas visual di atas verifikasi lisensi. Risiko lisensi ditanggung user; ini bukan klaim bahwa semua aset aman secara hukum.
-- Jika tidak ada thumbnail resmi, kartu memakai cover prosedural (bars/orbit/signal).
+- Pemilik proyek memilih thumbnail resmi untuk katalog dan menerima risiko lisensi yang belum diverifikasi. `thumbnail-manifest.json` memuat 21 entri sampel. Periksa sumber dan izin penggunaan per gambar sebelum menambah atau mendistribusikan aset.
+- `src/lib/thumbnails.ts` mendahulukan gambar di `src/assets/thumbs/`, lalu gambar sampel di `src/assets/games/` bila tersedia.
+- Jika keduanya tidak tersedia, kartu memakai sampul prosedural. Pada build saat ini, 1.495 dari 1.496 entri memiliki thumbnail.
 - `design/images/` hanya referensi lokal dan di-gitignore. Jangan distribusikan ulang sebelum lisensi dan atribusi diverifikasi.
 - Screenshot lama dari Wikipedia/Wikimedia dapat berstatus non-free. Cek lisensi per file sebelum deploy publik.
 - Jangan memakai aset dari repo game referensi. Hanya mekanik dan struktur kode yang boleh diadaptasi.
@@ -42,14 +44,9 @@ Lihat `design/game-references.md` untuk kandidat open-source Snake, Breakout, da
 
 ## Token inti
 
-- Ink `#0B100D`, surface `#111713`, raised `#1A231C`, paper `#F6F8F2`.
-- Lime `#C6F24E`, lime deep `#567015`.
+- Latar gelap `#0B100D`, permukaan `#111713`, permukaan aktif `#18211B`, latar terang `#F6F8F2`.
+- Aksen `#C6F24E`, teks aksen pada tema terang `#567015`.
 - Display: Bricolage Grotesque. Body: Hanken Grotesk.
-- Radius: 8 kontrol, 12 kartu, 16 panel. Spacing: skala 4 px.
-- Motion: 160 ms hover, 180 ms palette, 240 ms theme, 400 ms shared cover.
-- Reduced motion wajib.
-
-## Catatan
-
-- Canvas belum disetujui. Jangan menulis kode sebelum `APPROVE`, `SETUJU`, atau `LANJUT`.
-- File `design.pen` di disk masih 96 byte dan belum berubah selama sesi. Persistensi canvas belum terverifikasi.
+- Radius kartu 14 px dan chip 10 px. Skala jarak berbasis 4 px.
+- Durasi gerak: 120, 180, 240, dan 400 ms. Hormati `prefers-reduced-motion`.
+- Nilai lengkap ada di [token CSS](../src/styles/tokens.css) dan [pedoman desain](../DESIGN.md).

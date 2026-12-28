@@ -25,9 +25,17 @@ describe('formatTime', () => {
 
 describe('safeStorage', () => {
   it('tidak melempar ketika storage tidak tersedia (fallback null/false)', () => {
-    expect(safeStorageGet('gamein.snake.best')).toBeNull();
-    expect(safeStorageSet('gamein.snake.best', '120')).toBe(false);
-    expect(readStoredBest('gamein.snake.best')).toBe(0);
+    // Node dapat menyediakan localStorage lewat getter. Jangan baca atau tulis data mesin uji.
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: undefined });
+    try {
+      expect(safeStorageGet('gamein.snake.best')).toBeNull();
+      expect(safeStorageSet('gamein.snake.best', '120')).toBe(false);
+      expect(readStoredBest('gamein.snake.best')).toBe(0);
+    } finally {
+      if (original) Object.defineProperty(globalThis, 'localStorage', original);
+      else Reflect.deleteProperty(globalThis, 'localStorage');
+    }
   });
 });
 

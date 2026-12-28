@@ -1,6 +1,6 @@
 # PRD: gamein
 
-> Status: Arah produk disetujui. Workflow implementasi dan build belum dimulai.
+> **Status per 28 Desember 2026:** [GameIn](https://gamein-8cq.pages.dev) tersedia di Cloudflare Pages. Katalog berisi 1.496 game. Snake, Breakout, dan Memory Match dapat dimainkan. Baca memuat enam draf artikel berbahasa Indonesia. Kriteria keberhasilan di bawah tetap menjadi target yang harus dibuktikan masing-masing.
 >
 > Prinsip konsep: **katalog adalah poros; Main dan Baca memperkaya perjalanan menemukan game.**
 
@@ -10,7 +10,7 @@
 
 Orang yang ingin menemukan game sering harus berpindah antara katalog, artikel, dan halaman sumber yang terpisah. Hasilnya, pencarian game terasa seperti pekerjaan mengumpulkan informasi, bukan pengalaman menemukan sesuatu yang layak dimainkan atau dibaca.
 
-Project saat ini memiliki dataset 1.496 game dan riset sumber awal, tetapi PRD sebelumnya mencampur katalog, tiga mini-game, dan editorial sebagai tiga produk yang sama besar. Scope tersebut belum memberi prioritas yang jelas dan belum memiliki kontrak data serta pipeline aset yang dapat diulang.
+Katalog menjadi prioritas pengembangan. Tantangan yang tersisa mencakup kelengkapan ringkasan Indonesia, pelacakan lisensi gambar, dan pengujian lintas perangkat.
 
 ### Proposed Solution
 
@@ -41,20 +41,19 @@ Target berikut berlaku setelah fase yang bersangkutan selesai. Angka yang masih 
 
 > Temukan game yang menarik, pahami konteksnya, lalu pilih apakah ingin menjelajah lebih jauh, membaca, atau bermain sebentar.
 
-### Keputusan konsep yang sudah diterapkan di draft ini
+### Keputusan produk
 
-- Catalog MVP memakai 21 record yang dipilih secara stratified. Catalog v1 baru membawa seluruh 1.496 record.
-- Catalog MVP adalah validasi internal, bukan release publik. Release publik pertama baru dipertimbangkan setelah Catalog v1 memenuhi quality gate.
-- Main tetap berisi Snake, Breakout, dan Memory Match, tetapi dikerjakan setelah katalog stabil dan dapat dirilis bertahap.
+- Sampel 21 game dari Catalog MVP tetap dipakai untuk pengujian. Situs menggunakan seluruh 1.496 entri katalog.
+- Main berisi Snake, Breakout, dan Memory Match.
 - Baca memakai satu katalog `/baca` dengan tipe konten `review` dan `artikel`.
 - Locale ID dan EN berlaku untuk UI sejak Catalog MVP. Deskripsi katalog boleh memakai bahasa sumber atau fallback yang diberi label; terjemahan penuh bukan syarat MVP.
-- Cover procedural menjadi default untuk release publik. Artwork Steam hanya dapat masuk setelah keputusan hak pakai dan manifest sumber selesai.
-- Target deployment awal adalah static hosting Netlify atau Vercel. Provider final masih perlu dipilih.
+- Kartu memakai thumbnail bila tersedia dan sampul prosedural jika gambar tidak tersedia. Lihat bagian 4.4 untuk cakupan dan batas verifikasi.
+- Hosting statis menggunakan Cloudflare Pages.
 - Provenance disimpan per record dalam daftar sumber, bukan hanya dicatat di dokumen metodologi.
-- Wikipedia dipakai sebagai sumber riset untuk tulisan ulang, bukan sebagai teks yang disalin langsung ke halaman.
+- Ringkasan katalog yang bersumber dari Wikipedia mengikuti ketentuan atribusi pada bagian 4.3. Tulisan editorial harus ditulis ulang dan menyebutkan sumber fakta.
 - Target 30 review dan 12 artikel dikerjakan bertahap setelah template editorial dan quality gate siap.
 - Baseline performa ditetapkan setelah vertical slice diukur pada target deployment.
-- Lisensi source code dan dataset turunan wajib diputuskan sebelum release publik, tetapi tidak menghalangi validasi internal.
+- Lisensi MIT berlaku untuk kode. Ketentuan penggunaan data, teks, dan gambar dibahas terpisah di [README](README.md#data--lisensi).
 
 ## 2. User Experience & Functionality
 
@@ -72,21 +71,23 @@ Target berikut berlaku setelah fase yang bersangkutan selesai. Angka yang masih 
 Katalog menjadi struktur utama. Main dan Baca tidak boleh membuat navigasi utama berubah menjadi daftar fitur yang tidak berhubungan.
 
 ```text
-/                         Beranda: pintu masuk ke Jelajah, Main, dan Baca
-/id/ dan /en/             Locale dengan prefix yang konsisten
+/                         Pengalihan ke /id/
+/id/ dan /en/             Beranda: pintu masuk ke Jelajah, Main, dan Baca
 /id/katalog               Katalog, pencarian, filter, dan pagination
 /id/katalog/[slug]        Detail satu game
+/id/koleksi/dekade        Koleksi menurut dekade
+/id/koleksi/genre         Koleksi menurut genre
+/id/koleksi/platform      Koleksi menurut platform
 /id/arcade                Daftar mini-game yang sudah dirilis
 /id/arcade/[slug]         Satu mini-game yang dapat dimainkan
 /id/baca                  Daftar review dan artikel yang sudah tersedia
 /id/baca/[slug]           Detail tulisan dan game terkait
 /id/tentang               Sumber data, lisensi, metodologi, dan batasan
+/id/tentang/lisensi       Lisensi
 /id/404                   Halaman tidak ditemukan
 ```
 
-Prefix `/en/` memakai struktur yang sama. Diagram di atas hanya menampilkan satu locale.
-
-URL `/` mengarahkan pengunjung ke `/id/`; seluruh halaman produk memakai prefix locale.
+Struktur `/en/` mengikuti `/id/`. Halaman detail tulisan hanya dibuat untuk bahasa naskah. Dari artikel Indonesia, tombol ganti bahasa membuka indeks `/en/baca`.
 
 Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang kanal kontak. Jangan menaruh link ke halaman yang belum memiliki tujuan nyata.
 
@@ -95,7 +96,7 @@ Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang ka
 #### Flow utama: menemukan game
 
 1. Pengunjung membuka beranda atau langsung membuka katalog.
-2. Pengunjung mencari judul atau memilih filter genre, tema, platform, dan rentang tahun.
+2. Pengunjung mencari judul atau memilih filter dekade, genre, platform, dan rentang tahun.
 3. Hasil diperbarui tanpa reload dan filter tercermin di URL.
 4. Pengunjung membuka halaman detail.
 5. Detail menampilkan metadata, deskripsi dengan provenance, cover atau placeholder jujur, dan tautan ke tulisan atau mini-game yang benar-benar tersedia.
@@ -126,8 +127,8 @@ Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang ka
 
 **US-A2**: Sebagai penjelajah, saya ingin menyaring katalog berdasarkan metadata yang tersedia.
 
-- Filter minimum: genre, tema, platform, dan rentang tahun.
-- Filter tema memiliki status eksplisit `tidak tercatat` karena banyak record belum memiliki tema.
+- Filter yang tersedia: dekade, genre, platform, dan rentang tahun.
+- Target awal juga mencakup filter tema dengan pilihan `tidak tercatat` untuk game tanpa data tema. Filter ini belum tersedia di panel katalog.
 - Kombinasi filter dapat dibagikan melalui URL.
 - URL dapat dimuat ulang dan menghasilkan keadaan filter yang sama.
 - Nilai filter yang tidak lagi tersedia ditangani sebagai keadaan invalid yang dapat dipulihkan, bukan error diam-diam.
@@ -165,9 +166,9 @@ Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang ka
 - Skor lokal bersifat opsional dan tidak menghalangi permainan bila `localStorage` tidak tersedia.
 - Efek gerak dan suara mengikuti preferensi pengguna.
 
-Jumlah mini-game target adalah tiga sesuai ide awal, tetapi setiap mini-game harus melewati quality gate sendiri sebelum ditambahkan ke release. Menambahkan tiga game sekaligus tidak boleh menurunkan kualitas katalog.
+Uji setiap mini-game secara terpisah sebelum rilis. Pertahankan kualitas katalog saat memperbarui permainan.
 
-Baseline Main yang dibawa dari PRD lama:
+**Riwayat rancangan awal.** Angka di tabel ini berasal dari PRD lama. Untuk aturan yang dipakai sekarang, lihat spesifikasi [Snake](docs/game-specs/snake.md), [Breakout](docs/game-specs/breakout.md), dan [Memory Match](docs/game-specs/memory.md).
 
 | Game | Aturan inti | Papan | Kontrol utama | Skor awal |
 |---|---|---|---|---|
@@ -175,7 +176,7 @@ Baseline Main yang dibawa dari PRD lama:
 | Breakout | Bola memantul dan menghancurkan bata | Kanvas rasio 4:3, 10 kolom x 6 baris, 5 level | Geser paddle atau panah kiri-kanan | 1 x bata x level, bonus 100 saat level selesai tanpa kehilangan nyawa |
 | Memory Match | Membuka dua kartu dan mencocokkan pasangan | Grid 4 x 4, 8 pasang | Tap, klik, Tab, dan Enter/Space | 10000 dikurangi langkah dan waktu, minimum 0 |
 
-Detail angka seperti kenaikan kecepatan, jumlah nyawa, pause, reduced motion, dan storage key harus dibawa ke spesifikasi Main sebelum implementasi game dimulai. Main v1 boleh merilis satu game lebih dahulu.
+Perbarui spesifikasi terkait jika kecepatan, nyawa, jeda, pengurangan gerak, atau kunci penyimpanan berubah.
 
 #### D. Baca dan editorial
 
@@ -246,26 +247,26 @@ Sebelum konten editorial dirilis:
 
 ## 4. Technical Specifications
 
-### 4.1 Proposed Architecture
+### 4.1 Arsitektur
 
-Stack berikut adalah rekomendasi untuk didiskusikan, bukan keputusan final yang sudah disetujui.
+Situs menghasilkan halaman statis. Lihat [README](README.md) untuk versi yang diuji dan perintah build.
 
-| Lapisan | Rekomendasi | Alasan |
+| Lapisan | Implementasi | Alasan |
 |---|---|---|
 | Framework | Astro static output | Cocok untuk katalog dan konten yang dominan HTML dengan pulau interaktif terbatas |
-| Styling | CSS token atau utility layer yang tetap memiliki token pusat | Menjaga konsistensi cover, kartu, detail, dan locale |
+| Styling | Tailwind CSS 4 dan token CSS di `src/styles/tokens.css` | Menjaga konsistensi kartu, halaman detail, dan kedua tema |
 | Interaksi katalog | TypeScript dengan indeks JSON terukur | Tidak membutuhkan backend untuk dataset statis |
 | Mini-game | TypeScript dan Canvas 2D dengan kontrol DOM | Menjaga payload kecil sambil mempertahankan akses keyboard |
-| Konten editorial | File markdown atau content collections dengan schema | Review dan artikel dapat divalidasi saat build |
-| Pengujian | Unit test, browser test, accessibility check, dan performance budget | Requirement katalog mencakup data, perilaku, dan kualitas halaman |
+| Konten editorial | Markdown di `src/content/baca/` dan skema di `src/content.config.ts` | Ulasan dan artikel divalidasi saat build |
+| Pengujian | Vitest, Python `unittest`, dan pemeriksaan browser | Memeriksa data, perilaku, dan alur pengguna |
 
-Pemilihan stack final dilakukan setelah vertical slice katalog terbukti dapat dibangun dan diukur.
+Target aksesibilitas dan performa pada bagian 1 memerlukan pengukuran tersendiri.
 
 ### 4.2 Data Contract
 
-Sumber saat ini adalah `data/games.json` dengan 1.496 record. Sebelum dipakai oleh aplikasi, schema harus dinormalisasi dan divalidasi.
+`src/lib/catalog.ts` membaca 1.496 entri dari `data/enriched/games.json` dan menormalkan daftar serta tanggal yang kosong. `data/games.json` adalah data awal. Semua entri aktif memiliki `sources`. Cakupan ringkasan di `summaries` adalah 618 dalam bahasa Indonesia dan 1.490 dalam bahasa Inggris.
 
-Field inti:
+Contoh struktur inti (sebagian field bersifat opsional):
 
 ```jsonc
 {
@@ -293,7 +294,7 @@ Field inti:
 }
 ```
 
-Kontrak yang harus diputuskan dan kemudian dijaga oleh validator:
+Ketentuan untuk validasi dan normalisasi:
 
 - Semua field array dinormalisasi menjadi array, termasuk saat sumbernya tidak memiliki key.
 - `id` adalah identifier Wikidata dan harus unik.
@@ -310,22 +311,26 @@ Kontrak yang harus diputuskan dan kemudian dijaga oleh validator:
 Metadata dan aset harus dipisahkan secara konseptual:
 
 - Wikidata menjadi sumber metadata awal dengan lisensi CC0.
-- Wikipedia dapat menjadi sumber ringkasan atau fakta tambahan dengan atribusi CC BY-SA 4.0, bila kebijakan penggunaan dan share-alike sudah disetujui.
+- Sebagian ringkasan bersumber dari Wikipedia. Pertahankan atribusi, tautan sumber, dan ketentuan CC BY-SA 4.0 untuk teks terkait.
 - Steam App ID adalah metadata referensi. Artwork dan teks Steam memiliki risiko hak cipta berbeda dari ID-nya.
 - Cover Steam tidak boleh dianggap CC0 hanya karena record gamenya berasal dari Wikidata.
 - Dataset final harus memiliki provenance per record melalui field `sources`. Manifest global boleh ditambahkan untuk metadata pengambilan, tetapi tidak menggantikan sumber pada record.
 
 ### 4.4 Asset Pipeline
 
-Resource cover belum siap. Sebelum build katalog penuh, siapkan pipeline yang:
+`research/fetch_thumbnails.py` mengumpulkan gambar. `src/lib/thumbnails.ts` memilih WebP dari `src/assets/thumbs/` lebih dahulu, lalu gambar sampel dari `src/assets/games/`. Indeks katalog hasil build mencantumkan gambar untuk 1.495 dari 1.496 game. Entri `m-u-g-e-n` memakai sampul prosedural.
+
+Pemilik proyek menyetujui pemakaian thumbnail dengan risiko lisensi yang belum terverifikasi. `design/thumbnail-manifest.json` memuat 21 entri sampel. Laporan `research/reports/thumbnail-sources.json` hanya memuat statistik untuk 24 percobaan. Keduanya belum membuktikan hak penggunaan seluruh aset.
+
+Target pemeliharaan pipeline:
 
 1. Membuat daftar aset yang dibutuhkan dari dataset final.
 2. Mengambil hanya sumber yang diizinkan.
 3. Menghasilkan ukuran, format, aspect ratio, dan checksum yang konsisten.
 4. Mencatat source URL, tanggal pengambilan, status lisensi, dan fallback.
 5. Menghasilkan cover prosedural yang secara sadar merupakan bagian dari bahasa visual, bukan placeholder yang disamarkan.
-6. Menjadikan cover procedural sebagai default release publik.
-7. Menyimpan artwork Steam hanya bila keputusan hak pakai, disclosure, dan manifest sumber sudah disetujui.
+6. Gunakan sampul prosedural bila gambar tidak tersedia.
+7. Periksa hak pakai dan catat sumber saat menambahkan gambar, termasuk artwork Steam.
 
 Angka cakupan artwork dan estimasi ukuran tidak boleh dimasukkan sebagai komitmen sebelum seluruh pipeline atau metode pengukurannya tersedia di repository.
 
@@ -382,6 +387,8 @@ Minimum verification sebelum release setiap fase:
 
 ### 5.1 Phased Rollout
 
+Tabel ini menyimpan rencana fase awal dan kriteria penerimaannya. Status implementasi saat ini tercantum di awal dokumen.
+
 | Fase | Tujuan | Isi | Exit criteria |
 |---|---|---|---|
 | Phase 0: Product and data foundation | Menghilangkan ketidakpastian sebelum UI besar | Kontrak data, validator, pipeline satu perintah, provenance, dan pemilihan 21 record yang mewakili variasi dataset | Schema dan pipeline dapat dijalankan ulang; 21 record memiliki sumber dan manifest yang valid |
@@ -406,33 +413,21 @@ Urutan ini mempertahankan ide tiga pilar tanpa memaksa tiga produk selesai bersa
 
 ### 5.3 Open Decisions
 
-Keputusan berikut masih perlu persetujuan pemilik sebelum implementasi terkait dimulai:
+Keputusan yang masih terbuka:
 
-1. Provider static hosting final: Netlify atau Vercel.
-2. Lisensi source code dan aturan lisensi dataset turunan.
-3. Apakah artwork Steam boleh ditambahkan setelah legal review, atau release publik tetap procedural-only.
-4. Skala final dan urutan bahasa untuk editorial.
+1. Ketentuan distribusi dataset turunan dan tindak lanjut verifikasi lisensi gambar.
+2. Skala penilaian ulasan dan urutan bahasa untuk editorial.
+3. Ambang performa akhir setelah pengukuran awal pada perangkat uji.
 
-Keputusan yang sudah diambil untuk draft ini dan tidak lagi menjadi open decision:
+### 5.4 Acuan implementasi
 
-- Catalog MVP adalah validasi internal dengan 21 record; release publik pertama menunggu Catalog v1 dengan 1.496 record.
-- Main dikerjakan setelah katalog stabil dan boleh dirilis satu per satu. Target awal tetap Snake, Breakout, dan Memory Match.
-- Review dan artikel memakai satu route family `/baca`.
-- UI ID dan EN wajib pada Catalog MVP; deskripsi katalog menggunakan bahasa sumber atau fallback yang diberi label.
-- Wikipedia dipakai sebagai sumber riset untuk tulisan ulang, bukan sebagai teks yang disalin langsung.
-- Procedural cover adalah default release publik. Artwork Steam hanya dipertimbangkan setelah legal review dan manifest sumber selesai.
-- Baseline performa ditetapkan setelah vertical slice diukur pada target deployment.
-- Lisensi source code dan dataset turunan wajib diputuskan sebelum release publik.
+- GameIn berjalan di Cloudflare Pages tanpa akun pengguna atau backend.
+- [DESIGN.md](DESIGN.md) mencatat pedoman tampilan dan perubahan setelah persetujuan `design.pen`. Di ponsel, menu bawah melengkapi menu samping.
+- [Panduan aset](design/README.md) mencatat keputusan penggunaan thumbnail. Rencana lama mengutamakan sampul prosedural dan mempertimbangkan Netlify atau Vercel.
 
-### 5.4 Non-Blocking Assumptions for This Draft
+## Lampiran A: Arsip pemeriksaan sebelum implementasi
 
-- Dataset 1.496 record menjadi basis awal, tetapi jumlah tersebut bukan janji bahwa semua metadata lengkap.
-- Tidak ada akun atau backend pada release awal.
-- Nama `gamein` tetap digunakan untuk draft ini.
-- Target deployment adalah static hosting Netlify atau Vercel; provider final belum dipilih.
-- Desain visual belum dikunci karena `DESIGN.md` dan `design.pen` sudah dihapus oleh pemilik dan pembahasan desain sengaja dilakukan setelah PRD dan resource stabil.
-
-## Appendix A: Current Evidence and Resource Readiness
+Catatan berikut dipertahankan untuk menelusuri keputusan awal. Istilah “saat ini” dan “belum” di dalam lampiran merujuk pada waktu pemeriksaan tersebut.
 
 ### A.1 Yang sudah terverifikasi
 

@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const baca = defineCollection({
@@ -15,7 +16,7 @@ const baca = defineCollection({
       .array(
         z.object({
           kind: z.string(),
-          url: z.string().url(),
+          url: z.url(),
           title: z.string().optional(),
         }),
       )
