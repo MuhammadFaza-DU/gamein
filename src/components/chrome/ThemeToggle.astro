@@ -30,10 +30,10 @@ const { lang } = Astro.props;
     height: 26px;
     border-radius: 999px;
     background: var(--accent);
-    transition: transform var(--duration-base) var(--ease-out);
+    transition: transform 420ms var(--ease-glide);
   }
 
-  :global([data-theme='dark']) .theme-toggle-thumb {
+  :global([data-mode='dark']) .theme-toggle-thumb {
     transform: translateX(30px);
   }
   .theme-toggle-icon {
@@ -54,20 +54,24 @@ const { lang } = Astro.props;
     right: 6px;
   }
 
+  .theme-toggle-icon :global(svg) {
+    transition: color 240ms ease-out;
+  }
+
   /* Ikon di atas thumb memakai ink; yang tidak aktif memakai muted. */
-  :global([data-theme='light']) .theme-toggle-sun :global(svg) {
+  :global([data-mode='light']) .theme-toggle-sun :global(svg) {
     color: var(--accent-ink);
   }
 
-  :global([data-theme='light']) .theme-toggle-moon :global(svg) {
+  :global([data-mode='light']) .theme-toggle-moon :global(svg) {
     color: var(--text-muted);
   }
 
-  :global([data-theme='dark']) .theme-toggle-sun :global(svg) {
+  :global([data-mode='dark']) .theme-toggle-sun :global(svg) {
     color: var(--text-muted);
   }
 
-  :global([data-theme='dark']) .theme-toggle-moon :global(svg) {
+  :global([data-mode='dark']) .theme-toggle-moon :global(svg) {
     color: var(--accent-ink);
   }
 </style>

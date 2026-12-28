@@ -10,9 +10,9 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 
 const pillars = [
-  { kicker: t(lang, 'about.pillar1Kicker'), title: t(lang, 'about.pillar1Title'), body: t(lang, 'about.pillar1Desc') },
-  { kicker: t(lang, 'about.pillar2Kicker'), title: t(lang, 'about.pillar2Title'), body: t(lang, 'about.pillar2Desc') },
-  { kicker: t(lang, 'about.pillar3Kicker'), title: t(lang, 'about.pillar3Title'), body: t(lang, 'about.pillar3Desc') },
+  { title: t(lang, 'about.pillar1Title'), body: t(lang, 'about.pillar1Desc') },
+  { title: t(lang, 'about.pillar2Title'), body: t(lang, 'about.pillar2Desc') },
+  { title: t(lang, 'about.pillar3Title'), body: t(lang, 'about.pillar3Desc') },
 ];
 
 const points = [
@@ -39,8 +39,7 @@ const statusBody = t(lang,'about.statusBody');
 <PublicLayout lang={lang} title={`${t(lang, 'about.title')} · GameIn`} description={t(lang, 'about.lead')} active="about">
   <div class="flex flex-col gap-10">
     <header class="flex flex-col gap-4">
-      <p class="t-eyebrow text-accent-strong">{t(lang, 'about.eyebrow')}</p>
-      <h1 class="t-display-xl hero-reveal max-w-[620px] text-text">{t(lang, 'about.title')}</h1>
+      <h1 class="t-display-xl max-w-[620px] text-text">{t(lang, 'about.title')}</h1>
       <p class="t-subheading max-w-[640px] text-text-secondary">{t(lang, 'about.lead')}</p>
     </header>
 
@@ -48,7 +47,6 @@ const statusBody = t(lang,'about.statusBody');
       {
         pillars.map((pillar) => (
           <div class="flex flex-col gap-2.5 rounded-card border border-border bg-surface p-6">
-            <p class="t-eyebrow text-muted">{pillar.kicker}</p>
             <h2 class="t-heading text-text">{pillar.title}</h2>
             <p class="t-body-sm text-muted">{pillar.body}</p>
           </div>
@@ -57,7 +55,7 @@ const statusBody = t(lang,'about.statusBody');
     </section>
 
     <section id="metodologi" class="flex scroll-mt-24 flex-col gap-5">
-      <p class="t-eyebrow text-muted">{t(lang, 'about.sourcesLabel')}</p>
+      <h2 class="t-display-m text-text">{t(lang, 'about.sourcesTitle')}</h2>
       <p class="t-body max-w-[720px] text-text-secondary">{t(lang, 'about.sourcesBody')}</p>
       <div class="grid gap-4 md:grid-cols-3">
         {
@@ -82,18 +80,18 @@ const statusBody = t(lang,'about.statusBody');
     </section>
 
     <section id="lisensi" class="flex scroll-mt-24 flex-col gap-3 rounded-card border border-border bg-surface p-6">
-      <p class="t-eyebrow text-muted">{t(lang, 'footer.license')}</p>
+      <h2 class="t-heading text-text">{t(lang, 'footer.license')}</h2>
       <p class="t-body max-w-[520px] text-text-secondary">{licenseBody}</p>
       <a
         href={`/${lang}/tentang/lisensi`}
         class="t-label flex min-h-[44px] items-center gap-1.5 text-accent-strong hover:underline"
       >
-        {t(lang, 'about.licenseEyebrow')}
+        {t(lang, 'about.licenseLink')}
       </a>
     </section>
 
     <section id="status-data" class="flex scroll-mt-24 flex-col gap-3 rounded-card border border-border bg-surface p-6">
-      <p class="t-eyebrow text-muted">{t(lang, 'footer.dataStatus')}</p>
+      <h2 class="t-heading text-text">{t(lang, 'footer.dataStatus')}</h2>
       <p class="t-body max-w-[520px] text-text-secondary">{statusBody}</p>
     </section>
   </div>

@@ -86,7 +86,7 @@ const config = {
   <p data-query-status role="status" class="text-muted">
     {t(lang,'search.loading')} <a href="" class="underline">{t(lang,'catalog.retry')}</a>
   </p>
-  <div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-6" data-catalog>
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="flex flex-col gap-3">
         <nav class="t-caption flex items-center gap-1 text-muted" aria-label="Breadcrumb">
@@ -97,14 +97,14 @@ const config = {
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{crumbCurrent}</span>
         </nav>
-        <h1 class="t-display-xl hero-reveal text-text">{baseTitle}</h1>
+        <h1 class="t-display-xl text-text">{baseTitle}</h1>
         <p class="t-body max-w-[560px] text-text-secondary">
           {t(lang, 'catalog.subtitle', { count: games.length, min: minYear, max: maxYear })}
         </p>
       </div>
       <div class="hidden shrink-0 flex-col items-end gap-0.5 md:flex">
         <span class="t-display-l text-text" data-catalog-count>{games.length}</span>
-        <span class="t-eyebrow text-muted">{t(lang, 'catalog.countLabel')}</span>
+        <span class="t-label text-muted">{t(lang, 'catalog.countLabel')}</span>
       </div>
     </div>
 
@@ -116,7 +116,7 @@ const config = {
     </div>
 
     <div class="hidden flex-wrap items-center gap-2" data-active-row>
-      <span class="t-eyebrow text-muted">{t(lang, 'catalog.activeLabel')}</span>
+      <span class="t-label text-muted">{t(lang, 'catalog.activeLabel')}</span>
       <div class="flex flex-wrap items-center gap-2" data-active-chips></div>
       <button type="button" class="t-label text-accent-strong hover:underline" data-catalog-clear>
         {t(lang, 'common.clearAll')}
@@ -218,6 +218,7 @@ const config = {
   import { gameCardMarkup } from '../../lib/card-markup';
   import { gamesLabel } from '../../lib/labels';
   import { catalogPageHref } from '../../lib/paths';
+  import { reducedMotion, reflow, scrollMotion, stretch } from '../../lib/motion';
   import type { Lang } from '../../i18n';
 
   interface Entry {
@@ -292,6 +293,7 @@ const config = {
 
     let index: Entry[] | null = null;
     let pending: Promise<void> | null = null;
+    let pendingFirst = params.size > 0;
 
     const fill = (template: string, vars: Record<string, string | number>) =>
       Object.entries(vars).reduce((acc, [key, value]) => acc.replaceAll(`{${key}}`, String(value)), template);
@@ -322,8 +324,10 @@ const config = {
       return { slug: entry.s, name: entry.n, year: entry.y, genres };
     }
 
+    /** Gambar yang masih dipakai dipindahkan ke kartu barunya supaya tidak dimuat dan berkedip lagi. */
     function renderCards(items: Entry[]): void {
       if (!grid) return;
+      const loaded = new Map(Array.from(grid.querySelectorAll('img'), (image) => [slugOf(image), image]));
       grid.textContent = '';
       const fragment = document.createDocumentFragment();
       for (const entry of items) {
@@ -333,10 +337,21 @@ const config = {
             ? { src: entry.i, width: entry.w, height: entry.h }
             : undefined;
         item.innerHTML = gameCardMarkup({ game: entryGame(entry), lang: cfg.lang, image });
+        const kept = loaded.get(entry.s);
+        if (kept) item.querySelector('img')?.replaceWith(kept);
         fragment.appendChild(item);
       }
       grid.appendChild(fragment);
     }
+
+    const slugOf = (element: Element): string =>
+      element.closest('a')?.pathname.split('/').filter(Boolean).pop() ?? '';
+
+    /** Kartu dan blok di sekitarnya, dikenali dari game atau urutannya di halaman. */
+    const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-catalog] > :not(dialog, [data-catalog-grid])'));
+    const listItems = () => [...blocks, ...Array.from(grid?.children ?? [])] as HTMLElement[];
+    const listKey = (element: HTMLElement) =>
+      element.parentElement === grid ? slugOf(element.firstElementChild!) : `#${blocks.indexOf(element)}`;
 
     function paginationHtml(pageValue: number, pages: number): string {
       const filtered = Boolean(serializeFilter(state));
@@ -373,6 +388,10 @@ const config = {
     }
 
     function applyState(): void {
+      reflow(listItems, listKey, showState);
+    }
+
+    function showState(): void {
       if (index === null) return;
       const matched = index.filter((entry) =>
         matchesFilter(
@@ -438,6 +457,7 @@ const config = {
 
     function renderActive(): void {
       if (!activeRow || !activeChips) return;
+      const known = new Set(Array.from(activeChips.children, (chip) => (chip as HTMLElement).dataset.remove));
       activeChips.textContent = '';
       const entries: Array<{ key: string; label: string }> = [];
       for (const value of state.g) entries.push({ key: `g:${value}`, label: chipLabel('g', value) });
@@ -469,6 +489,9 @@ const config = {
         button.textContent = `${entry.label} ×`;
         button.style.setProperty('cursor', 'pointer');
         activeChips.appendChild(button);
+        if (!known.has(entry.key) && !reducedMotion()) {
+          button.animate({ opacity: [0, 1], transform: ['scale(0.85)', 'none'] }, { duration: 280, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+        }
       }
       activeRow.classList.toggle('hidden', entries.length === 0);
       activeRow.classList.toggle('flex', entries.length > 0);
@@ -571,8 +594,11 @@ const config = {
       if (!grid) return;
       document.documentElement.removeAttribute('data-query-pending');
       grid.setAttribute('aria-busy', String(busy));
-      grid.toggleAttribute('data-unavailable', busy || !index);
-      paginationEl?.toggleAttribute('hidden',busy || !index);
+      // Daftar lama tetap terlihat redup selama indeks dimuat, kecuali halaman dibuka dengan filter.
+      const empty = !index && (!busy || pendingFirst);
+      pendingFirst = false;
+      grid.toggleAttribute('data-unavailable', empty);
+      paginationEl?.toggleAttribute('hidden', empty);
       if (busy) {
         if (resultEl) resultEl.textContent=cfg.labels.loading;
         if (rangeEl) rangeEl.textContent='';
@@ -727,7 +753,7 @@ const config = {
           const key = toggle.dataset.groupToggle;
           const visible = activeGroup ? key === activeGroup : key !== 'year' || innerWidth >= 768;
           toggle.setAttribute('aria-expanded',String(visible));
-          panel.querySelector(`[data-group-body="${key}"]`)?.classList.toggle('hidden',!visible);
+          panel.querySelector(`[data-group-body="${key}"]`)?.toggleAttribute('data-tertutup',!visible);
         });
       } else if (!open) panel.close();
       panelToggle?.setAttribute('aria-expanded', String(open));
@@ -739,7 +765,7 @@ const config = {
     panel?.addEventListener('cancel',()=>setPanelOpen(false));
     function focusResults() {
       resultEl?.focus({preventScroll:true});
-      resultEl?.scrollIntoView({block:'start',behavior:'instant'});
+      resultEl?.scrollIntoView({block:'start',behavior:scrollMotion()});
     }
     document.querySelector('[data-catalog-apply]')?.addEventListener('click', () => {
       setPanelOpen(false);
@@ -758,7 +784,7 @@ const config = {
         const group = button.dataset.panelGroup ?? '';
         setPanelOpen(true, group);
         const body = document.querySelector<HTMLElement>(`[data-group-body="${group}"]`);
-        body?.classList.remove('hidden');
+        body?.removeAttribute('data-tertutup');
         const header = document.querySelector<HTMLElement>(`[data-group-toggle="${group}"]`);
         header?.setAttribute('aria-expanded', 'true');
         header?.scrollIntoView({block:'start',behavior:'instant'});
@@ -770,7 +796,7 @@ const config = {
       button.addEventListener('click', () => {
         const group = button.dataset.groupToggle ?? '';
         const body = document.querySelector<HTMLElement>(`[data-group-body="${group}"]`);
-        const nowHidden = body?.classList.toggle('hidden') ?? false;
+        const nowHidden = body?.toggleAttribute('data-tertutup') ?? false;
         button.setAttribute('aria-expanded', String(!nowHidden));
       });
     });
@@ -797,7 +823,7 @@ const config = {
     platform?.addEventListener('input',platforms);
     more?.addEventListener('click',()=>{
       more.setAttribute('aria-expanded',String(more.getAttribute('aria-expanded')!=='true'));
-      platforms();
+      stretch(more.closest<HTMLElement>('.lipat')!, platforms, 360);
       platform?.focus();
     });
 
@@ -842,9 +868,21 @@ const config = {
       history.pushState(null,'',link.href);
       const target = Number.parseInt(new URL(link.href).searchParams.get('page') ?? '1', 10);
       page = Number.isFinite(target) && target > 0 ? target : 1;
-      applyState();
-      focusResults();
+      const turn = () => {
+        showState();
+        resultEl?.focus({ preventScroll: true });
+        resultEl?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      };
+      if (reducedMotion() || typeof document.startViewTransition !== 'function') turn();
+      else document.startViewTransition(turn);
     });
+
+    // Indeks disiapkan begitu pengunjung mendekati kontrol, supaya pilihan pertama langsung terasa.
+    for (const type of ['pointerover', 'focusin'] as const) {
+      document.querySelector('[data-catalog]')?.addEventListener(type, (event) => {
+        if ((event.target as Element).closest('button, input, select')) void ensureIndex();
+      }, { passive: true });
+    }
 
     if(searchInput) searchInput.value=state.q;
     if(params.size) refresh();

@@ -101,8 +101,8 @@ const quickLinks = [
         class="theme-quick flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-raised md:hidden"
         aria-label={t(lang, 'topbar.themeToggle')}
       >
-        <span class="theme-quick-sun"><Icon name="sun" size={17} class="text-text-secondary" /></span>
-        <span class="theme-quick-moon"><Icon name="moon" size={17} class="text-text-secondary" /></span>
+        <span class="theme-quick-icon theme-quick-sun"><Icon name="sun" size={17} class="text-text-secondary" /></span>
+        <span class="theme-quick-icon theme-quick-moon"><Icon name="moon" size={17} class="text-text-secondary" /></span>
       </button>
       <button
         type="button"
@@ -118,16 +118,33 @@ const quickLinks = [
 
 <style>
   /* Ikon tombol tema mobile mengikuti mode aktif (kanvas: bulan untuk dark). */
-  .theme-quick-sun,
+  .theme-quick {
+    display: grid;
+    place-items: center;
+  }
+
+  .theme-quick-icon {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+    transition:
+      transform 420ms var(--ease-glide),
+      opacity 220ms ease-out;
+  }
+
   .theme-quick-moon {
-    display: none;
+    transform: rotate(90deg) scale(0.4);
   }
 
-  :global([data-theme='light']) .theme-quick-sun {
-    display: flex;
+  :global([data-mode='light']) .theme-quick-sun,
+  :global([data-mode='dark']) .theme-quick-moon {
+    opacity: 1;
+    transform: none;
   }
 
-  :global([data-theme='dark']) .theme-quick-moon {
-    display: flex;
+  @media (min-width: 768px) {
+    .theme-quick {
+      display: none;
+    }
   }
 </style>

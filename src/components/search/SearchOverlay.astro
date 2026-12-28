@@ -14,7 +14,6 @@ const config = {
   catalogHref: navHref(lang, 'allGames'),
   indexUrl: '/search-index.json',
   labels: {
-    sectionGames: t(lang, 'search.sectionGames'),
     searchInCatalog: t(lang, 'search.searchInCatalog'),
     pressEnter: t(lang, 'search.pressEnter'),
     resultCount: t(lang, 'search.resultCount'),
@@ -28,6 +27,7 @@ const config = {
 <dialog class="fixed inset-0 h-dvh w-full max-h-none max-w-none bg-transparent text-text" aria-label={t(lang,'search.placeholder')} data-search-overlay>
   <div class="absolute inset-0 bg-overlay" data-search-close></div>
   <div
+    data-search-box
     class="relative mx-auto mt-[10vh] w-[min(640px,92vw)] overflow-hidden rounded-card border border-border bg-surface"
   >
     <div class="flex h-[56px] items-center gap-2.5 border-b border-border px-4">
@@ -53,8 +53,41 @@ const config = {
 
 <script type="application/json" id="search-index" set:html={JSON.stringify(config)} />
 
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-search-overlay] [data-search-box] {
+      transform: translateY(-14px) scale(0.98);
+      transition: transform 200ms ease-out;
+    }
+
+    [data-search-overlay][open] {
+      transition-duration: 220ms;
+    }
+
+    [data-search-overlay][open] [data-search-box] {
+      transform: none;
+      transition: transform 340ms var(--ease-glide);
+    }
+
+    [data-search-overlay]:not([open]) {
+      opacity: 0;
+    }
+
+    @starting-style {
+      [data-search-overlay][open] {
+        opacity: 0;
+      }
+
+      [data-search-overlay][open] [data-search-box] {
+        transform: translateY(-14px) scale(0.98);
+      }
+    }
+  }
+</style>
+
 <script>
   import { matchesQuery } from '../../lib/filter-core';
+  import { stretch } from '../../lib/motion';
   const overlay = document.querySelector<HTMLDialogElement>('[data-search-overlay]');
   const configEl = document.getElementById('search-index');
 
@@ -65,7 +98,6 @@ const config = {
       catalogHref: string;
       indexUrl: string;
       labels: {
-        sectionGames: string;
         searchInCatalog: string;
         pressEnter: string;
         resultCount: string;
@@ -116,6 +148,10 @@ const config = {
     }
 
     function render(query: string) {
+      if (resultsEl) stretch(resultsEl, () => fillResults(query), 240);
+    }
+
+    function fillResults(query: string) {
       if (!resultsEl || !countEl) return;
       resultsEl.textContent = '';
 
@@ -136,11 +172,6 @@ const config = {
         if (q) statusLine(fill(cfg.labels.noResults, { query }));
         return;
       }
-
-      const heading = document.createElement('p');
-      heading.className = 't-eyebrow px-2 pb-2 pt-1 text-muted';
-      heading.textContent = cfg.labels.sectionGames;
-      resultsEl.appendChild(heading);
 
       for (const game of matches) {
         const link = document.createElement('a');

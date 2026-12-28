@@ -60,17 +60,17 @@ const controlClass =
 >
   <div class="flex flex-wrap items-center gap-5">
     <div class="flex flex-col">
-      <span class="t-eyebrow text-muted">{scoreLabel}</span>
+      <span class="t-label text-muted">{scoreLabel}</span>
       <span data-hud-score class="t-heading text-text">{scoreValue}</span>
     </div>
     <div class="flex flex-col">
-      <span class="t-eyebrow text-muted">{levelLabel}</span>
+      <span class="t-label text-muted">{levelLabel}</span>
       <span data-hud-level class="t-heading text-text">{levelValue}</span>
     </div>
     {
       showTime && (
         <div class="flex flex-col">
-          <span class="t-eyebrow text-muted">{timeLabel}</span>
+          <span class="t-label text-muted">{timeLabel}</span>
           <span data-hud-time class="t-heading text-text">{timeValue}</span>
         </div>
       )

@@ -11,9 +11,11 @@ export interface Props {
   noAlternates?: boolean;
   /** Halaman tipis (mis. platform dengan ≤2 record) tidak diindeks mesin pencari. */
   noindex?: boolean;
+  /** ID bagian pembuka yang harus lengkap sebelum halaman pertama kali tampil. */
+  lead?: string;
 }
 
-const { lang, title, description, noAlternates = false, noindex = false } = Astro.props;
+const { lang, title, description, noAlternates = false, noindex = false, lead } = Astro.props;
 
 const path = Astro.url.pathname;
 
@@ -29,6 +31,9 @@ const absolute = (target: string) => (site ? new URL(target, site).href : undefi
 const canonical = absolute(path);
 const alternateId = absolute(switchLangPath(path, 'id'));
 const alternateEn = absolute(switchLangPath(path, 'en'));
+
+/** Halaman diunduh saat tautannya disorot, supaya perpindahan tidak menunggu jaringan. */
+const speculation = { prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] };
 ---
 
 <!doctype html>
@@ -36,6 +41,8 @@ const alternateEn = absolute(switchLangPath(path, 'en'));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Izin transisi harus sudah ada sebelum berkas CSS tiba. Tanpa itu browser membatalkan sebagian perpindahan. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -47,12 +54,95 @@ const alternateEn = absolute(switchLangPath(path, 'en'));
     <meta name="generator" content={Astro.generator} />
     <script is:inline>
       (function () {
-        try {
-          var stored = localStorage.getItem('gamein.theme');
-          document.documentElement.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
-        } catch (error) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+        var root = document.documentElement;
+        function theme() {
+          var stored = null;
+          try {
+            stored = localStorage.getItem('gamein.theme');
+          } catch (error) {
+            stored = root.dataset.theme;
+          }
+          root.dataset.theme = root.dataset.mode = stored === 'light' ? 'light' : 'dark';
         }
+        theme();
+        root.dataset.enter = '';
+        // Halaman yang dibuka lagi lewat Kembali bisa menyimpan tema lama.
+        addEventListener('pageshow', function (event) { if (event.persisted) theme(); });
+      })();
+    </script>
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
+    {lead && <link rel="expect" href={`#${lead}`} blocking="render" />}
+    <script is:inline>
+      // Sampul yang sama berpindah antara kartu, era, dan halaman detail.
+      (function () {
+        if (!('onpagereveal' in window)) return;
+        var root = document.documentElement;
+        var link = null;
+        function slugOf(url) {
+          var match = /^\/(?:id|en)\/katalog\/([^/]+)\/?$/.exec(new URL(url, location.href).pathname);
+          return match && match[1];
+        }
+        function seen(image) {
+          if (!image) return false;
+          var box = image.getBoundingClientRect();
+          return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+        }
+        function preview(slug) {
+          if (link && slugOf(link.href) === slug && seen(link.querySelector('img'))) return link.querySelector('img');
+          var links = Array.from(document.querySelectorAll('a[href*="/katalog/' + slug + '"]')).filter(function (a) {
+            return slugOf(a.href) === slug;
+          });
+          for (var i = 0; i < links.length; i++) {
+            var scene = links[i].closest('article[aria-hidden="false"]');
+            var image = links[i].querySelector('img') || (scene && scene.querySelector('figure img'));
+            if (seen(image)) return image;
+          }
+          return null;
+        }
+        function clear() {
+          document.querySelectorAll('[data-carry]').forEach(function (node) { node.removeAttribute('data-carry'); });
+          delete root.dataset.carried;
+          delete root.dataset.nav;
+        }
+        function flag(value) {
+          try {
+            var old = sessionStorage.getItem('gamein.sampul');
+            if (value) sessionStorage.setItem('gamein.sampul', value);
+            else sessionStorage.removeItem('gamein.sampul');
+            return old;
+          } catch (error) { return null; }
+        }
+        document.addEventListener('click', function (event) {
+          link = event.target instanceof Element ? event.target.closest('a') : null;
+        }, true);
+        addEventListener('pageswap', function (event) {
+          clear();
+          flag('');
+          if (!event.viewTransition || !event.activation || !event.activation.entry) return;
+          var here = slugOf(location.href);
+          var there = slugOf(event.activation.entry.url);
+          var image = there ? preview(there) : here ? document.querySelector('#sampul img') : null;
+          if (!seen(image)) return;
+          image.setAttribute('data-carry', '');
+          flag(there || here);
+        });
+        addEventListener('pagereveal', function (event) {
+          clear();
+          var slug = flag('');
+          var activation = 'navigation' in window && navigation.activation;
+          if (!event.viewTransition || !activation) return;
+          var here = slugOf(location.href);
+          var from = activation.from && activation.from.url && slugOf(activation.from.url);
+          if ((activation.navigationType === 'traverse' && activation.from && activation.entry.index < activation.from.index) || (from && !here)) root.dataset.nav = 'back';
+          if (slug) {
+            var image = here === slug ? document.querySelector('#sampul img') : here ? null : preview(slug);
+            if (seen(image)) {
+              image.setAttribute('data-carry', '');
+              root.dataset.carried = '';
+            }
+          }
+          event.viewTransition.finished.then(clear, clear);
+        });
       })();
     </script>
   </head>

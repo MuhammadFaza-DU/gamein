@@ -25,6 +25,8 @@
   a {
     color: inherit;
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
   }
 
   button {
@@ -104,30 +106,12 @@
    `card-markup.ts` (dipakai server dan browser), sehingga tidak bisa memakai
    style scoped Astro. Transform+opacity saja, sesuai kontrak Motion DESIGN.md. */
 .game-card-art {
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform 640ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .group:hover .game-card-art {
-    transform: scale(1.02);
-  }
-}
-
-/* Satu-satunya animasi terorkestrasi: reveal hero saat halaman dimuat (kontrak Motion DESIGN.md). */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-reveal {
-    animation: hero-reveal var(--duration-hero) var(--ease-out) both;
-  }
-
-  @keyframes hero-reveal {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    transform: scale(1.09);
   }
 }
 
@@ -223,7 +207,6 @@ footer a, main a[data-directory-all], main .source-links a {
   display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;
 }
 [data-catalog-clear],[data-notice-dismiss],[data-remove] {min-height:44px;min-width:44px}
-[data-mobile-nav] [aria-current] {box-shadow:inset 0 3px var(--accent-strong)}
 [data-game-root]:has([data-no-engine]) :is([data-game-hud],section,[data-touch-controls],[data-charge-rail],[data-memory-rail]) {display:none}
 [data-game-hud] :is(a,button) {min-height:44px}
 dialog::backdrop { background:var(--overlay) }
@@ -231,6 +214,8 @@ dialog::backdrop { background:var(--overlay) }
 [data-search-results], main :is(h1,h2,h3,p,dd,li,a,button,span) { overflow-wrap:anywhere }
 [data-search-results] .truncate { white-space:normal; overflow:visible }
 [data-result] { scroll-margin-top:96px }
+[data-catalog-grid][aria-busy=true] {opacity:.45;pointer-events:none}
+dialog:not([open]) {pointer-events:none}
 [data-filter-panel] .hidden, [data-collection-chips] .hidden, [data-unavailable],
 html:not([data-query-pending]) [data-query-status],
 [data-query-pending] :is([data-catalog-grid],[data-result],[data-catalog-count],[data-catalog-pagination],[data-catalog-range]) {display:none}
@@ -261,23 +246,81 @@ html:not([data-query-pending]) [data-query-status],
   [data-game-root] [data-overlay-body] {font-size:.875rem;line-height:1.3}
 }
 @media (prefers-reduced-motion:no-preference) {
-  @view-transition {navigation:auto}
-  ::view-transition-old(root) {animation:fade-page 160ms ease-out reverse both}
-  ::view-transition-new(root) {animation:fade-page 340ms ease-out both}
-  @keyframes fade-page {from {opacity:0} to {opacity:1}}
+
+  html:not([data-enter]) {scroll-behavior:smooth}
+
+  /* Latar, garis, dan menu yang sama di kedua halaman tetap utuh selama pergantian.
+     Yang bergerak hanya isi halaman baru, pil menu aktif, dan sampul yang dibawa. */
+  ::view-transition-old(*),::view-transition-new(*) {animation-duration:170ms;animation-timing-function:linear}
+  ::view-transition-group(*) {animation-duration:440ms;animation-timing-function:var(--ease-glide)}
+  html:not([data-switching]) {
+    [data-page]>header {view-transition-name:kepala}
+    [data-mobile-nav] {view-transition-name:menu-bawah}
+    [data-mobile-nav] [aria-current] .penanda {view-transition-name:penanda-bawah}
+    [data-carry] {view-transition-name:sampul}
+  }
+  ::view-transition-group(menu-samping) {z-index:1}
+  ::view-transition-group(kepala),::view-transition-group(menu-bawah) {z-index:2}
+  ::view-transition-group(penanda-bawah) {z-index:3}
+
+  html[data-enter] main>div>.flex-col:not([data-game-root])>* {
+    transition:opacity 460ms var(--ease-settle),translate var(--duration-hero) var(--ease-glide);
+    transition-delay:calc(var(--urut,4)*65ms + 120ms);
+  }
+  main>div>.flex-col:not([data-game-root])>:nth-child(1) {--urut:0}
+  main>div>.flex-col:not([data-game-root])>:nth-child(2) {--urut:1}
+  main>div>.flex-col:not([data-game-root])>:nth-child(3) {--urut:2}
+  main>div>.flex-col:not([data-game-root])>:nth-child(4) {--urut:3}
+  html[data-nav=back] {--naik:-18px}
+
+  [data-page] [data-muncul=tunggu] {opacity:0;translate:0 44px}
+  [data-page] [data-muncul=masuk] {transition:opacity 520ms var(--ease-settle) var(--tunda),translate var(--duration-scene) var(--ease-glide) var(--tunda)}
+  ::view-transition-group(sampul) {animation-duration:var(--duration-scene);animation-timing-function:var(--ease-glide);overflow:clip;border-radius:var(--radius-card)}
+  ::view-transition-old(sampul),::view-transition-new(sampul) {height:100%;object-fit:contain;animation-duration:200ms}
+
+  /* Tema baru menyapu dari tombolnya. Gerak sapuan ada di PublicLayout. */
+  [data-swept] {view-transition-name:tombol-tema}
+  ::view-transition-old(tombol-tema) {display:none}
+  ::view-transition-new(tombol-tema) {animation:none}
+  html[data-switching]::view-transition-old(root),
+  html[data-switching]::view-transition-new(root) {animation:none;mix-blend-mode:normal}
+
   body, header, aside, nav, footer, main, [class~="bg-surface"], [class~="bg-bg"] {
     transition:background-color 260ms ease-out,color 240ms ease-out,border-color 240ms ease-out;
   }
-  .detail-lead {animation:hero-reveal 380ms ease-out both}
-  button:enabled:active {scale:.97}
-  button:enabled {transition:scale 120ms ease-out,background-color 140ms,color 140ms,border-color 140ms}
+  html[data-switching] :is(body,header,aside,nav,footer,main,[class~="bg-surface"],[class~="bg-bg"]) {transition:none}
+
+  .detail-lead figure {transition:transform var(--duration-scene) var(--ease-glide),opacity 400ms var(--ease-settle)}
+  .detail-lead>div>* {transition:transform 640ms var(--ease-glide) 100ms,opacity 360ms var(--ease-settle) 100ms}
+  .detail-lead>div>h1 {transition-delay:150ms}
+  .detail-lead>div>p {transition-delay:180ms}
+  html[data-carried] .detail-lead figure {transition:none}
+  @starting-style {
+    html[data-enter] main>div>.flex-col:not([data-game-root])>:not(dialog,.detail-lead,[data-explorer]) {opacity:0;translate:0 var(--naik,32px)}
+    .detail-lead figure {opacity:0;transform:translateX(-15%) scale(.94)}
+    .detail-lead>div>* {opacity:0;transform:translateY(32px)}
+  }
+  button:enabled:active,a[class*=rounded]:active,a:has(.game-card-art):active {scale:.97;transition-duration:100ms}
+  button:enabled {transition:scale 260ms var(--ease-out),background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+  a[class*=rounded] {transition:scale 260ms var(--ease-out),background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+
+  a:has(.game-card-art) {transition:translate 320ms var(--ease-out),scale 260ms var(--ease-out)}
+  [data-catalog-grid] {transition:opacity 200ms ease-out}
+
+  dialog {transition:opacity 200ms ease-out,translate 200ms ease-out,scale 200ms ease-out,display 200ms allow-discrete,overlay 200ms allow-discrete}
+  dialog::backdrop {opacity:0;transition:opacity 200ms ease-out,display 200ms allow-discrete,overlay 200ms allow-discrete}
+  dialog[open]::backdrop {opacity:1;transition-duration:320ms}
+  @starting-style {dialog[open]::backdrop {opacity:0}}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  a:has(.game-card-art) {transition:translate 160ms ease-out}
-  a:has(.game-card-art):hover {translate:0 -4px}
+  a:has(.game-card-art):hover {translate:0 -5px}
 }
 @media (min-width:768px) and (min-height:710px) {
   aside>[data-default-active] {position:sticky;top:72px}
+}
+@media (min-width:768px) and (min-height:710px) and (prefers-reduced-motion:no-preference) {
+  html:not([data-switching]) aside>[data-default-active] {view-transition-name:menu-samping}
+  html:not([data-switching]) aside>[data-default-active] [aria-current] .sidebar-pill {view-transition-name:pil-samping}
 }
 
 /* ---------------------------------------------------------------------------

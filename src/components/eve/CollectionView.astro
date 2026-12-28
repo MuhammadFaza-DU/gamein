@@ -93,7 +93,7 @@ const isDecadeNext = dimension === 'dekade';
 >
   <div class="flex flex-col gap-9">
     <div class="flex flex-col gap-6">
-      <nav class="t-label flex flex-wrap items-center gap-1 uppercase tracking-[1.1px] text-muted" aria-label="Breadcrumb">
+      <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label="Breadcrumb">
         <a
           class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
           href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a
@@ -113,18 +113,18 @@ const isDecadeNext = dimension === 'dekade';
 
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div class="flex flex-col gap-3">
-          <h1 class="t-display-xl hero-reveal text-text">{title}</h1>
+          <h1 class="t-display-xl text-text">{title}</h1>
           <p class="t-body max-w-[560px] text-text-secondary">{subtitle}</p>
         </div>
         <div class="flex shrink-0 flex-col items-end gap-0.5">
           <span class="t-display-l text-text">{sorted.length}</span>
-          <span class="t-eyebrow text-muted">{t(lang, 'collection.countLabel')}</span>
+          <span class="t-label text-muted">{t(lang, 'collection.countLabel')}</span>
         </div>
       </div>
 
       {directory ? <>
         {dimension!=='dekade' && <input data-directory type="search" aria-label={findLabel} placeholder={findLabel}
-          class="min-h-12 w-full rounded-m border border-border-strong bg-surface px-4 text-base" />}
+          class="min-h-12 w-full rounded-m border border-border-strong bg-surface px-4 text-base placeholder:text-muted" />}
         <p role="status" data-directory-empty hidden>{t(lang,'catalog.none')}</p>
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-collection-chips>
           {values.map(item=>
@@ -184,19 +184,14 @@ const isDecadeNext = dimension === 'dekade';
 
           {nextEntry && suggestion?.dimension && (
             <div class="flex flex-wrap items-end justify-between gap-3">
-              <div class="flex flex-col gap-[3px]">
-                <p class="t-eyebrow text-accent-strong">
-                  {isDecadeNext ? t(lang, 'collection.nextDecadeEyebrow') : t(lang, 'collection.nextEyebrow')}
-                </p>
-                <h2 class="t-display-m text-text">
-                  {isDecadeNext
-                    ? fill(t(lang, 'collection.nextDecadeTitle'), { value: nextEntry.label })
-                    : fill(t(lang, 'collection.nextTitle'), {
-                        dimension: nextDimensionLabel,
-                        value: nextEntry.label,
-                      })}
-                </h2>
-              </div>
+              <h2 class="t-display-m text-text">
+                {isDecadeNext
+                  ? fill(t(lang, 'collection.nextDecadeTitle'), { value: nextEntry.label })
+                  : fill(t(lang, 'collection.nextTitle'), {
+                      dimension: nextDimensionLabel,
+                      value: nextEntry.label,
+                    })}
+              </h2>
               <a
                 href={`/${lang}/koleksi/${suggestion.dimension}/${nextEntry.id}`}
                 class="t-body-sm flex min-h-[44px] items-center gap-1.5 pl-2 font-semibold text-text-secondary hover:text-text"
@@ -211,12 +206,7 @@ const isDecadeNext = dimension === 'dekade';
 
           {suggestion?.kind === 'catalog' && (
             <div class="flex flex-wrap items-end justify-between gap-3">
-              <div class="flex flex-col gap-[3px]">
-                <p class="t-eyebrow text-accent-strong">
-                  {t(lang, 'collection.nextEyebrow')}
-                </p>
-                <h2 class="t-display-m text-text">{t(lang, 'collection.nextCatalogTitle')}</h2>
-              </div>
+              <h2 class="t-display-m text-text">{t(lang, 'collection.nextCatalogTitle')}</h2>
               <a
                 href={navHref(lang, 'allGames')}
                 class="t-body-sm flex min-h-[44px] items-center gap-1.5 pl-2 font-semibold text-text-secondary hover:text-text"
@@ -234,6 +224,7 @@ const isDecadeNext = dimension === 'dekade';
 
 <script>
   import { normalizeText } from '../../lib/filter-core';
+  import { reflow } from '../../lib/motion';
   const field=document.querySelector<HTMLInputElement>('[data-directory]');
   if(field){
     const filter=()=>{
@@ -246,7 +237,8 @@ const isDecadeNext = dimension === 'dekade';
       });
       document.querySelector('[data-directory-empty]')?.toggleAttribute('hidden',count>0);
     };
-    field.addEventListener('input',filter);
+    const links=Array.from(document.querySelectorAll<HTMLElement>('[data-collection-chips] [data-value]'));
+    field.addEventListener('input',()=>reflow(()=>links.filter(link=>!link.classList.contains('hidden')),link=>link.dataset.value!,filter));
     window.addEventListener('pageshow',filter);
   }
 </script>

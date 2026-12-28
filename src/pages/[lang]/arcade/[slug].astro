@@ -63,7 +63,7 @@ const isMemory = slug === 'memory-match';
  */
 const levelValue = isMemory ? '1/8' : '1';
 const levelNames = isMemory ? dict(lang).game.stageNames : dict(lang).game.levelNames;
-/** Template banner: Breakout memakai LEVEL, Memory memakai TAHAP. */
+/** Template banner: Breakout menyebut level, Memory menyebut tahap. */
 const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.levelBanner');
 ---
 
@@ -115,7 +115,7 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       <div class="flex flex-col gap-1.5">
         <a
           href={`/${lang}/arcade`}
-          class="t-eyebrow flex min-h-[44px] w-fit items-center text-accent-strong hover:underline"
+          class="t-label flex min-h-[44px] w-fit items-center text-muted hover:text-text"
         >
           {t(lang, 'arcade.crumb', { name })}
         </a>
@@ -201,7 +201,6 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       <Overlay
         kind="start"
         action="start"
-        kicker={t(lang, 'game.readyKicker')}
         title={name}
         body={t(lang, def.overlay)}
         actionLabel={t(lang, 'game.start')}
@@ -213,7 +212,6 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
               ? ['\u2190', '\u2191', '\u2193', '\u2192', '\u21b5']
               : undefined
         }
-        compact={slug === 'breakout'}
       />
 
       <Overlay
@@ -310,10 +308,8 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     border: 1px solid var(--border);
     background: var(--overlay);
     color: var(--text);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -371,7 +367,7 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     const wonTitle = root.dataset.wonTitle ?? '';
     const wonBody = root.dataset.wonBody ?? '';
     const lostBody = root.dataset.lostBody ?? '';
-    const levelTemplate = root.dataset.levelTemplate ?? 'LEVEL {level}';
+    const levelTemplate = root.dataset.levelTemplate ?? 'Level {level}';
     const memoryWonBody = root.dataset.memoryWonBody ?? '';
     const levelNames = Array.from({ length: 8 }, (_, index) =>
       root.getAttribute(`data-level-name-${index}`) ?? '',
@@ -389,7 +385,6 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     const startOverlay = root.querySelector<HTMLElement>('[data-overlay="start"]');
     const pauseOverlay = root.querySelector<HTMLElement>('[data-overlay="pause"]');
     const overlayTitle = startOverlay?.querySelector<HTMLElement>('[data-overlay-title]');
-    const overlayKicker = startOverlay?.querySelector<HTMLElement>('[data-overlay-kicker]');
     const overlayBody = startOverlay?.querySelector<HTMLElement>('[data-overlay-body]');
     const bannerEl = root.querySelector<HTMLElement>('[data-level-banner]');
     const bannerText = root.querySelector<HTMLElement>('[data-level-banner-text]');
@@ -555,7 +550,6 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
         if (overlayTitle) {
           overlayTitle.textContent = next === 'over' ? overTitleText() : gameTitle;
         }
-        if (overlayKicker) overlayKicker.hidden = next === 'over';
         if (overlayBody) overlayBody.textContent = next === 'over'
           ? `${slug==='snake'?snakeReason:overBodyText()} ${root!.dataset.roundScore?.replace('{score}',String(lastScore))}`
           : defaultBody;
@@ -630,7 +624,6 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       newRecord = false;
       renderBest();
       if (overlayTitle) overlayTitle.textContent = gameTitle;
-      if (overlayKicker) overlayKicker.hidden = false;
       if (overlayBody) overlayBody.textContent = defaultBody;
       controller?.start();
     });
@@ -657,7 +650,6 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       newRecord = false;
       renderBest();
       if (overlayTitle) overlayTitle.textContent = gameTitle;
-      if (overlayKicker) overlayKicker.hidden = false;
       if (overlayBody) overlayBody.textContent = defaultBody;
       controller?.reset();
     }

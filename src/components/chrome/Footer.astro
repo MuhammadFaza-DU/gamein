@@ -44,7 +44,7 @@ const mobileLinks = [...browseLinks, ...pillarLinks];
       <p class="t-body-sm text-muted">{t(lang, 'footer.tagline')}</p>
     </div>
     <nav class="flex flex-col gap-2" aria-label={t(lang, 'footer.browseTitle')}>
-      <p class="t-caption font-bold tracking-[1.1px] text-muted">{t(lang, 'footer.browseTitle')}</p>
+      <p class="t-label text-text">{t(lang, 'footer.browseTitle')}</p>
       {
         browseLinks.map((link) => (
           <a class="t-body-sm w-fit text-text-secondary hover:text-text" href={link.href}>
@@ -54,7 +54,7 @@ const mobileLinks = [...browseLinks, ...pillarLinks];
       }
     </nav>
     <nav class="flex flex-col gap-2" aria-label={t(lang, 'footer.pillarsTitle')}>
-      <p class="t-caption font-bold tracking-[1.1px] text-muted">{t(lang, 'footer.pillarsTitle')}</p>
+      <p class="t-label text-text">{t(lang, 'footer.pillarsTitle')}</p>
       {
         pillarLinks.map((link) => (
           <a class="t-body-sm w-fit text-text-secondary hover:text-text" href={link.href}>
@@ -64,7 +64,7 @@ const mobileLinks = [...browseLinks, ...pillarLinks];
       }
     </nav>
     <nav class="flex flex-col gap-2" aria-label={t(lang, 'footer.sourcesTitle')}>
-      <p class="t-caption font-bold tracking-[1.1px] text-muted">{t(lang, 'footer.sourcesTitle')}</p>
+      <p class="t-label text-text">{t(lang, 'footer.sourcesTitle')}</p>
       {
         sourceLinks.map((link) => (
           <a class="t-body-sm w-fit text-text-secondary hover:text-text" href={link.href}>

@@ -55,9 +55,6 @@ const defaultActive = active ?? '';
 ---
 
 <nav class="flex w-full flex-col gap-0.5 px-3 pb-8 pt-6" data-default-active={defaultActive}>
-  <p class="t-eyebrow text-muted">
-    <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelDashboard')}</span>
-  </p>
   <SidebarItem
     icon={dashboardItem.icon}
     label={dashboardItem.label}
@@ -65,9 +62,7 @@ const defaultActive = active ?? '';
     active={isActive(dashboardItem.key)}
     navKey={dashboardItem.key}
   />
-  <p class="t-eyebrow text-muted">
-    <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelBrowse')}</span>
-  </p>
+  <span class="h-4" aria-hidden="true"></span>
   {browseItems.map((item) => (
     <SidebarItem
       icon={item.icon}
@@ -78,9 +73,7 @@ const defaultActive = active ?? '';
       navKey={item.key}
     />
   ))}
-  <p class="t-eyebrow text-muted">
-    <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelPillars')}</span>
-  </p>
+  <span class="h-4" aria-hidden="true"></span>
   {pillarItems.map((item) => (
     <SidebarItem icon={item.icon} label={item.label} href={item.href} active={isActive(item.key)} navKey={item.key} />
   ))}

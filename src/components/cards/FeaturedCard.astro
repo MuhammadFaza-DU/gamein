@@ -6,7 +6,6 @@ import Icon from '../ui/Icon.astro';
 
 export interface Props {
   game: Game;
-  kicker: string;
   title: string;
   description: string;
   meta: string;
@@ -16,7 +15,7 @@ export interface Props {
   class?: string;
 }
 
-const { game, kicker, title, description, meta, caption, primary, secondary, class: className } =
+const { game, title, description, meta, caption, primary, secondary, class: className } =
   Astro.props;
 
 const thumb = thumbnailFor(game.slug);
@@ -45,10 +44,9 @@ const thumb = thumbnailFor(game.slug);
     >
     </div>
     <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 p-5 sm:gap-3 md:p-10">
-      <p class="t-eyebrow text-accent-strong">{kicker}</p>
       <h2 class="t-display-xl text-[#F3F6EF]">{title}</h2>
       <p class="t-subheading max-w-[420px] text-[#C9D2C6]">{description}</p>
-      <p class="t-caption uppercase tracking-[1.1px] text-[#8E9C90]">{meta}</p>
+      <p class="t-caption text-[#8E9C90]">{meta}</p>
       <div class="mt-1 flex flex-wrap items-center gap-2.5">
         <a
           href={primary.href}

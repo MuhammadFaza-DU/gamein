@@ -6,7 +6,7 @@ import EmptyState from '../../../components/state/EmptyState.astro';
 import { Image } from 'astro:assets';
 import { getGameBySlug } from '../../../lib/catalog';
 import { thumbnailFor } from '../../../lib/thumbnails';
-import { formatDate } from '../../../lib/format';
+import { formatDate, postKind } from '../../../lib/format';
 import { t, type Lang } from '../../../i18n';
 import { navHref } from '../../../lib/paths';
 
@@ -24,11 +24,6 @@ const published = posts.filter((entry) => entry.data.status === 'terbit');
 const drafts = posts.filter((entry) => entry.data.status === 'draf');
 const featured = drafts[0] ?? posts[0] ?? null;
 const rest = posts.filter((entry) => entry.id !== featured?.id);
-
-const typeLabelOf = (contentType: string, status: string) =>
-  `${contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${
-    status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')
-  }`;
 
 const counts = {
   all: posts.length,
@@ -48,8 +43,7 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
   <div class="flex flex-col gap-9">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="flex flex-col gap-3">
-        <p class="t-eyebrow text-accent-strong">{t(lang, 'baca.eyebrow')}</p>
-        <h1 class="t-display-xl hero-reveal text-text">{t(lang, 'baca.title')}</h1>
+        <h1 class="t-display-xl text-text">{t(lang, 'baca.title')}</h1>
         <p class="t-body max-w-[560px] text-text-secondary">{t(lang, 'baca.sub')}</p>
       </div>
       {/* Counter besar hanya saat ada yang terbit. Nol yang dominan di atas
@@ -59,7 +53,7 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
         published.length > 0 && (
           <div class="flex shrink-0 flex-col items-end gap-0.5">
             <span class="t-display-l text-text">{published.length}</span>
-            <span class="t-eyebrow text-muted">{t(lang, 'baca.publishedLabel')}</span>
+            <span class="t-label text-muted">{t(lang, 'baca.publishedLabel')}</span>
           </div>
         )
       }
@@ -122,16 +116,10 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
               ) : null;
             })()}
             <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 p-6 md:p-8">
-              <p class="t-eyebrow text-accent-strong">
-                {typeLabelOf(featured.data.contentType, featured.data.status)}
-              </p>
               <h2 class="t-display-m max-w-[720px] text-[#F3F6EF]">{featured.data.title}</h2>
               <p class="t-body max-w-[640px] text-[#C9D2C6]">{featured.data.description}</p>
-              <p class="t-caption text-[#8E9C90]">
-                {(() => {
-                  const related = getGameBySlug(featured.data.relatedGames[0]);
-                  return related ? `${related.name} / ${formatDate(lang, featured.data.date)}` : formatDate(lang, featured.data.date);
-                })()}
+              <p class="t-label text-[#A9B5AA]">
+                {[getGameBySlug(featured.data.relatedGames[0])?.name, postKind(lang, featured.data), formatDate(lang, featured.data.date)].filter(Boolean).join(' / ')}
               </p>
             </div>
           </div>
@@ -150,13 +138,12 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
                   href={`/${lang}/baca/${entry.id}`}
                   class="flex h-full flex-col gap-3 rounded-card border border-border bg-surface p-5 transition-colors duration-[120ms] hover:border-border-strong"
                 >
-                  <p class="t-eyebrow text-accent-strong">
-                    {typeLabelOf(entry.data.contentType, entry.data.status)}
-                  </p>
                   <h3 class="t-heading text-text">{entry.data.title}</h3>
                   <p class="t-body-sm line-clamp-3 text-muted">{entry.data.description}</p>
-                  <p class="t-label mt-auto flex flex-wrap items-center gap-2 text-muted">
-                    {related && <span class="font-semibold text-text-secondary">{related.name}</span>}
+                  <p class="t-label mt-auto flex flex-wrap items-center gap-x-2 text-muted">
+                    {related && <span class="text-text-secondary">{related.name}</span>}
+                    {related && <span aria-hidden="true">/</span>}
+                    <span>{postKind(lang, entry.data)}</span>
                     <span aria-hidden="true">/</span>
                     <span>{formatDate(lang, entry.data.date)}</span>
                   </p>
@@ -194,7 +181,6 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
     }
 
     <div class="flex flex-col gap-2 rounded-card border border-border bg-surface p-6">
-      <p class="t-eyebrow text-muted">{t(lang, 'baca.howLabel')}</p>
       <h2 class="t-heading text-text">{t(lang, 'baca.howTitle')}</h2>
       <p class="t-body-sm max-w-[640px] text-muted">{t(lang, 'baca.howBody')}</p>
       <a
@@ -209,6 +195,8 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
 </PublicLayout>
 
 <script>
+  import { reflow } from '../../../lib/motion';
+
   const chipButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-baca-filter]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-baca-card]'));
   const activeClass = ['border-transparent', 'bg-accent', 'font-semibold', 'text-accent-ink'];
@@ -221,10 +209,9 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
       for (const cls of active ? idleClass : activeClass) button.classList.remove(cls);
       for (const cls of active ? activeClass : idleClass) button.classList.add(cls);
     }
-    for (const card of cards) {
-      const show = kind === 'all' || card.dataset.type === kind;
-      card.classList.toggle('hidden', !show);
-    }
+    reflow(() => cards.filter((card) => !card.classList.contains('hidden')), (card) => String(cards.indexOf(card)), () => {
+      for (const card of cards) card.classList.toggle('hidden', kind !== 'all' && card.dataset.type !== kind);
+    });
     const params = new URLSearchParams(window.location.search);
     if (kind === 'all') params.delete('tipe');
     else params.set('tipe', kind);

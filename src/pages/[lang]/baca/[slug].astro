@@ -5,7 +5,7 @@ import PublicLayout from '../../../layouts/PublicLayout.astro';
 import Icon from '../../../components/ui/Icon.astro';
 import { getGameBySlug } from '../../../lib/catalog';
 import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
-import { formatDate } from '../../../lib/format';
+import { formatDate, postKind } from '../../../lib/format';
 import { t, otherLang } from '../../../i18n';
 import { navHref } from '../../../lib/paths';
 
@@ -27,10 +27,6 @@ const thumbSource = related ? thumbSourceFor(related.slug) : undefined;
 
 const words = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 200));
-
-const typeLabel = `${entry.data.contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${
-  entry.data.status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')
-}`;
 
 const coverCaption =
   !thumb ? null : related && thumbSource
@@ -66,17 +62,14 @@ const relatedMeta = related
     </nav>
 
     <header class="flex flex-col gap-4">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="t-eyebrow text-accent-strong">{typeLabel}</span>
-        <span class="h-1 w-1 rounded-pill bg-border-strong" aria-hidden="true"></span>
-        <span class="t-eyebrow text-muted">{t(lang, 'baca.readTime', { minutes })}</span>
-        <span class="h-1 w-1 rounded-pill bg-border-strong" aria-hidden="true"></span>
-        {entry.data.status==='draf' && <span class="t-eyebrow text-muted">{t(lang, 'baca.notPublished')}</span>}
-      </div>
-      <h1 class="t-display-xl hero-reveal max-w-[820px] text-text">{entry.data.title}</h1>
+      <h1 class="t-display-xl max-w-[820px] text-text">{entry.data.title}</h1>
       <p class="t-subheading max-w-[720px] text-text-secondary">{entry.data.description}</p>
       <p class="t-body-sm flex flex-wrap items-center gap-2 text-muted">
         <span class="font-semibold text-text-secondary">{t(lang, 'baca.author')}</span>
+        <span aria-hidden="true">/</span>
+        <span>{postKind(lang, entry.data)}</span>
+        <span aria-hidden="true">/</span>
+        <span>{t(lang, 'baca.readTime', { minutes })}</span>
         <span aria-hidden="true">/</span>
         <span>{entry.data.status==='draf' ? t(lang,'baca.draftDate',{date:formatDate(lang,entry.data.date)}) : formatDate(lang, entry.data.date)}</span>
         {
@@ -124,7 +117,7 @@ const relatedMeta = related
     </article>
 
     <section class="mx-auto flex w-full max-w-[720px] flex-col gap-4 border-t border-border pt-8">
-      <p class="t-eyebrow text-muted">{t(lang, 'baca.relatedLabel')}</p>
+      <h2 class="t-heading text-text">{t(lang, 'baca.relatedTitle')}</h2>
       {
         related && (
           <div class="flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-surface p-5">
@@ -148,7 +141,7 @@ const relatedMeta = related
     </section>
 
     <section class="mx-auto flex w-full max-w-[720px] flex-col gap-3 border-t border-border pt-8">
-      <p class="t-eyebrow text-muted">{t(lang, 'baca.sourcesLabel')}</p>
+      <h2 class="t-heading text-text">{t(lang, 'baca.sourcesTitle')}</h2>
       <ul class="flex flex-col gap-2">
         {
           entry.data.sources.map((source) => (

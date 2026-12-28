@@ -1,4 +1,4 @@
-/* 12 peran tipografi — satu-satunya ukuran/berat/tracking teks (kontrak DESIGN.md).
+/* 11 peran tipografi — satu-satunya ukuran/berat/tracking teks (kontrak DESIGN.md).
    Kebutuhan baru = peran baru dengan alasan tertulis, bukan nilai ad-hoc.
    Ditulis di `@layer components` supaya utility Tailwind (utilities layer) tetap bisa
    menimpa satu properti saat komponen butuh (mis. tracking atau ukuran responsif). */
@@ -90,13 +90,5 @@
     line-height: 1.4;
     font-weight: 600;
     letter-spacing: 0.8px;
-  }
-
-  .t-eyebrow {
-    font-family: var(--font-body);
-    font-size: 11px;
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: 1.4px;
   }
 }

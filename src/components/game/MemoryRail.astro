@@ -27,14 +27,14 @@ const { pairsLabel, timeLabel, initialPairs, class: className } = Astro.props;
   class:list={['flex w-full flex-wrap items-center gap-x-4 gap-y-2', className]}
 >
   <div class="flex items-center gap-2">
-    <span class="t-eyebrow shrink-0 text-muted">{pairsLabel}</span>
+    <span class="t-label shrink-0 text-muted">{pairsLabel}</span>
     <span data-memory-pairs class="t-label font-semibold tabular-nums text-text">
       0/{initialPairs}
     </span>
   </div>
 
   <div data-memory-timer-wrap hidden class="flex min-w-[140px] flex-1 items-center gap-2.5">
-    <span class="t-eyebrow shrink-0 text-muted">{timeLabel}</span>
+    <span class="t-label shrink-0 text-muted">{timeLabel}</span>
     <div
       data-memory-timer
       data-low="0"

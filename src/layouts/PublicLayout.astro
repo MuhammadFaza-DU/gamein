@@ -23,6 +23,8 @@ export interface Props {
   localeSwitchHref?: string;
   /** `game` memakai footer mini tanpa kolom (shell permainan). */
   footer?: 'full' | 'game';
+  /** ID bagian pembuka yang harus lengkap sebelum halaman pertama kali tampil. */
+  lead?: string;
 }
 
 const {
@@ -34,10 +36,11 @@ const {
   noindex,
   localeSwitchHref,
   footer = 'full',
+  lead,
 } = Astro.props;
 ---
 
-<BaseLayout lang={lang} title={title} description={description} noAlternates={noAlternates} noindex={noindex}>
+<BaseLayout lang={lang} title={title} description={description} noAlternates={noAlternates} noindex={noindex} lead={lead}>
   <div class="relative min-h-dvh overflow-x-clip">
     <MascotSprite />
     <MoleculeBackdrop />
@@ -64,7 +67,19 @@ const {
 </BaseLayout>
 
 <script>
+  import { reducedMotion, revealOnScroll } from '../lib/motion';
+
   const root = document.documentElement;
+  const content = document.querySelector<HTMLElement>('main > div > .flex-col:not([data-game-root])');
+
+  /* Penanda masuk dilepas setelah gerak pembuka supaya tidak berulang saat isi berubah. */
+  function settleEntry() {
+    window.setTimeout(() => delete root.dataset.enter, 1100);
+  }
+  if (content) revealOnScroll(content);
+  if (document.readyState === 'complete') settleEntry();
+  else addEventListener('load', settleEntry, { once: true });
+
   function syncLanguage() {
     document.querySelectorAll<HTMLAnchorElement>('[data-language]').forEach(a => {
       if (location.pathname.includes('/katalog/') || location.pathname.endsWith('/katalog')) {
@@ -76,19 +91,97 @@ const {
   syncLanguage();
   document.addEventListener('gamein:url', syncLanguage);
 
-  function setTheme(next: string) {
-    root.setAttribute('data-theme', next);
+  let switching = false;
+  let wipe: Animation | null = null;
+  let swept: Element | null = null;
+
+  /* Tema baru menyapu dari tombol. Klik saat sapuan berjalan membalik arahnya dari posisi itu. */
+  function sweepTheme(button: Element) {
+    const next = root.dataset.mode;
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    switching = true;
+    swept = button;
+    button.setAttribute('data-swept', '');
+    root.dataset.switching = '';
+    const transition = document.startViewTransition(() => {
+      root.dataset.theme = next;
+    });
+    const settle = () => {
+      root.dataset.theme = root.dataset.mode;
+    };
+    transition.ready
+      .then(() => {
+        wipe = root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 620, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'both', pseudoElement: '::view-transition-new(root)' },
+        );
+        if (root.dataset.mode !== next) wipe.reverse();
+        return wipe.finished;
+      })
+      .then(settle, settle);
+    const finish = () => {
+      settle();
+      wipe = null;
+      switching = false;
+      button.removeAttribute('data-swept');
+      delete root.dataset.switching;
+    };
+    transition.finished.then(finish, finish);
+  }
+
+  function toggleTheme(button: Element) {
+    const theme = root.dataset.mode === 'dark' ? 'light' : 'dark';
+    root.dataset.mode = theme;
     try {
-      localStorage.setItem('gamein.theme', next);
+      localStorage.setItem('gamein.theme', theme);
     } catch (error) {
       /* storage tidak tersedia: tema tetap berlaku untuk sesi ini */
     }
+    if (switching) {
+      wipe?.reverse();
+      return;
+    }
+    const plain = reducedMotion() || typeof document.startViewTransition !== 'function' || document.querySelector('[data-game-root]');
+    if (plain) root.dataset.theme = theme;
+    else sweepTheme(button);
   }
 
   document.querySelectorAll('[data-theme-toggle], [data-theme-quick]').forEach((button) => {
-    button.addEventListener('click', () => {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
+    button.addEventListener('click', () => toggleTheme(button));
+  });
+
+  /* Selama transisi tampilan, browser mengarahkan setiap klik ke <html>.
+     Klik itu mengakhiri transisi lalu diteruskan ke kontrol di posisi yang sama. */
+  document.addEventListener('click', (event) => {
+    if (event.target !== root || !event.isTrusted) return;
+    const running = document.getAnimations().filter((animation) =>
+      (animation.effect as KeyframeEffect | null)?.pseudoElement?.startsWith('::view-transition'),
+    );
+    if (running.length === 0) return;
+    const { clientX, clientY, ctrlKey, metaKey, shiftKey, altKey } = event;
+    if (switching && swept) {
+      const box = swept.getBoundingClientRect();
+      if (clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom) {
+        toggleTheme(swept);
+        return;
+      }
+    }
+    running.forEach((animation) => animation.finish());
+    let frames = 0;
+    const pass = () => {
+      const target = document.elementFromPoint(clientX, clientY);
+      if (target === root && ++frames < 10) {
+        requestAnimationFrame(pass);
+        return;
+      }
+      const control = target?.closest<HTMLElement>('a, button, input, select, summary, label');
+      control?.focus({ preventScroll: true });
+      control?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, clientX, clientY, ctrlKey, metaKey, shiftKey, altKey }));
+    };
+    requestAnimationFrame(pass);
   });
 
   const drawer = document.querySelector<HTMLElement>('[data-drawer]');

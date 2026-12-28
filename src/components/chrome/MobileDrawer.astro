@@ -64,9 +64,6 @@ const isActive = (key: string): boolean => active === key;
         <Icon name="close" size={16} class="text-text-secondary" />
       </button>
     </div>
-    <p class="t-eyebrow text-muted">
-      <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelDashboard')}</span>
-    </p>
     <SidebarItem
       icon={dashboardItem.icon}
       label={dashboardItem.label}
@@ -74,9 +71,6 @@ const isActive = (key: string): boolean => active === key;
       active={isActive(dashboardItem.key)}
       navKey={dashboardItem.key}
     />
-    <p class="t-eyebrow text-muted">
-      <span class="block px-4 pb-1.5 pt-2.5">{t(lang, 'nav.labelBrowse')}</span>
-    </p>
     {
       items.map((item) => (
         <SidebarItem
@@ -108,21 +102,21 @@ const isActive = (key: string): boolean => active === key;
 <style>
   [data-drawer] {
     visibility: hidden;
-    transition: visibility 0s 180ms;
+    transition: visibility 0s 300ms;
     pointer-events: none;
   }
 
   [data-drawer] .drawer-panel {
     /* Pakai `transform`, bukan utility `translate-x-full` Tailwind v4: keduanya
        properti berbeda (`translate` vs `transform`) sehingga utility itu tidak
-       pernah bisa dibatalkan oleh state terbuka. Keluar pakai ease-in (exit). */
+       pernah bisa dibatalkan oleh state terbuka. */
     transform: translateX(100%);
-    transition: transform var(--duration-base) var(--ease-in);
+    transition: transform 300ms var(--ease-glide);
   }
 
   [data-drawer] .drawer-scrim {
     opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-in);
+    transition: opacity 260ms ease-out;
   }
 
   [data-drawer].is-open {
@@ -133,11 +127,11 @@ const isActive = (key: string): boolean => active === key;
 
   [data-drawer].is-open .drawer-panel {
     transform: translateX(0);
-    transition: transform var(--duration-slow) var(--ease-out);
+    transition: transform 460ms var(--ease-glide);
   }
 
   [data-drawer].is-open .drawer-scrim {
     opacity: 1;
-    transition: opacity var(--duration-slow) var(--ease-out);
+    transition: opacity 320ms ease-out;
   }
 </style>

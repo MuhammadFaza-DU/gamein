@@ -41,11 +41,12 @@ const isActive = (key: NavKey): boolean =>
           <a
             href={item.href}
             class:list={[
-              'flex min-w-[44px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5',
+              'relative flex min-w-[44px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5',
               on ? 'text-accent-strong' : 'text-text-secondary hover:text-text',
             ]}
             aria-current={on ? 'page' : undefined}
           >
+            {on && <span class="penanda absolute inset-x-3 top-0 h-[3px] rounded-pill bg-accent-strong" aria-hidden="true" />}
             <Icon name={item.icon} size={20} />
             <span class:list={['t-caption', on ? 'font-semibold' : 'font-medium']}>{item.label}</span>
           </a>

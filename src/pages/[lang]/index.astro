@@ -9,7 +9,7 @@ import GameCard from '../../components/cards/GameCard.astro';
 import EditorialCard from '../../components/cards/EditorialCard.astro';
 import { computeFacets, getGameBySlug, getGames } from '../../lib/catalog';
 import { slugifyValue } from '../../lib/collections';
-import { formatDate } from '../../lib/format';
+import { formatDate, postKind } from '../../lib/format';
 import { decadeLabel, t, type Lang } from '../../i18n';
 import { navHref } from '../../lib/paths';
 
@@ -78,6 +78,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
   title={title}
   description={t(lang, 'home.heroBody')}
   active="home"
+  lead="era"
 >
   <div class="flex flex-col gap-9">
     <EraExplorer lang={lang} />
@@ -123,18 +124,16 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
       </div>
     </form>
 
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="t-eyebrow text-muted">{t(lang, 'home.quickLabel')}</span>
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, 'home.quickLabel')}>
       {
         quickChips.map((chip) => (
           <Chip label={chip.label} count={chip.count} href={chip.href} active={chip.active} />
         ))
-      }    </div>
-
+      }
+    </div>
 
     <section class="flex flex-col gap-4" data-spy="home">
       <SectionHeader
-        eyebrow={t(lang, 'home.picksEyebrow')}
         title={t(lang, 'home.picksTitle')}
         linkLabel={t(lang, 'home.picksLink')}
         linkHref={navHref(lang, 'allGames')}
@@ -147,7 +146,6 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
     {/* Shortcut dua pilar lain untuk mobile: pilar Main dan Baca sebelumnya hanya
         bisa diakses lewat drawer/hamburger, sehingga hampir tak terlihat di HP. */}
     <section class="flex flex-col gap-3 md:hidden" data-spy="home" aria-label={t(lang, 'nav.labelPillars')}>
-      <p class="t-eyebrow text-muted">{t(lang, 'home.pillarEyebrow')}</p>
       <div class="grid grid-cols-2 gap-3">
         <a
           href={navHref(lang, 'play')}
@@ -173,16 +171,11 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
     </section>
 
     <section class="flex flex-col gap-4" data-spy="home">
-      <div class="flex items-center justify-between gap-3">
-        <p class="t-eyebrow text-accent-strong">{t(lang, 'home.bacaKicker')}</p>
-        <a
-          href={navHref(lang, 'read')}
-          class="t-body-sm flex min-h-[44px] items-center gap-1.5 pl-2 font-semibold text-text-secondary hover:text-text"
-        >
-          {t(lang, 'home.bacaLink')}
-          <Icon name="arrow-right" size={15} />
-        </a>
-      </div>
+      <SectionHeader
+        title={t(lang, 'home.bacaTitle')}
+        linkLabel={t(lang, 'home.bacaLink')}
+        linkHref={navHref(lang, 'read')}
+      />
       {
         homePosts.length > 0 && (
           <div class="grid gap-4 md:grid-cols-2">
@@ -191,7 +184,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
               const related = getGameBySlug(relatedSlug);
               return (
                 <EditorialCard
-                  typeLabel={`${post.data.contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${post.data.status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')}`}
+                  typeLabel={postKind(lang, post.data)}
                   title={post.data.title}
                   excerpt={post.data.description}
                   href={`/${lang}/baca/${post.id}`}
@@ -207,7 +200,6 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
 
     <section class="hidden flex-col gap-4 md:flex">
       <SectionHeader
-        eyebrow={t(lang, 'home.genresEyebrow')}
         title={t(lang, 'home.genresTitle')}
         linkLabel={t(lang, 'home.genresLink')}
         linkHref={navHref(lang, 'genres')}

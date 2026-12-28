@@ -16,12 +16,13 @@ const { icon, label, href, count, active = false, navKey } = Astro.props;
 
 <a
   href={href}
-  class="sidebar-item flex h-[38px] items-center gap-2.5 rounded-s px-2.5"
+  class="sidebar-item relative isolate flex h-[38px] items-center gap-2.5 rounded-s px-2.5"
   data-nav-key={navKey}
   data-active={active ? 'true' : 'false'}
   aria-current={active ? 'page' : undefined}
 >
-  <span class="sidebar-marker h-[18px] w-[3px] shrink-0 rounded-[2px] bg-accent" aria-hidden="true"></span>
+  <span class="sidebar-pill" aria-hidden="true"></span>
+  <span class="w-[3px] shrink-0" aria-hidden="true"></span>
   <Icon name={icon} size={17} class="sidebar-icon" />
   <span class="sidebar-label t-body flex-1 truncate">{label}</span>
   {count !== undefined && <span class="sidebar-count t-caption text-muted">{count}</span>}
@@ -32,7 +33,27 @@ const { icon, label, href, count, active = false, navKey } = Astro.props;
      memindahkan marker tanpa merusak markup. */
   .sidebar-item {
     color: var(--text-secondary);
-    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  /* Pil aktif adalah elemen sendiri supaya bisa meluncur antar menu saat halaman berpindah. */
+  .sidebar-pill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-s);
+    background: var(--raised);
+    visibility: hidden;
+  }
+
+  .sidebar-pill::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: calc(50% - 9px);
+    width: 3px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--accent);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -42,7 +63,6 @@ const { icon, label, href, count, active = false, navKey } = Astro.props;
     }
   }
 
-  .sidebar-marker,
   .sidebar-count {
     visibility: hidden;
   }
@@ -51,11 +71,7 @@ const { icon, label, href, count, active = false, navKey } = Astro.props;
     color: var(--text-muted);
   }
 
-  .sidebar-item[data-active='true'] {
-    background: var(--raised);
-  }
-
-  .sidebar-item[data-active='true'] .sidebar-marker,
+  .sidebar-item[data-active='true'] .sidebar-pill,
   .sidebar-item[data-active='true'] .sidebar-count {
     visibility: visible;
   }

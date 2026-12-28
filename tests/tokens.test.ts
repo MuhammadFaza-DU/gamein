@@ -62,17 +62,19 @@ describe('tokens.css vs DESIGN.md (kontrak)', () => {
     const themeBlock = tokensCss.match(/@theme inline\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
     expect(themeBlock).toContain('--color-bg: var(--bg);');
     expect(themeBlock).toContain('--color-accent-ink: var(--accent-ink);');
+    // Dipakai komponen sebagai `text-muted` dan `bg-muted`. Tanpa ini kelasnya kosong dan teks tampil putih.
+    expect(themeBlock).toContain('--color-muted: var(--text-muted);');
     expect(themeBlock).toContain('--radius-card: 14px;');
     expect(themeBlock).toContain('--radius-card-featured: 20px;');
     expect(themeBlock).toContain('--radius-chip: 10px;');
   });
 });
 
-describe('typography.css vs DESIGN.md (12 peran)', () => {
+describe('typography.css vs DESIGN.md (11 peran)', () => {
   const roles = Object.entries(fm.typography);
 
-  it('memuat 12 peran', () => {
-    expect(roles.length).toBe(12);
+  it('memuat 11 peran', () => {
+    expect(roles.length).toBe(11);
   });
 
   for (const [role, spec] of roles) {

@@ -11,7 +11,7 @@ import ProceduralCover from '../../../components/cards/ProceduralCover.astro';
 import { decadeOf, eraTokenOf, getGameBySlug, getGames, type SourceRef } from '../../../lib/catalog';
 import { recommendations } from '../../../lib/recommendations';
 import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
-import { formatDate } from '../../../lib/format';
+import { formatDate, postKind } from '../../../lib/format';
 import { t, type Lang } from '../../../i18n';
 import { navHref } from '../../../lib/paths';
 import { resolveSummary } from '../../../lib/summary';
@@ -84,7 +84,7 @@ const coverCaption = !thumb ? null : thumbSource
 const pageDescription = [game.name,game.year,...game.genres,...game.platforms.slice(0,3)].join(' · ');
 ---
 
-<PublicLayout lang={lang} title={`${game.name} · GameIn`} description={pageDescription} active="allGames">
+<PublicLayout lang={lang} title={`${game.name} · GameIn`} description={pageDescription} active="allGames" lead="sampul">
   <div class="flex flex-col gap-9">
     <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label="Breadcrumb">
       <a
@@ -102,7 +102,7 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
     </nav>
 
     <section class="detail-lead grid items-center gap-5 lg:grid-cols-2 lg:gap-9">
-      <figure class="min-w-0">
+      <figure id="sampul" class="min-w-0">
         <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-surface">
         {
           thumb ? (
@@ -160,7 +160,7 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
       {
         metaCells.map((cell) => (
           <div class="flex flex-col gap-1">
-            <span class="t-eyebrow text-muted">{cell.label}</span>
+            <span class="t-label text-muted">{cell.label}</span>
             <span class="t-body-sm text-text">{cell.value}</span>
           </div>
         ))
@@ -170,7 +170,7 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
     {
       (summary || game.description) && (
         <section class="flex flex-col gap-3">
-          <span class="t-eyebrow text-muted">{t(lang, 'detail.aboutLabel')}</span>
+          <h2 class="t-heading text-text">{t(lang, 'detail.aboutTitle')}</h2>
           {summary ? (
             <>
               {historical && <p class="t-body-sm text-accent-strong">{t(lang,'detail.historic')}</p>}
@@ -219,7 +219,7 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
 
     <section class="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
       <div class="flex flex-col gap-2">
-        <span class="t-eyebrow text-muted">{t(lang, 'detail.provenanceLabel')}</span>
+        <h2 class="t-heading text-text">{t(lang, 'detail.provenanceTitle')}</h2>
         <p class="t-body max-w-[640px] text-text-secondary">{t(lang, 'detail.provenanceNote')}</p>
       </div>
       <ul class="flex flex-col gap-2.5">
@@ -261,7 +261,7 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
     </section>
 
     <section class="flex flex-col gap-4">
-      <span class="t-eyebrow text-muted">{t(lang, 'detail.factsTitle')}</span>
+      <h2 class="t-heading text-text">{t(lang, 'detail.factsTitle')}</h2>
       <dl class="grid gap-x-10 gap-y-3 md:grid-cols-2">
         {
           factRows.map((row) => (
@@ -277,11 +277,11 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
     {
       posts.length > 1 && (
         <section class="flex flex-col gap-4">
-          <h2 class="t-eyebrow text-muted">{t(lang, 'detail.relatedTitle')}</h2>
+          <h2 class="t-heading text-text">{t(lang, 'detail.relatedTitle')}</h2>
           <div class="grid gap-4 md:grid-cols-2">
             {posts.slice(1).map((post) => (
               <EditorialCard
-                typeLabel={`${post.data.contentType === 'artikel' ? t(lang, 'baca.typeArtikel') : t(lang, 'baca.typeReview')} / ${post.data.status === 'draf' ? t(lang, 'baca.statusDraf') : t(lang, 'baca.statusTerbit')}`}
+                typeLabel={postKind(lang, post.data)}
                 title={post.data.title}
                 excerpt={post.data.description}
                 href={`/${lang}/baca/${post.id}`}
@@ -296,7 +296,6 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
 
     <section class="flex flex-col gap-4">
       <SectionHeader
-        eyebrow={t(lang, 'detail.eraSection')}
         title={t(lang, 'detail.eraTitle')}
         linkLabel={t(lang, 'detail.viewCatalog')}
         linkHref={navHref(lang, 'allGames')}

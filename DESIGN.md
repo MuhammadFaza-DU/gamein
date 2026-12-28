@@ -97,12 +97,6 @@ typography:
     lineHeight: 1.4
     fontWeight: 600
     letterSpacing: 0.8px
-  eyebrow:
-    fontFamily: Hanken Grotesk
-    fontSize: 11px
-    lineHeight: 1.2
-    fontWeight: 600
-    letterSpacing: 1.4px
 rounded:
   xs: 4px
   s: 8px
@@ -185,14 +179,14 @@ Toggle tema menunjukkan mode yang aktif, bukan mode tujuan: thumb bergeser ke si
 
 Dua family, keduanya punya alasan: Bricolage Grotesque untuk display dan angka karena punya karakter geometris yang tidak dimiliki sans default; Hanken Grotesk untuk isi dan UI karena tetap terbaca di 10–14px.
 
-Dua belas peran di frontmatter adalah satu-satunya ukuran, berat, dan tracking yang boleh dipakai. Kebutuhan baru berarti peran baru dengan alasan tertulis, bukan nilai ad-hoc baru.
+Sebelas peran di frontmatter adalah satu-satunya ukuran, berat, dan tracking yang boleh dipakai. Kebutuhan baru berarti peran baru dengan alasan tertulis, bukan nilai ad-hoc baru.
 
 - `numeral-hero` hanya untuk tahun di art kartu dan panel dekade aktif. Jangan pakai untuk heading.
 - `display-xl` untuk H1 halaman, `display-l` untuk H1 section, `display-m` untuk H2, `heading` untuk judul kartu dan H3.
 - `subheading` untuk paragraf pembuka, `body` untuk isi, `body-sm` untuk meta dan sub-label.
 - `label` untuk tombol, nav, dan chip. `caption` untuk keterangan dan hint.
 - `micro` hanya untuk count badge dan label chip. Jangan pakai untuk teks yang dibaca berurutan.
-- `eyebrow` hanya untuk kicker ALL-CAPS di atas judul section; tracking wide sudah termasuk, jangan ditambah manual.
+- Judul bagian berdiri sendiri. Jangan menaruh label kecil, huruf besar semua, atau nomor urut di atasnya. Label data seperti skor dan tahun memakai `label` dengan huruf kalimat. Aturan ini diuji di `tests/labels.test.ts`.
 - Berat 800 hanya untuk wordmark GameIn.
 
 ## Layout
@@ -269,15 +263,19 @@ Durasi diambil dari token canvas. Skema DESIGN.md tidak punya kategori motion, j
 |---|---|---|
 | fast | 120ms | hover, tekan tombol, perubahan warna |
 | base | 180ms | buka tutup kecil, ganti state chip dan nav |
-| slow | 240ms | drawer, sheet, overlay game |
-| hero | 400ms | satu momen reveal saat halaman dimuat |
+| slow | 280ms | overlay game |
+| hero | 640ms | isi halaman naik ke tempatnya saat halaman dibuka |
+| scene | 760ms | perpindahan era, pembuka beranda, sampul menuju detail, dan isi yang muncul saat digulir |
+| scene-exit | 360ms | era yang ditinggalkan |
 
 Easing:
 
-- Masuk: `cubic-bezier(0.16, 1, 0.3, 1)`
-- Keluar: `cubic-bezier(0.4, 0, 1, 1)`
+- Masuk `--ease-out`: `cubic-bezier(0.16, 1, 0.3, 1)`
+- Keluar `--ease-in`: `cubic-bezier(0.4, 0, 1, 1)`
+- Adegan `--ease-glide`: `cubic-bezier(0.32, 0.72, 0, 1)`
+- Pendamping adegan `--ease-settle`: `cubic-bezier(0.2, 0.75, 0.25, 1)`
 
-Keluar selalu lebih cepat dari masuk: pakai satu tingkat durasi di bawahnya, kecuali dinyatakan lain di tabel.
+Keluar selalu lebih cepat dari masuk. Kontrol langsung bereaksi pada klik pertama, dan setiap gerak bisa dibalik dari posisi yang sedang terlihat.
 
 ### Kontrak per komponen
 
@@ -286,29 +284,38 @@ Keluar selalu lebih cepat dari masuk: pakai satu tingkat durasi di bawahnya, kec
 | Button/Primary, Secondary, Ghost, Icon | hover | `background-color`, `border-color` | fast | Feedback langsung, tidak menggeser layout |
 | Button/Primary, Secondary, Ghost, Icon | tekan | `transform: scale(0.98)` | fast | Konfirmasi tekan, kembali ke skala 1 saat lepas |
 | Chip/Filter ke Chip/FilterActive | pilih | `background-color`, `color` | fast | State berubah, ukuran tidak |
-| Nav/SidebarItem ke Active | pindah halaman | `background-color`, `opacity` marker | base | Marker muncul tanpa menggeser label |
-| Button/ThemeToggle | toggle | `transform: translateX` pada thumb | base | Tanpa bounce; ikon berganti bersamaan |
-| Mobile/NavDrawer | buka | `transform: translateX`, scrim `opacity` | slow | Masuk dari tepi, scrim menyertai |
-| Mobile/NavDrawer | tutup | `transform: translateX`, scrim `opacity` | base | Keluar lebih cepat dari masuk |
-| Filter | buka dan tutup | dialog, fokus langsung | seketika | Pilihan bergulir di antara judul dan tombol hasil |
+| Nav/SidebarItem, Mobile/BottomNav | pindah halaman | posisi pil atau garis aktif | 440 ms | Penanda meluncur dari menu lama ke menu baru |
+| Button/ThemeToggle | toggle | `transform` pada thumb, atau putaran ikon di ponsel | 420 ms | Mengikuti pilihan seketika, tanpa menunggu sapuan tema |
+| Mobile/NavDrawer | buka | `transform: translateX`, scrim `opacity` | 460 ms | Masuk dari tepi, scrim menyertai |
+| Mobile/NavDrawer | tutup | `transform: translateX`, scrim `opacity` | 300 ms | Keluar lebih cepat dari masuk |
+| Filter | buka | `translate`, `scale`, `opacity` | 420 ms, tutup 200 ms | Fokus pindah seketika. Di ponsel panel naik dari bawah |
+| Filter | lipat grup | `grid-template-rows`, `opacity` | 360 ms | Tinggi bergerak karena isi di bawahnya ikut bergeser |
+| Pencarian | buka | `transform`, `opacity` | 340 ms, tutup 200 ms | Bisa langsung mengetik. Tinggi hasil menyesuaikan dalam 240 ms |
+| Daftar katalog, Baca, dan koleksi | filter, urutkan, cari | `transform`, `opacity` | 460 ms | Kartu yang bertahan bergeser dari posisi lamanya, kartu baru muncul bertahap |
 | Game/OverlayStart, Game/OverlayPause | tampil | `opacity` | base | Tidak menggeser papan permainan |
 | Game/OverlayStart, Game/OverlayPause | sembunyi | `opacity` | fast | Permainan langsung bisa dimainkan |
-| Card/Game art | hover | `transform: scale(1.02)` pada art saja | base | Menandai kartu bisa dibuka; meta tidak ikut |
-| Era | pilih | `opacity`, `translateY` | 340 dan 420 ms | Gambar mengikuti kursor maksimal 6 px horizontal dan 4 px vertikal |
-| Beranda dan detail | masuk | `opacity`, `transform` | 460 dan 380 ms | Navigasi halaman memakai transisi pudar bila didukung |
-| Tema | ganti | warna latar, teks, garis | 240–260 ms | Perubahan dapat dibalik |
+| Card/Game art | hover | `transform: scale(1.09)` pada art saja | hero | Menandai kartu bisa dibuka; meta tidak ikut |
+| Era | pilih | `transform`, `clip-path`, `opacity` | scene, keluar scene-exit | Gambar, digit tahun, dan garis penunjuk bergerak searah waktu. Mundur membalik arahnya |
+| Era | kursor pada gambar | `transform` | 300 ms | Geser maksimal 16 px horizontal dan 10 px vertikal, miring maksimal 5 derajat |
+| Beranda | masuk | `clip-path`, `transform`, `opacity` | scene | Gambar terbuka dari garis tengah dan tahun berputar masuk |
+| Detail | masuk | `transform`, `opacity` | scene | Sampul berpindah dari kartu atau era yang dibuka. Tanpa sampul asal, gambar masuk dari kiri |
+| Halaman | pindah | `opacity` halaman, lalu `translate` tiap bagian isi | 170 ms, isi hero | Header, menu, dan latar tetap di tempat. Isi naik bertahap; saat kembali, isi turun tipis |
+| Bagian halaman | digulir ke arahnya | `translate`, `opacity` | scene | Muncul sekali. Isi yang sudah terlihat atau terlewati tidak disembunyikan |
+| Tautan ke bagian halaman | klik | gulir halus | bawaan browser | Seketika saat gerak minimal |
+| Tema | ganti | `clip-path` lingkaran dari tombol | 620 ms | Klik ulang membalik sapuan dari posisinya. Halaman permainan memakai transisi warna 240–260 ms |
 | Field/Search | fokus | `border-color`, ring `opacity` | fast | Fokus wajib terlihat jelas |
 | State/Loading | muncul | `opacity` | base | Tidak berkedip |
-| Judul halaman | masuk | `transform: translateY(12px)`, `opacity` | hero | Tetap dapat digunakan selama gerakan |
 
 ### Aturan
 
-- Animasikan posisi visual, opasitas, dan warna tanpa mengubah ukuran atau posisi elemen dalam tata letak.
-- Satu momen terorkestrasi per halaman saat dimuat, yaitu hero. Sisanya feedback.
+- Animasikan posisi visual, opasitas, dan warna. Tinggi hanya bergerak pada lipatan filter dan hasil pencarian.
+- Isi halaman masuk sebagai satu rangkaian dengan jeda 65 ms antarbagian. Jangan memberi elemen di dalamnya gerak masuk kedua.
+- Fungsi bersama untuk daftar, tinggi, dan kemunculan saat gulir ada di `src/lib/motion.ts`.
+- Halaman tujuan diunduh saat tautannya disorot supaya perpindahan tidak menunggu jaringan.
 - Perubahan fokus keyboard terjadi seketika tanpa transisi, supaya responsif.
-- Jangan menganimasikan aksi frekuensi tinggi: hover di setiap baris nav, scroll, atau ketikan.
+- Jangan menahan atau membelokkan guliran, dan jangan menunda ketikan.
 - Tanpa bounce, elastic, atau loop tanpa akhir. Tidak ada elemen yang berdenyut terus-menerus.
-- Saat hover dengan tetikus, kartu bergambar naik 4 px dalam 160 ms tanpa bayangan.
+- Saat hover dengan tetikus, kartu bergambar naik 5 px dalam 320 ms tanpa bayangan.
 - `prefers-reduced-motion: reduce` meniadakan gerak masuk, efek kursor, dan transisi. Pilihan tetap ditandai saat gerak mati.
 
 ## Do's and Don'ts
@@ -330,6 +337,6 @@ Keluar selalu lebih cepat dari masuk: pakai satu tingkat durasi di bawahnya, kec
 - Jangan menambah badge dekoratif seperti BETA, NEW, atau AI Powered.
 - Jangan memakai warna era di chrome, tombol, atau nav.
 - Jangan memakai drop shadow untuk kedalaman.
-- Jangan menambah ukuran font, berat, atau nilai tracking di luar dua belas peran.
+- Jangan menambah ukuran font, berat, atau nilai tracking di luar sebelas peran.
 - Jangan menampilkan tautan nav ke halaman yang belum ada.
 - Jangan memakai ikon dekoratif tanpa makna; kalau tidak ada ikon yang relevan, pakai teks saja.

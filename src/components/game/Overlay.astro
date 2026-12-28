@@ -7,17 +7,10 @@ export interface Props {
   title: string;
   body?: string;
   actionLabel: string;
-  kicker?: string;
   icon?: string;
   showKeys?: boolean;
   /** Tombol yang ditampilkan bila `showKeys`; default empat panah. */
   keys?: string[];
-  /**
-   * Papan sangat pendek di layar sempit (Breakout): sembunyikan keterangan
-   * pembuka dan paragraf pengantar di <=380px supaya tombol aksi tetap
-   * terlihat tanpa menggulir di dalam papan.
-   */
-  compact?: boolean;
   class?: string;
 }
 
@@ -27,18 +20,15 @@ const {
   title,
   body,
   actionLabel,
-  kicker,
   icon,
   showKeys = false,
   keys = ['\u2190', '\u2191', '\u2193', '\u2192'],
-  compact = false,
   class: className,
 } = Astro.props;
 ---
 
 <div
   data-overlay={kind}
-  data-compact={compact ? 'true' : undefined}
   data-visible="false"
   aria-hidden="true"
   class:list={['absolute inset-0 z-10 flex items-center justify-center bg-overlay p-4', className]}
@@ -46,7 +36,6 @@ const {
   <div
     class="flex w-full max-w-[420px] flex-col items-center gap-2.5 p-4 text-center md:gap-3.5 md:p-8"
   >
-    {kicker && <p data-overlay-kicker class="t-eyebrow text-accent-strong">{kicker}</p>}
     {icon && <Icon name={icon} size={28} class="text-accent" />}
     <h2
       data-overlay-title
@@ -101,17 +90,7 @@ const {
     opacity: 1;
     visibility: visible;
     transition:
-      opacity var(--duration-base) var(--ease-in),
+      opacity var(--duration-slow) var(--ease-out),
       visibility 0s;
-  }
-
-  /* Di layar sangat sempit, keterangan pembuka dan paragraf pengantar dilepas
-     supaya tombol aksi terlihat tanpa perlu menggulir. Hanya untuk papan yang
-     memang sangat pendek (Breakout); Snake dan Memory tetap menampilkan
-     keterangannya karena papannya lebih tinggi. */
-  @media (max-width: 380px) {
-    [data-overlay][data-compact='true'] [data-overlay-kicker] {
-      display: none;
-    }
   }
 </style>

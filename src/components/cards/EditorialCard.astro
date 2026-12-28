@@ -19,12 +19,13 @@ const { typeLabel, title, excerpt, href, gameLabel, metaLabel, class: className 
     className,
   ]}
 >
-  <p class="t-eyebrow text-accent-strong">{typeLabel}</p>
   <h3 class="t-heading text-text">{title}</h3>
   <p class="t-body-sm line-clamp-3 text-muted">{excerpt}</p>
-  <div class="mt-auto flex items-center gap-2 t-label text-muted">
-    {gameLabel && <span class="font-semibold text-text-secondary">{gameLabel}</span>}
-    {gameLabel && metaLabel && <span aria-hidden="true">/</span>}
+  <p class="mt-auto flex flex-wrap items-center gap-x-2 t-label text-muted">
+    {gameLabel && <span class="text-text-secondary">{gameLabel}</span>}
+    {gameLabel && <span aria-hidden="true">/</span>}
+    <span>{typeLabel}</span>
+    {metaLabel && <span aria-hidden="true">/</span>}
     {metaLabel && <span>{metaLabel}</span>}
-  </div>
+  </p>
 </a>
