@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "Q2264301",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Donkey Kong Jr. adalah permainan platform tahun 1982 yang dikembangkan dan diterbitkan oleh Nintendo untuk arkade.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Donkey_Kong_Jr.",
+    "checked": "2027-01-01",
+    "title": "Donkey Kong Jr.",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Donkey Kong Jr. (1982)"
+  },
+  {
+    "id": "Q977919",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "E.T. the Extra-Terrestrial adalah sebuah permainan video petualangan tahun 1982 yang dikembangkan dan diterbitkan oleh Atari, Inc. untuk Atari 2600, berdasarkan film dengan judul yang sama.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_%28permainan_video%29",
+    "checked": "2027-01-01",
+    "title": "E.T. the Extra-Terrestrial (permainan video)",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "E.T. the Extra-Terrestrial (1982)"
+  },
+  {
+    "id": "Q605445",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Sokoban (倉庫番, Sōko-ban, terj. har. 'penjaga gudang') adalah permainan video puzzle yang diciptakan pada tahun 1981 oleh Hiroyuki Imabayashi.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Sokoban",
+    "checked": "2027-01-01",
+    "title": "Sokoban",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Sokoban (1982)"
+  },
+  {
+    "id": "Q6552947",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Metal Gear adalah sebuah permainan siluman laga-petualangan tahun 1987 yang dikembangkan dan dipublikasikan oleh Konami untuk MSX2.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Metal_Gear_%28permainan_video%29",
+    "checked": "2027-01-01",
+    "title": "Metal Gear (permainan video)",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Metal Gear (1987)"
+  },
+  {
+    "id": "Q663583",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Baldur's Gate adalah sebuah permainan video bermain peran fantasi yang dikembangkan oleh BioWare dan diterbitkan pada 1998 oleh Interplay Entertainment.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Baldur%27s_Gate",
+    "checked": "2027-01-01",
+    "title": "Baldur's Gate",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Baldur's Gate (1998)"
+  },
+  {
+    "id": "Q592507",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Grim Fandango adalah sebuah permainan petualangan yang dikembangkan dan dipublikasikan oleh LucasArts pada 1998 untuk Microsoft Windows, dengan Tim Schafer sebagai pemimpin proyek permainan.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Grim_Fandango",
+    "checked": "2027-01-01",
+    "title": "Grim Fandango",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Grim Fandango (1998)"
+  },
+  {
+    "id": "Q165929",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "StarCraft adalah sebuah permainan strategi dengan waktu nyata yang dibuat oleh Blizzard Entertainment dan merupakan produk pertama dari serial StarCraft.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/StarCraft",
+    "checked": "2027-01-01",
+    "title": "StarCraft",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "StarCraft (1998)"
+  },
+  {
+    "id": "Q213911",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "The Legend of Zelda: Ocarina of Time adalah permainan laga petualangan tahun 1998 yang dikembangkan dan diterbitkan oleh Nintendo untuk Nintendo 64.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/The_Legend_of_Zelda%3A_Ocarina_of_Time",
+    "checked": "2027-01-01",
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "The Legend of Zelda: Ocarina of Time (1998)"
+  },
+  {
+    "id": "Q847638",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Planescape: Torment adalah sebuah permainan peran yang dikembangkan oleh Black Isle Studios dan diterbitkan oleh Interplay Entertainment untuk Microsoft Windows.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Planescape%3A_Torment",
+    "checked": "2027-01-01",
+    "title": "Planescape: Torment",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Planescape: Torment (1999)"
+  },
+  {
+    "id": "Q1047938",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Guitar Hero III: Legends of Rock adalah permainan video seri ketiga dari Guitar Hero.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Guitar_Hero_III%3A_Legends_of_Rock",
+    "checked": "2027-01-01",
+    "title": "Guitar Hero III: Legends of Rock",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Guitar Hero III: Legends of Rock (2007)"
+  },
+  {
+    "id": "Q1129452",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "God of War III adalah sebuah permainan video aksi-petualangan dan hack and slash yang dikembangkan oleh Santa Monica Studio dan diterbitkan oleh Sony Computer Entertainment pada tahun 2010.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/God_of_War_III",
+    "checked": "2027-01-01",
+    "title": "God of War III",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "God of War III (2010)"
+  },
+  {
+    "id": "Q548203",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Red Dead Redemption adalah permainan laga-petualangan tahun 2010 yang dikembangkan oleh Rockstar San Diego.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Red_Dead_Redemption",
+    "checked": "2027-01-01",
+    "title": "Red Dead Redemption",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Red Dead Redemption (2010)"
+  },
+  {
+    "id": "Q771541",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Dota 2 adalah sebuah permainan arena pertarungan daring multipemain, dan merupakan sekuel dari Defense of the Ancients mod pada Warcraft 3: Reign of Chaos dan Warcraft 3: The Frozen Throne.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Dota_2",
+    "checked": "2027-01-01",
+    "title": "Dota 2",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Dota 2 (2013)"
+  },
+  {
+    "id": "Q930345",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Metal Gear Rising: Revengeance adalah sebuah permainan laga-petualangan tahun 2013 yang dikembangkan oleh PlatinumGames dan dipublikasikan oleh Konami.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Metal_Gear_Rising%3A_Revengeance",
+    "checked": "2027-01-01",
+    "title": "Metal Gear Rising: Revengeance",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Metal Gear Rising: Revengeance (2013)"
+  },
+  {
+    "id": "Q7766240",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "The Stanley Parable adalah permainan video tahun 2013 yang mengutamakan cerita. Permainan ini dirancang dan ditulis oleh Davey Wreden dan William Pugh.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/The_Stanley_Parable",
+    "checked": "2027-01-01",
+    "title": "The Stanley Parable",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "The Stanley Parable (2013)"
+  },
+  {
+    "id": "Q16671192",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Pro Evolution Soccer 2015 (disingkat PES 2015 dan dikenal secara resmi sebagai World Soccer: Winning Eleven 2015 dan World Soccer: Winning Eleven 2015 - Konami the Best di Asia) adalah sebuah simulasi pertandingan sepak bola yang dikembangkan oleh PES Productions dan diterbitkan oleh Konami untuk PlayStation 4, PlayStation 3, Xbox One, Xbox 360, dan Microsoft Windows.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Pro_Evolution_Soccer_2015",
+    "checked": "2027-01-01",
+    "title": "Pro Evolution Soccer 2015",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Pro Evolution Soccer 2015 (2014)"
+  },
+  {
+    "id": "Q717600",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Metal Gear Solid V: The Phantom Pain adalah sebuah permainan siluman laga-petualangan tahun 2015 yang dikembangkan dan dipublikasikan oleh Konami.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Metal_Gear_Solid_V%3A_The_Phantom_Pain",
+    "checked": "2027-01-01",
+    "title": "Metal Gear Solid V: The Phantom Pain",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Metal Gear Solid V: The Phantom Pain (2015)"
+  },
+  {
+    "id": "Q51594682",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Asphalt Legends (dulunya Asphalt 9: Legends) adalah sebuah permainan video balap tahun 2018 yang dikembangkan oleh Gameloft Barcelona dan dipublikasikan oleh Gameloft.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Asphalt_Legends",
+    "checked": "2027-01-01",
+    "title": "Asphalt Legends",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Asphalt Legends (2018)"
+  },
+  {
+    "id": "Q117716202",
+    "field": "summary.id",
+    "old": null,
+    "new": {
+      "text": "Assassin's Creed Shadows adalah sebuah permainan peran aksi tahun 2025 yang dikembangkan oleh Ubisoft Quebec dan diterbitkan oleh Ubisoft.",
+      "truncated": true
+    },
+    "url": "https://id.wikipedia.org/wiki/Assassin%27s_Creed_Shadows",
+    "checked": "2027-01-01",
+    "title": "Assassin's Creed Shadows",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Assassin's Creed Shadows (2025)"
+  },
+  {
+    "id": "Q719960",
+    "field": "summary.en",
+    "old": null,
+    "new": {
+      "text": "Harry Potter and the Philosopher's Stone (released in the United States as Harry Potter and the Sorcerer's Stone) is a 2001 action-adventure video game developed by Argonaut Games and published by Electronic Arts for the PlayStation.",
+      "truncated": true
+    },
+    "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_%28PlayStation_video_game%29",
+    "checked": "2027-01-01",
+    "title": "Harry Potter and the Philosopher's Stone (PlayStation video game)",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Harry Potter and the Philosopher's Stone (2001)"
+  },
+  {
+    "id": "Q719960",
+    "field": "developers",
+    "old": [
+      "KnowWonder"
+    ],
+    "new": [
+      "Argonaut Games"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_%28PlayStation_video_game%29",
+    "checked": "2027-01-01",
+    "title": "Harry Potter and the Philosopher's Stone (PlayStation video game)",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "The PlayStation game described here was made by Argonaut. Other platforms had separate adaptations.",
+    "edition": "Harry Potter and the Philosopher's Stone (2001)"
+  },
+  {
+    "id": "Q719960",
+    "field": "platforms",
+    "old": [
+      "Microsoft Windows",
+      "PlayStation",
+      "PlayStation 2",
+      "macOS",
+      "Mac operating system",
+      "Xbox",
+      "Nintendo GameCube"
+    ],
+    "new": [
+      "PlayStation"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_%28PlayStation_video_game%29",
+    "checked": "2027-01-01",
+    "title": "Harry Potter and the Philosopher's Stone (PlayStation video game)",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "The PlayStation game described here was made by Argonaut. Other platforms had separate adaptations.",
+    "edition": "Harry Potter and the Philosopher's Stone (2001)"
+  },
+  {
+    "id": "Q938641",
+    "field": "summary.en",
+    "old": null,
+    "new": {
+      "text": "Kingdom Hearts 358/2 Days (subtitle read as \"Three-Five-Eight Days over Two\") is a 2009 action role-playing game developed by h.a.n.d. and published by Square Enix in collaboration with Disney Interactive Studios for the Nintendo DS.",
+      "truncated": true
+    },
+    "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_358%2F2_Days",
+    "checked": "2027-01-01",
+    "title": "Kingdom Hearts 358/2 Days",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Matching original-language lead, kept verbatim.",
+    "edition": "Kingdom Hearts 358/2 Days (2009)"
+  },
+  {
+    "id": "Q7798922",
+    "field": "name",
+    "old": "Simcity",
+    "new": "SimCity",
+    "url": "https://en.wikipedia.org/wiki/SimCity_%281989_video_game%29",
+    "checked": "2027-01-01",
+    "title": "SimCity (1989 video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Use the spelling in the article title and opening sentence.",
+    "edition": "Simcity (1989)"
+  },
+  {
+    "id": "Q729074",
+    "field": "name",
+    "old": "Dead space",
+    "new": "Dead Space",
+    "url": "https://en.wikipedia.org/wiki/Dead_Space_%282008_video_game%29",
+    "checked": "2027-01-01",
+    "title": "Dead Space (2008 video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Use the spelling in the article title and opening sentence.",
+    "edition": "Dead space (2008)"
+  },
+  {
+    "id": "Q98142979",
+    "field": "name",
+    "old": "Suicide Squad: Kill The Justice League",
+    "new": "Suicide Squad: Kill the Justice League",
+    "url": "https://en.wikipedia.org/wiki/Suicide_Squad%3A_Kill_the_Justice_League",
+    "checked": "2027-01-01",
+    "title": "Suicide Squad: Kill the Justice League",
+    "mode": "snapshot",
+    "retrieved": "2026-12-28",
+    "reason": "Use the spelling in the article title and opening sentence.",
+    "edition": "Suicide Squad: Kill The Justice League (2024)"
+  },
+  {
+    "id": "Q858294",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "William Higinbotham",
+      "Robert V. Dvorak"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Tennis_for_Two",
+    "checked": "2027-01-01",
+    "title": "Tennis for Two",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Tennis for Two (1958)"
+  },
+  {
+    "id": "Q605445",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Hiroyuki Imabayashi"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sokoban",
+    "checked": "2027-01-01",
+    "title": "Sokoban",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Sokoban (1982)"
+  },
+  {
+    "id": "Q856904",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "NetHack Development Team"
+    ],
+    "url": "https://en.wikipedia.org/wiki/NetHack",
+    "checked": "2027-01-01",
+    "title": "NetHack",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "NetHack (1987)"
+  },
+  {
+    "id": "Q865277",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "HappySoft"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_97",
+    "checked": "2027-01-01",
+    "title": "Hong Kong 97",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Hong Kong 97 (1995)"
+  },
+  {
+    "id": "Q1163986",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "FlightGear project"
+    ],
+    "url": "https://en.wikipedia.org/wiki/FlightGear",
+    "checked": "2027-01-01",
+    "title": "FlightGear",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "FlightGear (1997)"
+  },
+  {
+    "id": "Q609077",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Martin Schweiger"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Orbiter_%28simulator%29",
+    "checked": "2027-01-01",
+    "title": "Orbiter (simulator)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Orbiter (2000)"
+  },
+  {
+    "id": "Q142908",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Jasmin Patry"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Tux_Racer",
+    "checked": "2027-01-01",
+    "title": "Tux Racer",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Tux Racer (2000)"
+  },
+  {
+    "id": "Q1165046",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "FrozenSand"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Urban_Terror",
+    "checked": "2027-01-01",
+    "title": "Urban Terror",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Urban Terror (2000)"
+  },
+  {
+    "id": "Q63064",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Max Barry"
+    ],
+    "url": "https://en.wikipedia.org/wiki/NationStates",
+    "checked": "2027-01-01",
+    "title": "NationStates",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "NationStates (2002)"
+  },
+  {
+    "id": "Q1360565",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Scawen Roberts",
+      "Eric Bailey",
+      "Victor van Vlaardingen"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Live_for_Speed",
+    "checked": "2027-01-01",
+    "title": "Live for Speed",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Live for Speed (2003)"
+  },
+  {
+    "id": "Q2529856",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Kikiyama"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Yume_Nikki",
+    "checked": "2027-01-01",
+    "title": "Yume Nikki",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Yume Nikki (2004)"
+  },
+  {
+    "id": "Q1370646",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Oberon Games"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Chess_Titans",
+    "checked": "2027-01-01",
+    "title": "Chess Titans",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Chess Titans (2006)"
+  },
+  {
+    "id": "Q1194064",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Elokence"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Akinator",
+    "checked": "2027-01-01",
+    "title": "Akinator",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Akinator (2007)"
+  },
+  {
+    "id": "Q1047460",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Dream Execution"
+    ],
+    "url": "https://en.wikipedia.org/wiki/War_Rock",
+    "checked": "2027-01-01",
+    "title": "War Rock",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "War Rock (2007)"
+  },
+  {
+    "id": "Q1758399",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "London Studio"
+    ],
+    "url": "https://en.wikipedia.org/wiki/PlayStation_Home",
+    "checked": "2027-01-01",
+    "title": "PlayStation Home",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "PlayStation Home (2008)"
+  },
+  {
+    "id": "Q244503",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "eRepublik Labs"
+    ],
+    "url": "https://en.wikipedia.org/wiki/ERepublik",
+    "checked": "2027-01-01",
+    "title": "ERepublik",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "eRepublik (2008)"
+  },
+  {
+    "id": "Q59154",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "2K Czech"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Mafia_II",
+    "checked": "2027-01-01",
+    "title": "Mafia II",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Mafia II (2010)"
+  },
+  {
+    "id": "Q13609402",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Paul Salameh"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Pou_%28video_game%29",
+    "checked": "2027-01-01",
+    "title": "Pou (video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Pou (2012)"
+  },
+  {
+    "id": "Q29564198",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Moonton"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Mobile_Legends%3A_Bang_Bang",
+    "checked": "2027-01-01",
+    "title": "Mobile Legends: Bang Bang",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Mobile Legends: Bang Bang (2016)"
+  },
+  {
+    "id": "Q23895358",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Steve Howse"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Slither.io",
+    "checked": "2027-01-01",
+    "title": "Slither.io",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "slither.io (2016)"
+  },
+  {
+    "id": "Q28127320",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Dynamic Pixels",
+      "Eerie Guest Studios"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Hello_Neighbor",
+    "checked": "2027-01-01",
+    "title": "Hello Neighbor",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Hello Neighbor (2017)"
+  },
+  {
+    "id": "Q7766240",
+    "field": "developers",
+    "old": [
+      "Davey Wreden"
+    ],
+    "new": [
+      "Davey Wreden",
+      "William Pugh"
+    ],
+    "url": "https://en.wikipedia.org/wiki/The_Stanley_Parable",
+    "checked": "2027-01-01",
+    "title": "The Stanley Parable",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "The Stanley Parable (2013)"
+  },
+  {
+    "id": "Q189784",
+    "field": "developers",
+    "old": [
+      "Id Software",
+      "Nerve Software"
+    ],
+    "new": [
+      "id Software",
+      "Nerve Software"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Doom_%281993_video_game%29",
+    "checked": "2027-01-01",
+    "title": "Doom (1993 video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Doom (1993)"
+  },
+  {
+    "id": "Q71701894",
+    "field": "developers",
+    "old": [
+      "Development Studio",
+      "Lab42"
+    ],
+    "new": [
+      "Paradox Development Studio",
+      "Lab42"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Crusader_Kings_III",
+    "checked": "2027-01-01",
+    "title": "Crusader Kings III",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Crusader Kings III (2020)"
+  },
+  {
+    "id": "Q35627",
+    "field": "developers",
+    "old": [
+      "Sonic Team"
+    ],
+    "new": [
+      "Sega Technical Institute",
+      "Sonic Team"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_2",
+    "checked": "2027-01-01",
+    "title": "Sonic the Hedgehog 2",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Sonic the Hedgehog 2 (1992)"
+  },
+  {
+    "id": "Q65051470",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "DVloper"
+    ],
+    "url": "https://id.wikipedia.org/wiki/Granny_%28permainan_video%29",
+    "checked": "2027-01-01",
+    "title": "Granny (permainan video)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Granny (2017)"
+  },
+  {
+    "id": "Q25111035",
+    "field": "developers",
+    "old": [
+      "EA Mobile"
+    ],
+    "new": [
+      "EA Mobile",
+      "EA Vancouver"
+    ],
+    "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_Mobile",
+    "checked": "2027-01-01",
+    "title": "EA Sports FC Mobile",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "EA Sports FC Mobile (2016)"
+  },
+  {
+    "id": "Q2681151",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Fancy Force"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Happy_Wheels",
+    "checked": "2027-01-01",
+    "title": "Happy Wheels",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Happy Wheels (2010)"
+  },
+  {
+    "id": "Q63789030",
+    "field": "developers",
+    "old": null,
+    "new": [
+      "Hypergryph"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Arknights",
+    "checked": "2027-01-01",
+    "title": "Arknights",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Arknights (2019)"
+  },
+  {
+    "id": "Q865277",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "HappySoft"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Hong_Kong_97",
+    "checked": "2027-01-01",
+    "title": "Hong Kong 97",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Hong Kong 97 (1995)"
+  },
+  {
+    "id": "Q814975",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "PopCap Games"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Bejeweled_%28video_game%29",
+    "checked": "2027-01-01",
+    "title": "Bejeweled (video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Bejeweled (2001)"
+  },
+  {
+    "id": "Q219743",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Gameforge"
+    ],
+    "url": "https://en.wikipedia.org/wiki/OGame",
+    "checked": "2027-01-01",
+    "title": "OGame",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "OGame (2002)"
+  },
+  {
+    "id": "Q307441",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Dean Herbert"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Osu%21",
+    "checked": "2027-01-01",
+    "title": "Osu!",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "osu! (2007)"
+  },
+  {
+    "id": "Q1133782",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Monte Cristo",
+      "Deep Silver",
+      "CDV"
+    ],
+    "url": "https://en.wikipedia.org/wiki/City_Life_%28video_game%29",
+    "checked": "2027-01-01",
+    "title": "City Life (video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "City Life (2006)"
+  },
+  {
+    "id": "Q4451202",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "AlternativaPlatform"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Tanki_Online",
+    "checked": "2027-01-01",
+    "title": "Tanki Online",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Tanki Online (2009)"
+  },
+  {
+    "id": "Q2681151",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Fancy Force"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Happy_Wheels",
+    "checked": "2027-01-01",
+    "title": "Happy Wheels",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Happy Wheels (2010)"
+  },
+  {
+    "id": "Q8768018",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "King"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+    "checked": "2027-01-01",
+    "title": "Candy Crush Saga",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Candy Crush Saga (2012)"
+  },
+  {
+    "id": "Q13609402",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Zakeh Limited"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Pou_%28video_game%29",
+    "checked": "2027-01-01",
+    "title": "Pou (video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Pou (2012)"
+  },
+  {
+    "id": "Q65051470",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "DVloper"
+    ],
+    "url": "https://id.wikipedia.org/wiki/Granny_%28permainan_video%29",
+    "checked": "2027-01-01",
+    "title": "Granny (permainan video)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Granny (2017)"
+  },
+  {
+    "id": "Q47530747",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Nintendo"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Mario_Kart_Tour",
+    "checked": "2027-01-01",
+    "title": "Mario Kart Tour",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "Mario Kart Tour (2019)"
+  },
+  {
+    "id": "Q25111035",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "EA Sports",
+      "Tencent Games",
+      "Nexon",
+      "Garena"
+    ],
+    "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_Mobile",
+    "checked": "2027-01-01",
+    "title": "EA Sports FC Mobile",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Credit named in the lead for this game. Existing additional credits retained. No ordering of roles is inferred.",
+    "edition": "EA Sports FC Mobile (2016)"
+  },
+  {
+    "id": "Q856904",
+    "field": "firstRelease",
+    "old": "1987-07-01",
+    "new": "1987-07-28",
+    "url": "https://en.wikipedia.org/wiki/NetHack",
+    "checked": "2027-01-01",
+    "title": "NetHack",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "The article identifies the first release day, while the original metadata specified July only.",
+    "edition": "NetHack (1987)"
+  },
+  {
+    "id": "Q61478103",
+    "field": "themes",
+    "old": [],
+    "new": [
+      "Sci-Fi"
+    ],
+    "url": "https://www.wikidata.org/wiki/Q61478103",
+    "checked": "2027-01-01",
+    "title": "Apex Legends - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Main subject Q24925: science fiction, also described in the English excerpt.",
+    "edition": "Apex Legends (2019)",
+    "property": "P921"
+  },
+  {
+    "id": "Q2385",
+    "field": "themes",
+    "old": [],
+    "new": [
+      "Historical"
+    ],
+    "url": "https://www.wikidata.org/wiki/Q2385",
+    "checked": "2027-01-01",
+    "title": "Civilization V - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Main subject Q309: history.",
+    "edition": "Civilization V (2010)",
+    "property": "P921"
+  },
+  {
+    "id": "Q113989188",
+    "field": "series",
+    "old": null,
+    "new": [
+      "Palworld"
+    ],
+    "url": "https://www.wikidata.org/wiki/Q113989188",
+    "checked": "2027-01-01",
+    "title": "Palworld - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "The item explicitly lists its series.",
+    "edition": "Palworld (2024)",
+    "property": "P179"
+  },
+  {
+    "id": "Q207786",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Bandai"
+    ],
+    "url": "https://www.wikidata.org/wiki/Q207786",
+    "checked": "2027-01-01",
+    "title": "Tamagotchi - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Publisher credit for the 1996 handheld.",
+    "edition": "Tamagotchi (1996)",
+    "property": "P123"
+  },
+  {
+    "id": "Q682892",
+    "field": "publishers",
+    "old": null,
+    "new": [
+      "Visual Arts"
+    ],
+    "url": "https://www.wikidata.org/wiki/Q682892",
+    "checked": "2027-01-01",
+    "title": "Kanon - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Publisher listed for the visual novel by Key.",
+    "edition": "Kanon (1999)",
+    "property": "P123"
+  },
+  {
+    "id": "Q189784",
+    "field": "publishers",
+    "old": [
+      "Sega",
+      "Activision",
+      "Atari",
+      "Atari, Inc.",
+      "WMS Industries",
+      "Ocean Software"
+    ],
+    "new": [
+      "id Software",
+      "Sega",
+      "Activision",
+      "Atari",
+      "Atari, Inc.",
+      "WMS Industries",
+      "Ocean Software"
+    ],
+    "url": "https://en.wikipedia.org/wiki/Doom_%281993_video_game%29",
+    "checked": "2027-01-01",
+    "title": "Doom (1993 video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "Original MS-DOS publisher, alongside existing publisher credits for other editions.",
+    "edition": "Doom (1993)"
+  },
+  {
+    "id": "Q586736",
+    "field": "firstRelease",
+    "old": null,
+    "new": "2010-04-27",
+    "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_South_Africa_%28video_game%29",
+    "checked": "2027-01-01",
+    "title": "2010 FIFA World Cup South Africa (video game)",
+    "mode": "snapshot",
+    "retrieved": "2026-10-19",
+    "reason": "North American release confirmed in the excerpt and P577. A conflicting 2007 date predates the game announcement.",
+    "edition": "2010 FIFA World Cup South Africa (2010)"
+  },
+  {
+    "id": "Q735613",
+    "field": "firstRelease",
+    "old": null,
+    "new": "2006-11-19",
+    "url": "https://www.wikidata.org/wiki/Q735613",
+    "checked": "2027-01-01",
+    "title": "The Legend of Zelda: Twilight Princess - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Earliest recorded day matches the edition and catalog year.",
+    "edition": "The Legend of Zelda: Twilight Princess (2006)",
+    "property": "P577"
+  },
+  {
+    "id": "Q15707420",
+    "field": "firstRelease",
+    "old": "2013-05-01",
+    "new": "2013-05-24",
+    "url": "https://www.wikidata.org/wiki/Q15707420",
+    "checked": "2027-01-01",
+    "title": "Flappy Bird - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Earliest recorded day matches the edition and catalog year.",
+    "edition": "Flappy Bird (2013)",
+    "property": "P577"
+  },
+  {
+    "id": "Q82235406",
+    "field": "firstRelease",
+    "old": "2014-01-01",
+    "new": "2014-09-23",
+    "url": "https://www.wikidata.org/wiki/Q82235406",
+    "checked": "2027-01-01",
+    "title": "Dinosaur Game - Wikidata",
+    "mode": "live",
+    "retrieved": "2027-01-01",
+    "reason": "Earliest recorded day matches the edition and catalog year.",
+    "edition": "Dinosaur Game (2014)",
+    "property": "P577"
+  }
+]

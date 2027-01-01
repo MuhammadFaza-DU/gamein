@@ -2,6 +2,9 @@
 import PublicLayout from '../../../layouts/PublicLayout.astro';
 import { t, type Lang } from '../../../i18n';
 import { computeFacets, getGames } from '../../../lib/catalog';
+import { articleHref } from '../../../lib/articles';
+import { formatNumber } from '../../../lib/labels';
+import { navHref } from '../../../lib/paths';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
@@ -10,9 +13,9 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 
 const pillars = [
-  { title: t(lang, 'about.pillar1Title'), body: t(lang, 'about.pillar1Desc') },
-  { title: t(lang, 'about.pillar2Title'), body: t(lang, 'about.pillar2Desc') },
-  { title: t(lang, 'about.pillar3Title'), body: t(lang, 'about.pillar3Desc') },
+  { title: t(lang, 'about.pillar1Title'), body: t(lang, 'about.pillar1Desc'), href: navHref(lang,'allGames') },
+  { title: t(lang, 'about.pillar2Title'), body: t(lang, 'about.pillar2Desc'), href: navHref(lang,'play') },
+  { title: t(lang, 'about.pillar3Title'), body: t(lang, 'about.pillar3Desc'), href: navHref(lang,'read') },
 ];
 
 const points = [
@@ -28,6 +31,10 @@ const stats = [
   { label: t(lang, 'about.statsDecadesLabel'), value: facets.decades.length },
   { label: t(lang, 'about.statsGenresLabel'), value: facets.genres.length },
   { label: t(lang, 'nav.platforms'), value: facets.platforms.length },
+  ...(['id','en'] as const).map(code => ({
+    label: t(lang, 'about.summaryCount', {lang: code.toUpperCase()}),
+    value: formatNumber(lang, games.filter(game => game.summaries?.[code]).length),
+  })),
   { label: t(lang, 'about.statsCoverLabel'), value: t(lang, 'about.statsCoverValue') },
   { label: t(lang, 'about.statsLicenseLabel'), value: t(lang, 'about.statsLicenseValue') },
 ];
@@ -47,11 +54,23 @@ const statusBody = t(lang,'about.statusBody');
       {
         pillars.map((pillar) => (
           <div class="flex flex-col gap-2.5 rounded-card border border-border bg-surface p-6">
-            <h2 class="t-heading text-text">{pillar.title}</h2>
-            <p class="t-body-sm text-muted">{pillar.body}</p>
+            <h2 class="t-heading text-text"><a class="inline-flex min-h-11 items-center gap-2 underline" href={pillar.href}>{pillar.title} <span aria-hidden="true">→</span></a></h2>
+            <p class="t-body text-text-secondary">{pillar.body}</p>
           </div>
         ))
       }
+    </section>
+
+    <section class="grid items-center gap-5 border-y border-border py-8 md:grid-cols-[auto_1fr] md:gap-10">
+      <span aria-hidden="true" class="t-display-xl text-accent-strong">1958</span>
+      <div class="flex flex-col gap-3">
+        <h2 class="t-display-m">{t(lang,'about.exampleTitle')}</h2>
+        <p class="t-body text-text-secondary">{t(lang,'about.exampleBody')}</p>
+        <div class="flex flex-wrap gap-x-5">
+          <a class="inline-flex min-h-11 items-center underline" href={`/${lang}/katalog/tennis-for-two/#sources`}>{t(lang,'about.exampleSource')}</a>
+          <a class="inline-flex min-h-11 items-center underline" href={articleHref(lang,'tennis-for-two')}>{t(lang,'about.exampleLink')}</a>
+        </div>
+      </div>
     </section>
 
     <section id="metodologi" class="flex scroll-mt-24 flex-col gap-5">
@@ -60,9 +79,9 @@ const statusBody = t(lang,'about.statusBody');
       <div class="grid gap-4 md:grid-cols-3">
         {
           points.map((point) => (
-            <div class="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-5">
-              <h3 class="t-label text-text">{point.title}</h3>
-              <p class="t-caption text-muted">{point.body}</p>
+            <div class="flex flex-col gap-1.5 py-2">
+              <h3 class="t-subheading text-text">{point.title}</h3>
+              <p class="t-body text-text-secondary">{point.body}</p>
             </div>
           ))
         }
@@ -70,7 +89,7 @@ const statusBody = t(lang,'about.statusBody');
       <dl class="grid max-w-[720px] gap-x-10 md:grid-cols-2">
         {
           stats.map((stat) => (
-            <div class="flex items-center justify-between gap-4 border-b border-border py-2.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border py-2.5">
               <dt class="t-label text-muted">{stat.label}</dt>
               <dd class="t-label text-text">{stat.value}</dd>
             </div>

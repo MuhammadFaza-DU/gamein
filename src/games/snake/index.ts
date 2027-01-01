@@ -269,7 +269,7 @@ export function createSnake({ canvas, hooks = {} }: SnakeOptions): SnakeControll
       ? new ResizeObserver(() => {
           // Hanya lebar kolom yang menentukan; tinggi berubah karena papan sendiri.
           if (Math.abs(column.clientWidth - lastWidth) < 1) return;
-          relayout();
+          scheduleRelayout(0);
         })
       : null;
   observer?.observe(column);
@@ -279,7 +279,10 @@ export function createSnake({ canvas, hooks = {} }: SnakeOptions): SnakeControll
   function handleDir(name: DirName): void {
     if(game.state.phase==='idle') column.querySelector<HTMLButtonElement>('[data-game-start]')?.click();
     if (game.state.phase !== 'playing') return;
-    if (game.turn(name)) audio.sfx.turn();
+    if (game.turn(name)) {
+      hooks.onAction?.(name);
+      audio.sfx.turn();
+    }
   }
 
   function onKeyDown(event: KeyboardEvent): void {

@@ -4,7 +4,8 @@ import Icon from '../ui/Icon.astro';
 import GameCard from '../cards/GameCard.astro';
 import Pagination from '../ui/Pagination.astro';
 import { getGames, sortGames } from '../../lib/catalog';
-import { paginate } from '../../lib/pagination';
+import { paginate, pageRange } from '../../lib/pagination';
+import { formatNumber } from '../../lib/format';
 import {
   collectionValues,
   gamesForValue,
@@ -30,6 +31,7 @@ const selected = value ? (values.find((item) => item.id === value) ?? null) : nu
 const filtered = selected ? gamesForValue(rawGames, dimension, selected.value) : rawGames;
 const sorted = sortGames(filtered, 'lama');
 const current = paginate(sorted, page);
+const range = pageRange(current);
 const pageHref = (target: number) =>
   collectionPageHref(lang, dimension, selected ? selected.id : null, target);
 
@@ -38,9 +40,8 @@ const noindex = dimension === 'platform' && selected !== null && selected.count 
 
 const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 const dimLabel = t(lang, `collection.dimension${capital(dimension)}`);
-const singLabel = t(lang, `collection.sing${capital(dimension)}`);
 
-const title = selected ? `${dimLabel} ${selected.label}` : dimLabel;
+const title = selected && lang==='en' && dimension==='dekade' ? `The ${selected.label}` : selected?.label ?? dimLabel;
 const pageSuffix = current.page > 1 ? ` · ${t(lang, 'pagination.pageLink', { page: current.page })}` : '';
 
 const fill = (template: string, vars: Record<string, string | number>) =>
@@ -48,17 +49,19 @@ const fill = (template: string, vars: Record<string, string | number>) =>
 
 const countText = gamesLabel(lang, sorted.length);
 let subtitle: string;
-if (selected && dimension === 'dekade') {
+if (selected && sorted.length === 1) {
+  subtitle = t(lang,'collection.single',{year:sorted[0].year});
+} else if (selected && dimension === 'dekade') {
   subtitle = fill(t(lang, 'collection.subDecade'), {
     count: countText,
-    from: selected.value,
-    to: Number(selected.value) + 9,
+    from: sorted[0].year,
+    to: sorted[sorted.length-1].year,
   });
 } else if (selected) {
   const key = `collection.sub${capital(dimension)}` as const;
   subtitle = fill(t(lang, key), { count: countText, value: selected.label });
 } else {
-  subtitle = fill(t(lang, 'collection.subAll'), { count: countText, dimension: singLabel });
+  subtitle = t(lang, dimension === 'dekade' ? 'collection.chronological' : 'collection.bySize');
 }
 
 const directory = !selected && page === 1;
@@ -66,7 +69,6 @@ const findLabel=t(lang,dimension==='genre'?'catalog.findGenre':'catalog.findPlat
 
 const chipBaseClass =
   'inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border px-3.5 py-2 t-body-sm transition-colors duration-[120ms]';
-const chipActiveClass = 'border-transparent bg-accent font-semibold text-accent-ink';
 const chipIdleClass = 'border-border bg-raised font-medium text-text-secondary hover:text-text';
 
 const suggestion = selected ? nextSuggestion(dimension, selected.value, filtered) : null;
@@ -93,7 +95,7 @@ const isDecadeNext = dimension === 'dekade';
 >
   <div class="flex flex-col gap-9">
     <div class="flex flex-col gap-6">
-      <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label="Breadcrumb">
+      <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label={t(lang,'nav.breadcrumb')}>
         <a
           class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
           href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a
@@ -111,15 +113,14 @@ const isDecadeNext = dimension === 'dekade';
         }
       </nav>
 
-      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="flex min-w-0 flex-auto flex-col gap-3">
           <h1 class="t-display-xl text-text">{title}</h1>
           <p class="t-body max-w-[560px] text-text-secondary">{subtitle}</p>
         </div>
-        <div class="flex shrink-0 flex-col items-end gap-0.5">
-          <span class="t-display-l text-text">{sorted.length}</span>
-          <span class="t-label text-muted">{t(lang, 'collection.countLabel')}</span>
-        </div>
+        {directory && <div role="status" class="t-subheading text-text-secondary">
+          <span data-directory-count>{formatNumber(lang,values.length)}</span> {t(lang,'collection.categories')}
+        </div>}
       </div>
 
       {directory ? <>
@@ -128,16 +129,15 @@ const isDecadeNext = dimension === 'dekade';
         <p role="status" data-directory-empty hidden>{t(lang,'catalog.none')}</p>
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" data-collection-chips>
           {values.map(item=>
-            <a data-value={item.label} href={`/${lang}/koleksi/${dimension}/${item.id}/`}
+            <a data-value={item.label} data-platform={dimension==='platform' ? item.value : undefined} href={`/${lang}/koleksi/${dimension}/${item.id}/`}
               class="flex flex-col gap-2 rounded-m border border-border bg-surface p-4 hover:border-accent-strong">
               <span class="flex items-center justify-between gap-3"><strong>{item.label}</strong>
-                <span class="text-accent-strong">{item.count} →</span>
+                <span class="shrink-0 text-text-secondary">{formatNumber(lang,item.count)} <span aria-hidden="true">→</span></span>
               </span>
               {dimension==='dekade' && <span class="text-text-secondary">{t(lang,`home.era${item.value}`)}</span>}
             </a>)}
         </div>
       </> : <div class="flex flex-wrap gap-2">
-        {selected && <span class:list={[chipBaseClass,chipActiveClass]}>{selected.label}</span>}
         <a class:list={[chipBaseClass,chipIdleClass]} href={`/${lang}/koleksi/${dimension}/`}>← {dimLabel}</a>
       </div>}
     </div>
@@ -145,13 +145,14 @@ const isDecadeNext = dimension === 'dekade';
     {
       directory ? <a data-directory-all class="text-accent-strong underline" href={navHref(lang,'allGames')}>{t(lang,'nav.allGames')} →</a> : sorted.length > 0 ? (
         <div class="flex flex-col gap-6">
-          <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5">
+          <ul class:list={[sorted.length === 1 ? 'single-game' : 'grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-5 md:gap-y-6 lg:grid-cols-4 xl:grid-cols-5']}>
             {current.items.map((game) => (
               <li>
                 <GameCard game={dimension==='genre' && selected ? {...game,genres:[selected.value]} : game} lang={lang} />
               </li>
             ))}
           </ul>
+          {sorted.length > 1 && <p class="t-body-sm text-text-secondary" data-collection-range>{t(lang,'catalog.range',{span:`${formatNumber(lang,range.first)}–${formatNumber(lang,range.last)}`,games:countText})}</p>}
           <Pagination lang={lang} page={current.page} pages={current.pages} hrefFor={pageHref} />
         </div>
       ) : (
@@ -166,8 +167,8 @@ const isDecadeNext = dimension === 'dekade';
     }
 
     {
-      selected && sorted.length > 0 && (
-        <div class="flex flex-col gap-6">
+      selected && range.final && (
+        <div class="flex flex-col gap-6" data-collection-end>
           <div class="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-6">
             <h2 class="t-heading text-text">
               {dimension === 'dekade' ? t(lang, 'collection.outroDecadeTitle') : t(lang, 'collection.outroTitle')}
@@ -175,7 +176,7 @@ const isDecadeNext = dimension === 'dekade';
             <p class="t-body-sm text-muted">
               {dimension === 'dekade'
                 ? fill(t(lang, 'collection.outroDecadeBody'), {
-                    count: sorted.length,
+                    count: countText,
                     value: selected.label,
                   })
                 : t(lang, 'collection.outroBody')}
@@ -223,7 +224,7 @@ const isDecadeNext = dimension === 'dekade';
 </PublicLayout>
 
 <script>
-  import { normalizeText } from '../../lib/filter-core';
+  import { normalizeText, platformMatches } from '../../lib/filter-core';
   import { reflow } from '../../lib/motion';
   const field=document.querySelector<HTMLInputElement>('[data-directory]');
   if(field){
@@ -231,11 +232,13 @@ const isDecadeNext = dimension === 'dekade';
       let count=0;
       const query=normalizeText(field.value);
       document.querySelectorAll<HTMLElement>('[data-collection-chips] [data-value]').forEach(link=>{
-        const match=normalizeText(link.dataset.value!).includes(query);
+        const match=link.dataset.platform ? platformMatches(link.dataset.platform,query) : normalizeText(link.dataset.value!).includes(query);
         link.classList.toggle('hidden',!match);
         if(match) count++;
       });
       document.querySelector('[data-directory-empty]')?.toggleAttribute('hidden',count>0);
+      const total = document.querySelector('[data-directory-count]');
+      if (total) total.textContent = String(count);
     };
     const links=Array.from(document.querySelectorAll<HTMLElement>('[data-collection-chips] [data-value]'));
     field.addEventListener('input',()=>reflow(()=>links.filter(link=>!link.classList.contains('hidden')),link=>link.dataset.value!,filter));

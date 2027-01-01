@@ -32,12 +32,12 @@ const sourceLinks = [
   { label: t(lang, 'footer.license'), href: `/${lang}/tentang/lisensi` },
   { label: t(lang, 'footer.dataStatus'), href: `${navHref(lang, 'about')}#status-data` },
 ];
-const mobileLinks = [...browseLinks, ...pillarLinks];
+const mobileLinks = [...sourceLinks, ...pillarLinks, ...browseLinks];
 ---
 
 <footer class="mt-auto border-t border-border bg-surface">
   <div
-    class="mx-auto hidden w-full max-w-[1440px] grid-cols-[360px_1fr_1fr_1fr] gap-12 px-12 py-10 md:grid"
+    class="mx-auto hidden w-full max-w-[1440px] grid-cols-[1.5fr_1fr_1fr_1fr] gap-6 px-6 py-10 md:grid xl:gap-12 xl:px-12"
   >
     <div class="flex max-w-[360px] flex-col gap-2.5">
       <Wordmark size={28} tracking={-1.2} class="w-fit" />

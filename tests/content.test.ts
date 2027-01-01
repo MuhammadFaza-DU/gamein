@@ -2,9 +2,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 import { getGames } from '../src/lib/catalog';
+import {articleHref,pairedHref,publicSlug,readingList} from '../src/lib/articles';
 
 const dir = new URL('../src/content/baca/', import.meta.url);
-const files = readdirSync(dir).filter((file) => file.endsWith('.md'));
+const files = readdirSync(dir,{recursive:true,encoding:'utf8'}).filter(file=>file.endsWith('.md')).map(file=>file.replaceAll('\\','/'));
 const fixtureSlugs = new Set(getGames().map((game) => game.slug));
 
 interface BacaFrontmatter {
@@ -18,8 +19,33 @@ interface BacaFrontmatter {
 }
 
 describe('konten Baca (draf) vs fixture', () => {
-  it('berisi 6 artikel', () => {
-    expect(files.length).toBe(6);
+  it('articleHref keeps six unique pairs on the same public path', () => {
+    expect(articleHref('en','galaga')).toBe('/en/baca/galaga/');
+    expect(files).toHaveLength(12);
+    for(const file of files.filter(f=>!f.includes('/'))){
+      const pair = [file,'en/'+file].map(f=>parseYaml(readFileSync(new URL(f,dir),'utf8').split('---')[1]));
+      expect(pair[0].relatedGames).toEqual(pair[1].relatedGames);
+      expect(pair.map(item => item.story)).toEqual([file.slice(0,-3),file.slice(0,-3)]);
+      expect(pair[0].sources).toEqual(pair[1].sources);
+      expect(pair[0].title).not.toBe(pair[1].title);
+      expect(publicSlug('en/'+file.slice(0,-3))).toBe(file.slice(0,-3));
+    }
+  });
+  it('pairedHref never silently chooses another story',()=>{
+    const item = {lang:'en',slug:'galaga'} as const;
+    expect(pairedHref([], 'en','galaga')).toBeNull();
+    expect(pairedHref([item],'en','galaga')).toBe('/en/baca/galaga/');
+    expect(()=>pairedHref([item,item],'en','galaga')).toThrow();
+    expect(()=>articleHref('id','../galaga')).toThrow();
+  });
+  it('readingList distinguishes empty, draft, public and mixed lists',()=>{
+    const draft={data:{status:'draf'}}, post={data:{status:'terbit'}};
+    for(const list of [[],[draft],[post],[draft,post]]){
+      const {featured, drafts,published} = readingList(list);
+      expect(featured).toBe(list.includes(post)?post:list.includes(draft)?draft:null);
+      expect(drafts.length).toEqual(Number(list.includes(draft)));
+      expect(published.length).toEqual(Number(list.includes(post)));
+    }
   });
 
   for (const file of files) {
@@ -30,7 +56,7 @@ describe('konten Baca (draf) vs fixture', () => {
       expect(fm.title.trim().length).toBeGreaterThan(0);
       expect(fm.description.trim().length).toBeGreaterThan(0);
       expect(['review', 'artikel']).toContain(fm.contentType);
-      expect(fm.lang).toBe('id');
+      expect(fm.lang).toBe(file.startsWith('en/')?'en':'id');
       expect(fm.status).toBe('draf');
 
       expect(fm.relatedGames.length).toBeGreaterThanOrEqual(1);

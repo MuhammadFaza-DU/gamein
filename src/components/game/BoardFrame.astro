@@ -3,6 +3,7 @@ export interface Props {
   label: string;
   shortHint?: string;
   hint?: string;
+  touchHint?: string;
   status?: string;
   note?: string;
   /** Papan menentukan ukurannya sendiri (Snake): bingkai mengikuti papan. */
@@ -16,6 +17,7 @@ const {
   label,
   shortHint,
   hint,
+  touchHint,
   status,
   note,
   hug = false,
@@ -25,7 +27,10 @@ const {
 ---
 
 <section class:list={['flex w-full flex-col gap-3', className]}>
-  <p class="t-label text-muted">{shortHint}</p>
+  <p class="t-label text-text-secondary">
+    <span data-touch-help>{touchHint}</span>
+    <span data-key-help>{shortHint}</span>
+  </p>
 
   <div
     data-board-surface
@@ -42,7 +47,7 @@ const {
   </div>
 
   <div data-board-foot class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-2">
-    <p class="t-caption text-muted">{hint}</p>
+    <p class="t-caption text-muted" data-key-help>{hint}</p>
     <p class="flex flex-wrap items-center gap-2.5">
       {
         note && (

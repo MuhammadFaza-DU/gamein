@@ -199,10 +199,37 @@
   --accent-ink: #0b100d;
 }
 
-html {scrollbar-gutter:stable;scroll-padding-block:5rem}
+html {scrollbar-gutter:stable;scroll-padding-block:calc(84px + env(safe-area-inset-top)) calc(88px + env(safe-area-inset-bottom))}
+main nav:not(.rail) a, [data-return-results]:not([hidden]), main summary {display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+main summary {cursor:pointer;text-decoration:underline}
+main :is(.article-body p,p.t-body,.prose p,blockquote) {text-align:justify;text-align-last:start;hyphens:auto;text-wrap:pretty}
+main p.t-body {max-inline-size:min(68ch,100%)}
+[data-result],[data-game-hud],[data-search-count] {font-variant-numeric:tabular-nums}
+main nav[aria-label] {font-size:max(14px,.875rem);color:var(--text-secondary)}
+main :is(button,a,summary) {touch-action:manipulation}
+main h1.t-display-xl {text-wrap:balance;overflow-wrap:break-word}
+@media(max-width: 36rem) {
+  main h1.t-display-xl {font-size:clamp(1.875rem,9vw,3rem);letter-spacing:-.035em;line-height:1.12}
+}
+[data-mobile-nav] a {min-width:min-content;padding-inline:4px}
+[data-mobile-nav] a span.t-caption {min-width:44px;text-align:center;white-space:nowrap}
+html[data-touch] [data-key-help],html:not([data-touch]) [data-touch-help] {display:none}
+[data-catalog] [hidden] {display:none}
+[data-catalog] select {max-width:100%}
+[data-catalog] label:has(select) span {min-width:0;max-width:100%}
 html:has(dialog[open]) { overflow:hidden }
 header :is(a,button), aside :is(a,button),[data-search-results] a {min-height:44px;min-width:44px}
-header nav a {display:inline-flex;align-items:center}
+.card-year {border-inline-start:3px solid;padding-inline-start:6px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.single-game a {display:grid;align-items:center;gap:clamp(16px,3vw,40px);background:var(--surface);border:1px solid var(--border);padding:clamp(14px,2vw,28px);border-radius:var(--radius-l)}
+.single-game a:hover {border-color:var(--accent-strong)}
+.single-game a>span:last-child {gap:12px}
+.single-game a .t-body {font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.15;text-decoration:underline;text-underline-offset:.18em}
+.single-game a .t-caption {font-size:1rem}
+@media(min-width:768px) {.single-game a {grid-template-columns: minmax(0,2fr) minmax(0,3fr)}}
+html[data-theme=light] :is(button,a,select,input,.group:has(input),div:has(>input)).border-border {border-color:var(--border-strong)}
+html[data-theme=light] :is(button,a)[class*="bg-accent "]:not(:disabled) {outline:1px solid var(--accent-strong);outline-offset:-1px}
+html[data-theme=light] :is(button,a)[class*="bg-accent "]:focus-visible {outline:3px solid var(--accent-strong);outline-offset:2px}
+footer :is(nav,a,p) {min-width:0;overflow-wrap:anywhere}
 footer a, main a[data-directory-all], main .source-links a {
   display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;
 }
@@ -225,8 +252,11 @@ html:not([data-query-pending]) [data-query-status],
 [data-game-root] [data-overlay]>div {padding:4px;gap:6px}
 [data-game-root] [data-overlay-title] {font-size:clamp(1.25rem,3vw,2rem);line-height:1.15}
 [data-game-root] [data-overlay] button {padding-block:8px}
-[data-game-pause] {order:-1;background-color:var(--accent);color:var(--accent-ink)}
-[data-game-pause]:hover {background-color:var(--accent-hover);color:var(--accent-ink)}
+[data-game-pause] {background-color:var(--accent);color:var(--accent-ink)}
+[data-game-pause]:disabled {background:var(--raised);color:var(--muted);cursor:not-allowed}
+[data-game-pause]:enabled:hover {background-color:var(--accent-hover);color:var(--accent-ink)}
+[data-game-root]:fullscreen .fs-enter {display:none}
+[data-game-root]:fullscreen .fs-exit {display:inline-flex}
 [data-game-warning] {color:var(--text);padding:10px;border:1px solid var(--border-strong)}
 @media(max-width:1023px) {
   [data-game-root] {gap:10px}
@@ -316,7 +346,7 @@ html:not([data-query-pending]) [data-query-status],
   a:has(.game-card-art):hover {translate:0 -5px}
 }
 @media (min-width:768px) and (min-height:710px) {
-  aside>[data-default-active] {position:sticky;top:72px}
+  aside>[data-default-active] {position:sticky;top:max(72px,3rem);max-height:calc(100dvh - max(72px,3rem));overflow-y:auto}
 }
 @media (min-width:768px) and (min-height:710px) and (prefers-reduced-motion:no-preference) {
   html:not([data-switching]) aside>[data-default-active] {view-transition-name:menu-samping}

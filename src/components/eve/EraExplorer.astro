@@ -1,11 +1,15 @@
 ---
-import { scenes } from '../../lib/scenes';
+import { scenes, sceneLinks } from '../../lib/scenes';
+import Icon from '../ui/Icon.astro';
 import { thumbnailFor } from '../../lib/thumbnails';
 import { t, decadeLabel, gamesLabel, type Lang } from '../../i18n';
-const {lang} = Astro.props as {lang:Lang};
+interface Props { lang: Lang; stories: Parameters<typeof sceneLinks>[2] }
+const {lang, stories} = Astro.props;
 ---
 <section id="era" data-explorer data-spy="home">
   <h1 class="t-display-m">{t(lang,'home.heroTitle')}</h1>
+  <div class="rail-wrap">
+  <button type="button" data-shift="-1" hidden aria-label={t(lang,'home.earlier')}>←</button>
   <nav aria-label={t(lang,'nav.decades')} class="rail">
     {scenes.map(({decade},i)=>
       <a data-era={decade} href={`/${lang}/koleksi/dekade/${decade}/`} aria-current={i===0?'true':undefined} data-label={decadeLabel(lang,decade)}>
@@ -13,12 +17,17 @@ const {lang} = Astro.props as {lang:Lang};
       </a>)}
     <span class="marker" aria-hidden="true"></span>
   </nav>
+  <button type="button" data-shift="1" hidden aria-label={t(lang,'home.later')}>→</button>
+  </div>
   <div class="scenes" aria-live="polite" aria-atomic="true">
-    {scenes.map(({game,count,decade},i)=>{
+    {scenes.map((scene,i)=>{
+      const {game,count,decade,focus}=scene;
+      const links=sceneLinks(lang,scene,stories);
       const image=thumbnailFor(game.slug)!;
       return <article aria-hidden={i!==0?'true':'false'} inert={i!==0} data-side={i===0?'now':'future'} style={`--tint:var(--era-${decade},var(--accent))`}>
         <figure>
-          <img src={image.src} width={image.width} height={image.height} alt="" fetchpriority={i===0?'high':'low'} />
+          <img src={image.src} data-cover={game.slug} data-year={game.year} width={image.width} height={image.height}
+            style={`object-position:${focus};transform-origin:${focus}`} alt="" fetchpriority={i===0?'high':'low'} />
         </figure>
         <div class="story">
           <span class="year"><span class="sr-only">{game.year}</span><span class="digits" aria-hidden="true">{[...String(game.year)].map(digit=><span>{digit}</span>)}</span></span>
@@ -26,9 +35,13 @@ const {lang} = Astro.props as {lang:Lang};
           <p class="t-subheading text-text-secondary">{t(lang,`home.era${decade}`)}</p>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a class="explore bg-accent text-accent-ink hover:bg-accent-hover" href={`/${lang}/katalog/?dari=${decade}&sampai=${decade+9}`}>
-              {t(lang,'home.explore',{games:gamesLabel(lang,count)})} <span aria-hidden="true">→</span>
+              {t(lang,'home.explore',{games:gamesLabel(lang,count,'title')})} <span aria-hidden="true">→</span>
             </a>
             <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={`/${lang}/katalog/${game.slug}/`}>{t(lang,'home.featuredPrimary')}</a>
+          </div>
+          <div class="related flex flex-wrap gap-x-5 text-text-secondary">
+            {links.read && <a href={links.read}><Icon name="book-open" size={17}/>{links.readLabel}</a>}
+            <a href={links.play}><Icon name="gamepad-2" size={17}/>{links.playLabel}</a>
           </div>
         </div>
       </article>
@@ -55,7 +68,10 @@ const {lang} = Astro.props as {lang:Lang};
   </script>
 </section>
 <style>
-  .rail {display:flex;position:relative;isolation:isolate;overflow:auto;padding:4px;margin:12px -4px;scrollbar-width:none}
+  .rail-wrap {display:flex;align-items:center;gap:4px;min-width:0}
+  .rail-wrap button {flex:0 0 44px;height:44px;border-radius:50%;border:1px solid var(--border-strong);font-size:22px}
+  .rail-wrap button:disabled {opacity:.38}
+  .rail {flex:1;min-width:0;display:flex;position:relative;isolation:isolate;overflow:auto;padding:4px;margin:12px 0;scrollbar-width:none}
   .rail a {flex:1 0 max-content;min-height:48px;padding:10px 12px;border-bottom:2px solid var(--border-strong);text-align:center;color:var(--text-secondary);font-weight:600;touch-action:manipulation}
   /* Lebar huruf tebal dipesan sejak awal supaya tab tidak bergeser saat dipilih. */
   .rail a::after {content:attr(data-label) / '';display:block;height:0;overflow:hidden;visibility:hidden;font-weight:800}
@@ -72,14 +88,17 @@ const {lang} = Astro.props as {lang:Lang};
   figure::before,figure::after {content:'';position:absolute;z-index:-1;pointer-events:none}
   figure::before {inset:0;background:radial-gradient(ellipse at center,var(--tint),transparent 70%);opacity:.24}
   figure::after {inset:-22%;background:radial-gradient(ellipse at 30% 58%,var(--tint),transparent 48%),radial-gradient(ellipse at 75% 36%,var(--tint),transparent 40%);opacity:.42}
-  img {position:absolute;width:96%;height:94%;object-fit:contain}
+  img {position:absolute;width:100%;height:100%;object-fit:contain}
+  .related a {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600}
+  .related a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
+  .related {margin-top:-6px}
   .story {display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
   .year {position:relative;font-weight:800;font-size:clamp(2.25rem,6vw,6rem);letter-spacing:-.055em;line-height:1;color:var(--accent-strong);font-variant-numeric:tabular-nums}
   .digits {display:flex;user-select:none;overflow:clip;overflow-clip-margin:3px}
   .explore {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;font-weight:700;border-radius:12px;padding:10px 16px}
   @media(min-width:1024px) {
     article {grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;align-content:stretch;gap:clamp(24px,3vw,52px)}
-    figure {height:100%;min-height:380px}
+    figure {height:auto;aspect-ratio:16/10;align-self:center;width:100%}
     .story {padding:20px 0;gap:18px}
   }
   @media(max-width:600px) {
@@ -156,11 +175,24 @@ const {lang} = Astro.props as {lang:Lang};
     // Posisi tab disimpan supaya memilih era tidak memaksa hitung ulang tata letak.
     let spots:{left:number;width:number}[]=[];
     let view=0, overflows=false;
+    const arrows = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-shift]'));
+    function edges() {
+      arrows[0].disabled = rail.scrollLeft < 1;
+      arrows[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+    }
+    arrows.forEach(button => button.onclick = () => {
+      rail.scrollBy({left:Number(button.dataset.shift)*Math.max(96,view*.75),behavior:scrollMotion()});
+    });
+    rail.addEventListener('scroll',edges,{passive:true});
     function measure() {
+      const available = rail.parentElement!.clientWidth;
+      const show = tabs.reduce((sum,tab) => sum+tab.offsetWidth, 8) > available + 4;
+      arrows.forEach(button => button.hidden = !show);
       spots=tabs.map(tab=>({left:tab.offsetLeft,width:tab.offsetWidth}));
       view=rail.clientWidth;
       overflows=rail.scrollWidth>view;
       place();
+      edges();
     }
     function place() {
       const {left,width}=spots[current];
@@ -179,9 +211,10 @@ const {lang} = Astro.props as {lang:Lang};
     function select(index:number) {
       if(index!==current) {
         const leaving=panels[current];
-        leaving.dataset.out='';
+        if (!matchMedia('(prefers-reduced-motion:reduce)').matches) leaving.dataset.out='';
         level(leaving.querySelector('figure')!);
         current=index;
+        delete panels[current].dataset.out;
         tabs.forEach((tab,i)=>{
           if (i===index) tab.setAttribute('aria-current','true');
           else tab.removeAttribute('aria-current');
@@ -200,7 +233,7 @@ const {lang} = Astro.props as {lang:Lang};
 
     measure();
     reveal();
-    new ResizeObserver(measure).observe(rail);
+    new ResizeObserver(measure).observe(rail.parentElement!);
     document.fonts.ready.then(measure);
     tabs.forEach((tab,i)=>{
       tab.addEventListener('click',event=>{

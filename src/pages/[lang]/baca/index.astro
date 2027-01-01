@@ -9,6 +9,7 @@ import { thumbnailFor } from '../../../lib/thumbnails';
 import { formatDate, postKind } from '../../../lib/format';
 import { t, type Lang } from '../../../i18n';
 import { navHref } from '../../../lib/paths';
+import { articleHref, readingList } from '../../../lib/articles';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
@@ -20,9 +21,7 @@ const posts = (await getCollection('baca'))
   .filter((entry) => entry.data.lang === lang)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title));
 
-const published = posts.filter((entry) => entry.data.status === 'terbit');
-const drafts = posts.filter((entry) => entry.data.status === 'draf');
-const featured = drafts[0] ?? posts[0] ?? null;
+const { published, drafts, featured } = readingList(posts);
 const rest = posts.filter((entry) => entry.id !== featured?.id);
 
 const counts = {
@@ -36,7 +35,7 @@ const chipBase =
 const chipActive = 'border-transparent bg-accent font-semibold text-accent-ink';
 const chipIdle = 'border-border bg-raised font-medium text-text-secondary hover:text-text';
 
-const pageTitle = lang === 'id' ? 'Baca' : 'Read';
+const pageTitle = t(lang, 'nav.read');
 ---
 
 <PublicLayout lang={lang} title={`${pageTitle} · GameIn`} description={t(lang, 'baca.sub')} active="read">
@@ -78,17 +77,18 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
       )
     }
 
-    {lang === 'id' && drafts.length > 0 && <p class="t-body-sm text-muted">{t(lang, 'baca.draftNotice', { count: drafts.length })}</p>}
+    {drafts.length > 0 && <p class="t-body-sm text-text-secondary">{t(lang, drafts.length===1?'baca.singleDraft':'baca.draftNotice', { count: drafts.length })}</p>}
 
     {
       featured && (
         <a
-          href={`/${lang}/baca/${featured.id}`}
+          href={articleHref(lang, featured.data.story)}
           class="group relative block overflow-hidden rounded-card-featured border border-border bg-surface"
           data-baca-card
           data-type={featured.data.contentType}
         >
-          <div class="relative h-[320px] md:h-[380px]">
+          <div class="relative grid min-w-0 md:grid-cols-[2fr_3fr]">
+            <div class="relative min-h-[164px] md:min-h-[320px]">
             {(() => {
               const related = getGameBySlug(featured.data.relatedGames[0]);
               const thumb = related ? thumbnailFor(related.slug) : undefined;
@@ -102,23 +102,19 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
                 />
               ) : null;
             })()}
-            <div
-              class="absolute inset-0"
-              style="background: linear-gradient(to top, rgba(11, 16, 13, 0.94) 0%, rgba(11, 16, 13, 0.62) 45%, rgba(11, 16, 13, 0.14) 100%)"
-            >
             </div>
+            <div class="flex min-w-0 flex-col justify-center gap-3 p-5 md:p-7">
             {(() => {
               const related = getGameBySlug(featured.data.relatedGames[0]);
               return related ? (
-                <span class="t-numeral-hero absolute left-6 top-4 text-[#F3F6EF] max-md:[font-size:56px]">
+                <span class="t-display-m text-accent-strong">
                   {related.year}
                 </span>
               ) : null;
             })()}
-            <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2.5 p-6 md:p-8">
-              <h2 class="t-display-m max-w-[720px] text-[#F3F6EF]">{featured.data.title}</h2>
-              <p class="t-body max-w-[640px] text-[#C9D2C6]">{featured.data.description}</p>
-              <p class="t-label text-[#A9B5AA]">
+              <h2 class="t-display-m max-w-[720px] text-text">{featured.data.title}</h2>
+              <p class="t-body max-w-[640px] text-text-secondary">{featured.data.description}</p>
+              <p class="t-label text-text-secondary">
                 {[getGameBySlug(featured.data.relatedGames[0])?.name, postKind(lang, featured.data), formatDate(lang, featured.data.date)].filter(Boolean).join(' / ')}
               </p>
             </div>
@@ -135,11 +131,11 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
             return (
               <div data-baca-card data-type={entry.data.contentType}>
                 <a
-                  href={`/${lang}/baca/${entry.id}`}
+                  href={articleHref(lang, entry.data.story)}
                   class="flex h-full flex-col gap-3 rounded-card border border-border bg-surface p-5 transition-colors duration-[120ms] hover:border-border-strong"
                 >
                   <h3 class="t-heading text-text">{entry.data.title}</h3>
-                  <p class="t-body-sm line-clamp-3 text-muted">{entry.data.description}</p>
+                  <p class="t-body-sm text-text-secondary">{entry.data.description}</p>
                   <p class="t-label mt-auto flex flex-wrap items-center gap-x-2 text-muted">
                     {related && <span class="text-text-secondary">{related.name}</span>}
                     {related && <span aria-hidden="true">/</span>}
@@ -156,25 +152,13 @@ const pageTitle = lang === 'id' ? 'Baca' : 'Read';
     }
 
     {
-      lang === 'id' && posts.length === 0 && (
-        <div class="flex flex-col items-center gap-2.5 rounded-card border border-border bg-surface px-7 py-9 text-center">
-          <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-raised">
-            <Icon name="book-open" size={22} class="text-muted" />
-          </span>
-          <h2 class="t-heading mt-1 text-text">{t(lang, 'baca.emptyTitle')}</h2>
-          <p class="t-body-sm max-w-[360px] text-muted">{t(lang, 'baca.emptyBody')}</p>
-        </div>
-      )
-    }
-
-    {
-      lang === 'en' && (
+      !posts.length && (
         <EmptyState
           icon="book-open"
           title={t(lang, 'baca.emptyLangTitle')}
           body={t(lang, 'baca.emptyLangBody')}
           actions={[
-            { label: 'Baca (ID)', href: navHref('id', 'read'), icon: 'arrow-right', variant: 'secondary' },
+            { label: t(lang,'baca.otherList'), href: navHref(lang==='en'?'id':'en', 'read'), icon: 'arrow-right', variant: 'secondary' },
           ]}
         />
       )

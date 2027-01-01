@@ -16,6 +16,4 @@ export function postKind(lang: Lang, post: { contentType: string; status: string
   return t(lang, `baca.${post.status === 'draf' ? 'draft' : 'type'}${kind}`);
 }
 
-export function formatNumber(lang: Lang, value: number): string {
-  return new Intl.NumberFormat(localeTag(lang)).format(value);
-}
+export {formatNumber} from './labels';

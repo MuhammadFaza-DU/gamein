@@ -75,6 +75,14 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     data-again={t(lang,'game.again')}
     data-start={t(lang,'game.start')}
     data-reset-confirm={t(lang,'game.resetConfirm')}
+    data-stage-confirm={t(lang,'game.stageConfirm')}
+    data-pause={t(lang,'game.pause')}
+    data-resume={t(lang,'game.resume')}
+    data-up={t(lang,'game.controlUp')}
+    data-down={t(lang,'game.controlDown')}
+    data-left={t(lang,'game.controlLeft')}
+    data-right={t(lang,'game.controlRight')}
+    data-launch={t(lang,'game.launched')}
     data-fs-error={t(lang,'game.fsError')}
     data-storage-error={t(lang,'game.storageError')}
     data-round-score={t(lang,'game.roundScore')}
@@ -176,6 +184,7 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       label={t(lang, 'game.boardLabel')}
       shortHint={t(lang, def.controls)}
       hint={t(lang, def.hint)}
+      touchHint={t(lang,isMemory?'game.touchMemory':slug==='snake'?'game.touchSnake':'game.touchBreakout')}
       status={t(lang, 'game.statusReady')}
       note={t(lang, 'game.fullscreenNote')}
       hug
@@ -234,6 +243,7 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
         data-symbols={JSON.stringify(Object.fromEntries(SYMBOLS.map(({id},i)=>[id,t(lang,'game.symbolNames').split(',')[i]])))} />
     </>}
     <p data-game-warning role="alert" hidden></p>
+    <span data-round-event role="status" class="sr-only"></span>
     <p data-no-engine>{t(lang,'game.scriptError')}</p>
     <div data-game-error hidden>
       <ErrorState
@@ -338,6 +348,7 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     saveBest,
   } from '../../../games/engine';
   import type { GameController, GameStatus, MuteControl } from '../../../games/engine';
+  import { pauseAction } from '../../../games/controls';
   import { createSnake } from '../../../games/snake';
   import { createBreakout } from '../../../games/breakout';
   import { levelBannerText, resultOverlay } from '../../../games/breakout/overlay';
@@ -516,12 +527,18 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
       else startButton?.focus({ preventScroll: true });
     }
 
+    const roundEvent = root.querySelector<HTMLElement>('[data-round-event]');
     const hooks = {
+      confirmStage: () => window.confirm(root!.dataset.stageConfirm),
+      onAction(action: 'up'|'down'|'left'|'right'|'launch') {
+        announce(roundEvent,root!.dataset[action] ?? '');
+      },
       onEnd(reason:'wall'|'self'|'won') {
         lastResult=reason==='won'?'won':'lost';
         snakeReason=reason==='won'?wonTitle:root!.dataset[reason] ?? '';
       },
       onScore(value: number) {
+        if (slug==='snake' && lastScore < value) announce(roundEvent,root!.dataset.roundScore?.replace('{score}',String(value)) ?? '');
         lastScore = value;
         if (scoreEl) scoreEl.textContent = String(value);
       },
@@ -533,7 +550,9 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
         if (timeEl) timeEl.textContent = formatTime(seconds);
       },
       onLives(count: number) {
-        if (livesEl) livesEl.textContent = (livesEl.dataset.template ?? '').replace('{count}', String(count));
+        if (!livesEl) return;
+        livesEl.textContent = (livesEl.dataset.template ?? '').replace('{count}', String(count));
+        if (status==='playing' && count > 0) announce(roundEvent,livesEl.textContent);
       },
       onStatus(next: GameStatus) {
         status = next;
@@ -555,7 +574,14 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
           : defaultBody;
         showOverlay(startOverlay, next === 'ready' || next === 'over');
         showOverlay(pauseOverlay, next === 'paused');
-        pauseButton?.setAttribute('aria-pressed', next === 'paused' ? 'true' : 'false');
+        if (pauseButton) {
+          const action = pauseAction(next);
+          pauseButton.disabled = !action;
+          pauseButton.querySelector<HTMLElement>('[data-pause-label]')!.textContent = root!.dataset[action ?? 'pause'] ?? '';
+          pauseButton.querySelector<HTMLElement>('[data-pause-icon]')!.hidden = action==='resume';
+          pauseButton.querySelector<HTMLElement>('[data-resume-icon]')!.hidden = action!=='resume';
+        }
+        if (next === 'over') announce(roundEvent,`${overTitleText()} ${overlayBody?.textContent ?? ''}`);
         pinFocus();
       },
       onMuted(next: boolean) {
@@ -657,7 +683,7 @@ const bannerTemplate = isMemory ? t(lang, 'game.stageBanner') : t(lang, 'game.le
     restartButton?.addEventListener('click',()=>{
       if(isMemory && controller && 'restartStage' in controller && typeof controller.restartStage==='function'){
         controller.restartStage();
-        surface?.focus({preventScroll:true});
+        pinFocus();
       } else resetSession();
     });
 

@@ -137,6 +137,10 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "William Higinbotham",
+   "Robert V. Dvorak"
   ]
  },
  {
@@ -1745,6 +1749,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Donkey Kong Jr. adalah permainan platform tahun 1982 yang dikembangkan dan diterbitkan oleh Nintendo untuk arkade.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Donkey_Kong_Jr.",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Donkey Kong Jr."
+    }
    }
   },
   "sources": [
@@ -1764,6 +1779,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Donkey_Kong_Jr.",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Donkey Kong Jr.",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -1798,6 +1822,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "E.T. the Extra-Terrestrial adalah sebuah permainan video petualangan tahun 1982 yang dikembangkan dan diterbitkan oleh Atari, Inc. untuk Atari 2600, berdasarkan film dengan judul yang sama.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_%28permainan_video%29",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "E.T. the Extra-Terrestrial (permainan video)"
+    }
    }
   },
   "sources": [
@@ -1817,6 +1852,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_%28permainan_video%29",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "E.T. the Extra-Terrestrial (permainan video)",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -2200,6 +2244,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Sokoban (倉庫番, Sōko-ban, terj. har. 'penjaga gudang') adalah permainan video puzzle yang diciptakan pada tahun 1981 oleh Hiroyuki Imabayashi.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Sokoban",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Sokoban"
+    }
    }
   },
   "sources": [
@@ -2219,7 +2274,19 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Sokoban",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Sokoban",
+    "retrievalMode": "live"
    }
+  ],
+  "developers": [
+   "Hiroyuki Imabayashi"
   ]
  },
  {
@@ -4639,6 +4706,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Metal Gear adalah sebuah permainan siluman laga-petualangan tahun 1987 yang dikembangkan dan dipublikasikan oleh Konami untuk MSX2.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Metal_Gear_%28permainan_video%29",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Metal Gear (permainan video)"
+    }
    }
   },
   "sources": [
@@ -4658,6 +4736,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Metal_Gear_%28permainan_video%29",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Metal Gear (permainan video)",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -4677,7 +4764,7 @@
    "Atari ST",
    "Classic Mac OS"
   ],
-  "firstRelease": "1987-07-01",
+  "firstRelease": "1987-07-28",
   "year": 1987,
   "themes": [],
   "slug": "nethack",
@@ -4732,6 +4819,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "NetHack Development Team"
   ]
  },
  {
@@ -5749,7 +5839,7 @@
  },
  {
   "id": "Q7798922",
-  "name": "Simcity",
+  "name": "SimCity",
   "description": "1989 video game",
   "genres": [
    "Simulation"
@@ -7996,6 +8086,7 @@
    "Adventure"
   ],
   "developers": [
+   "Sega Technical Institute",
    "Sonic Team"
   ],
   "publishers": [
@@ -8541,10 +8632,11 @@
    "Horror"
   ],
   "developers": [
-   "Id Software",
+   "id Software",
    "Nerve Software"
   ],
   "publishers": [
+   "id Software",
    "Sega",
    "Activision",
    "Atari",
@@ -11651,6 +11743,12 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "HappySoft"
+  ],
+  "publishers": [
+   "HappySoft"
   ]
  },
  {
@@ -13654,6 +13752,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "Bandai"
   ]
  },
  {
@@ -14946,6 +15047,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "FlightGear project"
   ]
  },
  {
@@ -16189,6 +16293,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Baldur's Gate adalah sebuah permainan video bermain peran fantasi yang dikembangkan oleh BioWare dan diterbitkan pada 1998 oleh Interplay Entertainment.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Baldur%27s_Gate",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Baldur's Gate"
+    }
    }
   },
   "sources": [
@@ -16208,6 +16323,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Baldur%27s_Gate",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Baldur's Gate",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -16649,6 +16773,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Grim Fandango adalah sebuah permainan petualangan yang dikembangkan dan dipublikasikan oleh LucasArts pada 1998 untuk Microsoft Windows, dengan Tim Schafer sebagai pemimpin proyek permainan.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Grim_Fandango",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Grim Fandango"
+    }
    }
   },
   "sources": [
@@ -16668,6 +16803,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Grim_Fandango",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Grim Fandango",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -17597,6 +17741,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "StarCraft adalah sebuah permainan strategi dengan waktu nyata yang dibuat oleh Blizzard Entertainment dan merupakan produk pertama dari serial StarCraft.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/StarCraft",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "StarCraft"
+    }
    }
   },
   "sources": [
@@ -17616,6 +17771,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/StarCraft",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "StarCraft",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -17660,6 +17824,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "The Legend of Zelda: Ocarina of Time adalah permainan laga petualangan tahun 1998 yang dikembangkan dan diterbitkan oleh Nintendo untuk Nintendo 64.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/The_Legend_of_Zelda%3A_Ocarina_of_Time",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "The Legend of Zelda: Ocarina of Time"
+    }
    }
   },
   "sources": [
@@ -17679,6 +17854,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/The_Legend_of_Zelda%3A_Ocarina_of_Time",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "The Legend of Zelda: Ocarina of Time",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -19255,6 +19439,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "Visual Arts"
   ]
  },
  {
@@ -19866,6 +20053,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Planescape: Torment adalah sebuah permainan peran yang dikembangkan oleh Black Isle Studios dan diterbitkan oleh Interplay Entertainment untuk Microsoft Windows.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Planescape%3A_Torment",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Planescape: Torment"
+    }
    }
   },
   "sources": [
@@ -19885,6 +20083,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Planescape%3A_Torment",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Planescape: Torment",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -22877,6 +23084,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Martin Schweiger"
   ]
  },
  {
@@ -23903,6 +24113,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Jasmin Patry"
   ]
  },
  {
@@ -23952,6 +24165,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "FrozenSand"
   ]
  },
  {
@@ -24198,6 +24414,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "PopCap Games"
   ]
  },
  {
@@ -25101,19 +25320,13 @@
    "Action-Adventure"
   ],
   "developers": [
-   "KnowWonder"
+   "Argonaut Games"
   ],
   "publishers": [
    "Electronic Arts"
   ],
   "platforms": [
-   "Microsoft Windows",
-   "PlayStation",
-   "PlayStation 2",
-   "macOS",
-   "Mac operating system",
-   "Xbox",
-   "Nintendo GameCube"
+   "PlayStation"
   ],
   "series": [
    "Harry Potter"
@@ -25130,8 +25343,30 @@
     "retrievedAt": "2026-10-12",
     "retrievalMode": "live",
     "license": "CC0"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_%28PlayStation_video_game%29",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Harry Potter and the Philosopher's Stone (PlayStation video game)",
+    "retrievalMode": "live"
    }
-  ]
+  ],
+  "summaries": {
+   "en": {
+    "text": "Harry Potter and the Philosopher's Stone (released in the United States as Harry Potter and the Sorcerer's Stone) is a 2001 action-adventure video game developed by Argonaut Games and published by Electronic Arts for the PlayStation.",
+    "truncated": true,
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone_%28PlayStation_video_game%29",
+     "lang": "en",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Harry Potter and the Philosopher's Stone (PlayStation video game)"
+    }
+   }
+  }
  },
  {
   "id": "Q1324448",
@@ -28018,6 +28253,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Max Barry"
   ]
  },
  {
@@ -28211,6 +28449,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "Gameforge"
   ]
  },
  {
@@ -30481,6 +30722,11 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Scawen Roberts",
+   "Eric Bailey",
+   "Victor van Vlaardingen"
   ]
  },
  {
@@ -36834,6 +37080,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Kikiyama"
   ]
  },
  {
@@ -40759,7 +41008,7 @@
   "series": [
    "The Legend of Zelda"
   ],
-  "firstRelease": null,
+  "firstRelease": "2006-11-19",
   "year": 2006,
   "themes": [],
   "slug": "the-legend-of-zelda-twilight-princess",
@@ -41736,6 +41985,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Oberon Games"
   ]
  },
  {
@@ -41788,6 +42040,11 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "Monte Cristo",
+   "Deep Silver",
+   "CDV"
   ]
  },
  {
@@ -45087,7 +45344,7 @@
   "series": [
    "FIFA World Cup"
   ],
-  "firstRelease": null,
+  "firstRelease": "2010-04-27",
   "year": 2010,
   "themes": [],
   "slug": "2010-fifa-world-cup-south-africa",
@@ -45273,6 +45530,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Elokence"
   ]
  },
  {
@@ -46456,6 +46716,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Guitar Hero III: Legends of Rock adalah permainan video seri ketiga dari Guitar Hero.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Guitar_Hero_III%3A_Legends_of_Rock",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Guitar Hero III: Legends of Rock"
+    }
    }
   },
   "sources": [
@@ -46475,6 +46746,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Guitar_Hero_III%3A_Legends_of_Rock",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Guitar Hero III: Legends of Rock",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -49146,6 +49426,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Dream Execution"
   ]
  },
  {
@@ -49374,6 +49657,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "Dean Herbert"
   ]
  },
  {
@@ -50309,7 +50595,7 @@
  },
  {
   "id": "Q729074",
-  "name": "Dead space",
+  "name": "Dead Space",
   "description": "2008 video game",
   "genres": [
    "Shooter",
@@ -51998,6 +52284,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "London Studio"
   ]
  },
  {
@@ -53132,6 +53421,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "eRepublik Labs"
   ]
  },
  {
@@ -55421,6 +55713,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "en": {
+    "text": "Kingdom Hearts 358/2 Days (subtitle read as \"Three-Five-Eight Days over Two\") is a 2009 action role-playing game developed by h.a.n.d. and published by Square Enix in collaboration with Disney Interactive Studios for the Nintendo DS.",
+    "truncated": true,
+    "source": {
+     "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_358%2F2_Days",
+     "lang": "en",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Kingdom Hearts 358/2 Days"
+    }
    }
   },
   "sources": [
@@ -55440,6 +55743,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_358%2F2_Days",
+    "lang": "en",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Kingdom Hearts 358/2 Days",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -56777,6 +57089,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "AlternativaPlatform"
   ]
  },
  {
@@ -58011,7 +58326,9 @@
   ],
   "firstRelease": "2010-09-21",
   "year": 2010,
-  "themes": [],
+  "themes": [
+   "Historical"
+  ],
   "slug": "civilization-v",
   "steamAppId": 8930,
   "summaries": {
@@ -58883,6 +59200,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "God of War III adalah sebuah permainan video aksi-petualangan dan hack and slash yang dikembangkan oleh Santa Monica Studio dan diterbitkan oleh Sony Computer Entertainment pada tahun 2010.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/God_of_War_III",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "God of War III"
+    }
    }
   },
   "sources": [
@@ -58902,6 +59230,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/God_of_War_III",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "God of War III",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -59188,6 +59525,12 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Fancy Force"
+  ],
+  "publishers": [
+   "Fancy Force"
   ]
  },
  {
@@ -59864,6 +60207,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "2K Czech"
   ]
  },
  {
@@ -60807,6 +61153,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Red Dead Redemption adalah permainan laga-petualangan tahun 2010 yang dikembangkan oleh Rockstar San Diego.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Red_Dead_Redemption",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Red Dead Redemption"
+    }
    }
   },
   "sources": [
@@ -60826,6 +61183,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Red_Dead_Redemption",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Red Dead Redemption",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -66717,6 +67083,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "King"
   ]
  },
  {
@@ -69054,6 +69423,12 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Paul Salameh"
+  ],
+  "publishers": [
+   "Zakeh Limited"
   ]
  },
  {
@@ -71192,6 +71567,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Dota 2 adalah sebuah permainan arena pertarungan daring multipemain, dan merupakan sekuel dari Defense of the Ancients mod pada Warcraft 3: Reign of Chaos dan Warcraft 3: The Frozen Throne.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Dota_2",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Dota 2"
+    }
    }
   },
   "sources": [
@@ -71211,6 +71597,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Dota_2",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Dota 2",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -71442,7 +71837,7 @@
    "iOS",
    "Web"
   ],
-  "firstRelease": "2013-05-01",
+  "firstRelease": "2013-05-24",
   "year": 2013,
   "themes": [],
   "slug": "flappy-bird",
@@ -72606,6 +73001,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Metal Gear Rising: Revengeance adalah sebuah permainan laga-petualangan tahun 2013 yang dikembangkan oleh PlatinumGames dan dipublikasikan oleh Konami.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Metal_Gear_Rising%3A_Revengeance",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Metal Gear Rising: Revengeance"
+    }
    }
   },
   "sources": [
@@ -72625,6 +73031,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Metal_Gear_Rising%3A_Revengeance",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Metal Gear Rising: Revengeance",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -74008,7 +74423,8 @@
    "Adventure"
   ],
   "developers": [
-   "Davey Wreden"
+   "Davey Wreden",
+   "William Pugh"
   ],
   "platforms": [
    "Linux",
@@ -74031,6 +74447,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "The Stanley Parable adalah permainan video tahun 2013 yang mengutamakan cerita. Permainan ini dirancang dan ditulis oleh Davey Wreden dan William Pugh.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/The_Stanley_Parable",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "The Stanley Parable"
+    }
    }
   },
   "sources": [
@@ -74050,6 +74477,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/The_Stanley_Parable",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "The Stanley Parable",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -75591,7 +76027,7 @@
   "platforms": [
    "web browser"
   ],
-  "firstRelease": "2014-01-01",
+  "firstRelease": "2014-09-23",
   "year": 2014,
   "themes": [],
   "slug": "dinosaur-game",
@@ -76632,6 +77068,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Pro Evolution Soccer 2015 (disingkat PES 2015 dan dikenal secara resmi sebagai World Soccer: Winning Eleven 2015 dan World Soccer: Winning Eleven 2015 - Konami the Best di Asia) adalah sebuah simulasi pertandingan sepak bola yang dikembangkan oleh PES Productions dan diterbitkan oleh Konami untuk PlayStation 4, PlayStation 3, Xbox One, Xbox 360, dan Microsoft Windows.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Pro_Evolution_Soccer_2015",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Pro Evolution Soccer 2015"
+    }
    }
   },
   "sources": [
@@ -76651,6 +77098,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Pro_Evolution_Soccer_2015",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Pro Evolution Soccer 2015",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -79478,6 +79934,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Metal Gear Solid V: The Phantom Pain adalah sebuah permainan siluman laga-petualangan tahun 2015 yang dikembangkan dan dipublikasikan oleh Konami.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Metal_Gear_Solid_V%3A_The_Phantom_Pain",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Metal Gear Solid V: The Phantom Pain"
+    }
    }
   },
   "sources": [
@@ -79497,6 +79964,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Metal_Gear_Solid_V%3A_The_Phantom_Pain",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Metal Gear Solid V: The Phantom Pain",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -82336,7 +82812,8 @@
    "Sports"
   ],
   "developers": [
-   "EA Mobile"
+   "EA Mobile",
+   "EA Vancouver"
   ],
   "platforms": [
    "Android",
@@ -82400,6 +82877,12 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "EA Sports",
+   "Tencent Games",
+   "Nexon",
+   "Garena"
   ]
  },
  {
@@ -83389,6 +83872,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Moonton"
   ]
  },
  {
@@ -85150,6 +85636,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Steve Howse"
   ]
  },
  {
@@ -86491,6 +86980,12 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "DVloper"
+  ],
+  "publishers": [
+   "DVloper"
   ]
  },
  {
@@ -86688,6 +87183,10 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Dynamic Pixels",
+   "Eerie Guest Studios"
   ]
  },
  {
@@ -88869,6 +89368,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-10-19"
     }
+   },
+   "id": {
+    "text": "Asphalt Legends (dulunya Asphalt 9: Legends) adalah sebuah permainan video balap tahun 2018 yang dikembangkan oleh Gameloft Barcelona dan dipublikasikan oleh Gameloft.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Asphalt_Legends",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Asphalt Legends"
+    }
    }
   },
   "sources": [
@@ -88888,6 +89398,15 @@
     "retrievedAt": "2026-10-19",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Asphalt_Legends",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Asphalt Legends",
+    "retrievalMode": "live"
    }
   ]
  },
@@ -91640,7 +92159,9 @@
   ],
   "firstRelease": "2019-02-04",
   "year": 2019,
-  "themes": [],
+  "themes": [
+   "Sci-Fi"
+  ],
   "slug": "apex-legends",
   "steamAppId": 1172470,
   "summaries": {
@@ -91770,6 +92291,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "developers": [
+   "Hypergryph"
   ]
  },
  {
@@ -92882,6 +93406,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "publishers": [
+   "Nintendo"
   ]
  },
  {
@@ -94312,7 +94839,7 @@
    "RPG"
   ],
   "developers": [
-   "Development Studio",
+   "Paradox Development Studio",
    "Lab42"
   ],
   "publishers": [
@@ -101135,6 +101662,9 @@
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
    }
+  ],
+  "series": [
+   "Palworld"
   ]
  },
  {
@@ -101318,7 +101848,7 @@
  },
  {
   "id": "Q98142979",
-  "name": "Suicide Squad: Kill The Justice League",
+  "name": "Suicide Squad: Kill the Justice League",
   "description": "2024 video game developed by Rocksteady Studios",
   "genres": [
    "Shooter",
@@ -101722,6 +102252,17 @@
      "license": "CC BY-SA 4.0",
      "retrievedAt": "2026-12-28"
     }
+   },
+   "id": {
+    "text": "Assassin's Creed Shadows adalah sebuah permainan peran aksi tahun 2025 yang dikembangkan oleh Ubisoft Quebec dan diterbitkan oleh Ubisoft.",
+    "truncated": true,
+    "source": {
+     "url": "https://id.wikipedia.org/wiki/Assassin%27s_Creed_Shadows",
+     "lang": "id",
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2027-01-01",
+     "title": "Assassin's Creed Shadows"
+    }
    }
   },
   "sources": [
@@ -101741,6 +102282,15 @@
     "retrievedAt": "2026-12-28",
     "retrievalMode": "live",
     "license": "CC BY-SA 4.0"
+   },
+   {
+    "url": "https://id.wikipedia.org/wiki/Assassin%27s_Creed_Shadows",
+    "lang": "id",
+    "license": "CC BY-SA 4.0",
+    "retrievedAt": "2027-01-01",
+    "kind": "wikipedia",
+    "id": "Assassin's Creed Shadows",
+    "retrievalMode": "live"
    }
   ]
  },

@@ -1,4 +1,5 @@
 ---
+import { formatNumber } from '../../lib/labels';
 import Icon from '../ui/Icon.astro';
 import MascotMark from './MascotMark.astro';
 import Wordmark from './Wordmark.astro';
@@ -42,23 +43,23 @@ const items = [
 const isActive = (key: string): boolean => active === key;
 ---
 
-<div class="fixed inset-0 z-50" data-drawer>
+<div class="fixed inset-0 z-50" data-drawer inert>
   <div class="drawer-scrim absolute inset-0 bg-overlay opacity-0" data-drawer-close></div>
   <aside
-    class="drawer-panel absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col gap-0.5 overflow-y-auto border-l border-border bg-bg px-4 pb-8 pt-6"
+    class="drawer-panel absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col gap-[2px] overflow-y-auto overscroll-contain border-l border-border bg-bg px-[12px] pb-8 pt-[24px]"
     role="dialog"
     aria-modal="true"
     aria-label={t(lang, 'topbar.openMenu')}
   >
-    <div class="mb-5 flex items-center justify-between">
-      <span class="flex items-center gap-2">
+    <div class="mb-[20px] flex shrink-0 items-center justify-between">
+      <span class="drawer-brand flex items-center gap-[8px]">
         <MascotMark size={30} />
         <Wordmark size={24} tracking={-1} />
       </span>
       <button
         type="button"
         data-drawer-close
-        class="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-raised"
+        class="flex size-[44px] shrink-0 items-center justify-center rounded-pill border border-border bg-raised"
         aria-label={t(lang, 'topbar.closeMenu')}
       >
         <Icon name="close" size={16} class="text-text-secondary" />
@@ -77,7 +78,7 @@ const isActive = (key: string): boolean => active === key;
           icon={item.icon}
           label={item.label}
           href={item.href}
-          count={item.count}
+          count={item.count == null ? undefined : formatNumber(lang,item.count)}
           active={isActive(item.key)}
         />
       ))
@@ -86,13 +87,13 @@ const isActive = (key: string): boolean => active === key;
     <div class="mt-4 h-px w-full bg-border"></div>
     <a
       data-language href={otherHref}
-      class="mt-3 flex items-center gap-3 rounded-s px-4 py-3 text-text-secondary transition-colors duration-[120ms] hover:bg-raised hover:text-text"
+      class="mt-3 flex shrink-0 flex-wrap items-center gap-[10px] rounded-s px-[10px] py-[12px] text-text-secondary transition-colors duration-[120ms] hover:bg-raised hover:text-text"
       aria-label={t(lang, 'topbar.switchLanguage')}
       hreflang={other}
     >
       <Icon name="globe" size={18} class="shrink-0" />
-      <span class="t-body flex-1">{t(lang, 'topbar.switchLanguage')}</span>
-      <span class="t-label rounded-s border border-border px-2 py-0.5 text-text">
+      <span class="t-body grow basis-min">{t(lang, 'topbar.switchLanguage')}</span>
+      <span class="t-label rounded-s border border-border px-[8px] py-0.5 text-text">
         {t(other, 'topbar.localeBadge')}
       </span>
     </a>
@@ -107,11 +108,16 @@ const isActive = (key: string): boolean => active === key;
   }
 
   [data-drawer] .drawer-panel {
+    container-type: inline-size;
     /* Pakai `transform`, bukan utility `translate-x-full` Tailwind v4: keduanya
        properti berbeda (`translate` vs `transform`) sehingga utility itu tidak
        pernah bisa dibatalkan oleh state terbuka. */
     transform: translateX(100%);
     transition: transform 300ms var(--ease-glide);
+  }
+
+  @container (width < 11rem) {
+    .drawer-brand :global(.wordmark) { display: none }
   }
 
   [data-drawer] .drawer-scrim {

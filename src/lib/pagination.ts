@@ -24,6 +24,12 @@ export interface PageResult<T> {
   pages: number;
 }
 
+export function pageRange(page: PageResult<unknown>) {
+  const first = page.items.length ? (page.page - 1) * PAGE_SIZE + 1 : 0;
+  const last = first ? first + page.items.length - 1 : 0;
+  return {first, last, final: last > 0 && page.page === page.pages};
+}
+
 /** Memotong daftar menjadi satu halaman. */
 export function paginate<T>(items: T[], page: number, perPage: number = PAGE_SIZE): PageResult<T> {
   const total = items.length;

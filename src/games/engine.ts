@@ -206,6 +206,7 @@ export function withAlpha(color: string, alpha: number): string {
 export type GameStatus = 'ready' | 'playing' | 'paused' | 'over';
 
 export interface GameHooks {
+  onAction?: (event: 'left' | 'right' | 'up' | 'down' | 'launch') => void;
   onScore?: (score: number) => void;
   onLevel?: (label: string) => void;
   onTime?: (seconds: number) => void;

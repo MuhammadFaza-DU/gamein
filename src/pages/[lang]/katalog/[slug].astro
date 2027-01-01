@@ -1,4 +1,5 @@
 ---
+import { editionLabel } from '../../../lib/card-markup';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import PublicLayout from '../../../layouts/PublicLayout.astro';
@@ -14,7 +15,10 @@ import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
 import { formatDate, postKind } from '../../../lib/format';
 import { t, type Lang } from '../../../i18n';
 import { navHref } from '../../../lib/paths';
-import { resolveSummary } from '../../../lib/summary';
+import { articleHref } from '../../../lib/articles';
+import { pageCount } from '../../../lib/pagination';
+import { gameTitle, recordedDay, releaseContext, resolveSummary } from '../../../lib/summary';
+import corrections from '../../../../research/corrections/editorial.json';
 import { retrievalModeKey } from '../../../lib/provenance-label';
 
 export function getStaticPaths() {
@@ -24,7 +28,8 @@ export function getStaticPaths() {
 }
 
 const { lang, slug: rawSlug } = Astro.params as { lang: Lang; slug: string };
-const game = getGameBySlug(rawSlug) ?? getGames()[0];
+const game = getGameBySlug(rawSlug);
+if (!game) throw Error(`Unknown game: ${rawSlug}`);
 
 const thumb = thumbnailFor(game.slug);
 const thumbSource = thumbSourceFor(game.slug);
@@ -42,12 +47,19 @@ const arcadeHref = arcadeSlugs.includes(game.slug) ? `/${lang}/arcade/${game.slu
 const nearGames = recommendations(game,getGames());
 
 const summary = resolveSummary(game.summaries, lang);
-const historical = summary && (summary.lang === 'id'
-  ? /\bakan (dirilis|datang|mendatang|diluncurkan|menghadirkan)|direncanakan dirilis|Silksong akan mengikuti/i.test(summary.bundle.text)
-  : /\bis (an upcoming|scheduled for release)|the upcoming .{1,40}2026/i.test(summary.bundle.text));
+const historical = summary && releaseContext(game.slug, summary.lang);
+const intro = primaryPost?.data.description ?? t(lang, game.series.length === 1 && game.series[0] !== game.name ? 'detail.introSeries' : 'detail.intro', {
+  name: game.name, year: game.year, genres: game.genres.join(', '), series: game.series[0] ?? '',
+});
+const originalStudios: Record<string, string> = {
+  Q37123: 'Sonic Team', Q35627: 'Sega Technical Institute', Q136148940: 'Playground Games',
+  Q189784: 'id Software', Q71701894: 'Paradox Development Studio', Q64534648: 'Ubisoft Toronto',
+};
 const early = ['hytale','palworld','project-zomboid','forza-horizon-6'].includes(game.slug);
-const recordedDate = game.firstRelease?.endsWith('-01-01') || ['snake','gran-turismo-sport'].includes(game.slug)
-  ? String(game.year) : game.firstRelease ? formatDate(lang,game.firstRelease) : null;
+const day = recordedDay(game);
+const dateLabel = game.slug === '2010-fifa-world-cup-south-africa' ? 'detail.northAmerica'
+  : early ? 'detail.early' : 'detail.factFirstRelease';
+const reviewed = corrections.some(item => item.id === game.id);
 
 /** Provenance line for one source: the label follows what actually happened. */
 function provenanceLabel(source: SourceRef): string {
@@ -68,11 +80,13 @@ const metaCells = [
 ];
 
 const factRows = [
+  { label: t(lang, 'detail.originalCredit'), value: originalStudios[game.id] },
   { label: t(lang, 'detail.factDeveloper'), value: game.developers.length > 0 ? game.developers.join(', ') : notRecorded },
   { label: t(lang, 'detail.factPublisher'), value: game.publishers.length > 0 ? game.publishers.join(', ') : notRecorded },
-  { label: t(lang, early?'detail.early':'detail.factFirstRelease'), value: recordedDate },
+  { label: t(lang, dateLabel), value: day && formatDate(lang,day) },
   ...(game.slug==='forza-horizon-6' ? [{label:t(lang,'detail.standard'),value:formatDate(lang,'2026-05-19')}] : []),
   { label: t(lang, 'detail.factSeries'), value: game.series.length > 0 ? game.series.join(', ') : notRecorded },
+  { label: t(lang, 'detail.theme'), value: game.themes.join(', ') },
   { label: t(lang, 'detail.factCover'), value: thumb ? t(lang, 'detail.coverOfficial') : t(lang, 'detail.coverProcedural') },
   { label: t(lang, 'detail.factRecordId'), value: game.id },
 ].filter(row=>row.value && row.value!==notRecorded);
@@ -84,9 +98,9 @@ const coverCaption = !thumb ? null : thumbSource
 const pageDescription = [game.name,game.year,...game.genres,...game.platforms.slice(0,3)].join(' · ');
 ---
 
-<PublicLayout lang={lang} title={`${game.name} · GameIn`} description={pageDescription} active="allGames" lead="sampul">
+<PublicLayout lang={lang} title={`${gameTitle(game)} · GameIn`} description={pageDescription} active="allGames" lead="sampul">
   <div class="flex flex-col gap-9">
-    <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label="Breadcrumb">
+    <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label={t(lang,'nav.breadcrumb')}>
       <a
         class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
         href={navHref(lang, 'home')}>{t(lang, 'topbar.quickBrowse')}</a
@@ -100,14 +114,30 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
       <span aria-hidden="true"> / </span>
       <span aria-current="page" class="text-text-secondary">{game.name}</span>
     </nav>
+    <a data-return-results={pageCount(getGames().length)} hidden class="min-h-11 w-fit text-accent-strong underline">{t(lang,'catalog.backResults')}</a>
+    <script>
+      import { catalogReturn } from '../../../lib/paths';
+      const link = document.querySelector<HTMLAnchorElement>('[data-return-results]');
+      const back = catalogReturn(
+        new URLSearchParams(location.search).get('from'),
+        document.documentElement.lang.startsWith('id') ? 'id' : 'en',
+        Number(link?.dataset.returnResults),
+      );
+      if (link && back) {
+        link.href = back;
+        link.hidden = false;
+      }
+    </script>
 
     <section class="detail-lead grid items-center gap-5 lg:grid-cols-2 lg:gap-9">
       <figure id="sampul" class="min-w-0">
-        <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-surface">
+        <div class="relative aspect-video overflow-hidden rounded-card bg-surface">
         {
           thumb ? (
             <Image
               src={thumb}
+              data-cover={game.slug}
+              data-year={game.year}
               alt=""
               widths={[760, 1520]}
               sizes="(max-width: 1112px) 100vw, 1112px"
@@ -128,12 +158,14 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
             <a class="inline-flex min-h-11 items-center" href={`/${lang}/koleksi/dekade/${decadeOf(game.year)}/`}><Badge label={eraLabel} era={eraToken} /></a>
           </div>
           <h1 class="t-display-l text-text">{game.name}</h1>
-          <p class="t-subheading text-text-secondary">{[game.developers[0],...game.genres].filter(Boolean).join(' · ')}</p>
+          {editionLabel(game.slug) && <p class="t-subheading text-text-secondary">{editionLabel(game.slug)}</p>}
+          <p class="t-body text-text-secondary">{intro}</p>
+          {game.slug === 'tamagotchi' && <p class="t-body text-text-secondary">{t(lang,'detail.handheld')}</p>}
           <div class="mt-1 flex flex-wrap items-center gap-2.5">
             {
               primaryPost && (
                 <a
-                  href={`/${lang}/baca/${primaryPost.id}`}
+                  href={articleHref(lang, primaryPost.data.story)}
                   class="inline-flex items-center gap-2 rounded-pill bg-accent px-6 py-[14px] t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover motion-safe:active:scale-[0.98]"
                 >
                   {primaryPost.data.status === 'draf' ? t(lang,'detail.readDraft') : t(lang, 'detail.readContext')}
@@ -152,13 +184,19 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
                 </a>
               )
             }
+            <a class="inline-flex min-h-11 items-center text-accent-strong underline" href="#sources">{t(lang,'detail.sourcesLink')}</a>
           </div>
         </div>
     </section>
 
     <section class="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-border pb-6 md:grid-cols-4" aria-label={t(lang, 'detail.factsTitle')}>
       {
-        metaCells.map((cell) => (
+        metaCells.filter(cell=>cell.value!==notRecorded).map((cell) => cell.label === t(lang,'detail.platform') && game.platforms.length > 10 ? (
+          <details class="col-span-full">
+            <summary class="text-accent-strong">{t(lang,'detail.allPlatforms',{count:game.platforms.length})}</summary>
+            <ul class="grid gap-2 sm:grid-cols-2">{game.platforms.map(platform => <li>{platform}</li>)}</ul>
+          </details>
+        ) : (
           <div class="flex flex-col gap-1">
             <span class="t-label text-muted">{cell.label}</span>
             <span class="t-body-sm text-text">{cell.value}</span>
@@ -167,18 +205,42 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
       }
     </section>
 
+    <section class="flex flex-col gap-4">
+      <h2 class="t-heading text-text">{t(lang, 'detail.factsTitle')}</h2>
+      <dl class="grid gap-x-10 gap-y-3 md:grid-cols-2">
+        {
+          factRows.map((row) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2">
+              <dt class="t-label text-muted">{row.label}</dt>
+              <dd class="t-body-sm text-text">{row.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {game.developers.length > 1 && <p class="t-body-sm text-text-secondary">{t(lang,'detail.credits')}</p>}
+    </section>
+
     {
       (summary || game.description) && (
         <section class="flex flex-col gap-3">
           <h2 class="t-heading text-text">{t(lang, 'detail.aboutTitle')}</h2>
           {summary ? (
             <>
-              {historical && <p class="t-body-sm text-accent-strong">{t(lang,'detail.historic')}</p>}
-              <p class="t-body max-w-[720px] text-text-secondary" lang={summary.lang}>
-                {summary.bundle.text}
-              </p>
+              {historical && <p class="t-body-sm text-text-secondary">{t(lang,historical==='main'?'detail.historic':historical==='preview'?'detail.previewPlans':'detail.relatedPlans',{
+                date: formatDate(lang,summary.bundle.source.retrievedAt), year: game.year,
+              })}</p>}
+              {game.slug === 'fortnite' && summary.lang === 'id' && <p class="t-body text-text">{t(lang,'detail.conflictingCredit')}</p>}
+              {game.slug === 'friday-night-funkin' && <p class="t-body text-text">{t(lang,'detail.conflictingYear')}</p>}
               {summary.fallback && (
-                <p class="t-caption text-muted">{t(lang, 'detail.summaryFallback')}</p>
+                <p class="t-body-sm text-text-secondary">{t(lang, 'detail.summaryFallback')}</p>
+              )}
+              {summary.bundle.text.length > 1000 || (game.slug === 'fortnite' && summary.lang === 'id') ? (
+                <details>
+                  <summary class="min-h-11 py-2 text-accent-strong">{t(lang,'detail.fullQuote')}</summary>
+                  <blockquote class="t-body max-w-[68ch] text-text-secondary" lang={summary.lang} cite={summary.bundle.source.url}>{summary.bundle.text}</blockquote>
+                </details>
+              ) : (
+                <blockquote class="t-body max-w-[68ch] text-text-secondary" lang={summary.lang} cite={summary.bundle.source.url}>{summary.bundle.text}</blockquote>
               )}
               <p class="source-links t-caption text-muted">
                 {t(lang, 'detail.summaryAttributionPrefix')}{' '}
@@ -190,7 +252,7 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
                 >
                   {summary.bundle.source.license}
                 </a>
-                {' — '}
+                {' · '}
                 <a
                   href={summary.bundle.source.url}
                   target="_blank"
@@ -211,80 +273,26 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
               )}
             </>
           ) : (
-            <p class="t-subheading max-w-[720px] text-text-secondary">{game.description}</p>
+            <>
+              <p class="t-body-sm text-text-secondary">{t(lang,'detail.noQuote')}</p>
+              <p lang="en" class="t-body max-w-[720px] text-text-secondary">{game.description}</p>
+            </>
           )}
         </section>
       )
     }
 
-    <section class="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
-      <div class="flex flex-col gap-2">
-        <h2 class="t-heading text-text">{t(lang, 'detail.provenanceTitle')}</h2>
-        <p class="t-body max-w-[640px] text-text-secondary">{t(lang, 'detail.provenanceNote')}</p>
-      </div>
-      <ul class="flex flex-col gap-2.5">
-        {
-          game.sources.map((source) => (
-            <li class="flex flex-wrap items-center gap-2.5">
-              <a
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="t-body-sm flex min-h-[44px] items-center gap-1.5 text-text hover:text-accent-strong"
-              >
-                <Icon name="external-link" size={14} class="text-muted" />
-                {source.kind === 'wikidata'
-                  ? `Wikidata / ${source.id ?? ''}`
-                  : `${source.kind}${source.lang ? ` (${source.lang})` : ''} / ${source.id ?? source.url}`}
-              </a>
-              <span class="t-caption text-muted">{provenanceLabel(source)}</span>
-            </li>
-          ))
-        }
-        {
-          game.steamAppId && (
-            <li class="flex flex-wrap items-center gap-2.5">
-              <a
-                href={`https://store.steampowered.com/app/${game.steamAppId}/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="t-body-sm flex min-h-[44px] items-center gap-1.5 text-text hover:text-accent-strong"
-              >
-                <Icon name="external-link" size={14} class="text-muted" />
-                Steam App ID {game.steamAppId}
-              </a>
-              <span class="t-caption text-muted">{t(lang, 'detail.sourceUnknown')}</span>
-            </li>
-          )
-        }
-      </ul>
-    </section>
-
-    <section class="flex flex-col gap-4">
-      <h2 class="t-heading text-text">{t(lang, 'detail.factsTitle')}</h2>
-      <dl class="grid gap-x-10 gap-y-3 md:grid-cols-2">
-        {
-          factRows.map((row) => (
-            <div class="flex items-center justify-between gap-4 border-b border-border pb-2">
-              <dt class="t-label text-muted">{row.label}</dt>
-              <dd class="t-label text-text">{row.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
-
     {
-      posts.length > 1 && (
+      posts.length > 0 && (
         <section class="flex flex-col gap-4">
           <h2 class="t-heading text-text">{t(lang, 'detail.relatedTitle')}</h2>
           <div class="grid gap-4 md:grid-cols-2">
-            {posts.slice(1).map((post) => (
+            {posts.map((post) => (
               <EditorialCard
                 typeLabel={postKind(lang, post.data)}
                 title={post.data.title}
                 excerpt={post.data.description}
-                href={`/${lang}/baca/${post.id}`}
+                href={articleHref(lang, post.data.story)}
                 gameLabel={game.name}
                 metaLabel={formatDate(lang, post.data.date)}
               />
@@ -306,6 +314,51 @@ const pageDescription = [game.name,game.year,...game.genres,...game.platforms.sl
           {reason && <p class="mt-2 t-caption text-accent-strong">{t(lang,'detail.shared',{reason})}</p>}
         </div>)}
       </div>
+    </section>
+
+    <section id="sources" class="flex scroll-mt-24 flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <div class="flex flex-col gap-2">
+        <h2 class="t-heading text-text">{t(lang, 'detail.provenanceTitle')}</h2>
+        <p class="t-body max-w-[640px] text-text-secondary">{t(lang, 'detail.provenanceNote')}</p>
+      </div>
+      <ul class="flex flex-col gap-2.5">
+        {
+          game.sources.map((source) => (
+            <li class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-body-sm flex min-h-[44px] items-center gap-1.5 text-text hover:text-accent-strong"
+              >
+                <Icon name="external-link" size={14} class="text-muted" />
+                {source.kind === 'wikidata'
+                  ? `Wikidata / ${source.id ?? ''}`
+                  : `${source.kind==='wikipedia'?'Wikipedia':source.kind}${source.lang ? ` (${source.lang.toUpperCase()})` : ''} / ${source.id ?? source.url}`}
+              </a>
+              <span class="t-caption text-muted">{provenanceLabel(source)}</span>
+            </li>
+          ))
+        }
+        {
+          game.steamAppId && (
+            <li class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`https://store.steampowered.com/app/${game.steamAppId}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-body-sm flex min-h-[44px] items-center gap-1.5 text-text hover:text-accent-strong"
+              >
+                <Icon name="external-link" size={14} class="text-muted" />
+                Steam App ID {game.steamAppId}
+              </a>
+              <span class="t-caption text-muted">{t(lang, 'detail.steamDate')}</span>
+            </li>
+          )
+        }
+      </ul>
+      {reviewed && <a class="inline-flex min-h-11 items-center underline" href="https://github.com/MuhammadFaza-DU/gamein/blob/master/research/corrections/editorial.json">{t(lang,'detail.review')} ({game.id})</a>}
+      <a class="inline-flex min-h-11 items-center underline" href={`/${lang}/tentang/lisensi/#images`}>{t(lang,'detail.imageRights')}</a>
     </section>
   </div>
 </PublicLayout>

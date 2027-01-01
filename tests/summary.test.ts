@@ -1,4 +1,31 @@
 import { describe, expect, it } from 'vitest';
+import * as summaries from '../src/lib/summary';
+import { getGames } from '../src/lib/catalog';
+
+it('separates historical release plans from predictions in a story', () => {
+  expect(summaries.releaseContext?.('hotline-miami','id')).toBeUndefined();
+  expect(summaries.releaseContext?.('fifa-22','id')).toBe('main');
+  expect(summaries.releaseContext?.('fifa-22','en')).toBeUndefined();
+  expect(summaries.releaseContext?.('doom-1993','id')).toBe('related');
+  expect(summaries.releaseContext('the-wolf-among-us','en')).toBe('related');
+  expect(summaries.releaseContext('hollow-knight-silksong','id')).toBeUndefined();
+});
+
+it('avoids reporting a placeholder day or a disputed date as an exact release', () => {
+  const bySlug = (slug:string) => getGames().find(g => g.slug === slug)!;
+  expect(summaries.recordedDay?.(bySlug('wordle'))).toBeNull();
+  expect(summaries.recordedDay(bySlug('animal-crossing'))).toBeNull();
+  expect(summaries.recordedDay(bySlug('snake'))).toBeNull();
+  expect(summaries.recordedDay(bySlug('crusader-kings-iii'))).toBe('2020-09-01');
+  expect(summaries.recordedDay(bySlug('nethack'))).toBe('1987-07-28');
+});
+
+it('keeps the official game name and disambiguates every browser title', () => {
+  const titles=getGames().map(g=>summaries.gameTitle?.(g));
+  expect(new Set(titles).size).toBe(getGames().length);
+  expect(titles).toContain('Doom (1993)');
+  expect(titles).toContain('Sonic the Hedgehog (1991, Sega Genesis)');
+});
 import { resolveSummary } from '../src/lib/summary';
 import type { SummaryBundle } from '../src/lib/catalog';
 

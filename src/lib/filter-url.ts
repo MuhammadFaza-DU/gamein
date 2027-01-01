@@ -1,4 +1,5 @@
 import { type Facets, type FilterState } from './filter-types';
+import { canonicalPlatform } from './filter-core';
 
 export const FILTER_KEYS = {
   q: 'q',
@@ -41,7 +42,7 @@ function parseSort(raw: string | null): 'baru' | 'lama' | 'judul' {
 export function parseFilter(search: URLSearchParams): FilterState {
   return {
     q: (search.get(FILTER_KEYS.q) ?? '').trim(),
-    g: splitValues(search.get(FILTER_KEYS.genres)),
+    g: splitValues(search.getAll(FILTER_KEYS.genres).join(',')),
     t: splitValues(search.getAll(FILTER_KEYS.themes).join(',')),
     p: splitValues(search.getAll(FILTER_KEYS.platforms).join(',')),
     dari: intOrUndefined(search.get(FILTER_KEYS.from)),
@@ -70,6 +71,7 @@ export interface RecoverResult {
   state: FilterState;
   /** Token yang dibuang atau dikoreksi, format `dimensi:nilai`, untuk notice pemulihan. */
   invalid: string[];
+  swapped: boolean;
 }
 
 /** Buang nilai filter yang tidak ada di vocabulary dataset dan koreksi rentang tahun (dapat dirender sebagai notice). */
@@ -91,19 +93,24 @@ export function recoverFilter(
 
   let dari = filter.dari;
   let sampai = filter.sampai;
-  if (dari !== undefined && sampai !== undefined && dari > sampai) {
-    invalid.push(`dari:${dari}, sampai:${sampai}`);
+  const swapped = dari !== undefined && sampai !== undefined && dari > sampai;
+  if (swapped) {
     [dari, sampai] = [sampai, dari];
   }
   if (yearRange) {
-    if (dari !== undefined && dari > yearRange.max) {
-      invalid.push(`dari:${dari}`);
-      dari = yearRange.max;
-    }
-    const exactYear = dari===sampai && filter.q===String(sampai);
-    if (!exactYear && sampai !== undefined && sampai < yearRange.min) {
-      invalid.push(`sampai:${sampai}`);
-      sampai = yearRange.min;
+    // Era links preserve the whole decade even where the catalog covers only part of it.
+    const decade = dari !== undefined && dari % 10 === 0 && sampai === dari + 9 &&
+      dari <= yearRange.max && sampai >= yearRange.min;
+    const exact1950 = filter.q === '1950' && dari === 1950 && sampai === 1950;
+    if (!decade && !exact1950) {
+      const limit = (key: 'dari' | 'sampai', year: number | undefined) => {
+        if (year === undefined) return;
+        const bounded = Math.max(yearRange.min, Math.min(yearRange.max, year));
+        if (bounded !== year) invalid.push(`${key}:${year}`);
+        return bounded;
+      };
+      dari = limit('dari', dari);
+      sampai = limit('sampai', sampai);
     }
   }
 
@@ -114,8 +121,8 @@ export function recoverFilter(
       sampai,
       g: keepKnown('g', filter.g, knownGenres),
       t: keepKnown('t', filter.t, new Set(facets.themes.map(f => f.value))),
-      p: keepKnown('p', filter.p, knownPlatforms),
+      p: keepKnown('p', [...new Set(filter.p.map(canonicalPlatform))], knownPlatforms),
     },
-    invalid,
+    invalid, swapped,
   };
 }

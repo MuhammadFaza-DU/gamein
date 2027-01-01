@@ -84,6 +84,11 @@ const controlClass =
     }
   </div>
   <div class="flex flex-wrap items-center gap-2">
+    <button type="button" data-game-pause disabled class={controlClass}>
+      <span data-pause-icon><Icon name="pause" size={14} /></span>
+      <span data-resume-icon hidden><Icon name="play" size={14} /></span>
+      <span data-pause-label>{pauseLabel}</span>
+    </button>
     {
       muteLabel && unmuteLabel && (
         <button
@@ -104,10 +109,6 @@ const controlClass =
         </button>
       )
     }
-    <button type="button" data-game-pause aria-pressed="false" class={controlClass}>
-      <Icon name="pause" size={14} />
-      <span>{pauseLabel}</span>
-    </button>
     <button type="button" data-game-restart class={controlClass}>
       <Icon name="rotate-ccw" size={14} />
       <span>{restartLabel}</span>

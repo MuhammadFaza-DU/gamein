@@ -11,7 +11,7 @@ const { lang } = Astro.params as { lang: Lang };
 const sections = [
   { title: t(lang, 'about.licenseSummaryTitle'), body: t(lang, 'about.licenseSummaryBody') },
   { title: t(lang, 'about.licenseDataTitle'), body: t(lang, 'about.licenseDataBody') },
-  { title: t(lang, 'about.licenseCoverTitle'), body: t(lang, 'about.licenseCoverBody') },
+  { title: t(lang, 'about.licenseCoverTitle'), body: t(lang, 'about.licenseCoverBody'), id: 'images' },
   { title: t(lang, 'about.licenseTranslationTitle'), body: t(lang, 'about.licenseTranslationBody') },
   { title: t(lang, 'about.licenseCodeTitle'), body: t(lang, 'about.licenseCodeBody') },
 ];
@@ -31,18 +31,25 @@ const sections = [
       <p class="t-subheading max-w-[640px] text-text-secondary">{t(lang, 'about.licenseLead')}</p>
     </header>
 
-    <section class="grid gap-4 md:grid-cols-2">
+    <dl class="border-t border-border">
       {
         sections.map((section) => (
-          <div class="flex flex-col gap-2 rounded-card border border-border bg-surface p-6">
-            <h2 class="t-heading text-text">{section.title}</h2>
-            <p class="t-body-sm text-muted">{section.body}</p>
+          <div id={section.id} class="grid scroll-mt-24 gap-3 border-b border-border py-6 md:grid-cols-[1fr_2fr]">
+            <dt class="t-heading text-text">{section.title}</dt>
+            <dd><p class="t-body text-text-secondary">{section.body}</p></dd>
           </div>
         ))
       }
-    </section>
+    </dl>
+
+    <aside class="flex flex-col gap-3 border-l-4 border-accent-strong pl-5">
+      <h2 class="t-heading">Tennis for Two · 1958</h2>
+      <p class="t-body text-text-secondary">{t(lang,'about.exampleRights')}</p>
+      <a class="inline-flex min-h-11 items-center underline" href={`/${lang}/katalog/tennis-for-two/#sources`}>{t(lang,'about.exampleSource')}</a>
+    </aside>
 
     <section class="flex flex-col gap-3 border-t border-border pt-6">
+      <a class="inline-flex min-h-11 items-center underline" href="https://github.com/MuhammadFaza-DU/gamein/blob/master/LICENSE">{t(lang,'about.licenseCodeLink')}</a>
       <a
         href="https://creativecommons.org/licenses/by-sa/4.0/"
         target="_blank"

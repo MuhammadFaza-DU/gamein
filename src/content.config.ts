@@ -6,6 +6,7 @@ const baca = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/baca' }),
   schema: z.object({
     title: z.string(),
+    story: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     description: z.string(),
     contentType: z.enum(['review', 'artikel']),
     lang: z.enum(['id', 'en']),

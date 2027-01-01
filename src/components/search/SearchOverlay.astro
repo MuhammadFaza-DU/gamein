@@ -2,6 +2,7 @@
 import Icon from '../ui/Icon.astro';
 import { t, type Lang } from '../../i18n';
 import { navHref } from '../../lib/paths';
+import { getGames } from '../../lib/catalog';
 
 export interface Props {
   lang: Lang;
@@ -13,13 +14,16 @@ const config = {
   lang,
   catalogHref: navHref(lang, 'allGames'),
   indexUrl: '/search-index.json',
+  totalGames: getGames().length,
   labels: {
     searchInCatalog: t(lang, 'search.searchInCatalog'),
     pressEnter: t(lang, 'search.pressEnter'),
     resultCount: t(lang, 'search.resultCount'),
+    oneResult: t(lang,'search.oneResult'),
     noResults: t(lang, 'search.noResults'),
     loading: t(lang, 'search.loading'),
     loadFailed: t(lang, 'search.loadFailed'),
+    retry: t(lang, 'catalog.retry'),
   },
 };
 ---
@@ -28,9 +32,9 @@ const config = {
   <div class="absolute inset-0 bg-overlay" data-search-close></div>
   <div
     data-search-box
-    class="relative mx-auto mt-[10vh] w-[min(640px,92vw)] overflow-hidden rounded-card border border-border bg-surface"
+    class="relative mx-auto mt-[min(10dvh,64px)] flex max-h-[86dvh] w-[min(640px,92vw)] flex-col overflow-hidden rounded-card border border-border bg-surface"
   >
-    <div class="flex h-[56px] items-center gap-2.5 border-b border-border px-4">
+    <div class="flex min-h-[56px] shrink-0 items-center gap-[10px] border-b border-border px-[12px]">
       <Icon name="search" size={18} class="text-muted" />
       <label class="sr-only" for={`search-overlay-${lang}`}>{t(lang, 'search.placeholder')}</label>
       <input
@@ -38,15 +42,17 @@ const config = {
         type="text"
         autocomplete="off"
         placeholder={t(lang, 'search.placeholder')}
-        class="t-subheading min-w-0 flex-1 bg-transparent text-text placeholder:text-muted"
+        class="t-subheading min-h-[44px] min-w-0 flex-1 bg-transparent text-text placeholder:text-muted"
         data-search-input
       />
-      <button type="button" data-dismiss aria-label={t(lang,'catalog.closeSearch')} class="h-11 w-11">×</button>
+      <button type="button" data-dismiss aria-label={t(lang,'catalog.closeSearch')} class="size-[44px] shrink-0">×</button>
     </div>
-    <div class="max-h-[52vh] overflow-y-auto p-3" data-search-results></div>
-    <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5">
-      <span class="t-caption text-muted">{t(lang, 'search.hints')}</span>
+    <div class="max-h-[52dvh] overflow-y-auto overscroll-contain p-[12px]" data-search-results></div>
+    <div class="flex max-h-[30dvh] shrink-0 flex-wrap items-center justify-between gap-[8px] overflow-y-auto border-t border-border px-[12px] py-[8px]">
+      <span class="t-caption text-muted" data-key-help>{t(lang, 'search.hints')}</span>
+      <span class="t-caption text-muted" data-touch-help>{t(lang, 'search.touch')}</span>
       <span class="t-caption text-muted" data-search-count></span>
+      <span class="sr-only" role="status" data-search-live></span>
     </div>
   </div>
 </dialog>
@@ -54,6 +60,11 @@ const config = {
 <script type="application/json" id="search-index" set:html={JSON.stringify(config)} />
 
 <style>
+  [data-search-box] {container-type:inline-size}
+  @container (width < 22rem) {
+    [data-search-results] :global(a) {flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+    [data-search-results] :global(a span) {text-align:left;line-height:1.3}
+  }
   @media (prefers-reduced-motion: no-preference) {
     [data-search-overlay] [data-search-box] {
       transform: translateY(-14px) scale(0.98);
@@ -86,34 +97,39 @@ const config = {
 </style>
 
 <script>
-  import { matchesQuery } from '../../lib/filter-core';
+  import { matchesQuery, primaryGenre, validEntries, type IndexEntry as Entry } from '../../lib/filter-core';
+  import { editionLabel } from '../../lib/card-markup';
   import { stretch } from '../../lib/motion';
+  import { formatNumber } from '../../lib/labels';
   const overlay = document.querySelector<HTMLDialogElement>('[data-search-overlay]');
   const configEl = document.getElementById('search-index');
 
   if (overlay && configEl) {
     const root = overlay;
     const cfg = JSON.parse(configEl.textContent ?? '{}') as {
-      lang: string;
+      lang: 'id'|'en';
       catalogHref: string;
       indexUrl: string;
+      totalGames: number;
       labels: {
         searchInCatalog: string;
         pressEnter: string;
         resultCount: string;
+        oneResult: string;
         noResults: string;
         loading: string;
         loadFailed: string;
+        retry: string;
       };
     };
 
     const input = overlay.querySelector<HTMLInputElement>('[data-search-input]');
     const resultsEl = overlay.querySelector<HTMLElement>('[data-search-results]');
     const countEl = overlay.querySelector<HTMLElement>('[data-search-count]');
-    const catalogSearch = () => document.querySelector<HTMLElement>('[data-catalog-search]');
+    const live = overlay.querySelector<HTMLElement>('[data-search-live]')!;
+    let announceTimer = 0;
     let lastFocus: Element | null = null;
 
-    type Entry = { s: string; n: string; y: number; g: string[]; t: string[]; p: string[] };
     let index: Entry[] | null = null;
     let loading = false;
     let failed = false;
@@ -135,20 +151,29 @@ const config = {
     async function ensureIndex(): Promise<void> {
       if (index !== null || loading) return;
       loading = true;
+      failed = false;
+      render(input?.value ?? '');
       try {
         const response = await fetch(cfg.indexUrl, { credentials: 'same-origin' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = (await response.json()) as { games?: Entry[] };
-        index = Array.isArray(data.games) ? data.games : [];
+        if (!validEntries(data.games, cfg.totalGames)) throw Error('index');
+        index = data.games;
       } catch (error) {
         failed = true;
       } finally {
         loading = false;
+        if (root.open) render(input?.value ?? '');
       }
     }
 
     function render(query: string) {
       if (resultsEl) stretch(resultsEl, () => fillResults(query), 240);
+      clearTimeout(announceTimer);
+      announceTimer = window.setTimeout(() => {
+        live.textContent = !root.open ? '' : failed ? cfg.labels.loadFailed :
+          query.trim() ? countEl?.textContent ?? '' : '';
+      }, 250);
     }
 
     function fillResults(query: string) {
@@ -158,6 +183,13 @@ const config = {
       if (index === null) {
         countEl.textContent = '';
         statusLine(failed ? cfg.labels.loadFailed : cfg.labels.loading);
+        if (failed) {
+          const retry = document.createElement('button');
+          retry.className = 'min-h-11 px-2 text-accent-strong underline';
+          retry.textContent = cfg.labels.retry;
+          retry.onclick = () => { input?.focus(); void ensureIndex(); };
+          resultsEl.append(retry);
+        }
         return;
       }
 
@@ -166,7 +198,8 @@ const config = {
         name:game.n, year:game.y, genres:game.g, themes:game.t, platforms:game.p
       },q)) : [];
       const matches = all.slice(0,8);
-      countEl.textContent = fill(cfg.labels.resultCount, { count: all.length, shown: matches.length });
+      countEl.textContent = !q ? '' : all.length===1 ? cfg.labels.oneResult :
+        fill(cfg.labels.resultCount, { count: formatNumber(cfg.lang,all.length), shown: matches.length });
 
       if (matches.length === 0) {
         if (q) statusLine(fill(cfg.labels.noResults, { query }));
@@ -179,11 +212,11 @@ const config = {
         link.className =
           'flex items-center justify-between gap-3 rounded-s px-2 py-2.5 hover:bg-raised focus-visible:bg-raised';
         const title = document.createElement('span');
-        title.className = 't-body truncate text-text';
+        title.className = 't-body min-w-0 break-words text-text';
         title.textContent = game.n;
         const meta = document.createElement('span');
-        meta.className = 't-caption text-muted';
-        meta.textContent = [String(game.y), game.g[0]].filter(Boolean).join(' / ');
+        meta.className = 't-caption text-right text-muted min-w-0';
+        meta.textContent = [String(game.y), editionLabel(game.s), primaryGenre(game.g,q)].filter(Boolean).join(' · ');
         link.append(title, meta);
         resultsEl.appendChild(link);
       }
@@ -197,6 +230,7 @@ const config = {
       const actionHint = document.createElement('span');
       actionHint.className = 't-caption shrink-0 text-muted';
       actionHint.textContent = cfg.labels.pressEnter;
+      actionHint.dataset.keyHelp = '';
       actionLink.append(actionLabel, actionHint);
       resultsEl.appendChild(actionLink);
     }
@@ -210,7 +244,7 @@ const config = {
       if (input) input.value = '';
       render('');
       input?.focus();
-      void ensureIndex().then(() => render(input?.value ?? ''));
+      void ensureIndex();
     }
 
     function closeOverlay() {
@@ -229,7 +263,6 @@ const config = {
 
     input?.addEventListener('input', () => {
       render(input.value);
-      void ensureIndex().then(() => render(input?.value ?? ''));
     });
     input?.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' && !event.isComposing && input.value.trim()) {
@@ -261,7 +294,6 @@ const config = {
 
     document.addEventListener('keydown', (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        if (catalogSearch()) return;
         event.preventDefault();
         openOverlay();
       }

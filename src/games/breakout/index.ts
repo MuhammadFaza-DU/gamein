@@ -194,6 +194,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
     for (const ev of events) {
       switch (ev.type) {
         case 'launch':
+          hooks.onAction?.('launch');
           audio.sfx.launch();
           break;
 
@@ -426,7 +427,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
     typeof ResizeObserver === 'function'
       ? new ResizeObserver(() => {
           if (Math.abs(column.clientWidth - lastWidth) < 1) return;
-          relayout();
+          scheduleRelayout(0);
         })
       : null;
   observer?.observe(column);
@@ -449,11 +450,16 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
     game.setPaddleTarget(pointerToFieldX(event.clientX));
   }
 
+  function launchBall() {
+    const first = game.state.events.length;
+    if (game.launch()) handleEvents(game.state.events.slice(first));
+  }
+
   function onPointerDown(event: PointerEvent): void {
     audio.wake();
     if (!canSteer()) return;
     game.setPaddleTarget(pointerToFieldX(event.clientX));
-    if (game.state.phase === 'ready') game.launch();
+    if (game.state.phase === 'ready') launchBall();
   }
 
   function onKeyDown(event: KeyboardEvent): void {
@@ -474,7 +480,7 @@ export function createBreakout({ canvas, hooks = {} }: BreakoutOptions): Breakou
       event.preventDefault();
       if (game.state.phase === 'ready') {
         audio.wake();
-        game.launch();
+        launchBall();
       }
       return;
     }

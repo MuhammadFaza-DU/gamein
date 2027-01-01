@@ -9,9 +9,11 @@ import GameCard from '../../components/cards/GameCard.astro';
 import EditorialCard from '../../components/cards/EditorialCard.astro';
 import { computeFacets, getGameBySlug, getGames } from '../../lib/catalog';
 import { slugifyValue } from '../../lib/collections';
-import { formatDate, postKind } from '../../lib/format';
+import { formatDate, formatNumber, postKind } from '../../lib/format';
 import { decadeLabel, t, type Lang } from '../../i18n';
 import { navHref } from '../../lib/paths';
+import { articleHref } from '../../lib/articles';
+import { editorialPicks } from '../../lib/scenes';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'id' } }, { params: { lang: 'en' } }];
@@ -22,10 +24,7 @@ const { lang } = Astro.params as { lang: Lang };
 const games = getGames();
 const facets = computeFacets(games);
 
-const featured = getGameBySlug('spacewar') ?? games[0];
-const picks = ['spacewar', 'minesweeper', 'crusader-kings-iii', 'tennis-for-two']
-  .map((slug) => getGameBySlug(slug))
-  .filter((game): game is NonNullable<typeof game> => Boolean(game));
+const picks = editorialPicks(lang);
 
 const decadeChip = facets.decades.find((facet) => facet.decade === 1990) ?? facets.decades[0];
 
@@ -63,14 +62,10 @@ const topGenres = facets.genres.slice(0, 6);
 
 const posts = (await getCollection('baca'))
   .filter((entry) => entry.data.lang === lang)
-  .sort((a, b) => a.data.title.localeCompare(b.data.title));
-const featuredPost = posts.find((entry) => entry.data.relatedGames.includes(featured.slug));
-const featuredFirst = featuredPost
-  ? [featuredPost, ...posts.filter((entry) => entry.id !== featuredPost.id)]
-  : posts;
-const homePosts = featuredFirst.slice(0, 2);
+  .sort((a,b)=>b.data.date.getTime()-a.data.date.getTime() || a.data.title.localeCompare(b.data.title,lang));
+const homePosts = posts.slice(0, 2);
 
-const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a game catalog across eras';
+const title = t(lang, 'home.title');
 ---
 
 <PublicLayout
@@ -81,7 +76,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
   lead="era"
 >
   <div class="flex flex-col gap-9">
-    <EraExplorer lang={lang} />
+    <EraExplorer lang={lang} stories={posts.map(entry => entry.data)} />
 
     <form
       action={navHref(lang, 'allGames')}
@@ -90,7 +85,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
       role="search"
     >
       <div
-        class="flex h-[52px] min-w-0 items-center gap-2.5 rounded-m border border-border bg-surface px-4 focus-within:border-accent-strong md:flex-1"
+        class="flex min-h-[52px] min-w-0 items-center gap-2.5 rounded-m border border-border bg-surface px-4 focus-within:border-accent-strong md:flex-1"
       >
         <Icon name="search" size={18} class="text-muted" />
         <label class="sr-only" for={`home-search-${lang}`}>{t(lang, 'search.placeholder')}</label>
@@ -98,36 +93,31 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
           id={`home-search-${lang}`}
           type="search"
           name="q"
-          placeholder={t(lang, 'home.searchPlaceholder', { count: games.length })}
+          placeholder={t(lang, 'home.searchPlaceholder', { count: formatNumber(lang,games.length) })}
           class="t-body min-w-0 flex-1 self-stretch bg-transparent text-text placeholder:text-muted"
         />
-        <span
-          class="t-caption hidden h-[22px] items-center rounded-[5px] border border-border bg-raised px-1.5 font-semibold text-muted sm:inline-flex"
-          >{t(lang, 'topbar.shortcut')}</span
-        >
       </div>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap gap-3">
         <button
           type="submit"
-          class="inline-flex h-12 items-center gap-2 rounded-pill bg-accent px-6 t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover motion-safe:active:scale-[0.98]"
+          class="inline-flex min-h-12 items-center gap-2 rounded-pill border border-border-strong bg-raised px-6 t-subheading text-text hover:border-accent-strong motion-safe:active:scale-[0.98]"
         >
           {t(lang, 'home.searchCta')}
           <Icon name="search" size={18} />
         </button>
-        <a
-          href={navHref(lang, 'allGames')}
-          class="inline-flex h-12 items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 t-subheading text-text transition-colors duration-[120ms] hover:bg-raised motion-safe:active:scale-[0.98]"
+        <button type="submit" name="panel" value="1"
+          class="inline-flex min-h-12 items-center gap-2 rounded-pill border-[1.5px] border-border-strong px-6 t-subheading text-text transition-colors duration-[120ms] hover:bg-raised motion-safe:active:scale-[0.98]"
         >
           {t(lang, 'home.filterCta')}
           <Icon name="sliders-horizontal" size={18} />
-        </a>
+        </button>
       </div>
     </form>
 
     <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t(lang, 'home.quickLabel')}>
       {
         quickChips.map((chip) => (
-          <Chip label={chip.label} count={chip.count} href={chip.href} active={chip.active} />
+          <Chip label={chip.label} count={formatNumber(lang,chip.count)} href={chip.href} active={chip.active} />
         ))
       }
     </div>
@@ -138,39 +128,18 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
         linkLabel={t(lang, 'home.picksLink')}
         linkHref={navHref(lang, 'allGames')}
       />
-      <div class="flex gap-5 overflow-x-auto px-2 pb-2 pt-1">
-        {picks.map((game) => <GameCard game={game} lang={lang} class="w-[232px] shrink-0" />)}
+      <p class="t-caption text-text-secondary sm:hidden">{t(lang,'home.slidePicks')}</p>
+      <div data-picks class="flex snap-x gap-4 overflow-x-auto p-1 sm:grid sm:grid-cols-2 sm:overflow-visible xl:grid-cols-4">
+        {picks.map(({game, reason}) => (
+          <div class="flex w-[82%] shrink-0 snap-start flex-col gap-2 sm:w-full">
+            <GameCard game={game} lang={lang} />
+            <p class="text-base leading-relaxed text-text-secondary">{reason}</p>
+          </div>
+        ))}
       </div>
     </section>
 
-    {/* Shortcut dua pilar lain untuk mobile: pilar Main dan Baca sebelumnya hanya
-        bisa diakses lewat drawer/hamburger, sehingga hampir tak terlihat di HP. */}
-    <section class="flex flex-col gap-3 md:hidden" data-spy="home" aria-label={t(lang, 'nav.labelPillars')}>
-      <div class="grid grid-cols-2 gap-3">
-        <a
-          href={navHref(lang, 'play')}
-          class="flex min-h-[44px] flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors duration-[120ms] hover:border-border-strong"
-        >
-          <span class="flex h-9 w-9 items-center justify-center rounded-pill bg-raised">
-            <Icon name="gamepad-2" size={18} class="text-accent-strong" />
-          </span>
-          <span class="t-heading text-text">{t(lang, 'nav.play')}</span>
-          <span class="t-body-sm text-muted">{t(lang, 'home.pillarPlayDesc')}</span>
-        </a>
-        <a
-          href={navHref(lang, 'read')}
-          class="flex min-h-[44px] flex-col gap-2 rounded-card border border-border bg-surface p-4 transition-colors duration-[120ms] hover:border-border-strong"
-        >
-          <span class="flex h-9 w-9 items-center justify-center rounded-pill bg-raised">
-            <Icon name="book-open" size={18} class="text-accent-strong" />
-          </span>
-          <span class="t-heading text-text">{t(lang, 'nav.read')}</span>
-          <span class="t-body-sm text-muted">{t(lang, 'home.pillarReadDesc')}</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="flex flex-col gap-4" data-spy="home">
+    {homePosts.length>0 && <section class="flex flex-col gap-4" data-spy="home">
       <SectionHeader
         title={t(lang, 'home.bacaTitle')}
         linkLabel={t(lang, 'home.bacaLink')}
@@ -187,7 +156,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
                   typeLabel={postKind(lang, post.data)}
                   title={post.data.title}
                   excerpt={post.data.description}
-                  href={`/${lang}/baca/${post.id}`}
+                  href={articleHref(lang, post.data.story)}
                   gameLabel={related?.name}
                   metaLabel={formatDate(lang, post.data.date)}
                 />
@@ -196,7 +165,7 @@ const title = lang === 'id' ? 'GameIn: katalog game lintas era' : 'GameIn: a gam
           </div>
         )
       }
-    </section>
+    </section>}
 
     <section class="hidden flex-col gap-4 md:flex">
       <SectionHeader

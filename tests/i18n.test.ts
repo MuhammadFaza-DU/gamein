@@ -60,9 +60,9 @@ describe('i18n dictionaries', () => {
   });
 
   it('t() mengambil string dan mengisi variabel', () => {
-    expect(t('id', 'nav.allGames')).toBe('Semua game');
-    expect(t('en', 'nav.allGames')).toBe('All games');
-    expect(t('id', 'search.searchInCatalog', { query: 'space' })).toBe('Cari space di katalog');
+    expect(t('id', 'nav.allGames')).toBe('Semua Game');
+    expect(t('en', 'nav.allGames')).toBe('All Games');
+    expect(t('id', 'search.searchInCatalog', { query: 'space' })).toBe('Cari space di Katalog');
     expect(t('en', 'search.resultCount', { shown: 8, count: 67 })).toBe('8 of 67 results');
   });
 });

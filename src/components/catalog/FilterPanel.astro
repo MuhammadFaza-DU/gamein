@@ -2,6 +2,7 @@
 import Icon from '../ui/Icon.astro';
 import { computeFacets, getGames, THEME_UNRECORDED } from '../../lib/catalog';
 import { t, type Lang } from '../../i18n';
+import { formatNumber } from '../../lib/labels';
 
 export interface Props {
   lang: Lang;
@@ -19,15 +20,16 @@ const platforms = facets.platforms;
 ---
 
 <dialog class="m-auto rounded-card border border-border bg-surface text-text" aria-label={t(lang,'catalog.filterCta')} data-filter-panel>
-  <div class="flex items-center justify-between gap-3">
+  <div class="filter-heading">
     <h2 class="t-heading text-text">{t(lang, 'catalog.filterCta')}</h2>
-    <div class="flex items-center gap-3">
+    <p class="t-caption text-text-secondary">{t(lang, 'catalog.instant')}</p>
+    <div class="flex items-center gap-[8px]">
       <button type="button" class="t-label text-accent-strong hover:underline" data-catalog-reset>
         {t(lang, 'catalog.panelReset')}
       </button>
       <button
         type="button"
-        class="flex h-11 w-11 items-center justify-center rounded-pill border border-border bg-raised"
+        class="flex size-[44px] shrink-0 items-center justify-center rounded-pill border border-border bg-raised"
         data-panel-close
         aria-label={t(lang, 'catalog.panelClose')}
       >
@@ -89,6 +91,7 @@ const platforms = facets.platforms;
         <Icon name="chevron-down" size={14} class="text-muted" />
       </button>
       <div class="lipat" data-group-body="theme"><div>
+      <p class="t-body-sm text-text-secondary">{t(lang,'catalog.themeCoverage',{count:formatNumber(lang,games.filter(game=>game.themes.length).length),total:formatNumber(lang,games.length)})}</p>
       <div class="mt-2 flex flex-wrap gap-2">
         {facets.themes.map(({value}) => (
           <button type="button" class="inline-flex min-h-11 items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary hover:text-text"
@@ -146,9 +149,10 @@ const platforms = facets.platforms;
       </button>
       <div class="lipat" data-group-body="year"><div>
       <div class="mt-3 max-w-[420px]">
-        <div class="relative h-6">
-          <span class="absolute left-0 right-0 top-1/2 h-0.5 -translate-y-1/2 rounded-pill bg-border-strong"></span>
-          <span class="absolute top-1/2 left-0 right-0 h-0.5 -translate-y-1/2 rounded-pill bg-accent" data-range-fill></span>
+        <div class="relative h-[44px]">
+          <span class="absolute inset-x-[22px] top-1/2 h-0.5 -translate-y-1/2 rounded-pill bg-border-strong">
+            <span class="absolute inset-0 rounded-pill bg-accent-strong" data-range-fill></span>
+          </span>
           <input
             type="range"
             min={minYear}
@@ -170,9 +174,13 @@ const platforms = facets.platforms;
             aria-label={t(lang, 'catalog.rangeTo')}
           />
         </div>
-        <div class="mt-1.5 flex items-center justify-between t-label text-muted">
-          <span data-range-min-label>{minYear}</span>
-          <span data-range-max-label>{maxYear}</span>
+        <div class="year-fields mt-2 grid grid-cols-2 gap-2 t-label text-text-secondary">
+          <label>{t(lang,'catalog.rangeFrom')}
+            <input type="number" inputmode="numeric" min={minYear} max={maxYear} value={minYear} data-range-min-label />
+          </label>
+          <label>{t(lang,'catalog.rangeTo')}
+            <input type="number" inputmode="numeric" min={minYear} max={maxYear} value={maxYear} data-range-max-label />
+          </label>
         </div>
       </div>
       </div></div>
@@ -182,10 +190,10 @@ const platforms = facets.platforms;
   <div class="flex justify-end border-t border-border pt-3">
     <button
       type="button"
-      class="inline-flex h-12 items-center gap-2 rounded-pill bg-accent px-6 t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover"
+      class="inline-flex min-h-[48px] flex-wrap items-center justify-center gap-x-[8px] rounded-pill bg-accent px-[16px] py-[8px] t-subheading text-accent-ink transition-colors duration-[120ms] hover:bg-accent-hover"
       data-catalog-apply
     >
-      {t(lang, 'catalog.view')} <span aria-live="polite" data-total></span>
+      {t(lang, 'catalog.view')} <span aria-live="polite" data-total>({formatNumber(lang,games.length)})</span>
       <Icon name="check" size={18} />
     </button>
   </div>
@@ -196,21 +204,35 @@ const platforms = facets.platforms;
     display: grid;
   }
   dialog {
-    grid-template-rows: auto minmax(0,1fr) auto;
+    container-type: inline-size;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(96px,1fr) auto;
     width: min(58rem, 96vw);
     max-width: 96vw;
     max-height: 91dvh;
     padding: clamp(12px, 2vw, 24px);
     gap: 10px;
   }
+  .filter-heading {display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+  .filter-heading>div {grid-column:2;grid-row:1/3}
+  .filter-heading p {grid-row:2}
+  [data-total] {white-space:nowrap;font-variant-numeric:tabular-nums}
+  [data-catalog-apply] {line-height:1.25}
+  @container (width < 15rem) {
+    .filter-heading {display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+    .filter-heading p {order:1}
+    .filter-heading>div {flex:1 1 auto;justify-content:space-between}
+    .year-fields {grid-template-columns:1fr}
+  }
   [data-options] { align-items:start; grid-auto-rows:max-content;padding-inline:5px }
-  [data-group-toggle][aria-expanded=true] svg {transform:rotate(180deg)}
+  input[type=number] {display:block;width:100%;min-height:44px;border:1px solid var(--border-strong);border-radius:8px;padding:4px;background:var(--bg)}
+  [data-group-toggle][aria-expanded=true] :global(svg) {transform:rotate(180deg)}
   .lipat {display:grid;grid-template-rows:1fr}
   .lipat>div {min-height:0;overflow:clip;overflow-clip-margin:6px}
   .lipat[data-tertutup] {grid-template-rows:0fr;visibility:hidden;opacity:0}
   @media(prefers-reduced-motion:no-preference) {
     .lipat {transition:grid-template-rows 360ms var(--ease-glide),opacity 260ms ease-out,visibility 360ms}
-    [data-group-toggle] svg {transition:transform 360ms var(--ease-glide)}
+    [data-group-toggle] :global(svg) {transition:transform 360ms var(--ease-glide)}
     dialog {opacity:0;translate:0 24px;scale:.98;transition:opacity 200ms ease-out,translate 200ms ease-out,scale 200ms ease-out,display 200ms allow-discrete,overlay 200ms allow-discrete}
     dialog[open] {opacity:1;translate:none;scale:none;transition:opacity 260ms ease-out,translate 420ms var(--ease-glide),scale 420ms var(--ease-glide),display 420ms allow-discrete,overlay 420ms allow-discrete}
     @starting-style {dialog[open] {opacity:0;translate:0 36px;scale:.97}}
@@ -231,7 +253,7 @@ const platforms = facets.platforms;
     position: absolute;
     inset: 0;
     width: 100%;
-    height: 1.5rem;
+    height: 44px;
     margin: 0;
     appearance: none;
     background: transparent;
@@ -240,30 +262,30 @@ const platforms = facets.platforms;
 
   .range-input::-webkit-slider-thumb {
     appearance: none;
+    box-sizing: border-box;
     pointer-events: auto;
-    width: 16px;
-    height: 16px;
+    width: 44px;
+    height: 44px;
+    background-clip: content-box;
+    padding: 13px;
     border-radius: 999px;
-    background: var(--accent);
-    border: 2px solid var(--bg);
+    background-color: var(--accent-strong);
+    border: none;
     cursor: pointer;
   }
 
   .range-input::-moz-range-thumb {
     pointer-events: auto;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     border-radius: 999px;
-    background: var(--accent);
-    border: 2px solid var(--bg);
+    background: var(--accent-strong);
+    border: 13px solid transparent;
+    background-clip: padding-box;
     cursor: pointer;
   }
 
-  .range-input:focus-visible {
-    outline: none;
-  }
-
-  .range-input:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 45%, transparent);
-  }
+  .range-input:focus-visible {z-index:1}
+  .range-input:focus-visible::-webkit-slider-thumb {outline: 3px solid var(--accent-strong);outline-offset:-8px}
+  .range-input:focus-visible::-moz-range-thumb {outline: 3px solid var(--accent-strong);outline-offset:-8px}
 </style>

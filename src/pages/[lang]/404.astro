@@ -1,5 +1,6 @@
 ---
 import PublicLayout from '../../layouts/PublicLayout.astro';
+import MascotMark from '../../components/chrome/MascotMark.astro';
 import { t, type Lang } from '../../i18n';
 import { navHref } from '../../lib/paths';
 
@@ -10,8 +11,9 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 ---
 
-<PublicLayout lang={lang} title={`404 · GameIn`} description={t(lang, 'notFound.body')} active={undefined}>
+<PublicLayout lang={lang} title={`404 · GameIn`} description={t(lang, 'notFound.body')} noindex>
   <div class="flex flex-col items-center gap-5 py-16 text-center">
+    <MascotMark size={68} />
     <p class="t-numeral-hero text-text">404</p>
     <h1 class="t-display-l text-text">{t(lang, 'notFound.title')}</h1>
     <p class="t-subheading max-w-[520px] text-text-secondary">{t(lang, 'notFound.body')}</p>

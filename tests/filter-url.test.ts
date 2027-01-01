@@ -89,3 +89,16 @@ it('keeps an exact empty year distinct from the opening decade',()=>{
   const input=parseFilter(new URLSearchParams('q=1950&dari=1950&sampai=1950'));
   expect(recoverFilter(input,computeFacets(getGames()),{min:1952,max:2026}).state).toEqual(input);
 });
+
+it('corrects both ends of an excessive range but preserves links to boundary decades', () => {
+  const range = { min: 1952, max: 2026 };
+  const recover = (dari: number, sampai: number) =>
+    recoverFilter({ ...EMPTY_FILTER, dari, sampai }, computeFacets(getGames()), range);
+  const result = recover(9999, 1000);
+  expect(result.state).toMatchObject({ dari: 1952, sampai: 2026 });
+  expect(result.swapped).toBe(true);
+  expect(result.invalid).toEqual(['dari:1000', 'sampai:9999']);
+  for (const year of [1950, 2020]) {
+    expect(recover(year, year + 9).state).toMatchObject({ dari: year, sampai: year + 9 });
+  }
+});

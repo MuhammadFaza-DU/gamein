@@ -1,9 +1,10 @@
 ---
-title: "Galaga dan formula shooter arcade"
-description: "Fixed shooter 1981 dari Namco dengan mekanik penangkapan kapal yang memberi daya tembak ganda."
+title: "Kapan Harus Menembak di Galaga?"
+story: galaga
+description: "Boss Galaga membawa kabur pesawatmu. Menunggu sampai ia menukik bisa memberimu kesempatan untuk merebutnya kembali."
 contentType: artikel
 lang: id
-date: 2026-10-18
+date: 2027-01-01
 status: draf
 relatedGames:
   - galaga
@@ -16,8 +17,12 @@ sources:
     title: "Galaga - Wikidata"
 ---
 
-Galaga adalah fixed shooter yang dirilis Namco untuk mesin arcade pada 1981, dengan distribusi di Amerika Utara lewat Midway Manufacturing. Ia adalah sekuel Galaxian (1979) dan permainan kedua dalam seri Galaxian.
+Ada saatnya kamu perlu menahan tembakan di Galaga. Di atas sana, salah satu musuh membawa pesawatmu. Nasib pesawat itu bergantung pada kapan kamu menghancurkan musuh yang menangkapnya.
 
-Pemain mengendalikan sebuah kapal bintang dan ditugaskan menghancurkan pasukan Galaga di setiap tahap sambil menghindari musuh dan proyektil. Yang membedakannya dari shooter sezaman adalah mekanik penangkapan: musuh Boss Galaga bisa menangkap kapal pemain dengan sinar traktor.
+Namco merilis Galaga untuk mesin arkade pada 1981 sebagai lanjutan Galaxian. Permainan ini termasuk *fixed shooter*. Pesawatmu hanya bisa bergeser ke kiri dan kanan di bagian bawah layar. Dari sana kamu menembak ke atas sambil menghindari tembakan dan serangan musuh yang menukik.
 
-Kapal yang tertangkap masih bisa diselamatkan oleh kapal berikutnya. Jika berhasil, pemain mendapat dual fighter dengan daya tembak tambahan. Mekanik itu mengubah kesalahan menjadi peluang, dan membuat sesi arcade terasa lebih dari sekadar menembak beruntun.
+## Dua Pesawat, Satu Sasaran Lebih Lebar
+
+Boss Galaga bisa menarik pesawatmu dengan seberkas sinar. Kalau masih punya pesawat cadangan, kamu bisa mencoba menyelamatkan yang tertangkap. Tembak Boss Galaga saat ia masih dalam formasi, dan pesawat tawanan justru berbalik menyerangmu. Tunggu sampai ia menukik, lalu bidik musuh yang membawanya.
+
+Jika penyelamatan berhasil, kedua pesawatmu terbang berdampingan. Formasi yang disebut *dual fighter* ini menambah daya tembak, tetapi juga membuatmu lebih mudah terkena serangan. Celah yang tadi cukup untuk satu pesawat bisa terasa sempit begitu kamu membawa pulang pesawat kedua.

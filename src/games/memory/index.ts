@@ -19,7 +19,10 @@ const MUTE_KEY = 'gamein.memory.muted';
 /** Papan terkunci selama kartu dibagikan; sama dengan mesin. */
 const BANNER_MS = 1600;
 
+import { needsStageConfirm } from '../controls';
+
 export interface MemoryHooks extends GameHooks {
+  confirmStage?: () => boolean;
   onMuted?: (muted: boolean) => void;
   /** Tahap baru dimulai (0-based). */
   onStageStart?: (stage: number) => void;
@@ -254,7 +257,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
     typeof ResizeObserver === 'function'
       ? new ResizeObserver(() => {
           if (Math.abs(column.clientWidth - lastWidth) < 1) return;
-          relayout();
+          scheduleRelayout(0);
         })
       : null;
   observer?.observe(column);
@@ -343,7 +346,7 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
     }
     if (key === 'r' || key === 'R') {
       event.preventDefault();
-      restartStage();
+      if (!event.repeat) restartStage();
       return;
     }
     if (key === 'm' || key === 'M') {
@@ -507,9 +510,14 @@ export function createMemory({ canvas, hooks = {} }: MemoryOptions): MemoryContr
   }
 
   function restartStage(): void {
-    if (game.state.phase === 'idle') {
+    const {phase, flips, pairsFound, timed} = game.state;
+    if (phase === 'idle' || phase === 'won') {
       startRound();
       return;
+    }
+    if (needsStageConfirm(flips > 0, pairsFound, timed) && hooks.confirmStage) {
+      if (phase !== 'paused') pauseGame();
+      if (!hooks.confirmStage()) return;
     }
     loop.stop();
     game.restartStage();

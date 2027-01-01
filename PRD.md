@@ -1,6 +1,6 @@
 # PRD: gamein
 
-> **Status per 28 Desember 2026:** [GameIn](https://gamein-8cq.pages.dev) tersedia di Cloudflare Pages. Katalog berisi 1.496 game. Snake, Breakout, dan Memory Match dapat dimainkan. Baca memuat enam draf artikel berbahasa Indonesia. Kriteria keberhasilan di bawah tetap menjadi target yang harus dibuktikan masing-masing.
+> **Status per 1 Januari 2027:** [GameIn](https://gamein-8cq.pages.dev) tersedia di Cloudflare Pages. Katalog berisi 1.496 game. Snake, Breakout, dan Memory Match dapat dimainkan. Baca memuat enam topik artikel dalam bahasa Indonesia dan Inggris. Kedua belas naskah masih berstatus draf. Kriteria keberhasilan di bawah tetap menjadi target yang harus dibuktikan masing-masing.
 >
 > Prinsip konsep: **katalog adalah poros; Main dan Baca memperkaya perjalanan menemukan game.**
 
@@ -87,7 +87,7 @@ Katalog menjadi struktur utama. Main dan Baca tidak boleh membuat navigasi utama
 /id/404                   Halaman tidak ditemukan
 ```
 
-Struktur `/en/` mengikuti `/id/`. Halaman detail tulisan hanya dibuat untuk bahasa naskah. Dari artikel Indonesia, tombol ganti bahasa membuka indeks `/en/baca`.
+Struktur `/en/` mengikuti `/id/`. Kedua versi tulisan memakai pengenal `story` dan slug publik yang sama. Tombol bahasa membuka versi lain tulisan itu. Jika pasangan belum tersedia, pembaca bisa tetap membaca atau membuka daftar dalam bahasa tujuan.
 
 Route `/kontak` belum menjadi bagian wajib karena belum ada keputusan tentang kanal kontak. Jangan menaruh link ke halaman yang belum memiliki tujuan nyata.
 
@@ -186,7 +186,13 @@ Perbarui spesifikasi terkait jika kecepatan, nyawa, jeda, pengurangan gerak, ata
 - Setiap tulisan memiliki game terkait, tanggal atau status editorial, dan sumber fakta bila diperlukan.
 - Review berskor hanya dirilis bila skala, alasan skor, pro, dan kontra sudah ditentukan.
 - Artikel tidak boleh dibuat untuk memenuhi kuota bila tidak memiliki sudut pandang dan sumber yang jelas.
-- Jumlah 30 review dan 12 artikel adalah target kurasi, bukan filler requirement.
+- Target kurasi adalah 30 ulasan dan 12 artikel. Setiap topik dihitung sekali, berapa pun jumlah versi bahasanya.
+
+Prioritas editorial:
+
+1. Tinjau fakta, bahasa, dan rujukan keenam pasang draf. Dahulukan atribusi sumber primer untuk Tennis for Two dan NetHack, lalu periksa contoh mekanik dan konteks sejarah pada keempat topik lain. Belum ada artikel atau ulasan berstatus terbit. Draf dapat dibaca publik, berlabel draf, memakai `noindex, follow`, dan tidak masuk sitemap.
+2. Lengkapi enam topik berikutnya dengan mendahulukan dekade 1990-an hingga 2020-an yang belum terwakili. Cari rujukan untuk tiap pokok bahasan sebelum menulis kedua versi.
+3. Susun ulasan bertahap dari catatan bermain penulis yang menyebut versi, platform, dan kondisi pengujian. Periksa apakah alasan penilaian bisa ditelusuri ke pengalaman tersebut sebelum menerbitkannya.
 
 Kontrak konten awal:
 
@@ -265,7 +271,9 @@ Target aksesibilitas dan performa pada bagian 1 memerlukan pengukuran tersendiri
 
 ### 4.2 Data Contract
 
-`src/lib/catalog.ts` membaca 1.496 entri dari `data/enriched/games.json` dan menormalkan daftar serta tanggal yang kosong. `data/games.json` adalah data awal. Semua entri aktif memiliki `sources`. Cakupan ringkasan di `summaries` adalah 619 dalam bahasa Indonesia dan 1.490 dalam bahasa Inggris.
+`src/lib/catalog.ts` membaca 1.496 entri dari `data/enriched/games.json` dan menormalkan daftar serta tanggal yang kosong. `data/games.json` adalah data awal. Semua entri aktif memiliki `sources`. Ada 638 ringkasan dalam bahasa Indonesia dan 1.492 dalam bahasa Inggris. Pengantar yang ditulis GameIn dihitung terpisah dari kutipan.
+
+Tema tercatat untuk 456 game. Filter khusus membantu pembaca menemukan 1.040 game yang belum memiliki data tema. Daftar pengembang, penerbit, dan seri hanya ditampilkan bila tersedia. Jika sumber hanya menyebut bulan atau tanggal persisnya diragukan, detail tetap menampilkan tahun katalog.
 
 Contoh struktur inti (sebagian field bersifat opsional):
 

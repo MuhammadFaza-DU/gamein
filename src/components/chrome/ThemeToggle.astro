@@ -12,8 +12,9 @@ const { lang } = Astro.props;
 
 <button
   type="button"
-  class="theme-toggle relative h-[34px] w-16 shrink-0 rounded-pill border border-border bg-raised"
+  class="theme-toggle relative h-[44px] w-[64px] shrink-0 rounded-pill border border-border bg-raised"
   data-theme-toggle
+  data-light={t(lang,'topbar.themeLight')} data-dark={t(lang,'topbar.themeDark')}
   aria-label={t(lang, 'topbar.themeToggle')}
 >
   <span class="theme-toggle-thumb"></span>

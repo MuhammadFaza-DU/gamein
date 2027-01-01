@@ -4,7 +4,7 @@ import { decadeLabel, type Lang } from '../i18n';
 /**
  * Collection dimensions surfaced in the UI.
  *
- * `themes` is deliberately absent: 1,042 of 1,496 records have no theme, and the
+ * `themes` is deliberately absent: most records have no theme, and the
  * remaining labels overlap the genre vocabulary (`Horror`, `Sports`) or are not
  * genres at all (`Inclusive`). The field stays in the dataset so a future
  * taxonomy can reuse it, but it is not a navigation dimension.

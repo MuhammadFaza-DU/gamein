@@ -69,7 +69,7 @@ typography:
     letterSpacing: 0px
   body:
     fontFamily: Hanken Grotesk
-    fontSize: 14px
+    fontSize: 1rem
     lineHeight: 1.55
     fontWeight: 400
     letterSpacing: 0px
@@ -146,27 +146,27 @@ Dark adalah tema default. Light wajib lulus semua aturan yang sama; setiap kompo
 
 | Token | Light |
 |---|---|
-| bg | `#F6F8F2` |
-| surface | `#FBFCF8` |
-| raised | `#EEF2E8` |
-| border | `#DDE4D6` |
-| border-strong | `#C3CDBD` |
+| bg | `#F3F6EF` |
+| surface | `#FFFFFF` |
+| raised | `#E9EFE4` |
+| border | `#C5D1BF` |
+| border-strong | `#778573` |
 | text | `#111713` |
 | text-secondary | `#2A352D` |
-| text-muted | `#5E6A60` |
+| text-muted | `#535F54` |
 | accent | `#C6F24E` |
 | accent-hover | `#D8FF74` |
 | accent-ink | `#0B100D` |
-| accent-strong | `#567015` |
+| accent-strong | `#4F6714` |
 | accent-soft | `#E8F6C2` |
-| danger | `#C93D2E` |
-| warning | `#9A6A00` |
+| danger | `#B23629` |
+| warning | `#865B00` |
 | info | `#0E7490` |
 | success | `#1F7A4D` |
 | overlay | `#11171399` |
-| era-1950 | `#9A6A00` |
+| era-1950 | `#865B00` |
 | era-1960 | `#B03A22` |
-| era-1970 | `#5F7D18` |
+| era-1970 | `#526D13` |
 | era-1980 | `#0E7490` |
 | era-1990 | `#5B4BC4` |
 | era-2000 | `#2F5BB7` |
@@ -186,18 +186,19 @@ Sebelas peran di frontmatter adalah satu-satunya ukuran, berat, dan tracking yan
 - `subheading` untuk paragraf pembuka, `body` untuk isi, `body-sm` untuk meta dan sub-label.
 - `label` untuk tombol, nav, dan chip. `caption` untuk keterangan dan hint.
 - `micro` hanya untuk count badge dan label chip. Jangan pakai untuk teks yang dibaca berurutan.
-- Judul bagian berdiri sendiri. Jangan menaruh label kecil, huruf besar semua, atau nomor urut di atasnya. Label data seperti skor dan tahun memakai `label` dengan huruf kalimat. Aturan ini diuji di `tests/labels.test.ts`.
+- Judul bagian berdiri sendiri. Jangan menaruh label kecil, huruf besar semua, atau nomor urut di atasnya. Kapitalisasi judul, menu, tombol, tab, dan label mengikuti bahasa aktif. Gunakan kapitalisasi kalimat untuk petunjuk dan pesan status. Jaga penulisan resmi nama game.
+- Gunakan `1rem` untuk paragraf bacaan dan `1.125rem` untuk paragraf pembuka artikel. Biarkan judul dan uraian mengalir saat ukuran huruf bertambah. Pada layar sempit, beri judul utama baris tersendiri sebelum jumlah hasil.
 - Berat 800 hanya untuk wordmark GameIn.
 
 ## Layout
 
 - Dua lebar kanonik: desktop 1440 dan mobile 390. Di antara keduanya layout harus reflow tanpa scroll horizontal.
 - Kolom konten maksimum 1112 di dalam shell 1440, dengan gutter 40 di desktop dan 16 di mobile.
-- Sidebar selebar 224 px tampil mulai breakpoint `md`. Di layar yang lebih kecil, menu bawah menyediakan akses cepat ke Jelajah, Main, Baca, dan Tentang. Menu samping memuat navigasi lengkap dan pilihan bahasa.
+- Sidebar selebar 224 px tampil mulai `lg` (1.024 px). Di bawah batas itu, termasuk tablet 768 px, menu bawah menyediakan akses cepat ke Jelajah, Main, Baca, dan Tentang. Menu samping memuat navigasi lengkap dan pilihan bahasa.
 - Beranda menempatkan delapan dekade di atas gambar, tahun, judul, pertanyaan, dan tautan jelajah. Mulai 1024 px, gambar dan teks berdampingan. Era hanya berpindah atas pilihan pengunjung.
 - Detail memisahkan gambar dari judul dan lencana. Biarkan judul membungkus di kartu dan detail. Tampilkan satu tahun di area pembuka, termasuk ketika memakai sampul prosedural.
-- Sisakan ruang 64 px ditambah area aman perangkat di bawah konten agar menu bawah tidak menutupi footer. Pada halaman koleksi, tandai Jelajah sebagai menu aktif.
-- Top bar 72 di desktop dan 60 di mobile. Di mobile, top bar berisi logo, tombol cari, tombol tema, dan tombol menu (pembuka drawer).
+- Sisakan ruang minimal 64 px atau 3rem, mana yang lebih besar, ditambah area aman perangkat di bawah konten. Pada halaman koleksi, tandai Jelajah sebagai menu aktif.
+- Header setinggi minimal 72 px di desktop dan 60 px di ponsel. Utamakan pencarian, tema, dan pilihan bahasa di desktop. Di ponsel, tampilkan logo, tombol cari, tema, dan menu. Saat ruang terbatas, gunakan maskot dengan nama aksesibel GameIn.
 - Ganti bahasa di mobile ada di dalam drawer (baris tersendiri di bawah item nav), bukan di footer. Di desktop tetap di top bar dan footer.
 - Grid katalog: 2 kolom di ponsel, 3 mulai `md`, 4 mulai `lg`, dan 5 mulai `xl`. Jarak antarkolom dan antarbaris masing-masing 12 dan 20 px di ponsel, lalu 20 dan 24 px mulai `md`.
 - Jarak antar section di kolom utama 36.
@@ -239,7 +240,7 @@ Dialog, sheet, dan overlay game memakai `overlay` sebagai scrim, bukan shadow.
 
 **Chip/Filter, Chip/FilterActive**: pill. Yang pasif memakai `raised` dengan border `border`; yang aktif memakai `accent` penuh dengan teks dan count `accent-ink`.
 
-**Field/Search**: tinggi 52, radius `m`, latar `surface` dengan border `border`, placeholder `body-sm`, dan hint shortcut. Fokus memakai ring accent.
+**Field/Search**: tinggi minimal 52 px, radius `m`, latar `surface`, dan batas yang jelas pada kedua tema. Pintasan Ctrl+K hanya muncul pada pemicu pencarian cepat. Formulir beranda meneruskan kueri ke katalog. Filter langsung memperbarui hasil.
 
 **Nav/SidebarItem, Nav/SidebarItemActive**: baris minimum 44 px dengan ikon 17, label, dan jumlah opsional. Yang aktif memakai marker accent 3px, latar `raised`, ikon `accent-strong`, label `text`.
 

@@ -45,15 +45,15 @@ const {
     <MascotSprite />
     <MoleculeBackdrop />
     <div class="relative flex min-h-dvh flex-col" data-page>
-      <TopBar lang={lang} active={active} switchHref={localeSwitchHref} />
+      <TopBar lang={lang} switchHref={localeSwitchHref} />
       <div class="mx-auto flex w-full max-w-[1440px] flex-1">
         <aside
-          class="hidden w-[224px] shrink-0 border-r border-border md:block"
+          class="hidden w-[224px] shrink-0 border-r border-border lg:block"
         >
           <Sidebar lang={lang} active={active} />
         </aside>
         <main id="konten" class="min-w-0 flex-1">
-          <div class="mx-auto w-full max-w-[1112px] px-4 pb-24 pt-4 md:pb-14 lg:px-10 lg:pt-7">
+          <div class="mx-auto w-full max-w-[1112px] px-[16px] pb-24 pt-4 lg:pb-14 lg:px-10 lg:pt-7">
             <slot />
           </div>
         </main>
@@ -68,6 +68,22 @@ const {
 
 <script>
   import { reducedMotion, revealOnScroll } from '../lib/motion';
+  const setInput = (touch:boolean) => document.documentElement.toggleAttribute('data-touch',touch);
+  setInput(matchMedia('(pointer:coarse)').matches);
+  document.addEventListener('pointerdown',event=>setInput(event.pointerType!=='mouse'),true);
+  document.addEventListener('keydown',()=>setInput(false),true);
+  import { proceduralCoverMarkup } from '../lib/card-markup';
+  function replaceFailedCover(image: HTMLImageElement) {
+    const {cover, year} = image.dataset;
+    if (!image.isConnected || !cover || !year || image.naturalWidth) return;
+    image.outerHTML = proceduralCoverMarkup(cover, Number(year), 'h-full w-full');
+  }
+  document.addEventListener('error', event => {
+    if (event.target instanceof HTMLImageElement) replaceFailedCover(event.target);
+  }, true);
+  document.querySelectorAll<HTMLImageElement>('img[data-cover]').forEach(image => {
+    if (image.complete && image.currentSrc) replaceFailedCover(image);
+  });
 
   const root = document.documentElement;
   const content = document.querySelector<HTMLElement>('main > div > .flex-col:not([data-game-root])');
@@ -149,7 +165,12 @@ const {
     else sweepTheme(button);
   }
 
-  document.querySelectorAll('[data-theme-toggle], [data-theme-quick]').forEach((button) => {
+  const themeControls = document.querySelectorAll<HTMLElement>('[data-theme-toggle], [data-theme-quick]');
+  themeControls.forEach((button) => {
+    const label = button.getAttribute('aria-label');
+    const update = () => button.setAttribute('aria-label',`${label}: ${button.dataset[root.dataset.mode ?? 'light']}`);
+    update();
+    new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['data-mode']});
     button.addEventListener('click', () => toggleTheme(button));
   });
 
@@ -211,7 +232,7 @@ const {
   document.querySelectorAll('[data-menu-open]').forEach((button) => {
     button.addEventListener('click', openDrawer);
   });
-  matchMedia('(min-width:768px)').addEventListener('change',()=> {
+  matchMedia('(min-width:64rem)').addEventListener('change',()=> {
     if (drawer?.classList.contains('is-open')) closeDrawer();
   });
   document.querySelectorAll('[data-drawer-close]').forEach((button) => {

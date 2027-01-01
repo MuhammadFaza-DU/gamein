@@ -2,6 +2,7 @@
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import Icon from '../ui/Icon.astro';
 import FilterBar from '../catalog/FilterBar.astro';
+import MascotMark from '../chrome/MascotMark.astro';
 import FilterPanel from '../catalog/FilterPanel.astro';
 import GameCard from '../cards/GameCard.astro';
 import Pagination from '../ui/Pagination.astro';
@@ -9,6 +10,7 @@ import { computeFacets, getGames, sortGames } from '../../lib/catalog';
 import { PAGE_SIZE, paginate } from '../../lib/pagination';
 import { catalogPageHref, navHref } from '../../lib/paths';
 import { gamesLabel, t, type Lang } from '../../i18n';
+import { formatNumber } from '../../lib/labels';
 
 export interface Props {
   lang: Lang;
@@ -39,6 +41,7 @@ const config = {
   page: current.page,
   pages: current.pages,
   perPage: PAGE_SIZE,
+  totalGames: games.length,
   indexUrl: '/catalog-index.json',
   basePath: `/${lang}/katalog/`,
   facets: {
@@ -48,6 +51,11 @@ const config = {
     decades: facets.decades.map((facet) => facet.decade),
   },
   labels: {
+    g: t(lang, 'catalog.panelGroupGenre'),
+    t: t(lang, 'catalog.panelGroupTheme'),
+    p: t(lang, 'catalog.panelGroupPlatform'),
+    yearChoice: t(lang,'catalog.yearChoice'),
+    eraChoice: t(lang,'catalog.eraChoice'),
     activeGenre: t(lang, 'catalog.activeGenre'),
     activePlatform: t(lang, 'catalog.activePlatform'),
     activeDecade: t(lang, 'catalog.activeDecade'),
@@ -56,6 +64,8 @@ const config = {
     loading: t(lang,'search.loading'),
     range: t(lang, 'catalog.range'),
     invalidNotice: t(lang, 'catalog.invalidNotice'),
+    swapped: t(lang, 'catalog.swapped'),
+    limited: t(lang, 'catalog.limited'),
     emptyTitle: t(lang, 'catalog.emptyTitle'),
     emptyQuery: t(lang, 'catalog.emptyQuery'),
     emptyFilters: t(lang, 'catalog.emptyFilters'),
@@ -86,10 +96,10 @@ const config = {
   <p data-query-status role="status" class="text-muted">
     {t(lang,'search.loading')} <a href="" class="underline">{t(lang,'catalog.retry')}</a>
   </p>
-  <div class="flex flex-col gap-6" data-catalog>
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div class="flex flex-col gap-3">
-        <nav class="t-caption flex items-center gap-1 text-muted" aria-label="Breadcrumb">
+  <div class="flex flex-col gap-3" data-catalog>
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div class="flex min-w-0 flex-auto flex-col gap-1">
+        <nav class="t-caption flex items-center gap-1 text-muted" aria-label={t(lang,'nav.breadcrumb')}>
           <a
             class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
             href={navHref(lang, 'home')}>{crumbSection}</a
@@ -102,24 +112,21 @@ const config = {
           {t(lang, 'catalog.subtitle', { count: games.length, min: minYear, max: maxYear })}
         </p>
       </div>
-      <div class="hidden shrink-0 flex-col items-end gap-0.5 md:flex">
-        <span class="t-display-l text-text" data-catalog-count>{games.length}</span>
-        <span class="t-label text-muted">{t(lang, 'catalog.countLabel')}</span>
-      </div>
     </div>
 
     <FilterBar lang={lang} initialQuery="" />
     <FilterPanel lang={lang} />
+    <div data-suggestions class="flex flex-wrap gap-2 empty:hidden"></div>
     <div data-era-choice hidden>
       <button type="button" class="min-h-11 underline" data-year-only>{t(lang,'catalog.yearChoice',{year:1950})}</button>
       <button type="button" class="min-h-11 px-2 underline" data-decade-only>{t(lang,'catalog.eraChoice',{year:1950})}</button>
     </div>
 
     <div class="hidden flex-wrap items-center gap-2" data-active-row>
-      <span class="t-label text-muted">{t(lang, 'catalog.activeLabel')}</span>
+      <span class="sr-only">{t(lang, 'catalog.activeLabel')}</span>
       <div class="flex flex-wrap items-center gap-2" data-active-chips></div>
-      <button type="button" class="t-label text-accent-strong hover:underline" data-catalog-clear>
-        {t(lang, 'common.clearAll')}
+      <button type="button" class="t-label min-h-11 text-accent-strong hover:underline" data-catalog-reset>
+        {t(lang, 'catalog.panelReset')}
       </button>
     </div>
 
@@ -138,7 +145,7 @@ const config = {
       <p class="t-body-sm text-text-secondary" data-result tabindex="-1" aria-live="polite">
         {t(lang, 'catalog.result', { games: gamesLabel(lang, games.length) })}
       </p>
-      <label class="flex min-h-11 items-center gap-2 t-body-sm text-text-secondary">
+      <label class="flex min-h-11 max-w-full flex-wrap items-center gap-2 t-body-sm text-text-secondary">
         <span>{t(lang, 'catalog.sortLabel')}</span>
         <span class="relative flex items-center">
           <select
@@ -168,13 +175,10 @@ const config = {
     </ul>
 
     <div
-      class="hidden flex-col items-center gap-2.5 rounded-card border border-border bg-surface px-7 py-9 text-center"
+      class="hidden flex-col items-center gap-2.5 rounded-card border border-border bg-surface p-4 text-center"
       data-empty
-      role="status"
     >
-      <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-raised">
-        <Icon name="search" size={22} class="text-muted" />
-      </span>
+      <MascotMark size={52} />
       <h2 class="t-heading mt-1 text-text" data-empty-title>{t(lang, 'catalog.emptyTitle')}</h2>
       <p class="t-body-sm max-w-[360px] text-muted" data-empty-body></p>
       <button class="hidden min-h-11 underline" type="button" data-retry>{t(lang,'catalog.retry')}</button>
@@ -198,7 +202,7 @@ const config = {
 
     <div class="flex flex-col gap-3 border-t border-border pt-4">
       <p class="t-body-sm text-text-secondary" data-catalog-range>
-        {t(lang, 'catalog.range', { span: `${(current.page-1)*PAGE_SIZE+1}–${(current.page-1)*PAGE_SIZE+current.items.length}`, games: gamesLabel(lang, games.length) })}
+        {t(lang, 'catalog.range', { span: `${formatNumber(lang,(current.page-1)*PAGE_SIZE+1)}–${formatNumber(lang,(current.page-1)*PAGE_SIZE+current.items.length)}`, games: gamesLabel(lang, games.length) })}
       </p>
       <div data-catalog-pagination>
         <Pagination lang={lang} page={current.page} pages={current.pages} hrefFor={pageHref} />
@@ -212,26 +216,14 @@ const config = {
 <script>
   import { parseFilter, recoverFilter, serializeFilter } from '../../lib/filter-url';
   import { EMPTY_FILTER, type FilterState } from '../../lib/filter-types';
-  import { hasActiveFilters, matchesFilter, sortBy } from '../../lib/filter-core';
+  import { categorySuggestions, hasActiveFilters, matchesFilter, platformMatches, primaryGenre, sortBy, validEntries, type IndexEntry as Entry } from '../../lib/filter-core';
   import { paginate } from '../../lib/pagination';
   import { paginationMarkup } from '../../lib/pagination-markup';
   import { gameCardMarkup } from '../../lib/card-markup';
-  import { gamesLabel } from '../../lib/labels';
+  import { formatNumber, gamesLabel } from '../../lib/labels';
   import { catalogPageHref } from '../../lib/paths';
   import { reducedMotion, reflow, scrollMotion, stretch } from '../../lib/motion';
   import type { Lang } from '../../i18n';
-
-  interface Entry {
-    s: string;
-    n: string;
-    y: number;
-    g: string[];
-    t: string[];
-    p: string[];
-    i?: string;
-    w?: number;
-    h?: number;
-  }
 
   const configEl = document.getElementById('catalog-config');
 
@@ -243,6 +235,7 @@ const config = {
       page: number;
       pages: number;
       perPage: number;
+      totalGames: number;
       indexUrl: string;
       basePath: string;
       facets: { g: string[]; t: string[]; p: string[]; decades: number[] };
@@ -260,7 +253,6 @@ const config = {
     const activeChips = document.querySelector<HTMLElement>('[data-active-chips]');
     const resultEl = document.querySelector<HTMLElement>('[data-result]');
     const rangeEl = document.querySelector<HTMLElement>('[data-catalog-range]');
-    const countEl = document.querySelector<HTMLElement>('[data-catalog-count]');
     const sortSelect = document.querySelector<HTMLSelectElement>('[data-sort]');
     const emptyEl = document.querySelector<HTMLElement>('[data-empty]');
     const emptyTitle = document.querySelector<HTMLElement>('[data-empty-title]');
@@ -271,8 +263,8 @@ const config = {
     const rangeMin = document.querySelector<HTMLInputElement>('[data-range-min]');
     const rangeMax = document.querySelector<HTMLInputElement>('[data-range-max]');
     const rangeFill = document.querySelector<HTMLElement>('[data-range-fill]');
-    const rangeMinLabel = document.querySelector<HTMLElement>('[data-range-min-label]');
-    const rangeMaxLabel = document.querySelector<HTMLElement>('[data-range-max-label]');
+    const rangeMinLabel = document.querySelector<HTMLInputElement>('[data-range-min-label]');
+    const rangeMaxLabel = document.querySelector<HTMLInputElement>('[data-range-max-label]');
 
     const facetShim = {
       genres: cfg.facets.g.map((value) => ({ value, count: 0 })),
@@ -307,7 +299,7 @@ const config = {
           const response = await fetch(cfg.indexUrl, { credentials: 'same-origin' });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           const data = (await response.json()) as { games?: Entry[] };
-          if (!Array.isArray(data.games) || !data.games.length || !data.games.every(e => Array.isArray(e.t))) throw Error('index');
+          if (!validEntries(data.games, cfg.totalGames)) throw Error('index');
           index = data.games;
         } catch (error) {
           index = null;
@@ -320,7 +312,8 @@ const config = {
     }
 
     function entryGame(entry: Entry) {
-      const genres = [...entry.g].sort((a,b)=>Number(state.g.includes(b))-Number(state.g.includes(a)));
+      const genre = primaryGenre(entry.g, state.q, state.g);
+      const genres = genre ? [genre] : [];
       return { slug: entry.s, name: entry.n, year: entry.y, genres };
     }
 
@@ -410,14 +403,15 @@ const config = {
       renderCards(result.items);
 
       const total = result.total;
+      grid?.toggleAttribute('hidden', !total);
+      rangeEl?.parentElement?.toggleAttribute('hidden', !total);
       const gamesText = gamesLabel(cfg.lang, total);
       if (resultEl) resultEl.textContent = fill(cfg.labels.result, { games: gamesText });
       const start = (page-1)*cfg.perPage;
-      if (rangeEl) rangeEl.textContent = fill(cfg.labels.range, { span: total ? `${start+1}–${start+result.items.length}` : '0', games: gamesText });
-      if (totalLabel) totalLabel.textContent = `(${total})`;
+      if (rangeEl) rangeEl.textContent = fill(cfg.labels.range, { span: total ? `${formatNumber(cfg.lang,start+1)}–${formatNumber(cfg.lang,start+result.items.length)}` : '0', games: gamesText });
+      if (totalLabel) totalLabel.textContent = `(${formatNumber(cfg.lang,total)})`;
       retry?.classList.add('hidden');
-      if (countEl) countEl.textContent = String(total);
-      document.querySelector('[data-era-choice]')?.toggleAttribute('hidden',state.q.trim()!=='1950');
+      renderSuggestions();
       if (paginationEl) paginationEl.innerHTML = paginationHtml(result.page, result.pages);
 
       if (searchInput && document.activeElement !== searchInput) searchInput.value = state.q;
@@ -451,6 +445,7 @@ const config = {
       platforms();
       applyRange();
       syncUrl();
+      linkResults();
 
       document.dispatchEvent(new Event('gamein:url'));
     }
@@ -472,12 +467,14 @@ const config = {
           state.sampai !== undefined &&
           state.dari % 10 === 0 &&
           state.sampai === state.dari + 9;
-        const label = isFullDecade
-          ? fill(cfg.labels.activeDecade, { value: decadeOfValue(state.dari as number) })
-          : fill(cfg.labels.activeYear, {
-              from: state.dari ?? cfg.minYear,
-              to: state.sampai ?? cfg.maxYear,
-            });
+        const label = state.dari !== undefined && state.dari === state.sampai
+          ? fill(cfg.labels.yearChoice, { year: state.dari })
+          : isFullDecade
+            ? fill(cfg.labels.activeDecade, { value: decadeOfValue(state.dari as number) })
+            : fill(cfg.labels.activeYear, {
+                from: state.dari ?? cfg.minYear,
+                to: state.sampai ?? cfg.maxYear,
+              });
         entries.push({ key: 'd', label });
       }
       for (const entry of entries) {
@@ -554,16 +551,21 @@ const config = {
 
     function applyRange(): void {
       if (!rangeMin || !rangeMax) return;
-      const span = cfg.maxYear - cfg.minYear || 1;
-      const minValue = Math.max(cfg.minYear, state.dari ?? cfg.minYear);
-      const maxValue = Math.max(cfg.minYear, Math.min(cfg.maxYear, state.sampai ?? cfg.maxYear));
-      rangeMin.value = String(minValue);
-      rangeMax.value = String(maxValue);
-      if (rangeMinLabel) rangeMinLabel.textContent = String(minValue);
-      if (rangeMaxLabel) rangeMaxLabel.textContent = String(maxValue);
+      const minValue = state.dari ?? cfg.minYear;
+      const maxValue = state.sampai ?? cfg.maxYear;
+      // The opening and current decades extend beyond the earliest and latest entries.
+      const lower = Math.min(minValue, cfg.minYear);
+      const upper = Math.max(maxValue, cfg.maxYear);
+      const span = upper - lower || 1;
+      for (const input of [rangeMin, rangeMax, rangeMinLabel, rangeMaxLabel]) {
+        if (!input) continue;
+        input.min = String(lower);
+        input.max = String(upper);
+        input.value = String(input === rangeMin || input === rangeMinLabel ? minValue : maxValue);
+      }
       if (rangeFill) {
-        const left = ((minValue - cfg.minYear) / span) * 100;
-        const right = ((cfg.maxYear - maxValue) / span) * 100;
+        const left = ((minValue - lower) / span) * 100;
+        const right = ((upper - maxValue) / span) * 100;
         rangeFill.style.left = `${left}%`;
         rangeFill.style.right = `${right}%`;
       }
@@ -576,10 +578,13 @@ const config = {
       refresh();
     }
 
+    let revision = 0;
     function refresh(): void {
+      const request = ++revision;
       if (index) { applyState(); return; }
       setBusy(true);
       void ensureIndex().then(() => {
+        if (request !== revision) return;
         if (index === null) {
           setBusy(false);
           showLoadFailure();
@@ -602,7 +607,6 @@ const config = {
       if (busy) {
         if (resultEl) resultEl.textContent=cfg.labels.loading;
         if (rangeEl) rangeEl.textContent='';
-        if (countEl) countEl.textContent='…';
         emptyEl?.classList.remove('flex');
         emptyEl?.classList.add('hidden');
       }
@@ -642,8 +646,17 @@ const config = {
       state = { ...EMPTY_FILTER, q: state.q, urut: state.urut };
     }
 
-    if (recovered.invalid.length > 0 && noticeEl && noticeText) {
-      noticeText.textContent = fill(cfg.labels.invalidNotice, { list: recovered.invalid.join(', ') });
+    if ((recovered.invalid.length || recovered.swapped) && noticeEl && noticeText) {
+      const unknown = recovered.invalid.filter(token => !/^(dari|sampai):/.test(token));
+      const range = {from:state.dari ?? cfg.minYear, to:state.sampai ?? cfg.maxYear};
+      noticeText.textContent = [
+        unknown.length && fill(cfg.labels.invalidNotice,{list:unknown.map(token => {
+          const kind = token[0];
+          return `${cfg.labels[kind]}: ${token.slice(2)}`;
+        }).join(', ')}),
+        recovered.swapped && fill(cfg.labels.swapped,range),
+        unknown.length < recovered.invalid.length && fill(cfg.labels.limited,range),
+      ].filter(Boolean).join(' ');
       noticeEl.classList.remove('hidden');
       noticeEl.classList.add('flex');
     }
@@ -653,11 +666,44 @@ const config = {
     });
 
     let debounce: number | undefined;
+    function renderSuggestions() {
+      clearQuery.hidden = !state.q;
+      const list = document.querySelector<HTMLElement>('[data-suggestions]')!;
+      list.replaceChildren();
+      for (const {kind,value} of categorySuggestions(state.q, facetShim)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'min-h-11 rounded-chip bg-raised px-3 text-text hover:text-accent-strong';
+        button.textContent = `${cfg.labels[kind]}: ${value}`;
+        button.onclick = () => {
+          window.clearTimeout(debounce);
+          update(() => { state = {...state, q:'', [kind]:[value]}; });
+          resultEl?.focus();
+        };
+        list.append(button);
+      }
+      const year = /^(\d{3}0)(?:-?an|s)?$/i.exec(state.q.trim())?.[1];
+      const choices = document.querySelector<HTMLElement>('[data-era-choice]')!;
+      choices.hidden = !year || !cfg.facets.decades.includes(Number(year));
+      if (!year) return;
+      const exact = state.q.trim() === year && (year !== '1950' || state.dari === 1950 && state.sampai === 1950);
+      for (const [selector, label, pressed] of [
+        ['[data-year-only]', cfg.labels.yearChoice, exact],
+        ['[data-decade-only]', cfg.labels.eraChoice, !exact],
+      ] as const) {
+        const button = choices.querySelector<HTMLButtonElement>(selector)!;
+        button.textContent = fill(label,{year});
+        button.setAttribute('aria-pressed',String(pressed));
+        button.classList.toggle('font-bold',pressed);
+        button.classList.toggle('text-accent-strong',pressed);
+      }
+    }
     document.querySelector('[data-year-only]')?.addEventListener('click',()=>update(()=>{
-      state={...state,dari:1950,sampai:1950};
+      const q = state.q.trim().slice(0,4);
+      state={...state,q,...(q==='1950' ? {dari:1950,sampai:1950} : {})};
     }));
     document.querySelector('[data-decade-only]')?.addEventListener('click',()=>update(()=>{
-      state={...state,dari:undefined,sampai:undefined};
+      updateQuery(state.q.trim().slice(0,4) + (cfg.lang === 'id' ? '-an' : 's'));
     }));
     function updateQuery(q: string) {
       // The exact-year choice belongs only to the ambiguous 1950 search.
@@ -667,13 +713,18 @@ const config = {
       }
       state = { ...state, q };
     }
-    searchInput?.addEventListener('input', () => {
+    const clearQuery = document.querySelector<HTMLButtonElement>('[data-clear-query]')!;
+    clearQuery.onclick = () => {
       window.clearTimeout(debounce);
-      debounce = window.setTimeout(() => {
-        update(() => {
-          updateQuery(searchInput.value);
-        });
-      }, 150);
+      update(() => updateQuery(''));
+      searchInput?.focus();
+    };
+    searchInput?.addEventListener('input', () => {
+      clearQuery.hidden = !searchInput.value;
+      updateQuery(searchInput.value);
+      page = 1;
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(refresh, 150);
     });
     searchForm?.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -703,15 +754,19 @@ const config = {
       const target = (event.target as HTMLElement).closest<HTMLElement>('[data-remove]');
       if (!target) return;
       const [kind, value] = (target.dataset.remove ?? '').split(':');
+      const position = Array.from(activeChips.children).indexOf(target);
       update(() => {
         if (kind === 'd') state = { ...state, dari: undefined, sampai: undefined };
         else setFacet(kind as 'g' | 't' | 'p', value);
       });
+      const next = activeChips.children[position] ?? activeChips.lastElementChild ?? panelToggle;
+      if (next instanceof HTMLElement) next.focus();
     });
 
     document.querySelectorAll<HTMLElement>('[data-catalog-reset]').forEach((button) => {
       button.addEventListener('click', () => {
         update(() => clearFilters());
+        if (!panel?.open) focusResults();
       });
     });
     document.querySelectorAll<HTMLElement>('[data-catalog-clear]').forEach((button) => {
@@ -731,6 +786,7 @@ const config = {
             clearFilters();
           }
         });
+        focusResults();
       });
     });
     const panelGroups = document.querySelectorAll<HTMLElement>('[data-panel-group]');
@@ -753,7 +809,9 @@ const config = {
           const key = toggle.dataset.groupToggle;
           const visible = activeGroup ? key === activeGroup : key !== 'year' || innerWidth >= 768;
           toggle.setAttribute('aria-expanded',String(visible));
-          panel.querySelector(`[data-group-body="${key}"]`)?.toggleAttribute('data-tertutup',!visible);
+          const body = panel.querySelector<HTMLElement>(`[data-group-body="${key}"]`);
+          body?.toggleAttribute('data-tertutup',!visible);
+          if (body) body.inert = !visible;
         });
       } else if (!open) panel.close();
       panelToggle?.setAttribute('aria-expanded', String(open));
@@ -785,6 +843,7 @@ const config = {
         setPanelOpen(true, group);
         const body = document.querySelector<HTMLElement>(`[data-group-body="${group}"]`);
         body?.removeAttribute('data-tertutup');
+        if (body) body.inert = false;
         const header = document.querySelector<HTMLElement>(`[data-group-toggle="${group}"]`);
         header?.setAttribute('aria-expanded', 'true');
         header?.scrollIntoView({block:'start',behavior:'instant'});
@@ -797,11 +856,18 @@ const config = {
         const group = button.dataset.groupToggle ?? '';
         const body = document.querySelector<HTMLElement>(`[data-group-body="${group}"]`);
         const nowHidden = body?.toggleAttribute('data-tertutup') ?? false;
+        if (body) body.inert = nowHidden;
         button.setAttribute('aria-expanded', String(!nowHidden));
       });
     });
 
     const platform = panel?.querySelector<HTMLInputElement>('[data-platform-search]');
+    // A native search field otherwise consumes the first Escape to clear its text.
+    platform?.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.isComposing) return;
+      event.preventDefault();
+      setPanelOpen(false);
+    });
     const more = panel?.querySelector<HTMLButtonElement>('[data-show-all]');
     function platforms() {
       const q = platform?.value.trim().toLowerCase() ?? '';
@@ -809,7 +875,7 @@ const config = {
       let found = 0;
       panel?.querySelectorAll<HTMLElement>('[data-facet^="p:"]').forEach(chip=>{
         const value=chip.dataset.facet!.slice(2);
-        const show = q ? value.toLowerCase().includes(q) : expanded || !chip.dataset.platformExtra || state.p.includes(value);
+        const show = q ? platformMatches(value,q) : expanded || !chip.dataset.platformExtra || state.p.includes(value);
         chip.style.order=state.p.includes(value)?'-1':'0';
         chip.classList.toggle('hidden',!show);
         if(show) found++;
@@ -845,14 +911,26 @@ const config = {
     }
     rangeMin?.addEventListener('input', () => clampRange('min'));
     rangeMax?.addEventListener('input', () => clampRange('max'));
+    for (const [field, slider, side, fallback] of [
+      [rangeMinLabel,rangeMin,'min',cfg.minYear], [rangeMaxLabel,rangeMax,'max',cfg.maxYear],
+    ] as const) {
+      if (!field || !slider) continue;
+      field.addEventListener('keydown',event => {
+        if (event.key === 'Enter') field.blur();
+      });
+      field.addEventListener('change', () => {
+        slider.value = String(field.value ? Math.round(field.valueAsNumber) : fallback);
+        clampRange(side);
+      });
+    }
 
-    document.addEventListener('keydown', (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        searchInput?.focus();
-        searchInput?.select();
+    function linkResults() {
+      const context = location.pathname + location.search;
+      if (!location.search && page === 1) return;
+      for (const link of grid?.querySelectorAll<HTMLAnchorElement>('a[href]') ?? []) {
+        link.search = new URLSearchParams({from:context}).toString();
       }
-    });
+    }
 
     window.addEventListener('popstate',()=>{
       const params = new URLSearchParams(location.search);
@@ -885,7 +963,14 @@ const config = {
     }
 
     if(searchInput) searchInput.value=state.q;
+    if (params.get('panel') === '1') {
+      panelToggle?.focus({preventScroll:true});
+      setPanelOpen(true);
+      params.delete('panel');
+      history.replaceState(null,'',location.pathname + (params.size ? `?${params}` : ''));
+      document.dispatchEvent(new Event('gamein:url'));
+    }
+    linkResults();
     if(params.size) refresh();
-    else if(totalLabel && countEl) totalLabel.textContent=`(${countEl.textContent})`;
   }
 </script>

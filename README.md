@@ -25,14 +25,15 @@
 released in 1958. Then jump to the [1990s](https://gamein-8cq.pages.dev/en/?era=1990)
 and open the collection of 227 games from that decade.
 
-Filter by year, genre, theme, or platform. Switch between English and
-Indonesian without losing your filters. Each game page brings together
-the available facts, a summary with its source when available, and
-recommendations that can take you into another era.
+Filter by year, genre, theme, or platform. Try `1990` for a single year,
+`1990s` for the decade, or `PS4` for PlayStation 4. Filters take effect as
+you select them. You can switch languages or visit a game and return to
+the same page of results.
 
-The [Read section](https://gamein-8cq.pages.dev/id/baca/) links back to games
-in the catalog. Its six Indonesian articles are drafts, accessible by direct
-link and marked `noindex`. No reviews have been published yet.
+[Read](https://gamein-8cq.pages.dev/en/baca/) covers six games in both
+English and Indonesian. Switch languages while reading to open the same
+story. All 12 texts are public drafts, marked `noindex, follow` and excluded
+from the sitemap. No reviews have been published yet.
 
 ## Play a round
 
@@ -79,8 +80,8 @@ origin and controls canonical URLs, language alternates, and the sitemap.
 
 Astro 7 builds the bilingual site from local catalog data. Search, filters,
 and the arcade run in the browser. There is no application server, user
-database, or sign-in flow. With the current dataset, Astro generates 5,003
-pages. The redirect from `/` to `/id/` brings the total to 5,004 HTML files.
+database, or sign-in flow. With the current dataset, Astro generates 5,009
+pages. The redirect from `/` to `/id/` brings the total to 5,010 HTML files.
 The sitemap includes 4,744 URLs.
 
 The game engines separate rules from input and drawing. Tests can exercise
@@ -128,6 +129,9 @@ Use `npm run preview` for local review. Publishing requires access to the
 `gamein` project and [Wrangler](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 on your `PATH`. The project does not install Wrangler. Confirm the project,
 the `master` production branch, and deployment settings before publishing.
+To publish an already tested build, verify that `dist/` is unchanged and run
+`wrangler pages deploy dist --project-name=gamein --branch=master` from the
+corresponding clean checkout.
 
 </details>
 
@@ -135,9 +139,14 @@ the `master` production branch, and deployment settings before publishing.
 
 The [catalog methodology](https://gamein-8cq.pages.dev/en/tentang/#metodologi)
 explains how records are collected and checked. The current dataset includes
-619 summaries in Indonesian and 1,490 in English. When a summary is missing
+638 summaries in Indonesian and 1,492 in English. When a summary is missing
 in the selected language, GameIn labels and displays the other language
-if available. It does not machine-translate summaries.
+if available. It does not machine-translate summaries. The catalog's own
+introductions are separate from the quoted text and these counts.
+
+The [correction log](research/corrections/editorial.json) identifies each
+change and its source. The [review script](research/review_catalog.py)
+checks the previous values before applying corrections to a separate file.
 
 - **Code:** the [MIT license](LICENSE) covers source code in `src/`,
   `scripts/`, `tests/`, and `research/`. It does not cover catalog data,

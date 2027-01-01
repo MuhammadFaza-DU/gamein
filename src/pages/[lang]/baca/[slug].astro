@@ -8,15 +8,28 @@ import { thumbnailFor, thumbSourceFor } from '../../../lib/thumbnails';
 import { formatDate, postKind } from '../../../lib/format';
 import { t, otherLang } from '../../../i18n';
 import { navHref } from '../../../lib/paths';
+import { pairedHref, publicSlug } from '../../../lib/articles';
 
 export async function getStaticPaths() {
   const entries = await getCollection('baca');
-  return entries.map((entry) => ({ params: { lang: entry.data.lang, slug: entry.id } }));
+  const pairs = entries.map(({data}) => ({lang: data.lang, slug: data.story}));
+  return entries.map(entry => {
+    const { lang, story: slug, relatedGames } = entry.data;
+    const other = entries.find(e => e.data.lang !== lang && e.data.story === slug);
+    if (publicSlug(entry.id) !== slug || relatedGames.some(game => !getGameBySlug(game)) ||
+        (other && relatedGames.join() !== other.data.relatedGames.join())) {
+      throw Error(`Article and catalog mismatch: ${entry.id}`);
+    }
+    pairedHref(pairs, lang, slug);
+    return { params: { lang, slug }, props: { entry, pair: pairedHref(pairs, otherLang(lang), slug) } };
+  });
 }
 
-const { slug: rawSlug } = Astro.params as { slug: string };
-const entries = await getCollection('baca');
-const entry = entries.find((item) => item.id === rawSlug) ?? entries[0];
+interface Props {
+  entry: import('astro:content').CollectionEntry<'baca'>;
+  pair: string | null;
+}
+const { entry, pair } = Astro.props;
 
 const { Content } = await render(entry);
 
@@ -44,21 +57,21 @@ const relatedMeta = related
   description={entry.data.description}
   active="read"
   noindex={entry.data.status==='draf'}
-  noAlternates
-  localeSwitchHref={`/${otherLang(lang)}/baca`}
+  noAlternates={!pair}
+  localeSwitchHref={pair ?? '#translation'}
 >
   <div class="fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent" aria-hidden="true">
     <div class="h-full w-full origin-left bg-accent-strong" style="transform:scaleX(0)" data-article-progress></div>
   </div>
 
   <div class="flex flex-col gap-9">
-    <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label="Breadcrumb">
+    <nav class="t-label flex flex-wrap items-center gap-1 text-muted" aria-label={t(lang,'nav.breadcrumb')}>
       <a
         class="inline-flex min-h-[44px] items-center px-1 hover:text-text"
         href={navHref(lang, 'read')}>{t(lang, 'baca.backToIndex')}</a
       >
       <span aria-hidden="true"> / </span>
-      <span aria-current="page" class="text-text-secondary">{entry.data.title}</span>
+      <span aria-current="page" class="text-text-secondary">{postKind(lang,entry.data)}</span>
     </nav>
 
     <header class="flex flex-col gap-4">
@@ -102,16 +115,17 @@ const relatedMeta = related
             <div class="absolute inset-0 bg-raised"></div>
           )
         }
-        <div
-          class="absolute inset-0"
-          style="background: linear-gradient(to top, rgba(11, 16, 13, 0.9) 0%, rgba(11, 16, 13, 0.4) 55%, rgba(11, 16, 13, 0.1) 100%)"
-        >
-        </div>
-        {related && <span class="t-numeral-hero absolute left-6 top-4 text-[#F3F6EF] max-md:[font-size:56px]">{related.year}</span>}
-        {coverCaption && <span class="absolute bottom-4 right-6 text-[12px] text-[#8E9C90]">{coverCaption}</span>}
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 p-4">
+        {related && <span class="t-display-m text-accent-strong">{related.year}</span>}
+        {coverCaption && <span class="t-body-sm text-text-secondary">{coverCaption}</span>}
       </div>
     </div>
 
+    {!pair && <aside class="rounded-card border border-border p-4" id="translation" tabindex="-1">
+      <p>{t(lang,'baca.noTranslation')}</p>
+      <a class="inline-flex min-h-11 items-center underline" href={navHref(otherLang(lang),'read')}>{t(lang,'baca.otherList')}</a>
+    </aside>}
     <article class="article-body mx-auto flex w-full max-w-[580px] flex-col">
       <Content />
     </article>
@@ -166,12 +180,19 @@ const relatedMeta = related
 
 <script>
   const bar = document.querySelector<HTMLElement>('[data-article-progress]');
-  if (bar) {
+  const article = document.querySelector<HTMLElement>('.article-body');
+  if (bar && article) {
+    const header = document.querySelector('header');
+    const nav = document.querySelector('[data-mobile-nav]');
     const update = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = total - window.scrollY <= 1 ? 1 : Math.max(0, window.scrollY / total);
+      const top = header?.getBoundingClientRect().bottom ?? 0;
+      const bottom = innerHeight - (nav?.getBoundingClientRect().height ?? 0);
+      const start = article.getBoundingClientRect().top;
+      const end = article.lastElementChild?.getBoundingClientRect().bottom ?? start;
+      const progress = end <= bottom + 1 ? 1 : Math.max(0, (top - start) / Math.max(1,end - start - (bottom - top)));
       bar.style.transform = `scaleX(${progress.toFixed(4)})`;
     };
+    new ResizeObserver(update).observe(document.body);
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -181,7 +202,7 @@ const relatedMeta = related
 
 <style>
   .article-body :global(p) {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.65;
     color: var(--text-secondary);
     margin: 0 0 1.2em;
@@ -190,7 +211,7 @@ const relatedMeta = related
   /* impeccable-disable design-system-font-size: 18px dan 28px adalah ukuran baca
      artikel panjang di luar ramp UI 12 peran (kenyamanan baca prosa), disengaja. */
   .article-body :global(p:first-child) {
-    font-size: 18px;
+    font-size: 1.125rem;
     color: var(--text);
   }
 

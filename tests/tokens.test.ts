@@ -36,6 +36,20 @@ function lightBlock(): string {
 }
 
 describe('tokens.css vs DESIGN.md (kontrak)', () => {
+  it('distinguishes light controls and text against all three surfaces', () => {
+    const palette = lightThemeTable();
+    const luminance = (hex: string) => {
+      const values = hex.match(/[\da-f]{2}/gi)!.map(v => parseInt(v, 16) / 255)
+        .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+      return .2126 * values[0] + .7152 * values[1] + .0722 * values[2];
+    };
+    for (const surface of ['bg', 'raised', 'surface']) {
+      for (const ink of ['border-strong', 'text-muted', 'accent-strong']) {
+        const contrast = (luminance(palette[surface]) + .05) / (luminance(palette[ink]) + .05);
+        expect(contrast, `${ink} on ${surface}`).toBeGreaterThanOrEqual(ink === 'border-strong' ? 3 : 4.5);
+      }
+    }
+  });
   it('warna dark mengikuti frontmatter', () => {
     for (const [name, value] of Object.entries(fm.colors)) {
       if (name === 'primary') continue; // peran palet untuk ekspor, bukan var CSS

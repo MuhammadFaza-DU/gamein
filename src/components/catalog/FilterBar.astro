@@ -10,13 +10,13 @@ export interface Props {
 const { lang, initialQuery } = Astro.props;
 ---
 
-<div class="flex flex-col gap-3">
-  <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-2.5">
+<div class="filter-bar flex flex-col gap-3">
+  <div class="flex flex-col gap-2">
     <form
       action={Astro.url.pathname}
       method="get"
       role="search"
-      class="flex h-[52px] min-w-0 items-center gap-2.5 rounded-m border border-border bg-surface px-4 focus-within:border-accent-strong lg:flex-1 lg:max-w-[360px]"
+      class="flex min-h-[52px] min-w-0 items-center gap-2.5 rounded-m border border-border bg-surface px-3 focus-within:border-accent-strong"
     >
       <Icon name="search" size={18} class="text-muted" />
       <label class="sr-only" for={`catalog-search-${lang}`}>{t(lang, 'search.placeholder')}</label>
@@ -29,13 +29,10 @@ const { lang, initialQuery } = Astro.props;
         class="t-body min-w-0 flex-1 self-stretch bg-transparent text-text placeholder:text-muted"
         data-catalog-search
       />
-      <span
-        class="t-caption hidden h-[22px] items-center rounded-[5px] border border-border bg-raised px-1.5 font-semibold text-muted sm:inline-flex"
-        >{t(lang, 'topbar.shortcut')}</span
-      >
+      <button type="button" data-clear-query hidden class="min-h-11 min-w-11" aria-label={t(lang,'catalog.emptyClearQuery')}>×</button>
     </form>
 
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="filter-actions flex flex-wrap items-center gap-2">
       <button
         type="button"
         class="inline-flex min-h-[44px] items-center gap-1.5 rounded-pill border border-border bg-raised px-3.5 py-2 t-body-sm font-medium text-text-secondary transition-colors duration-[120ms] hover:text-text"
@@ -78,3 +75,19 @@ const { lang, initialQuery } = Astro.props;
     </div>
   </div>
 </div>
+<style>
+  .filter-bar {container-type:inline-size}
+  @media (max-width:40rem) {
+    .filter-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    .filter-actions button {justify-content:center;flex-wrap:wrap;width:100%;padding:4px;min-height:44px;height:auto;gap:3px}
+    [data-catalog-clear] {grid-column:span 2}
+    [data-panel-group="genre"] {grid-row:2;grid-column:1}
+    [data-panel-group="platform"] {grid-row:2;grid-column:2}
+    [data-panel-group="year"] {grid-row:2;grid-column:3}
+  }
+  @container (width < 16rem) {
+    .filter-actions {display:flex;gap:6px}
+    .filter-actions button {flex:1 1 auto;width:auto;max-width:100%;padding:6px 10px}
+    .filter-actions [data-catalog-clear] {flex-basis:100%}
+  }
+</style>

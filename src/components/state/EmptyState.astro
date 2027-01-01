@@ -1,5 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
+import MascotMark from '../chrome/MascotMark.astro';
 
 export interface Action {
   label: string;
@@ -16,7 +17,7 @@ export interface Props {
   class?: string;
 }
 
-const { title, body, icon = 'search', actions = [], class: className } = Astro.props;
+const { title, body, actions = [], class: className } = Astro.props;
 
 const variantClasses: Record<string, string> = {
   primary: 'bg-accent text-accent-ink hover:bg-accent-hover',
@@ -31,9 +32,7 @@ const variantClasses: Record<string, string> = {
     className,
   ]}
 >
-  <span class="flex h-12 w-12 items-center justify-center rounded-pill bg-raised">
-    <Icon name={icon} size={22} class="text-muted" />
-  </span>
+  <MascotMark size={52} />
   <h3 class="t-heading mt-1 text-text">{title}</h3>
   {body && <p class="t-body-sm max-w-[320px] text-muted">{body}</p>}
   {

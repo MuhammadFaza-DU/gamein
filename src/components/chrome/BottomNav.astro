@@ -26,14 +26,14 @@ const isActive = (key: NavKey): boolean =>
 
 <!-- Spacer: nav fixed menutupi konten terbawah di mobile; spacer memberi ruang
      scroll tanpa menyentuh padding footer. -->
-<div class="h-[calc(64px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true"></div>
+<div class="h-[calc(max(64px,3rem)+env(safe-area-inset-bottom))] lg:hidden" aria-hidden="true"></div>
 
 <nav
   data-mobile-nav
-  class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] md:hidden"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden"
   aria-label={t(lang, 'nav.labelPillars')}
 >
-  <div class="flex h-16 items-stretch justify-around">
+  <div class="flex min-h-[64px] items-stretch justify-around">
     {
       items.map((item) => {
         const on = isActive(item.key);
@@ -41,7 +41,7 @@ const isActive = (key: NavKey): boolean =>
           <a
             href={item.href}
             class:list={[
-              'relative flex min-w-[44px] flex-1 flex-col items-center justify-center gap-1 px-1 pt-1.5',
+              'relative flex flex-1 flex-col items-center justify-center gap-[4px] px-1 pt-[6px]',
               on ? 'text-accent-strong' : 'text-text-secondary hover:text-text',
             ]}
             aria-current={on ? 'page' : undefined}
